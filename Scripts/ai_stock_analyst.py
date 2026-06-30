@@ -8,6 +8,7 @@ from modules.risk import calculate_risk
 from modules.scoring import calculate_final_score
 from modules.recommendation import generate_recommendation
 from modules.market_regime import calculate_market_regime
+from modules.fair_value import calculate_fair_value
 
 # =====================================
 # INPUT
@@ -57,6 +58,10 @@ technical = calculate_technical(df)
 
 market = calculate_market_regime()
 
+fair_value = calculate_fair_value(
+    info,
+    technical["price"]
+)
 # =====================================
 # SUPPORT RESISTANCE (ADAPTIVE STRUCTURAL)
 # =====================================
@@ -151,6 +156,35 @@ print("ROE             :", fundamental["roe"])
 print()
 
 print("VALUE SCORE     :", fundamental["value_score"])
+
+print()
+
+print()
+print("FAIR VALUE ANALYSIS")
+print("-" * 80)
+
+print("EPS             :", fair_value["eps"])
+print("BOOK VALUE      :", fair_value["book_value"])
+
+print()
+
+print("GRAHAM VALUE    :", fair_value["graham_value"])
+print("PE FAIR VALUE   :", fair_value["pe_fair_value"])
+
+print()
+
+print("INTRINSIC VALUE :", fair_value["intrinsic_value"])
+
+print(
+    "MOS             :",
+    fair_value["margin_of_safety"],
+    "%"
+)
+
+print(
+    "STATUS          :",
+    fair_value["valuation_status"]
+)
 
 print()
 
