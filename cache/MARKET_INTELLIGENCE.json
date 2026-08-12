@@ -1,6 +1,6 @@
 {
     "header": {
-        "time": "17:55 WIB",
+        "time": "20:39 WIB",
         "date": "12 Aug 2026",
         "status": "CLOSED"
     },
@@ -1697,42 +1697,42 @@
     },
     "ai_alerts": [
         {
-            "time": "17:48 WIB",
+            "time": "20:32 WIB",
             "type": "BREAKOUT",
             "ticker": "EXCL",
             "msg": "Volume spike 3.97x, menembus resisten kunci Rp 2,560 (+6.22%).",
             "level": "success"
         },
         {
-            "time": "17:30 WIB",
+            "time": "20:14 WIB",
             "type": "BREAKOUT",
             "ticker": "POWR",
             "msg": "Volume spike 3.59x, menembus resisten kunci Rp 825 (+5.1%).",
             "level": "success"
         },
         {
-            "time": "17:12 WIB",
+            "time": "19:56 WIB",
             "type": "BREAKOUT",
             "ticker": "BBCA",
             "msg": "Volume spike 1.8x, menembus resisten kunci 9,850.",
             "level": "success"
         },
         {
-            "time": "16:54 WIB",
+            "time": "19:38 WIB",
             "type": "FOREIGN FLOW",
             "ticker": "BMRI",
             "msg": "Akumulasi asing bersih > Rp 120B dalam 2 jam terakhir.",
             "level": "success"
         },
         {
-            "time": "16:36 WIB",
+            "time": "19:20 WIB",
             "type": "VOLUME SPIKE",
             "ticker": "EXCL",
             "msg": "Lonjakan volume transaksi 3.97x dari rata-rata 20 hari.",
             "level": "info"
         },
         {
-            "time": "16:18 WIB",
+            "time": "19:02 WIB",
             "type": "VOLUME SPIKE",
             "ticker": "POWR",
             "msg": "Lonjakan volume transaksi 3.59x dari rata-rata 20 hari.",

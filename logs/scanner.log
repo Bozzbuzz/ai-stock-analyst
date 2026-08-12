@@ -2072,3 +2072,158 @@
 2026-08-12 17:52:44 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:52:44] "GET /api/dashboard HTTP/1.1" 200 -
 2026-08-12 17:52:58 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading
 2026-08-12 17:52:58 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-12 17:53:02 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 17:53:02 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 17:53:09 [INFO] scanner: Logging configured successfully.
+2026-08-12 17:53:09 [INFO] scanner: Logging configured successfully.
+2026-08-12 17:53:11 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 17:53:11 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 17:53:11 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 17:53:50 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:53:50] "GET / HTTP/1.1" 200 -
+2026-08-12 17:53:56 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 17:53:57 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 17:53:57 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 17:53:57 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 17:53:57 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 17:53:57 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 17:53:57 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 17:53:57 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 17:53:58 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 17:53:58 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 17:53:58 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 17:53:58 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 17:53:58 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 17:53:58 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 17:53:58 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 17:53:58 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:53:58] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 17:54:03 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:54:03] "GET /analysis?ticker=BBCA HTTP/1.1" 200 -
+2026-08-12 17:54:05 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 17:54:07 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:54:07] "GET /api/analyze?ticker=BBCA HTTP/1.1" 200 -
+2026-08-12 17:54:07 [INFO] scanner.web_app: Returning cached analysis for BBCA.JK
+2026-08-12 17:54:07 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:54:07] "GET /api/analyze?ticker=BBCA HTTP/1.1" 200 -
+2026-08-12 17:54:14 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:54:14] "GET /watchlist HTTP/1.1" 200 -
+2026-08-12 17:54:26 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 17:54:26 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 17:54:26 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 17:54:26 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 17:54:26 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:54:26] "GET /api/watchlist/scan HTTP/1.1" 200 -
+2026-08-12 17:54:34 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:54:34] "GET /analysis?ticker=BBRI HTTP/1.1" 200 -
+2026-08-12 17:54:34 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 17:54:36 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:54:36] "GET /api/analyze?ticker=BBRI HTTP/1.1" 200 -
+2026-08-12 17:54:59 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:54:59] "GET /analysis?ticker=BBRI HTTP/1.1" 200 -
+2026-08-12 17:55:01 [INFO] scanner.web_app: Returning cached analysis for BBRI.JK
+2026-08-12 17:55:01 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:55:01] "GET /api/analyze?ticker=BBRI HTTP/1.1" 200 -
+2026-08-12 17:55:01 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:55:01] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-12 17:55:17 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:55:17] "GET /market-intelligence HTTP/1.1" 200 -
+2026-08-12 17:55:20 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:55:20] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-12 17:55:40 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:55:40] "GET /market-intelligence HTTP/1.1" 200 -
+2026-08-12 17:55:40 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:55:40] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-12 17:55:46 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:55:46] "GET /analysis HTTP/1.1" 200 -
+2026-08-12 17:55:54 [INFO] scanner.providers: Fetching fundamental info for JPFA.JK from Yahoo Finance...
+2026-08-12 17:55:58 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:55:58] "GET /api/analyze?ticker=jpfa HTTP/1.1" 200 -
+2026-08-12 17:56:04 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:56:04] "GET / HTTP/1.1" 200 -
+2026-08-12 17:56:05 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 17:56:06 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 17:56:06 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 17:56:06 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 17:56:06 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 17:56:06 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 17:56:06 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 17:56:06 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 17:56:06 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 17:56:06 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 17:56:06 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 17:56:06 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 17:56:07 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 17:56:07 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 17:56:07 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 17:56:07 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:56:07] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 17:56:55 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:56:55] "GET /analysis HTTP/1.1" 200 -
+2026-08-12 17:59:05 [INFO] scanner.web_app: Returning cached analysis for BBCA.JK
+2026-08-12 17:59:05 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:59:05] "GET /api/analyze?ticker=bbca HTTP/1.1" 200 -
+2026-08-12 17:59:17 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:59:17] "GET / HTTP/1.1" 200 -
+2026-08-12 17:59:18 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 17:59:18 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 17:59:18 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 17:59:18 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 17:59:18 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 17:59:18 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 17:59:18 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 17:59:18 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 17:59:18 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 17:59:19 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 17:59:19 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 17:59:19 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 17:59:19 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 17:59:20 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 17:59:23 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 17:59:24 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:59:24] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 17:59:35 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:59:35] "GET /market-intelligence HTTP/1.1" 200 -
+2026-08-12 17:59:35 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:59:35] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-12 17:59:47 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:59:47] "GET /portfolio HTTP/1.1" 200 -
+2026-08-12 17:59:49 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 17:59:49 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 17:59:51 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:59:51] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-12 17:59:51 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 17:59:51 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 17:59:51 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 17:59:51 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 17:59:51 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 17:59:52 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 17:59:52 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:59:52] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-12 17:59:52 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 17:59:52 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 17:59:52 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 17:59:52 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 17:59:52 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 17:59:52 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 17:59:52 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 17:59:52 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:59:52] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 18:00:10 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 18:00:10] "GET /?tab=stock-analysis HTTP/1.1" 200 -
+2026-08-12 18:00:12 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 18:00:12 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 18:00:12 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 18:00:12 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 18:00:12 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 18:00:12 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 18:00:12 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 18:00:12 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 18:00:12 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 18:00:12 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 18:00:13 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 18:00:13 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 18:00:13 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 18:00:13 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 18:00:13 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 18:00:13 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 18:00:13] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 18:00:18 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 18:00:18] "GET /market-intelligence HTTP/1.1" 200 -
+2026-08-12 18:00:19 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 18:00:19] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-12 18:01:31 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 18:01:31] "GET /market-intelligence HTTP/1.1" 200 -
+2026-08-12 18:01:34 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 18:01:34] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-12 18:01:35 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 18:01:35] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-12 18:01:42 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 18:01:42] "GET / HTTP/1.1" 200 -
+2026-08-12 18:01:45 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 18:01:46 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 18:01:46 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 18:01:46 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 18:01:46 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 18:01:46 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 18:01:46 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 18:01:46 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 18:01:48 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 18:01:48 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 18:01:48 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 18:01:49 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 18:01:49 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 18:01:49 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 18:01:49 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 18:01:50 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 18:01:50] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 18:03:23 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 18:03:23] "GET /watchlist HTTP/1.1" 200 -
+2026-08-12 18:03:37 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 18:03:37 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 18:03:37 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 18:03:37 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 18:03:37 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 18:03:37] "GET /api/watchlist/scan HTTP/1.1" 200 -
+2026-08-12 19:54:08 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 19:54:08] "GET /analysis?ticker=BBCA HTTP/1.1" 200 -
+2026-08-12 19:54:09 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 19:54:10 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 19:54:10] "GET /api/analyze?ticker=BBCA HTTP/1.1" 200 -
