@@ -2329,6 +2329,18 @@
             fetchMarketIntelligence();
         });
 
+        function showToast(msg, type = 'info') {
+            const toast = document.createElement('div');
+            const bgClass = type === 'error' ? 'bg-red-500/90 border-red-400 text-white' : (type === 'success' ? 'bg-emerald-500/90 border-emerald-400 text-white' : 'bg-cyan-600/90 border-cyan-400 text-white');
+            toast.className = `fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl border backdrop-blur-md shadow-2xl font-bold text-xs transition-all transform duration-300 flex items-center gap-2 ${bgClass}`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-triangle-exclamation' : 'fa-circle-info'}"></i> <span>${msg}</span>`;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
         // Global helper to hide all views cleanly
         function hideAllViews() {
             ['dashboard-view', 'dashboard-content', 'loading-state', 'error-state', 'market-intelligence-view', 'watchlist-view', 'profile-view'].forEach(id => {
@@ -2529,288 +2541,313 @@
         }
 
         function fetchMarketIntelligence() {
-            document.getElementById('mi-loading').classList.remove('hidden');
-            document.getElementById('mi-content').classList.add('hidden');
+            const loadingEl = document.getElementById('mi-loading');
+            const contentEl = document.getElementById('mi-content');
+
+            if (loadingEl) loadingEl.classList.remove('hidden');
+            if (contentEl) contentEl.classList.add('hidden');
 
             fetch('/api/market-intelligence')
                 .then(res => {
-                    if (!res.ok) throw new Error("Gagal memuat data Market Intelligence.");
+                    if (!res.ok) throw new Error("Gagal memuat data Market Intelligence dari server.");
                     return res.json();
                 })
                 .then(data => {
-                    if (data.error) {
-                        console.error(data.error);
-                        document.getElementById('mi-loading').innerHTML = `<p class="text-red-400 p-4 text-center font-semibold"><i class="fa-solid fa-triangle-exclamation mr-2"></i> ${data.error}</p>`;
+                    if (!data || data.error) {
+                        const errMsg = (data && data.error) ? data.error : "Data Market Intelligence tidak valid.";
+                        if (loadingEl) loadingEl.innerHTML = `<p class="text-red-400 p-4 text-center font-semibold"><i class="fa-solid fa-triangle-exclamation mr-2"></i> ${errMsg}</p>`;
                         return;
                     }
+
                     isMiLoaded = true;
                     lastMarketIntelligenceData = data;
 
-                    // 1. Header
-                    if (data.header) {
-                        if (document.getElementById('mi-current-date')) document.getElementById('mi-current-date').innerText = data.header.date;
-                        if (document.getElementById('mi-current-time')) document.getElementById('mi-current-time').innerText = data.header.time;
-                        if (document.getElementById('mi-market-status')) {
-                            document.getElementById('mi-market-status').innerText = data.header.status;
-                            document.getElementById('mi-market-status').className = `px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${data.header.status === 'OPEN' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' : 'bg-amber-500/20 text-amber-400 border border-amber-500/40'}`;
+                    try {
+                        // 1. Header
+                        if (data.header) {
+                            if (document.getElementById('mi-current-date')) document.getElementById('mi-current-date').innerText = data.header.date || '--';
+                            if (document.getElementById('mi-current-time')) document.getElementById('mi-current-time').innerText = data.header.time || '--';
+                            if (document.getElementById('mi-market-status')) {
+                                const statusStr = data.header.status || 'OPEN';
+                                document.getElementById('mi-market-status').innerText = statusStr;
+                                document.getElementById('mi-market-status').className = `px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${statusStr === 'OPEN' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' : 'bg-amber-500/20 text-amber-400 border border-amber-500/40'}`;
+                            }
                         }
-                    }
 
-                    // 2. Overview KPIs & Sticky Header
-                    if (data.market_overview) {
-                        const mo = data.market_overview;
-                        
-                        // Populate top KPI cards
-                        if (document.getElementById('mi-ihsg-val')) document.getElementById('mi-ihsg-val').innerText = mo.ihsg_price.toLocaleString('id-ID');
-                        if (document.getElementById('mi-ihsg-changes')) {
-                            const d1Color = mo.ihsg_1d >= 0 ? 'text-emerald-400' : 'text-red-400';
-                            const m1Color = mo.ihsg_1m >= 0 ? 'text-emerald-400' : 'text-red-400';
-                            document.getElementById('mi-ihsg-changes').innerHTML = `
-                                <span class="${d1Color}">${mo.ihsg_1d >= 0 ? '+' : ''}${mo.ihsg_1d}% 1D</span>
-                                <span class="text-slate-500">|</span>
-                                <span class="${m1Color}">${mo.ihsg_1m >= 0 ? '+' : ''}${mo.ihsg_1m}% 1M</span>
-                            `;
-                        }
-                        if (document.getElementById('mi-regime-badge')) {
-                            document.getElementById('mi-regime-badge').innerText = mo.market_regime;
-                            document.getElementById('mi-regime-badge').className = `text-lg font-black uppercase font-outfit mt-1 ${mo.market_regime === 'BULL MARKET' ? 'text-emerald-400' : (mo.market_regime === 'BEAR MARKET' ? 'text-red-400' : 'text-cyan-400')}`;
-                        }
-                        if (document.getElementById('mi-health-val')) document.getElementById('mi-health-val').innerText = mo.market_health_score;
-                        if (document.getElementById('mi-health-bar')) document.getElementById('mi-health-bar').style.width = mo.market_health_score + '%';
-                        
-                        if (document.getElementById('mi-fg-val')) document.getElementById('mi-fg-val').innerText = mo.fear_greed_score;
-                        if (document.getElementById('mi-fg-bar')) document.getElementById('mi-fg-bar').style.width = mo.fear_greed_score + '%';
-                        
-                        if (document.getElementById('mi-opp-val')) document.getElementById('mi-opp-val').innerText = mo.opportunity_score;
-                        if (document.getElementById('mi-opp-bar')) document.getElementById('mi-opp-bar').style.width = mo.opportunity_score + '%';
-                        
-                        if (document.getElementById('mi-risk-lbl')) document.getElementById('mi-risk-lbl').innerText = mo.risk_meter + " RISK";
+                        // 2. Overview KPIs
+                        if (data.market_overview) {
+                            const mo = data.market_overview;
+                            const priceVal = (mo.ihsg_price !== null && mo.ihsg_price !== undefined) ? mo.ihsg_price.toLocaleString('id-ID') : '--';
+                            const d1 = mo.ihsg_1d || 0;
+                            const m1 = mo.ihsg_1m || 0;
 
-                        // Populate global sticky header
-                        if (document.getElementById('hdr-ihsg-val')) document.getElementById('hdr-ihsg-val').innerText = mo.ihsg_price.toLocaleString('id-ID');
-                        if (document.getElementById('hdr-ihsg-change')) {
-                            const d1Color = mo.ihsg_1d >= 0 ? 'text-emerald-400' : 'text-red-400';
-                            document.getElementById('hdr-ihsg-change').className = `font-bold ${d1Color}`;
-                            document.getElementById('hdr-ihsg-change').innerText = `${mo.ihsg_1d >= 0 ? '+' : ''}${mo.ihsg_1d}%`;
-                        }
-                        if (document.getElementById('hdr-regime-val')) {
-                            document.getElementById('hdr-regime-val').innerText = mo.market_regime;
-                            document.getElementById('hdr-regime-val').className = `font-black text-xs uppercase ${mo.market_regime === 'BULL MARKET' ? 'text-emerald-400' : (mo.market_regime === 'BEAR MARKET' ? 'text-red-400' : 'text-cyan-400')}`;
-                        }
-                        if (document.getElementById('hdr-health-val')) {
-                            document.getElementById('hdr-health-val').innerText = mo.market_health_score + '/100';
-                            document.getElementById('hdr-health-val').className = `font-black text-xs ${mo.market_health_score >= 70 ? 'text-emerald-400' : (mo.market_health_score >= 50 ? 'text-amber-400' : 'text-red-400')}`;
-                        }
-                    }
+                            if (document.getElementById('mi-ihsg-val')) document.getElementById('mi-ihsg-val').innerText = priceVal;
+                            if (document.getElementById('mi-ihsg-changes')) {
+                                const d1Color = d1 >= 0 ? 'text-emerald-400' : 'text-red-400';
+                                const m1Color = m1 >= 0 ? 'text-emerald-400' : 'text-red-400';
+                                document.getElementById('mi-ihsg-changes').innerHTML = `
+                                    <span class="${d1Color}">${d1 >= 0 ? '+' : ''}${d1}% 1D</span>
+                                    <span class="text-slate-500">|</span>
+                                    <span class="${m1Color}">${m1 >= 0 ? '+' : ''}${m1}% 1M</span>
+                                `;
+                            }
+                            if (document.getElementById('mi-regime-badge')) {
+                                const regimeStr = mo.market_regime || 'NEUTRAL';
+                                document.getElementById('mi-regime-badge').innerText = regimeStr;
+                                document.getElementById('mi-regime-badge').className = `text-lg font-black uppercase font-outfit mt-1 ${regimeStr === 'BULL MARKET' ? 'text-emerald-400' : (regimeStr === 'BEAR MARKET' ? 'text-red-400' : 'text-cyan-400')}`;
+                            }
+                            if (document.getElementById('mi-health-val')) document.getElementById('mi-health-val').innerText = mo.market_health_score || 50;
+                            if (document.getElementById('mi-health-bar')) document.getElementById('mi-health-bar').style.width = (mo.market_health_score || 50) + '%';
+                            
+                            if (document.getElementById('mi-fg-val')) document.getElementById('mi-fg-val').innerText = mo.fear_greed_score || 50;
+                            if (document.getElementById('mi-fg-bar')) document.getElementById('mi-fg-bar').style.width = (mo.fear_greed_score || 50) + '%';
+                            
+                            if (document.getElementById('mi-opp-val')) document.getElementById('mi-opp-val').innerText = mo.opportunity_score || 50;
+                            if (document.getElementById('mi-opp-bar')) document.getElementById('mi-opp-bar').style.width = (mo.opportunity_score || 50) + '%';
+                            
+                            if (document.getElementById('mi-risk-lbl')) document.getElementById('mi-risk-lbl').innerText = (mo.risk_meter || 'MODERATE') + " RISK";
 
-                    // 3. Breadth
-                    if (data.market_breadth) {
-                        const mb = data.market_breadth;
-                        if (document.getElementById('mi-advance')) document.getElementById('mi-advance').innerText = mb.advance;
-                        if (document.getElementById('mi-decline')) document.getElementById('mi-decline').innerText = mb.decline;
-                        if (document.getElementById('mi-ad-ratio')) document.getElementById('mi-ad-ratio').innerText = mb.ad_ratio;
-                        if (document.getElementById('mi-new-high')) document.getElementById('mi-new-high').innerText = mb.new_highs || mb.new_high || 0;
-                        if (document.getElementById('mi-new-low')) document.getElementById('mi-new-low').innerText = mb.new_lows || mb.new_low || 0;
-                        if (document.getElementById('mi-ema50-pct')) document.getElementById('mi-ema50-pct').innerText = (mb.pct_above_ema50 || 60) + '%';
-                        if (document.getElementById('mi-ema200-pct')) document.getElementById('mi-ema200-pct').innerText = (mb.pct_above_ema200 || 54) + '%';
-                    }
+                            // Sticky Header
+                            if (document.getElementById('hdr-ihsg-val')) document.getElementById('hdr-ihsg-val').innerText = priceVal;
+                            if (document.getElementById('hdr-ihsg-change')) {
+                                const d1Color = d1 >= 0 ? 'text-emerald-400' : 'text-red-400';
+                                document.getElementById('hdr-ihsg-change').className = `font-bold ${d1Color}`;
+                                document.getElementById('hdr-ihsg-change').innerText = `${d1 >= 0 ? '+' : ''}${d1}%`;
+                            }
+                            if (document.getElementById('hdr-regime-val')) {
+                                const regimeStr = mo.market_regime || 'NEUTRAL';
+                                document.getElementById('hdr-regime-val').innerText = regimeStr;
+                                document.getElementById('hdr-regime-val').className = `font-black text-xs uppercase ${regimeStr === 'BULL MARKET' ? 'text-emerald-400' : (regimeStr === 'BEAR MARKET' ? 'text-red-400' : 'text-cyan-400')}`;
+                            }
+                            if (document.getElementById('hdr-health-val')) {
+                                const score = mo.market_health_score || 50;
+                                document.getElementById('hdr-health-val').innerText = score + '/100';
+                                document.getElementById('hdr-health-val').className = `font-black text-xs ${score >= 70 ? 'text-emerald-400' : (score >= 50 ? 'text-amber-400' : 'text-red-400')}`;
+                            }
+                        }
 
-                    // 4. Sector Rotation (All 12 Sectors)
-                    if (data.sector_rotation) {
-                        const sectorsContainer = document.getElementById('mi-sectors-container');
-                        if (sectorsContainer) {
-                            sectorsContainer.innerHTML = data.sector_rotation.map(sec => {
-                                let width = Math.min(Math.abs(sec.return_1mo) * 8, 100);
-                                let col = sec.return_1mo >= 0 ? 'bg-emerald-400' : 'bg-red-400';
-                                return `
-                                    <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800/80 hover:border-slate-700 transition-all">
-                                        <div class="flex justify-between items-center mb-1.5">
-                                            <div class="flex items-center gap-2">
-                                                <span class="font-bold text-white text-xs">${sec.sector}</span>
-                                                <span class="px-2 py-0.5 text-[9px] font-bold rounded bg-slate-800 text-cyan-400 border border-slate-700">RS: ${sec.rs_score}</span>
+                        // 3. Breadth
+                        if (data.market_breadth) {
+                            const mb = data.market_breadth;
+                            if (document.getElementById('mi-advance')) document.getElementById('mi-advance').innerText = mb.advance || 0;
+                            if (document.getElementById('mi-decline')) document.getElementById('mi-decline').innerText = mb.decline || 0;
+                            if (document.getElementById('mi-ad-ratio')) document.getElementById('mi-ad-ratio').innerText = mb.ad_ratio || 1.0;
+                            if (document.getElementById('mi-new-high')) document.getElementById('mi-new-high').innerText = mb.new_highs || mb.new_high || 0;
+                            if (document.getElementById('mi-new-low')) document.getElementById('mi-new-low').innerText = mb.new_lows || mb.new_low || 0;
+                            if (document.getElementById('mi-ema50-pct')) document.getElementById('mi-ema50-pct').innerText = (mb.pct_above_ema50 || 60) + '%';
+                            if (document.getElementById('mi-ema200-pct')) document.getElementById('mi-ema200-pct').innerText = (mb.pct_above_ema200 || 54) + '%';
+                        }
+
+                        // 4. Sector Rotation
+                        if (data.sector_rotation) {
+                            const sectorsContainer = document.getElementById('mi-sectors-container');
+                            if (sectorsContainer) {
+                                sectorsContainer.innerHTML = data.sector_rotation.map(sec => {
+                                    const ret1m = sec.return_1mo || 0;
+                                    let width = Math.min(Math.abs(ret1m) * 8, 100);
+                                    let col = ret1m >= 0 ? 'bg-emerald-400' : 'bg-red-400';
+                                    return `
+                                        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800/80 hover:border-slate-700 transition-all">
+                                            <div class="flex justify-between items-center mb-1.5">
+                                                <div class="flex items-center gap-2">
+                                                    <span class="font-bold text-white text-xs">${sec.sector || 'Sector'}</span>
+                                                    <span class="px-2 py-0.5 text-[9px] font-bold rounded bg-slate-800 text-cyan-400 border border-slate-700">RS: ${sec.rs_score || 50}</span>
+                                                </div>
+                                                <span class="text-xs font-black ${ret1m >= 0 ? 'text-emerald-400' : 'text-red-400'}">${ret1m >= 0 ? '+' : ''}${ret1m}% (1M)</span>
                                             </div>
-                                            <span class="text-xs font-black ${sec.return_1mo >= 0 ? 'text-emerald-400' : 'text-red-400'}">${sec.return_1mo >= 0 ? '+' : ''}${sec.return_1mo}% (1M)</span>
-                                        </div>
-                                        <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden flex ${sec.return_1mo < 0 ? 'justify-end' : 'justify-start'}">
-                                            <div class="${col} h-full rounded-full" style="width: ${width}%"></div>
-                                        </div>
-                                    </div>
-                                `;
-                            }).join('');
-                        }
-                    }
-
-                    // 5. Relative Strength Ranking Table
-                    if (data.rs_ranking) {
-                        const tbody = document.getElementById('mi-rs-container');
-                        if (tbody) {
-                            tbody.innerHTML = data.rs_ranking.map(r => {
-                                let badgeClass = "bg-slate-800 text-slate-300";
-                                if (r.rating.includes("BUY")) badgeClass = "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold";
-                                else if (r.rating === "ACCUMULATE") badgeClass = "bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 font-bold";
-                                else if (r.rating === "AVOID") badgeClass = "bg-red-500/20 text-red-400 border border-red-500/30 font-bold";
-
-                                return `
-                                    <tr class="hover:bg-slate-800/40 transition-colors cursor-pointer" onclick="analyzeTicker('${r.ticker}')">
-                                        <td class="px-3 py-2.5 font-bold text-white">${r.ticker}</td>
-                                        <td class="px-3 py-2.5 text-slate-300 text-[11px] truncate max-w-[140px]">${r.company}</td>
-                                        <td class="px-3 py-2.5 text-right font-bold ${r.ret_1d >= 0 ? 'text-emerald-400' : 'text-red-400'}">${r.ret_1d >= 0 ? '+' : ''}${r.ret_1d}%</td>
-                                        <td class="px-3 py-2.5 text-right font-medium text-slate-300">${r.ret_1w >= 0 ? '+' : ''}${r.ret_1w}%</td>
-                                        <td class="px-3 py-2.5 text-right font-medium text-slate-300">${r.ret_1m >= 0 ? '+' : ''}${r.ret_1m}%</td>
-                                        <td class="px-3 py-2.5 text-right font-medium text-slate-300">${r.ret_ytd >= 0 ? '+' : ''}${r.ret_ytd}%</td>
-                                        <td class="px-3 py-2.5 text-center font-black text-cyan-400">${r.rs_score}</td>
-                                        <td class="px-3 py-2.5 text-center"><span class="px-2 py-0.5 rounded text-[9px] ${badgeClass}">${r.rating}</span></td>
-                                    </tr>
-                                `;
-                            }).join('');
-                        }
-                    }
-
-                    // 7. Breakout Scanner Cards
-                    if (data.breakout_scanner) {
-                        const bsContainer = document.getElementById('mi-scanner-cards-container');
-                        if (bsContainer) {
-                            const cards = [
-                                { key: "new_breakout", label: "New Breakout (52W)", icon: "fa-fire", color: "border-emerald-500/30 text-emerald-400 bg-emerald-500/10" },
-                                { key: "near_breakout", label: "Near Breakout", icon: "fa-bullseye", color: "border-cyan-500/30 text-cyan-400 bg-cyan-500/10" },
-                                { key: "golden_cross", label: "Golden Cross (EMA20/50)", icon: "fa-crosshairs", color: "border-emerald-500/30 text-emerald-400 bg-emerald-500/10" },
-                                { key: "death_cross", label: "Death Cross (EMA20/50)", icon: "fa-skull", color: "border-red-500/30 text-red-400 bg-red-500/10" },
-                                { key: "new_breakdown", label: "New Breakdown", icon: "fa-arrow-down-long", color: "border-red-500/30 text-red-400 bg-red-500/10" },
-                                { key: "near_support", label: "Near Support Level", icon: "fa-shield-halved", color: "border-amber-500/30 text-amber-400 bg-amber-500/10" }
-                            ];
-
-                            bsContainer.innerHTML = cards.map(c => {
-                                const list = data.breakout_scanner[c.key] || [];
-                                const count = list.length;
-                                const previewNames = list.map(item => typeof item === 'object' ? item.ticker : item).slice(0, 3).join(', ') || 'None';
-                                return `
-                                    <div onclick="openScannerModal('${c.key}', '${c.label}')" class="p-3.5 rounded-xl border ${c.color} flex flex-col justify-between hover:scale-102 transition-all cursor-pointer shadow-md group">
-                                        <div class="flex justify-between items-start mb-2">
-                                            <span class="text-[11px] font-bold group-hover:underline">${c.label}</span>
-                                            <i class="fa-solid ${c.icon} text-xs"></i>
-                                        </div>
-                                        <div class="text-xl font-black">${count} <span class="text-[10px] font-normal text-slate-400">stocks</span></div>
-                                        <div class="text-[10px] text-slate-400 mt-1 truncate">${previewNames}</div>
-                                    </div>
-                                `;
-                            }).join('');
-                        }
-                    }
-
-                    // 9. Macro Dashboard
-                    if (data.macro_assets) {
-                        const macroContainer = document.getElementById('mi-macro-container');
-                        if (macroContainer) {
-                            macroContainer.innerHTML = data.macro_assets.map(m => `
-                                <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 hover:border-slate-700 transition-all">
-                                    <div class="flex justify-between items-center mb-1">
-                                        <span class="font-bold text-white text-xs">${m.symbol}</span>
-                                        <span class="text-[10px] font-bold ${m.change.includes('+') ? 'text-emerald-400' : 'text-red-400'}">${m.change}</span>
-                                    </div>
-                                    <div class="text-sm font-black text-slate-200">${m.value}</div>
-                                    <div class="text-[9px] text-slate-400 mt-1 flex justify-between">
-                                        <span>Effect: ${m.affected}</span>
-                                    </div>
-                                </div>
-                            `).join('');
-                        }
-                    }
-
-                    // 11 & 12: AI Summary & Live Alerts
-                    if (data.ai_summary) {
-                        if (document.getElementById('mi-ai-narrative')) document.getElementById('mi-ai-narrative').innerHTML = data.ai_summary.narrative;
-                        if (document.getElementById('mi-ai-sec')) document.getElementById('mi-ai-sec').innerText = data.ai_summary.recommended_sectors.join(', ');
-                    }
-
-                    if (data.ai_alerts) {
-                        const alertsContainer = document.getElementById('mi-alerts-feed');
-                        if (alertsContainer) {
-                            alertsContainer.innerHTML = data.ai_alerts.map(a => {
-                                let badgeClass = 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30';
-                                let iconClass = 'fa-bolt-lightning text-amber-400';
-                                
-                                if (a.type === 'BREAKOUT') {
-                                    badgeClass = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40';
-                                    iconClass = 'fa-arrow-trend-up text-emerald-400';
-                                } else if (a.type === 'FOREIGN FLOW') {
-                                    badgeClass = 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40';
-                                    iconClass = 'fa-money-bill-transfer text-cyan-400';
-                                } else if (a.type === 'GOLDEN CROSS') {
-                                    badgeClass = 'bg-amber-500/20 text-amber-300 border-amber-500/40';
-                                    iconClass = 'fa-chart-line text-amber-400';
-                                } else if (a.type === 'RSI OVERSOLD') {
-                                    badgeClass = 'bg-purple-500/20 text-purple-300 border-purple-500/40';
-                                    iconClass = 'fa-gauge-high text-purple-400';
-                                } else if (a.type === 'RSI OVERBOUGHT') {
-                                    badgeClass = 'bg-rose-500/20 text-rose-300 border-rose-500/40';
-                                    iconClass = 'fa-triangle-exclamation text-rose-400';
-                                } else if (a.type === 'VOLUME SPIKE') {
-                                    badgeClass = 'bg-blue-500/20 text-blue-300 border-blue-500/40';
-                                    iconClass = 'fa-chart-simple text-blue-400';
-                                } else if (a.type === 'HIGH MOMENTUM') {
-                                    badgeClass = 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40';
-                                    iconClass = 'fa-rocket text-indigo-400';
-                                }
-
-                                return `
-                                    <div onclick="analyzeTicker('${a.ticker}')" class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800/90 transition-all cursor-pointer shadow-md active:scale-[0.99] group relative overflow-hidden">
-                                        <div class="flex items-center justify-between mb-1.5">
-                                            <div class="flex items-center space-x-2">
-                                                <span class="px-2 py-0.5 text-[9px] font-extrabold rounded ${badgeClass} border uppercase tracking-wider flex items-center gap-1">
-                                                    <i class="fa-solid ${iconClass}"></i> ${a.type}
-                                                </span>
-                                                <span class="text-xs font-bold text-white group-hover:text-cyan-400 transition-colors font-outfit">${a.ticker}</span>
+                                            <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden flex ${ret1m < 0 ? 'justify-end' : 'justify-start'}">
+                                                <div class="${col} h-full rounded-full" style="width: ${width}%"></div>
                                             </div>
-                                            <span class="text-[10px] text-slate-400 font-medium">${a.time}</span>
                                         </div>
-                                        <p class="text-[11px] text-slate-300 leading-snug font-normal pl-0.5">${a.msg}</p>
-                                        <div class="mt-2 flex items-center justify-between pt-1 border-t border-slate-800/60 text-[10px] text-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity font-semibold">
-                                            <span>Analisa ${a.ticker}</span>
-                                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
-                                        </div>
-                                    </div>
-                                `;
-                            }).join('');
+                                    `;
+                                }).join('');
+                            }
                         }
-                    }
 
-                    // Sidebar Widgets
-                    if (data.sidebar) {
-                        if (data.sidebar.economic_calendar) {
-                            const calContainer = document.getElementById('mi-sidebar-calendar');
-                            if (calContainer) {
-                                calContainer.innerHTML = data.sidebar.economic_calendar.map(c => `
-                                    <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                        // 5. RS Ranking Table
+                        if (data.rs_ranking) {
+                            const tbody = document.getElementById('mi-rs-container');
+                            if (tbody) {
+                                tbody.innerHTML = data.rs_ranking.map(r => {
+                                    const ratingStr = r.rating || 'NEUTRAL';
+                                    let badgeClass = "bg-slate-800 text-slate-300";
+                                    if (ratingStr.includes("BUY")) badgeClass = "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold";
+                                    else if (ratingStr === "ACCUMULATE") badgeClass = "bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 font-bold";
+                                    else if (ratingStr === "AVOID") badgeClass = "bg-red-500/20 text-red-400 border border-red-500/30 font-bold";
+
+                                    const r1d = r.ret_1d || 0;
+                                    const r1w = r.ret_1w || 0;
+                                    const r1m = r.ret_1m || 0;
+                                    const rytd = r.ret_ytd || 0;
+
+                                    return `
+                                        <tr class="hover:bg-slate-800/40 transition-colors cursor-pointer" onclick="analyzeTicker('${r.ticker}')">
+                                            <td class="px-3 py-2.5 font-bold text-white">${r.ticker}</td>
+                                            <td class="px-3 py-2.5 text-slate-300 text-[11px] truncate max-w-[140px]">${r.company || r.ticker}</td>
+                                            <td class="px-3 py-2.5 text-right font-bold ${r1d >= 0 ? 'text-emerald-400' : 'text-red-400'}">${r1d >= 0 ? '+' : ''}${r1d}%</td>
+                                            <td class="px-3 py-2.5 text-right font-medium text-slate-300">${r1w >= 0 ? '+' : ''}${r1w}%</td>
+                                            <td class="px-3 py-2.5 text-right font-medium text-slate-300">${r1m >= 0 ? '+' : ''}${r1m}%</td>
+                                            <td class="px-3 py-2.5 text-right font-medium text-slate-300">${rytd >= 0 ? '+' : ''}${rytd}%</td>
+                                            <td class="px-3 py-2.5 text-center font-black text-cyan-400">${r.rs_score || 50}</td>
+                                            <td class="px-3 py-2.5 text-center"><span class="px-2 py-0.5 rounded text-[9px] ${badgeClass}">${ratingStr}</span></td>
+                                        </tr>
+                                    `;
+                                }).join('');
+                            }
+                        }
+
+                        // 6. Breakout Scanner
+                        if (data.breakout_scanner) {
+                            const bsContainer = document.getElementById('mi-scanner-cards-container');
+                            if (bsContainer) {
+                                const cards = [
+                                    { key: "new_breakout", label: "New Breakout (52W)", icon: "fa-fire", color: "border-emerald-500/30 text-emerald-400 bg-emerald-500/10" },
+                                    { key: "near_breakout", label: "Near Breakout", icon: "fa-bullseye", color: "border-cyan-500/30 text-cyan-400 bg-cyan-500/10" },
+                                    { key: "golden_cross", label: "Golden Cross (EMA20/50)", icon: "fa-crosshairs", color: "border-emerald-500/30 text-emerald-400 bg-emerald-500/10" },
+                                    { key: "death_cross", label: "Death Cross (EMA20/50)", icon: "fa-skull", color: "border-red-500/30 text-red-400 bg-red-500/10" },
+                                    { key: "new_breakdown", label: "New Breakdown", icon: "fa-arrow-down-long", color: "border-red-500/30 text-red-400 bg-red-500/10" },
+                                    { key: "near_support", label: "Near Support Level", icon: "fa-shield-halved", color: "border-amber-500/30 text-amber-400 bg-amber-500/10" }
+                                ];
+
+                                bsContainer.innerHTML = cards.map(c => {
+                                    const list = data.breakout_scanner[c.key] || [];
+                                    const count = list.length;
+                                    const previewNames = list.map(item => typeof item === 'object' ? item.ticker : item).slice(0, 3).join(', ') || 'None';
+                                    return `
+                                        <div onclick="openScannerModal('${c.key}', '${c.label}')" class="p-3.5 rounded-xl border ${c.color} flex flex-col justify-between hover:scale-102 transition-all cursor-pointer shadow-md group">
+                                            <div class="flex justify-between items-start mb-2">
+                                                <span class="text-[11px] font-bold group-hover:underline">${c.label}</span>
+                                                <i class="fa-solid ${c.icon} text-xs"></i>
+                                            </div>
+                                            <div class="text-xl font-black">${count} <span class="text-[10px] font-normal text-slate-400">stocks</span></div>
+                                            <div class="text-[10px] text-slate-400 mt-1 truncate">${previewNames}</div>
+                                        </div>
+                                    `;
+                                }).join('');
+                            }
+                        }
+
+                        // 7. Macro
+                        if (data.macro_assets) {
+                            const macroContainer = document.getElementById('mi-macro-container');
+                            if (macroContainer) {
+                                macroContainer.innerHTML = data.macro_assets.map(m => `
+                                    <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 hover:border-slate-700 transition-all">
                                         <div class="flex justify-between items-center mb-1">
-                                            <span class="font-bold text-cyan-400">${c.date}</span>
-                                            <span class="px-1.5 py-0.5 text-[9px] font-bold rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">${c.impact}</span>
+                                            <span class="font-bold text-white text-xs">${m.symbol || 'Asset'}</span>
+                                            <span class="text-[10px] font-bold ${(m.change || '').includes('+') ? 'text-emerald-400' : 'text-red-400'}">${m.change || '0%'}</span>
                                         </div>
-                                        <div class="text-white font-semibold text-[11px]">${c.event}</div>
+                                        <div class="text-sm font-black text-slate-200">${m.value || '--'}</div>
+                                        <div class="text-[9px] text-slate-400 mt-1 flex justify-between">
+                                            <span>Effect: ${m.affected || 'Neutral'}</span>
+                                        </div>
                                     </div>
                                 `).join('');
                             }
                         }
 
-                        if (data.sidebar.earnings) {
-                            const earnContainer = document.getElementById('mi-sidebar-earnings');
-                            if (earnContainer) {
-                                earnContainer.innerHTML = data.sidebar.earnings.map(e => `
-                                    <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 flex justify-between items-center">
-                                        <div>
-                                            <span class="font-bold text-white block">${e.ticker}</span>
-                                            <span class="text-[10px] text-slate-400">${e.title}</span>
+                        // 8. AI Summary & Alerts
+                        if (data.ai_summary) {
+                            if (document.getElementById('mi-ai-narrative')) document.getElementById('mi-ai-narrative').innerHTML = data.ai_summary.narrative || '';
+                            if (document.getElementById('mi-ai-sec')) document.getElementById('mi-ai-sec').innerText = (data.ai_summary.recommended_sectors || []).join(', ') || 'N/A';
+                        }
+
+                        if (data.ai_alerts) {
+                            const alertsContainer = document.getElementById('mi-alerts-feed');
+                            if (alertsContainer) {
+                                alertsContainer.innerHTML = data.ai_alerts.map(a => {
+                                    let badgeClass = 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30';
+                                    let iconClass = 'fa-bolt-lightning text-amber-400';
+                                    
+                                    if (a.type === 'BREAKOUT') {
+                                        badgeClass = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40';
+                                        iconClass = 'fa-arrow-trend-up text-emerald-400';
+                                    } else if (a.type === 'FOREIGN FLOW') {
+                                        badgeClass = 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40';
+                                        iconClass = 'fa-money-bill-transfer text-cyan-400';
+                                    } else if (a.type === 'GOLDEN CROSS') {
+                                        badgeClass = 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+                                        iconClass = 'fa-chart-line text-amber-400';
+                                    } else if (a.type === 'RSI OVERSOLD') {
+                                        badgeClass = 'bg-purple-500/20 text-purple-300 border-purple-500/40';
+                                        iconClass = 'fa-gauge-high text-purple-400';
+                                    } else if (a.type === 'RSI OVERBOUGHT') {
+                                        badgeClass = 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+                                        iconClass = 'fa-triangle-exclamation text-rose-400';
+                                    } else if (a.type === 'VOLUME SPIKE') {
+                                        badgeClass = 'bg-blue-500/20 text-blue-300 border-blue-500/40';
+                                        iconClass = 'fa-chart-simple text-blue-400';
+                                    } else if (a.type === 'HIGH MOMENTUM') {
+                                        badgeClass = 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40';
+                                        iconClass = 'fa-rocket text-indigo-400';
+                                    }
+
+                                    return `
+                                        <div onclick="analyzeTicker('${a.ticker}')" class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800/90 transition-all cursor-pointer shadow-md active:scale-[0.99] group relative overflow-hidden">
+                                            <div class="flex items-center justify-between mb-1.5">
+                                                <div class="flex items-center space-x-2">
+                                                    <span class="px-2 py-0.5 text-[9px] font-extrabold rounded ${badgeClass} border uppercase tracking-wider flex items-center gap-1">
+                                                        <i class="fa-solid ${iconClass}"></i> ${a.type}
+                                                    </span>
+                                                    <span class="text-xs font-bold text-white group-hover:text-cyan-400 transition-colors font-outfit">${a.ticker}</span>
+                                                </div>
+                                                <span class="text-[10px] text-slate-400 font-medium">${a.time || ''}</span>
+                                            </div>
+                                            <p class="text-[11px] text-slate-300 leading-snug font-normal pl-0.5">${a.msg || ''}</p>
+                                            <div class="mt-2 flex items-center justify-between pt-1 border-t border-slate-800/60 text-[10px] text-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity font-semibold">
+                                                <span>Analisa ${a.ticker}</span>
+                                                <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                                            </div>
                                         </div>
-                                        <span class="text-[11px] font-bold text-emerald-400">${e.date}</span>
-                                    </div>
-                                `).join('');
+                                    `;
+                                }).join('');
                             }
                         }
+
+                        // 9. Sidebar Widgets
+                        if (data.sidebar) {
+                            if (data.sidebar.economic_calendar) {
+                                const calContainer = document.getElementById('mi-sidebar-calendar');
+                                if (calContainer) {
+                                    calContainer.innerHTML = data.sidebar.economic_calendar.map(c => `
+                                        <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                                            <div class="flex justify-between items-center mb-1">
+                                                <span class="font-bold text-cyan-400">${c.date || ''}</span>
+                                                <span class="px-1.5 py-0.5 text-[9px] font-bold rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">${c.impact || ''}</span>
+                                            </div>
+                                            <div class="text-white font-semibold text-[11px]">${c.event || ''}</div>
+                                        </div>
+                                    `).join('');
+                                }
+                            }
+
+                            if (data.sidebar.earnings) {
+                                const earnContainer = document.getElementById('mi-sidebar-earnings');
+                                if (earnContainer) {
+                                    earnContainer.innerHTML = data.sidebar.earnings.map(e => `
+                                        <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 flex justify-between items-center">
+                                            <div>
+                                                <span class="font-bold text-white block">${e.ticker || ''}</span>
+                                                <span class="text-[10px] text-slate-400">${e.title || ''}</span>
+                                            </div>
+                                            <span class="text-[11px] font-bold text-emerald-400">${e.date || ''}</span>
+                                        </div>
+                                    `).join('');
+                                }
+                            }
+                        }
+                    } catch (renderErr) {
+                        console.error("Error rendering Market Intelligence content:", renderErr);
+                    } finally {
+                        if (loadingEl) loadingEl.classList.add('hidden');
+                        if (contentEl) contentEl.classList.remove('hidden');
                     }
-
-                    // Show content
-                    document.getElementById('mi-loading').classList.add('hidden');
-                    document.getElementById('mi-content').classList.remove('hidden');
                 })
+                .catch(err => {
+                    console.error(err);
+                    if (loadingEl) loadingEl.innerHTML = `<p class="text-red-400 p-4 text-center font-semibold"><i class="fa-solid fa-triangle-exclamation mr-2"></i> ${err.message || 'Gagal memuat data Market Intelligence.'}</p>`;
+                });
+        }
                 .catch(err => {
                     console.error(err);
                     document.getElementById('mi-loading').innerHTML = '<p class="text-red-400">Failed to load market intelligence data.</p>';
