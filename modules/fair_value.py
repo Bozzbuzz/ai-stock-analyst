@@ -14,7 +14,7 @@ def calculate_fair_value(info, current_price):
     is_bank = "Bank" in industry or "Financial" in sector
     is_tech = "Tech" in industry or "Technology" in sector or "Software" in industry
     is_mining = "Mining" in industry or "Energy" in sector or "Oil" in industry
-    is_consumer = "Consumer" in industry or "Defensive" in sector or "Food" in industry
+    is_consumer = "Consumer" in industry or "Consumer" in sector or "Defensive" in sector or "Food" in industry or "Retail" in industry or "Cyclical" in sector
 
     # P/E Multiple Sector Normalization
     if is_tech:

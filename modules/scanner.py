@@ -67,11 +67,12 @@ def analyze_ticker_lite(ticker_input):
         risk = calculate_risk(technical.price, support_1, resistance_1)
         
         score = calculate_final_score(
-            value_score=fundamental.value_score,
-            technical_score=technical.technical_score,
-            risk_score=risk.risk_score,
-            max_score_used=fundamental.max_score,
-            valuation_bonus=fair_value.valuation_bonus
+            fundamental.value_score,
+            technical.technical_score,
+            risk.risk_score,
+            market.get("market_score", 50.0),
+            fundamental.max_score,
+            fair_value.valuation_bonus
         )
         
         final_score_with_bonus = score.final_score

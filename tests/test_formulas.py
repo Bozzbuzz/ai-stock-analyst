@@ -150,3 +150,20 @@ def test_eps_currency_normalization():
     assert res.margin_of_safety > -50.0
 
 
+def test_consumer_cyclical_sector_classification():
+    # Test BUKA.JK Consumer Cyclical sector classification (Internet Retail)
+    info_buka = {
+        "trailingEps": 18.35,
+        "bookValue": 264.58,
+        "industry": "Internet Retail",
+        "sector": "Consumer Cyclical"
+    }
+    res = calculate_fair_value(info_buka, 118.0)
+    # PE Fair Value = 18.35 * 14.0 (Consumer PE multiple 14.0) = 256.90
+    assert abs(res.pe_fair_value - 256.90) < 0.1
+    # Graham Value = sqrt(22.5 * 18.35 * 264.58) = 330.51
+    assert abs(res.graham_value - 330.51) < 0.1
+    # 50/50 Average Intrinsic = (330.51 + 256.90) / 2 = 293.71
+    assert abs(res.intrinsic_value - 293.71) < 0.1
+
+

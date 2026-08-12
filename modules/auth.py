@@ -48,9 +48,21 @@ def init_db():
             locked_until TEXT
         );
     """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS user_watchlist (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            ticker TEXT NOT NULL,
+            added_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (user_id) REFERENCES users(id),
+            UNIQUE(user_id, ticker)
+        );
+    """)
+
     conn.commit()
     conn.close()
-    logger.info("Users database schema verified/created successfully.")
+    logger.info("Users and user_watchlist database schema verified/created successfully.")
 
 
 def hash_password(password: str) -> str:
@@ -305,6 +317,57 @@ def upsert_google_user(email: str, full_name: str = ""):
         conn.close()
         logger.info(f"Google OAuth user created: {email_clean} (ID: {user_id})")
         return get_user_by_id(user_id)
+
+
+def get_user_watchlist(user_id: int) -> list:
+    """Fetches list of watchlist tickers for a specific user. Seeds defaults if empty."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT ticker FROM user_watchlist WHERE user_id = ? ORDER BY id ASC", (user_id,))
+    rows = cursor.fetchall()
+    tickers = [row["ticker"] for row in rows]
+    
+    if not tickers:
+        default_tickers = ["BBCA.JK", "BBRI.JK", "BMRI.JK", "TLKM.JK", "ASII.JK", "ADRO.JK"]
+        for t in default_tickers:
+            cursor.execute("INSERT OR IGNORE INTO user_watchlist (user_id, ticker) VALUES (?, ?)", (user_id, t))
+        conn.commit()
+        tickers = default_tickers
+
+    conn.close()
+    return tickers
+
+
+def add_user_watchlist(user_id: int, ticker_input: str) -> dict:
+    """Adds a ticker to user's personal watchlist."""
+    ticker = ticker_input.strip().upper()
+    if not ticker.endswith(".JK") and "." not in ticker:
+        ticker += ".JK"
+        
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("INSERT OR IGNORE INTO user_watchlist (user_id, ticker) VALUES (?, ?)", (user_id, ticker))
+        conn.commit()
+        conn.close()
+        return {"status": "success", "message": f"{ticker} ditambahkan ke watchlist pribadi."}
+    except Exception as e:
+        conn.close()
+        return {"status": "error", "message": str(e)}
+
+
+def remove_user_watchlist(user_id: int, ticker_input: str) -> dict:
+    """Removes a ticker from user's personal watchlist."""
+    ticker = ticker_input.strip().upper()
+    if not ticker.endswith(".JK") and "." not in ticker:
+        ticker += ".JK"
+        
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("DELETE FROM user_watchlist WHERE user_id = ? AND (ticker = ? OR ticker = ?)", (user_id, ticker, ticker.replace(".JK", "")))
+    conn.commit()
+    conn.close()
+    return {"status": "success", "message": f"{ticker} dihapus dari watchlist pribadi."}
 
 
 # Auto-initialize database on module import

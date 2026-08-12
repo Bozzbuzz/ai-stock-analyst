@@ -1,5 +1,7 @@
 import numpy as np
 import pandas as pd
+import yfinance as yf
+from scipy import stats
 from dataclasses import dataclass
 from typing import List, Dict, Any, Optional
 import logging
@@ -33,7 +35,7 @@ class BacktestResult:
 
 def run_backtest(
     ticker: str,
-    df: pd.DataFrame,
+    df: Optional[pd.DataFrame] = None,
     initial_capital: float = 100_000_000,
     holding_period: int = 20,
     stop_loss_pct: float = 0.05,
@@ -45,6 +47,18 @@ def run_backtest(
     Executes rolling window strategy test over historical OHLCV data.
     Computes Win Rate, Average Return, Sharpe Ratio, Max Drawdown, and Performance Summary.
     """
+    if df is None:
+        try:
+            download_ticker = ticker.upper()
+            if "." not in download_ticker:
+                download_ticker += ".JK"
+            df = yf.download(download_ticker, period="1y", auto_adjust=True, progress=False)
+            if isinstance(df.columns, pd.MultiIndex):
+                df.columns = df.columns.get_level_values(0)
+        except Exception as e:
+            logger.error(f"Failed to download backtest data for {ticker}: {e}")
+            df = pd.DataFrame()
+
     if df is None or df.empty or len(df) < 60:
         return BacktestResult(
             ticker=ticker,
@@ -165,6 +179,10 @@ def run_backtest(
     else:
         sharpe_ratio = 0.0
 
+    # Calculate scipy statistical metrics (Skewness & Value-at-Risk)
+    return_skewness = round(float(stats.skew(daily_returns)), 2) if len(daily_returns) > 3 else 0.0
+    var_95 = round(float(np.percentile(daily_returns, 5)) * 100.0, 2) if len(daily_returns) > 3 else 0.0
+
     performance_summary = {
         "ticker": ticker,
         "total_trades": total_trades,
@@ -173,6 +191,8 @@ def run_backtest(
         "cumulative_return_pct": total_cum_ret,
         "max_drawdown_pct": max_dd,
         "sharpe_ratio": sharpe_ratio,
+        "return_skewness": return_skewness,
+        "value_at_risk_95_pct": var_95,
         "initial_capital": initial_capital,
         "final_capital": round(equity, 2)
     }
