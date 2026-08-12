@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+
+{% block title %}AI Stock Analyst - Market Intelligence{% endblock %}
+
+{% block content %}
+<div id="market-intelligence-view" class="pb-16 space-y-8 animate-fade-in">
+    
+    <!-- Top Header & Status Bar -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-6 border-b border-slate-800/80">
+        <div>
+            <div class="flex items-center gap-3">
+                <h2 class="text-3xl font-black text-white tracking-tight font-outfit">Market Intelligence</h2>
+                <span id="mi-market-status" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 tracking-wider uppercase">MARKET OPEN</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">Real-time macro analysis, sector rotation, relative strength, and institutional strength metrics.</p>
+        </div>
+        
+        <div class="flex items-center gap-4 text-xs font-mono text-slate-400">
+            <span id="mi-current-date">--</span>
+            <span>&bull;</span>
+            <span id="mi-current-time" class="text-cyan-400 font-bold">--</span>
+        </div>
+    </div>
+
+    <!-- Loading State for MI -->
+    <div id="mi-loading" class="text-center py-20">
+        <i class="fa-solid fa-circle-notch fa-spin text-4xl text-cyan-400 mb-4"></i>
+        <p class="text-slate-400 text-xs animate-pulse">Menghimpun intelijen pasar dari bursa & data makro institusional...</p>
+    </div>
+
+    <!-- Content for MI -->
+    <div id="mi-content" class="hidden space-y-10">
+        
+        <!-- Main Grid Layout: Left 8 Columns (Macro Metrics), Right 4 Columns (Actionable/Time-Sensitive) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left 8 Columns Container -->
+            <div class="lg:col-span-8 space-y-8">
+                
+                <!-- Market Overview KPI Cards -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    <!-- IHSG KPI -->
+                    <div class="glass-card p-4 rounded-2xl border border-slate-800 relative overflow-hidden">
+                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block mb-1">IHSG INDEX</span>
+                        <div class="text-2xl font-black text-white font-outfit" id="mi-ihsg-val">--</div>
+                        <div class="flex items-center gap-2 mt-2 text-[11px] font-bold" id="mi-ihsg-changes">
+                            <span class="text-emerald-400" id="mi-ihsg-1d">--</span>
+                        </div>
+                    </div>
+
+                    <!-- Market Regime KPI -->
+                    <div class="glass-card p-4 rounded-2xl border border-slate-800 relative overflow-hidden">
+                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block mb-1">MARKET REGIME</span>
+                        <div class="text-lg font-black text-cyan-400 uppercase font-outfit mt-1" id="mi-regime-badge">--</div>
+                        <span class="text-[10px] text-slate-400 block mt-1">EMA Trend Filter</span>
+                    </div>
+
+                    <!-- Market Health Score KPI -->
+                    <div class="glass-card p-4 rounded-2xl border border-slate-800">
+                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block mb-1">MARKET HEALTH</span>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-2xl font-black text-emerald-400 font-outfit" id="mi-health-val">--</span>
+                            <span class="text-xs text-slate-500 font-bold">/100</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mt-2">
+                            <div id="mi-health-bar" class="bg-emerald-400 h-full rounded-full" style="width: 50%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Fear & Greed Score KPI -->
+                    <div class="glass-card p-4 rounded-2xl border border-slate-800">
+                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block mb-1">FEAR & GREED</span>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-2xl font-black text-amber-400 font-outfit" id="mi-fg-val">--</span>
+                            <span class="text-xs text-amber-300 font-bold" id="mi-fg-lbl">--</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mt-2">
+                            <div id="mi-fg-bar" class="bg-amber-400 h-full rounded-full" style="width: 50%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Opportunity Score KPI -->
+                    <div class="glass-card p-4 rounded-2xl border border-slate-800">
+                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block mb-1">OPPORTUNITY</span>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-2xl font-black text-cyan-400 font-outfit" id="mi-opp-val">--</span>
+                            <span class="text-xs text-slate-500 font-bold">/100</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mt-2">
+                            <div id="mi-opp-bar" class="bg-cyan-400 h-full rounded-full" style="width: 50%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Risk Meter KPI -->
+                    <div class="glass-card p-4 rounded-2xl border border-slate-800">
+                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block mb-1">RISK METER</span>
+                        <div class="text-lg font-black text-emerald-400 font-outfit uppercase mt-1" id="mi-risk-lbl">LOW RISK</div>
+                        <span class="text-[10px] text-slate-400 block mt-1">Controlled Volatility</span>
+                    </div>
+                </div>
+
+                <!-- Market Breadth Indicators -->
+                <div class="glass-card rounded-2xl p-6 border border-slate-800">
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2 pb-4 border-b border-slate-800/80 mb-5 font-outfit">
+                        <i class="fa-solid fa-chart-pie text-cyan-400"></i> Market Breadth Indicators
+                    </h3>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 text-center">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">ADVANCE / DECLINE</span>
+                            <div class="text-lg font-black text-white mt-1"><span class="text-emerald-400" id="mi-advance">0</span> / <span class="text-red-400" id="mi-decline">0</span></div>
+                            <span class="text-[10px] text-cyan-400 font-bold">A/D Ratio: <span id="mi-ad-ratio">1.0</span></span>
+                        </div>
+
+                        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 text-center">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">52W HIGH / LOW</span>
+                            <div class="text-lg font-black text-white mt-1"><span class="text-emerald-400" id="mi-new-high">0</span> / <span class="text-red-400" id="mi-new-low">0</span></div>
+                            <span class="text-[10px] text-slate-400">Extreme Threshold</span>
+                        </div>
+
+                        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 text-center">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">ABOVE EMA50</span>
+                            <div class="text-lg font-black text-emerald-400 mt-1" id="mi-ema50-pct">--%</div>
+                            <span class="text-[10px] text-slate-400">Trend Support</span>
+                        </div>
+
+                        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 text-center">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">ABOVE EMA200</span>
+                            <div class="text-lg font-black text-cyan-400 mt-1" id="mi-ema200-pct">--%</div>
+                            <span class="text-[10px] text-slate-400">Long-term Bullish</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Relative Strength Ranking (vs IHSG) -->
+                <div class="glass-card rounded-2xl p-6 border border-slate-800">
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center justify-between pb-4 border-b border-slate-800/80 mb-5 font-outfit">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-ranking-star text-amber-400"></i> Relative Strength Ranking (vs IHSG)</span>
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs text-left">
+                            <thead class="text-[10px] uppercase text-slate-400 bg-slate-900/80 border-b border-slate-800">
+                                <tr>
+                                    <th class="px-3 py-2.5">Ticker</th>
+                                    <th class="px-3 py-2.5">Company</th>
+                                    <th class="px-3 py-2.5 text-right">1D</th>
+                                    <th class="px-3 py-2.5 text-right">1W</th>
+                                    <th class="px-3 py-2.5 text-right">1M</th>
+                                    <th class="px-3 py-2.5 text-center">RS Score</th>
+                                    <th class="px-3 py-2.5 text-center">Rating</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mi-rs-container" class="divide-y divide-slate-800/50">
+                                <tr><td colspan="7" class="text-center py-4 text-slate-500">Memuat data Relative Strength...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div><!-- End Left 8 Columns -->
+
+            <!-- Right 4 Columns Sidebar -->
+            <div class="lg:col-span-4 space-y-6">
+                <!-- Technical Scanner -->
+                <div class="glass-card rounded-2xl p-5 border border-slate-800">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-3 font-outfit flex items-center gap-2">
+                        <i class="fa-solid fa-radar text-emerald-400"></i> Technical Scanner
+                    </h4>
+
+                    <div class="grid grid-cols-2 gap-2.5" id="mi-scanner-cards-container">
+                        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 text-center text-xs">
+                            <span class="text-slate-400 block text-[10px]">BULLISH BREAKOUT</span>
+                            <span class="font-bold text-emerald-400 block text-sm mt-1">BBCA, BMRI</span>
+                        </div>
+                        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 text-center text-xs">
+                            <span class="text-slate-400 block text-[10px]">OVERSOLD RSI</span>
+                            <span class="font-bold text-cyan-400 block text-sm mt-1">TLKM, ASII</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchMarketIntelligence();
+    });
+
+    function fetchMarketIntelligence() {
+        const loadingEl = document.getElementById('mi-loading');
+        const contentEl = document.getElementById('mi-content');
+
+        if (loadingEl) loadingEl.classList.remove('hidden');
+        if (contentEl) contentEl.classList.add('hidden');
+
+        fetch('/api/market-intelligence')
+            .then(res => res.json())
+            .then(data => {
+                if (!data) return;
+                renderMarketIntelligenceData(data);
+            })
+            .catch(err => {
+                console.error("Error loading Market Intelligence:", err);
+                showToast("Terjadi kesalahan saat memuat Market Intelligence", "error");
+            })
+            .finally(() => {
+                if (loadingEl) loadingEl.classList.add('hidden');
+                if (contentEl) contentEl.classList.remove('hidden');
+            });
+    }
+
+    function renderMarketIntelligenceData(data) {
+        if (data.market_overview) {
+            const mo = data.market_overview;
+            if (document.getElementById('mi-ihsg-val')) document.getElementById('mi-ihsg-val').innerText = mo.ihsg_price ? mo.ihsg_price.toLocaleString('id-ID') : '--';
+            if (document.getElementById('mi-ihsg-1d')) document.getElementById('mi-ihsg-1d').innerText = (mo.ihsg_1d >= 0 ? '+' : '') + (mo.ihsg_1d || 0) + '% 1D';
+            if (document.getElementById('mi-regime-badge')) document.getElementById('mi-regime-badge').innerText = mo.market_regime || 'NEUTRAL';
+            if (document.getElementById('mi-health-val')) document.getElementById('mi-health-val').innerText = mo.market_health_score || 50;
+            if (document.getElementById('mi-fg-val')) document.getElementById('mi-fg-val').innerText = mo.fear_greed_score || 50;
+            if (document.getElementById('mi-fg-lbl')) document.getElementById('mi-fg-lbl').innerText = mo.fear_greed_score >= 60 ? 'GREED' : (mo.fear_greed_score <= 40 ? 'FEAR' : 'NEUTRAL');
+        }
+
+        if (data.relative_strength_rankings && Array.isArray(data.relative_strength_rankings)) {
+            const tbody = document.getElementById('mi-rs-container');
+            if (tbody) {
+                tbody.innerHTML = data.relative_strength_rankings.slice(0, 10).map(r => `
+                    <tr class="hover:bg-slate-800/30">
+                        <td class="px-3 py-2 font-bold text-white"><a href="/analysis?ticker=${r.ticker}" class="hover:text-cyan-400">${r.ticker}</a></td>
+                        <td class="px-3 py-2 text-slate-300">${r.company_name || r.ticker}</td>
+                        <td class="px-3 py-2 text-right font-bold ${r.ret_1d >= 0 ? 'text-emerald-400' : 'text-red-400'}">${(r.ret_1d >= 0 ? '+' : '') + (r.ret_1d || 0)}%</td>
+                        <td class="px-3 py-2 text-right font-bold ${r.ret_1w >= 0 ? 'text-emerald-400' : 'text-red-400'}">${(r.ret_1w >= 0 ? '+' : '') + (r.ret_1w || 0)}%</td>
+                        <td class="px-3 py-2 text-right font-bold ${r.ret_1m >= 0 ? 'text-emerald-400' : 'text-red-400'}">${(r.ret_1m >= 0 ? '+' : '') + (r.ret_1m || 0)}%</td>
+                        <td class="px-3 py-2 text-center font-black text-cyan-400">${r.rs_score || 50}</td>
+                        <td class="px-3 py-2 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${r.rs_score >= 70 ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-slate-800 text-slate-400'}">${r.rs_rating || 'NEUTRAL'}</span></td>
+                    </tr>
+                `).join('');
+            }
+        }
+    }
+</script>
+{% endblock %}

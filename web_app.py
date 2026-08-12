@@ -256,7 +256,7 @@ def login_required(f):
             if not demo_user:
                 demo_user, _ = auth.register_user("demo@stockanalyst.ai", "DemoPassword123!", "Demo User")
                 if demo_user and "verification_code" in demo_user:
-                    auth.verify_email("demo@stockanalyst.ai", demo_user["verification_code"])
+                    auth.verify_email_code("demo@stockanalyst.ai", demo_user["verification_code"])
                     demo_user = auth.get_user_by_email("demo@stockanalyst.ai")
             if demo_user:
                 session['user_id'] = demo_user['id']
@@ -278,7 +278,17 @@ def login_required(f):
 @app.route('/')
 @login_required
 def index():
-    return render_template('index.html')
+    return render_template('dashboard.html')
+
+@app.route('/analysis')
+@login_required
+def stock_analysis_page():
+    return render_template('stock_analysis.html')
+
+@app.route('/market-intelligence')
+@login_required
+def market_intelligence_page():
+    return render_template('market_intelligence.html')
 
 @app.route('/login')
 def login():
@@ -295,6 +305,16 @@ def logout():
 @login_required
 def portfolio():
     return render_template('portfolio.html')
+
+@app.route('/profile')
+@login_required
+def profile_page():
+    return render_template('profile.html')
+
+@app.route('/watchlist')
+@login_required
+def watchlist_page():
+    return render_template('watchlist.html')
 
 @app.route('/api/auth/register', methods=['POST'])
 def api_register():
@@ -761,15 +781,39 @@ def dashboard():
 def market_intelligence():
     """
     Returns data for the Market Intelligence view.
+    Cached for 10 minutes because this endpoint does a synchronous batch
+    yfinance download of 36+ tickers, which is slow and prone to intermittent
+    Yahoo Finance failures/rate-limiting on every click. On a fresh failure,
+    stale cache (if any) is served instead of a hard 500.
     """
+    import time
+    cache_key = "MARKET_INTELLIGENCE"
+    cached_data = analysis_cache.get_dict(cache_key)
+    cache_is_fresh = False
+    if cached_data:
+        filepath = analysis_cache._get_path(cache_key, "json")
+        if os.path.exists(filepath):
+            file_age_hours = (time.time() - os.path.getmtime(filepath)) / 3600.0
+            cache_is_fresh = file_age_hours <= (10 / 60.0)
+
+    if cache_is_fresh and not request.args.get('cb'):
+        return jsonify(cached_data)
+
     try:
         data = generate_market_intelligence()
         if "error" in data:
+            if cached_data:
+                logger.warning(f"Market intelligence generation returned error, serving stale cache: {data.get('error')}")
+                return jsonify(cached_data)
             return jsonify(data), 500
+        analysis_cache.set_dict(cache_key, data)
         return jsonify(data)
     except Exception as e:
         import traceback
         traceback.print_exc()
+        if cached_data:
+            logger.warning(f"Market intelligence generation raised an exception, serving stale cache: {e}")
+            return jsonify(cached_data)
         return jsonify({"error": f"Failed to generate market intelligence: {str(e)}"}), 500
 
 @app.route('/api/watchlist', methods=['GET'])

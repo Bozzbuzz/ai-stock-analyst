@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block title %}AI Stock Analyst - Dashboard{% endblock %}
+
+{% block content %}
+<div id="dashboard-view" class="space-y-8 animate-fade-in">
+    
+    <!-- Row 1: Market Overview 4-Metric Cards -->
+    <div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="glass-card p-4 rounded-2xl border border-slate-800">
+                <div class="flex items-center justify-between mb-1">
+                    <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">IHSG HARI INI</p>
+                    <i class="fa-solid fa-chart-line text-xs text-emerald-400"></i>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <p class="text-2xl font-black text-white font-outfit" id="dash-ihsg-price">--</p>
+                    <span class="text-xs font-bold text-emerald-400" id="dash-ihsg-change">--</span>
+                </div>
+            </div>
+
+            <div class="glass-card p-4 rounded-2xl border border-slate-800">
+                <div class="flex items-center justify-between mb-1">
+                    <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">IHSG TREND</p>
+                    <i class="fa-solid fa-arrow-trend-up text-xs text-cyan-400"></i>
+                </div>
+                <p class="text-xl font-black text-cyan-400 tracking-wide" id="dash-ihsg-trend">--</p>
+            </div>
+
+            <div class="glass-card p-4 rounded-2xl border border-slate-800">
+                <div class="flex items-center justify-between mb-1">
+                    <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">MARKET REGIME</p>
+                    <i class="fa-solid fa-shield-halved text-xs text-emerald-400"></i>
+                </div>
+                <p class="text-xl font-black text-emerald-400 tracking-wide" id="dash-market-regime">--</p>
+            </div>
+
+            <div class="glass-card p-4 rounded-2xl border border-slate-800">
+                <div class="flex items-center justify-between mb-1">
+                    <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider" id="dash-fg-label">FEAR & GREED</p>
+                    <i class="fa-solid fa-gauge-high text-xs text-slate-400"></i>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <p class="text-2xl font-black text-slate-100 font-outfit" id="dash-fg-value">--</p>
+                    <span class="text-xs font-bold text-slate-400 uppercase" id="dash-fg-lbl">--</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 2: AI Narration Horizontal Banner -->
+    <div class="glass-card p-4 rounded-2xl border border-cyan-500/20 bg-cyan-950/20 flex items-center gap-3.5 shadow-lg">
+        <div class="w-8 h-8 rounded-xl bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400 flex-shrink-0">
+            <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+        </div>
+        <p class="text-xs text-slate-300 font-medium leading-relaxed" id="dash-ai-banner">
+            Menganalisis pergerakan IHSG dan tren sektor unggulan untuk memberikan panduan investasi institusional...
+        </p>
+    </div>
+
+    <!-- Row 3: Hot News Section -->
+    <div>
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2 font-outfit">
+                <i class="fa-solid fa-newspaper text-cyan-400 text-sm"></i> Hot News
+            </h3>
+            <a href="/market-intelligence" class="text-xs font-semibold text-slate-400 hover:text-cyan-400 transition-colors">View All Intelligence</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="dash-news-cards">
+            <!-- News Card 1 -->
+            <div class="glass-card p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between hover:border-slate-700 transition-all">
+                <div>
+                    <span class="inline-block px-2.5 py-1 text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-md uppercase tracking-wider mb-3">MACRO</span>
+                    <h4 class="text-sm font-bold text-slate-100 leading-snug">Suku Bunga BI Tetap, Sektor Perbankan Diprediksi Menguat.</h4>
+                </div>
+                <div class="flex items-center text-[11px] text-slate-500 mt-4 gap-1.5">
+                    <i class="fa-regular fa-clock text-[10px]"></i>
+                    <span>Hari ini</span>
+                </div>
+            </div>
+
+            <!-- News Card 2 -->
+            <div class="glass-card p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between hover:border-slate-700 transition-all">
+                <div>
+                    <span class="inline-block px-2.5 py-1 text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-md uppercase tracking-wider mb-3">COMMODITY</span>
+                    <h4 class="text-sm font-bold text-slate-100 leading-snug">Harga Komoditas Global Naik, Emiten Energi Menjadi Incaran.</h4>
+                </div>
+                <div class="flex items-center text-[11px] text-slate-500 mt-4 gap-1.5">
+                    <i class="fa-regular fa-clock text-[10px]"></i>
+                    <span>Hari ini</span>
+                </div>
+            </div>
+
+            <!-- News Card 3 -->
+            <div class="glass-card p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between hover:border-slate-700 transition-all">
+                <div>
+                    <span class="inline-block px-2.5 py-1 text-[10px] font-bold text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 rounded-md uppercase tracking-wider mb-3">MARKET</span>
+                    <h4 class="text-sm font-bold text-slate-100 leading-snug">Sentimen Pasar Positif, Aliran Dana Asing Mulai Masuk ke IHSG.</h4>
+                </div>
+                <div class="flex items-center text-[11px] text-slate-500 mt-4 gap-1.5">
+                    <i class="fa-regular fa-clock text-[10px]"></i>
+                    <span>Hari ini</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 4: Sector Performance Marquee Running Text Bar -->
+    <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 flex items-center overflow-hidden relative shadow-inner">
+        <div class="z-10 bg-slate-900/90 pr-4 flex items-center gap-2 flex-shrink-0 border-r border-slate-800/80">
+            <i class="fa-solid fa-chart-pie text-cyan-400 text-xs"></i>
+            <span class="font-extrabold text-cyan-400 tracking-wider text-[11px] uppercase whitespace-nowrap">SECTOR PERFORMANCE:</span>
+        </div>
+        <div class="overflow-hidden w-full relative">
+            <div class="animate-marquee items-center gap-8 text-xs font-medium pl-4" id="dash-marquee-track">
+                <span class="text-slate-300">Financials <span class="text-emerald-400 font-bold ml-1">+1.2%</span></span>
+                <span class="text-slate-300">Technology <span class="text-emerald-400 font-bold ml-1">+0.8%</span></span>
+                <span class="text-slate-300">Energy <span class="text-emerald-400 font-bold ml-1">+2.1%</span></span>
+                <span class="text-slate-300">Healthcare <span class="text-emerald-400 font-bold ml-1">+0.5%</span></span>
+                <span class="text-slate-300">Basic Materials <span class="text-red-400 font-bold ml-1">-0.4%</span></span>
+                <span class="text-slate-300">Consumer Non-Cyclical <span class="text-emerald-400 font-bold ml-1">+1.4%</span></span>
+                <span class="text-slate-300">Consumer Cyclical <span class="text-red-400 font-bold ml-1">-0.7%</span></span>
+                <span class="text-slate-300">Industrials <span class="text-emerald-400 font-bold ml-1">+1.1%</span></span>
+                <span class="text-slate-300">Infrastructures <span class="text-emerald-400 font-bold ml-1">+0.3%</span></span>
+                <span class="text-slate-300">Properties & Real Estate <span class="text-red-400 font-bold ml-1">-0.9%</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 5: Split Column (Top Picks Table & Quick Links) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <div class="lg:col-span-12">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <h3 class="text-lg font-bold text-white font-outfit">Top Picks Today</h3>
+                    <a href="/watchlist" class="px-3 py-1 bg-slate-800 text-slate-400 hover:text-white rounded-lg text-xs font-semibold border border-slate-700/60 transition-colors">My Watchlist</a>
+                </div>
+                <a href="/market-intelligence" class="text-xs font-semibold text-slate-400 hover:text-cyan-400 transition-colors">View All Intelligence</a>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden border border-slate-800">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="text-[11px] text-slate-400 uppercase bg-slate-900/80 border-b border-slate-800 tracking-wider">
+                            <tr>
+                                <th class="px-4 py-3.5">TICKER</th>
+                                <th class="px-4 py-3.5 text-right">PRICE</th>
+                                <th class="px-4 py-3.5">SIGNAL</th>
+                                <th class="px-4 py-3.5 text-center">RS SCORE</th>
+                                <th class="px-4 py-3.5 text-center">ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dash-top-picks-body" class="divide-y divide-slate-800/80 text-xs">
+                            <tr class="hover:bg-slate-800/30 transition-colors">
+                                <td class="px-4 py-3.5 font-bold text-white">BBCA.JK</td>
+                                <td class="px-4 py-3.5 text-right font-semibold text-slate-200">8.500</td>
+                                <td class="px-4 py-3.5"><span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 rounded text-[10px] font-extrabold border border-emerald-500/30">STRONG BUY</span></td>
+                                <td class="px-4 py-3.5 text-center font-bold text-cyan-400">92</td>
+                                <td class="px-4 py-3.5 text-center">
+                                    <a href="/analysis?ticker=BBCA" class="px-3 py-1 text-[11px] font-bold text-cyan-400 border border-cyan-500/40 rounded-lg hover:bg-cyan-500/10 transition-all">Analisa</a>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/30 transition-colors">
+                                <td class="px-4 py-3.5 font-bold text-white">BBRI.JK</td>
+                                <td class="px-4 py-3.5 text-right font-semibold text-slate-200">4.300</td>
+                                <td class="px-4 py-3.5"><span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 rounded text-[10px] font-extrabold border border-emerald-500/30">BUY</span></td>
+                                <td class="px-4 py-3.5 text-center font-bold text-cyan-400">88</td>
+                                <td class="px-4 py-3.5 text-center">
+                                    <a href="/analysis?ticker=BBRI" class="px-3 py-1 text-[11px] font-bold text-cyan-400 border border-cyan-500/40 rounded-lg hover:bg-cyan-500/10 transition-all">Analisa</a>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/30 transition-colors">
+                                <td class="px-4 py-3.5 font-bold text-white">TLKM.JK</td>
+                                <td class="px-4 py-3.5 text-right font-semibold text-slate-200">3.200</td>
+                                <td class="px-4 py-3.5"><span class="px-2 py-0.5 bg-cyan-500/20 text-cyan-400 rounded text-[10px] font-extrabold border border-cyan-500/30">ACCUMULATE</span></td>
+                                <td class="px-4 py-3.5 text-center font-bold text-cyan-400">78</td>
+                                <td class="px-4 py-3.5 text-center">
+                                    <a href="/analysis?ticker=TLKM" class="px-3 py-1 text-[11px] font-bold text-cyan-400 border border-cyan-500/40 rounded-lg hover:bg-cyan-500/10 transition-all">Analisa</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchDashboardData();
+    });
+
+    function fetchDashboardData() {
+        fetch('/api/dashboard')
+            .then(res => res.json())
+            .then(data => {
+                if (!data) return;
+                if (data.market_overview) {
+                    const mo = data.market_overview;
+                    if (document.getElementById('dash-ihsg-price')) document.getElementById('dash-ihsg-price').innerText = mo.ihsg_price ? mo.ihsg_price.toLocaleString('id-ID') : '--';
+                    if (document.getElementById('dash-ihsg-change')) document.getElementById('dash-ihsg-change').innerText = (mo.ihsg_1d >= 0 ? '+' : '') + (mo.ihsg_1d || 0) + '%';
+                    if (document.getElementById('dash-ihsg-trend')) document.getElementById('dash-ihsg-trend').innerText = mo.ihsg_1d >= 0 ? 'BULLISH' : 'BEARISH';
+                    if (document.getElementById('dash-market-regime')) document.getElementById('dash-market-regime').innerText = mo.market_regime || 'NEUTRAL';
+                    if (document.getElementById('dash-fg-value')) document.getElementById('dash-fg-value').innerText = mo.fear_greed_score || 50;
+                    if (document.getElementById('dash-fg-lbl')) document.getElementById('dash-fg-lbl').innerText = mo.fear_greed_score >= 60 ? 'GREED' : (mo.fear_greed_score <= 40 ? 'FEAR' : 'NEUTRAL');
+                }
+
+                // Sticky Header Update
+                if (data.market_overview) {
+                    const mo = data.market_overview;
+                    if (document.getElementById('hdr-ihsg-val')) document.getElementById('hdr-ihsg-val').innerText = mo.ihsg_price ? mo.ihsg_price.toLocaleString('id-ID') : '--';
+                    if (document.getElementById('hdr-regime-val')) document.getElementById('hdr-regime-val').innerText = mo.market_regime || 'NEUTRAL';
+                    if (document.getElementById('hdr-health-val')) document.getElementById('hdr-health-val').innerText = (mo.market_health_score || 50) + '/100';
+                }
+            })
+            .catch(err => console.error("Error fetching dashboard API:", err));
+    }
+</script>
+{% endblock %}

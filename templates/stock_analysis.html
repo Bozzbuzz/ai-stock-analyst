@@ -1,0 +1,513 @@
+{% extends "base.html" %}
+
+{% block title %}AI Stock Analyst - Analisis Saham{% endblock %}
+
+{% block content %}
+<!-- Top Header & Search Area -->
+<section class="mb-8">
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <h2 class="text-3xl font-extrabold text-white tracking-tight font-outfit">Analisis Saham Cerdas</h2>
+            <p class="text-slate-400 text-xs mt-1">Dapatkan analisis fundamental, teknikal, valuasi wajar, manajemen risiko, dan rencana trading instan.</p>
+        </div>
+    </div>
+    
+    <form id="search-form" class="flex flex-col sm:flex-row gap-3 items-center">
+        <div class="relative w-full sm:max-w-lg">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+            <input 
+                type="text" 
+                id="ticker-input" 
+                placeholder="MASUKKAN TICKER SAHAM (CONTOH: BBCA)" 
+                class="w-full pl-11 pr-4 py-3 bg-slate-900/90 border border-slate-700/80 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition-all font-semibold uppercase tracking-wider text-sm shadow-inner"
+                required
+            >
+        </div>
+        <button 
+            type="submit" 
+            id="search-btn"
+            class="w-full sm:w-auto px-7 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold rounded-xl shadow-lg hover:shadow-blue-500/20 active:scale-98 transition-all flex items-center justify-center space-x-2 text-sm cursor-pointer border border-blue-400/30"
+        >
+            <span>ANALYZE</span>
+        </button>
+    </form>
+    <p class="text-slate-500 text-[11px] mt-2 italic">*Saham Indonesia akan otomatis ditambahkan suffix .JK jika tidak ditulis.</p>
+</section>
+
+<!-- Loading State -->
+<div id="loading-state" class="hidden flex-col items-center justify-center py-20">
+    <div class="spinner mb-4"></div>
+    <p class="text-cyan-400 font-semibold text-lg animate-pulse" id="loading-msg">Mendownload data & menghitung algoritma analitik...</p>
+    <p class="text-slate-500 text-xs mt-1">Mengambil data yFinance dan menjalankan modul fundamental & teknikal.</p>
+</div>
+
+<!-- Error State -->
+<div id="error-state" class="hidden max-w-xl mx-auto my-8 p-4 bg-red-500/10 border border-red-500/30 rounded-2xl flex items-start space-x-3 text-red-200">
+    <div class="p-2 bg-red-500/20 rounded-lg text-red-400">
+        <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+    </div>
+    <div>
+        <h3 class="font-bold text-sm">Terjadi Kesalahan</h3>
+        <p class="text-xs text-red-300/90 mt-0.5" id="error-msg">Ticker saham tidak dapat dianalisis. Pastikan kode ticker benar.</p>
+    </div>
+</div>
+
+<!-- Dashboard Content Grid -->
+<div id="dashboard-content" class="hidden space-y-8 animate-fade-in">
+    
+    <!-- Stock Summary Header Card -->
+    <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="flex items-start space-x-4">
+            <div class="p-3 bg-slate-800 rounded-xl border border-slate-700/60 text-cyan-400">
+                <i class="fa-solid fa-industry text-2xl"></i>
+            </div>
+            <div>
+                <div class="flex items-center space-x-2.5">
+                    <h2 class="text-2xl font-bold tracking-tight text-white" id="stock-ticker">--</h2>
+                    <span id="stock-currency-badge" class="px-2 py-0.5 bg-slate-800 text-slate-400 text-xs font-semibold rounded-md border border-slate-700/50">IDR</span>
+                </div>
+                <h3 class="text-base text-slate-300 font-medium mt-0.5" id="stock-name">--</h3>
+                <p class="text-xs text-slate-400 mt-1">
+                    <span id="stock-sector" class="font-semibold">--</span> &bull; 
+                    <span id="stock-industry">--</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+            <!-- Current Price -->
+            <div class="bg-slate-900/60 px-5 py-3 rounded-xl border border-slate-800/80 text-right min-w-[120px]">
+                <span class="block text-[10px] text-slate-500 uppercase font-bold tracking-wider">Harga Sekarang</span>
+                <span class="text-xl font-extrabold text-white" id="stock-price">--</span>
+            </div>
+
+            <!-- Recommendation Badge -->
+            <div class="px-5 py-3 rounded-xl border text-center min-w-[150px]" id="recommendation-card">
+                <span class="block text-[10px] uppercase font-bold tracking-wider opacity-60">Rekomendasi</span>
+                <span class="text-xl font-black" id="recommendation-badge">--</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Quality Warning Alert -->
+    <div id="data-quality-warning-alert" class="hidden p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 flex items-start space-x-3 text-xs shadow-md">
+        <i class="fa-solid fa-triangle-exclamation text-amber-400 text-sm mt-0.5 flex-shrink-0"></i>
+        <div>
+            <span class="font-bold block mb-0.5 text-amber-400">Bloomberg-Grade Transparency Note:</span>
+            <span id="data-quality-warning-text"></span>
+        </div>
+    </div>
+
+    <!-- AI Explanation & Historical Trend Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- AI Explanation (3-Tab Navigation) -->
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden lg:col-span-1 border border-amber-500/20 shadow-[0_0_15px_rgba(245,158,11,0.1)] flex flex-col justify-between">
+            <div class="absolute -right-6 -bottom-6 opacity-10 transform rotate-12 pointer-events-none">
+                <i class="fa-solid fa-robot text-9xl text-amber-400"></i>
+            </div>
+            
+            <div>
+                <div class="flex items-center justify-between pb-3 border-b border-slate-800/80 mb-3 relative z-10">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-sparkles text-amber-400 animate-pulse"></i>
+                        <h3 class="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-yellow-500">AI Explanation</h3>
+                        <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-amber-500/20 text-amber-400 uppercase tracking-widest border border-amber-500/30">PREMIUM</span>
+                    </div>
+                </div>
+
+                <!-- 3-Tab Navigation Bar -->
+                <div class="flex space-x-1 bg-slate-900/80 p-1.5 rounded-xl border border-slate-800/80 mb-3 relative z-10">
+                    <button id="ai-tab-scalping" onclick="switchAiExplanationTab('scalping')" class="flex-1 py-1.5 px-1.5 rounded-lg text-[11px] font-bold transition-all duration-200 flex items-center justify-center space-x-1 bg-amber-500/20 text-amber-300 border border-amber-500/30 shadow-sm">
+                        <i class="fa-solid fa-bolt text-amber-400"></i>
+                        <span>Scalping</span>
+                    </button>
+                    <button id="ai-tab-swing" onclick="switchAiExplanationTab('swing')" class="flex-1 py-1.5 px-1.5 rounded-lg text-[11px] font-bold transition-all duration-200 flex items-center justify-center space-x-1 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
+                        <i class="fa-solid fa-chart-line text-cyan-400"></i>
+                        <span>Swing</span>
+                    </button>
+                    <button id="ai-tab-value_investing" onclick="switchAiExplanationTab('value_investing')" class="flex-1 py-1.5 px-1.5 rounded-lg text-[11px] font-bold transition-all duration-200 flex items-center justify-center space-x-1 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50">
+                        <i class="fa-solid fa-gem text-emerald-400"></i>
+                        <span>Value</span>
+                    </button>
+                </div>
+
+                <!-- Tab Content Container -->
+                <div id="ai-tab-container" class="relative z-10 space-y-3">
+                    <div id="ai-signal-card" class="p-2.5 rounded-xl border flex items-center justify-between bg-slate-800/40 border-slate-700/50 text-slate-200">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">STATUS SINYAL</span>
+                        <span id="ai-signal-badge" class="text-xs font-black tracking-wide">MEMUAT...</span>
+                    </div>
+
+                    <div id="ai-metrics-grid" class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-800/80 animate-pulse"><div class="h-2 bg-slate-700/50 rounded w-12 mb-1"></div><div class="h-3 bg-slate-700/70 rounded w-20"></div></div>
+                        <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-800/80 animate-pulse"><div class="h-2 bg-slate-700/50 rounded w-12 mb-1"></div><div class="h-3 bg-slate-700/70 rounded w-20"></div></div>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-800/80">
+                        <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">ANALISIS UTAMA</h4>
+                        <ul id="ai-bullets-list" class="space-y-2 text-xs text-slate-300 max-h-[160px] overflow-y-auto pr-1 custom-scrollbar">
+                            <li class="text-slate-400 italic text-[11px]">Memuat analisis AI...</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historical Score Trend -->
+        <div class="glass-card rounded-2xl p-6 lg:col-span-2 flex flex-col">
+            <h3 class="text-lg font-bold text-white flex items-center space-x-2 pb-4 border-b border-slate-800/80 mb-2">
+                <i class="fa-solid fa-timeline text-cyan-400"></i>
+                <span>Perubahan Skor 30 Hari Terakhir</span>
+            </h3>
+            <div class="flex-1 w-full relative min-h-[250px]">
+                <div id="historical-trend-chart"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5-Card Pillar Scores -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <!-- 1. Final Score Card -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col items-center justify-between text-center relative overflow-hidden border border-slate-800/80 hover:border-cyan-500/40 transition-all duration-300 shadow-xl bg-slate-900/60 backdrop-blur-xl">
+            <div class="w-full">
+                <div class="flex items-center justify-between mb-1">
+                    <h4 class="text-xs font-black text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                        Final Score
+                        <i id="circuit-breaker-badge" class="fa-solid fa-triangle-exclamation text-red-400 hidden cursor-pointer animate-pulse" title="Dibatasi oleh Risk Circuit Breaker"></i>
+                    </h4>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">TOTAL</span>
+                </div>
+                <div id="final-score-chart" class="flex justify-center items-center my-1"></div>
+            </div>
+            <div class="w-full border-t border-slate-800/80 pt-2 mt-1">
+                <div class="flex justify-between text-[11px] mb-2">
+                    <span class="text-slate-400 font-medium">Confidence Level:</span>
+                    <span class="font-bold text-cyan-400" id="confidence-val">--</span>
+                </div>
+                <div class="w-full bg-slate-800/80 rounded-full h-2 flex overflow-hidden p-0.5">
+                    <div id="value-contrib-bar" class="bg-amber-400 h-full rounded-l-full" style="width: 0%"></div>
+                    <div id="tech-contrib-bar" class="bg-cyan-400 h-full" style="width: 0%"></div>
+                    <div id="risk-contrib-bar" class="bg-emerald-400 h-full" style="width: 0%"></div>
+                    <div id="market-contrib-bar" class="bg-purple-400 h-full rounded-r-full" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Value Score Card -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col items-center justify-between text-center relative overflow-hidden border border-slate-800/80 hover:border-amber-500/40 transition-all duration-300 shadow-xl bg-slate-900/60 backdrop-blur-xl">
+            <div class="w-full">
+                <div class="flex items-center justify-between mb-1">
+                    <h4 class="text-xs font-black text-slate-300 uppercase tracking-wider">Value Score</h4>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">40%</span>
+                </div>
+                <div id="value-score-chart" class="flex justify-center items-center my-1"></div>
+            </div>
+            <div class="w-full border-t border-slate-800/80 pt-2 mt-1">
+                <div class="grid grid-cols-3 gap-1 text-[10px] text-center mb-2">
+                    <div class="bg-slate-800/50 p-1.5 rounded-lg border border-slate-700/40">
+                        <span class="block text-slate-400 text-[9px] uppercase font-semibold">PER</span>
+                        <span class="font-bold text-amber-400" id="val-detail-per">-</span>
+                    </div>
+                    <div class="bg-slate-800/50 p-1.5 rounded-lg border border-slate-700/40">
+                        <span class="block text-slate-400 text-[9px] uppercase font-semibold">PBV</span>
+                        <span class="font-bold text-amber-400" id="val-detail-pbv">-</span>
+                    </div>
+                    <div class="bg-slate-800/50 p-1.5 rounded-lg border border-slate-700/40">
+                        <span class="block text-slate-400 text-[9px] uppercase font-semibold">ROE</span>
+                        <span class="font-bold text-amber-400" id="val-detail-roe">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Tech Score Card -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col items-center justify-between text-center relative overflow-hidden border border-slate-800/80 hover:border-cyan-500/40 transition-all duration-300 shadow-xl bg-slate-900/60 backdrop-blur-xl">
+            <div class="w-full">
+                <div class="flex items-center justify-between mb-1">
+                    <h4 class="text-xs font-black text-slate-300 uppercase tracking-wider">Tech Score</h4>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">25%</span>
+                </div>
+                <div id="tech-score-chart" class="flex justify-center items-center my-1"></div>
+            </div>
+            <div class="w-full border-t border-slate-800/80 pt-2 mt-1">
+                <div class="grid grid-cols-3 gap-1 text-[10px] text-center mb-2">
+                    <div class="bg-slate-800/50 p-1.5 rounded-lg border border-slate-700/40">
+                        <span class="block text-slate-400 text-[9px] uppercase font-semibold">RSI</span>
+                        <span class="font-bold text-cyan-400" id="tech-detail-rsi">-</span>
+                    </div>
+                    <div class="bg-slate-800/50 p-1.5 rounded-lg border border-slate-700/40">
+                        <span class="block text-slate-400 text-[9px] uppercase font-semibold">Trend</span>
+                        <span class="font-bold text-cyan-400 truncate block" id="tech-detail-trend">-</span>
+                    </div>
+                    <div class="bg-slate-800/50 p-1.5 rounded-lg border border-slate-700/40">
+                        <span class="block text-slate-400 text-[9px] uppercase font-semibold">MACD</span>
+                        <span class="font-bold text-cyan-400" id="tech-detail-macd">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Risk Score Card -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col items-center justify-between text-center relative overflow-hidden border border-slate-800/80 hover:border-emerald-500/40 transition-all duration-300 shadow-xl bg-slate-900/60 backdrop-blur-xl">
+            <div class="w-full">
+                <div class="flex items-center justify-between mb-1">
+                    <h4 class="text-xs font-black text-slate-300 uppercase tracking-wider">Risk Score</h4>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">20%</span>
+                </div>
+                <div id="risk-score-chart" class="flex justify-center items-center my-1"></div>
+            </div>
+            <div class="w-full border-t border-slate-800/80 pt-2 mt-1">
+                <div class="grid grid-cols-3 gap-1 text-[10px] text-center mb-2">
+                    <div class="bg-slate-800/50 p-1.5 rounded-lg border border-slate-700/40">
+                        <span class="block text-slate-400 text-[9px] uppercase font-semibold">R/R</span>
+                        <span class="font-bold text-emerald-400" id="risk-detail-rr">-</span>
+                    </div>
+                    <div class="bg-slate-800/50 p-1.5 rounded-lg border border-slate-700/40">
+                        <span class="block text-slate-400 text-[9px] uppercase font-semibold">Stop Loss</span>
+                        <span class="font-bold text-red-400 truncate block" id="risk-detail-sl">-</span>
+                    </div>
+                    <div class="bg-slate-800/50 p-1.5 rounded-lg border border-slate-700/40">
+                        <span class="block text-slate-400 text-[9px] uppercase font-semibold">Target TP</span>
+                        <span class="font-bold text-emerald-400 truncate block" id="risk-detail-tp">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Market Score Card -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col items-center justify-between text-center relative overflow-hidden border border-slate-800/80 hover:border-purple-500/40 transition-all duration-300 shadow-xl bg-slate-900/60 backdrop-blur-xl">
+            <div class="w-full">
+                <div class="flex items-center justify-between mb-1">
+                    <h4 class="text-xs font-black text-slate-300 uppercase tracking-wider">Market Score</h4>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">15%</span>
+                </div>
+                <div id="market-score-chart" class="flex justify-center items-center my-1"></div>
+            </div>
+            <div class="w-full border-t border-slate-800/80 pt-2 mt-1">
+                <div class="grid grid-cols-3 gap-1 text-[10px] text-center mb-2">
+                    <div class="bg-slate-800/50 p-1.5 rounded-lg border border-slate-700/40">
+                        <span class="block text-slate-400 text-[9px] uppercase font-semibold">Regime</span>
+                        <span class="font-bold text-purple-400 truncate block" id="market-detail-regime">-</span>
+                    </div>
+                    <div class="bg-slate-800/50 p-1.5 rounded-lg border border-slate-700/40">
+                        <span class="block text-slate-400 text-[9px] uppercase font-semibold">Strength</span>
+                        <span class="font-bold text-purple-400 truncate block" id="market-detail-strength">-</span>
+                    </div>
+                    <div class="bg-slate-800/50 p-1.5 rounded-lg border border-slate-700/40">
+                        <span class="block text-slate-400 text-[9px] uppercase font-semibold">IHSG RSI</span>
+                        <span class="font-bold text-purple-400" id="market-detail-rsi">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Candlestick Price Chart Card -->
+    <div class="glass-card rounded-2xl p-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+            <div>
+                <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+                    <i class="fa-solid fa-chart-candlestick text-cyan-400"></i>
+                    <span>Grafik Harga Interaktif</span>
+                </h3>
+                <p class="text-xs text-slate-400 mt-0.5">Grafik Candlestick 120 Hari dengan EMA Overlay & Support / Resistance</p>
+            </div>
+        </div>
+        
+        <div class="w-full relative" style="min-height: 450px;">
+            <div id="candlestick-chart"></div>
+        </div>
+    </div>
+
+    <!-- Grid: Trading Plan and Fair Value -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- Trading Plan Card -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+                <h3 class="text-lg font-bold text-white flex items-center space-x-2 pb-4 border-b border-slate-800/80 mb-5">
+                    <i class="fa-solid fa-map text-emerald-400"></i>
+                    <span>Rencana Trading (Trading Plan)</span>
+                </h3>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-slate-900/40 p-3.5 rounded-xl border border-slate-800/60">
+                        <span class="block text-[10px] text-slate-400 uppercase font-bold tracking-wider mb-1">Buy Zone</span>
+                        <span class="text-sm font-extrabold text-white" id="plan-buy-zone">--</span>
+                    </div>
+                    <div class="bg-red-500/5 p-3.5 rounded-xl border border-red-500/10">
+                        <span class="block text-[10px] text-red-400 uppercase font-bold tracking-wider mb-1">Stop Loss</span>
+                        <span class="text-sm font-extrabold text-red-400" id="plan-stop-loss">--</span>
+                    </div>
+                    <div class="bg-emerald-500/5 p-3.5 rounded-xl border border-emerald-500/10 col-span-2 sm:col-span-1">
+                        <span class="block text-[10px] text-emerald-400 uppercase font-bold tracking-wider mb-1">Target Price 1 (TP1)</span>
+                        <span class="text-sm font-extrabold text-emerald-400" id="plan-tp1">--</span>
+                    </div>
+                </div>
+
+                <div class="space-y-3.5 mb-6 text-sm">
+                    <div class="flex justify-between items-center py-1.5 border-b border-slate-800/40">
+                        <span class="text-slate-400">Support 1</span>
+                        <span class="font-bold text-white" id="plan-s1">--</span>
+                    </div>
+                    <div class="flex justify-between items-center py-1.5 border-b border-slate-800/40">
+                        <span class="text-slate-400">Support 2</span>
+                        <span class="font-bold text-white" id="plan-s2">--</span>
+                    </div>
+                    <div class="flex justify-between items-center py-1.5 border-b border-slate-800/40">
+                        <span class="text-slate-400">Resistance 1</span>
+                        <span class="font-bold text-white" id="plan-r1">--</span>
+                    </div>
+                    <div class="flex justify-between items-center py-1.5">
+                        <span class="text-slate-400">Resistance 2 (TP2)</span>
+                        <span class="font-bold text-white" id="plan-r2">--</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fair Value Analysis Card -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+                <h3 class="text-lg font-bold text-white flex items-center space-x-2 pb-4 border-b border-slate-800/80 mb-5">
+                    <i class="fa-solid fa-scale-balanced text-amber-400"></i>
+                    <span>Analisis Nilai Wajar (Fair Value)</span>
+                </h3>
+
+                <div class="bg-slate-900/40 p-5 rounded-2xl border border-slate-800/60 mb-6 text-center relative overflow-hidden">
+                    <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider block mb-1">Nilai Intrinsik Rata-Rata</span>
+                    <span class="text-3xl font-extrabold text-amber-400" id="fv-intrinsic">--</span>
+                    
+                    <div class="flex justify-center items-center gap-4 mt-3 pt-3 border-t border-slate-800/40 text-xs">
+                        <div>
+                            <span class="text-slate-500">Margin of Safety (MoS):</span>
+                            <span class="font-extrabold text-emerald-400 ml-1" id="fv-mos">--</span>
+                        </div>
+                        <span class="text-slate-600">|</span>
+                        <div>
+                            <span class="text-slate-500">Status Valuasi:</span>
+                            <span class="font-extrabold text-emerald-400 ml-1" id="fv-status">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4 text-sm">
+                    <div class="flex justify-between items-center py-1.5 border-b border-slate-800/40">
+                        <span class="text-slate-400">Graham Intrinsic Value</span>
+                        <span class="font-bold text-white" id="fv-graham">--</span>
+                    </div>
+                    <div class="flex justify-between items-center py-1.5 border-b border-slate-800/40">
+                        <span class="text-slate-400">PE Fair Value</span>
+                        <span class="font-bold text-white" id="fv-pe-fair">--</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script>
+    let currentAnalysisData = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const searchForm = document.getElementById('search-form');
+        if (searchForm) {
+            searchForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const input = document.getElementById('ticker-input');
+                if (input && input.value.trim()) {
+                    analyzeTicker(input.value.trim());
+                }
+            });
+        }
+
+        // Check if URL has ?ticker=BBCA
+        const urlParams = new URLSearchParams(window.location.search);
+        const tickerParam = urlParams.get('ticker');
+        if (tickerParam) {
+            document.getElementById('ticker-input').value = tickerParam;
+            analyzeTicker(tickerParam);
+        }
+    });
+
+    function analyzeTicker(ticker) {
+        if (!ticker) return;
+
+        const loadingState = document.getElementById('loading-state');
+        const errorState = document.getElementById('error-state');
+        const contentState = document.getElementById('dashboard-content');
+
+        if (loadingState) loadingState.classList.remove('hidden');
+        if (errorState) errorState.classList.add('hidden');
+        if (contentState) contentState.classList.add('hidden');
+
+        fetch(`/api/analyze?ticker=${encodeURIComponent(ticker)}`)
+            .then(res => {
+                if (!res.ok) throw new Error('Gagal menganalisis ticker saham');
+                return res.json();
+            })
+            .then(data => {
+                currentAnalysisData = data;
+                renderAnalysisData(data);
+                if (loadingState) loadingState.classList.add('hidden');
+                if (contentState) contentState.classList.remove('hidden');
+            })
+            .catch(err => {
+                if (loadingState) loadingState.classList.add('hidden');
+                if (errorState) {
+                    errorState.classList.remove('hidden');
+                    document.getElementById('error-msg').innerText = err.message || 'Terjadi kesalahan saat memuat data.';
+                }
+            });
+    }
+
+    function renderAnalysisData(data) {
+        if (!data) return;
+
+        if (document.getElementById('stock-ticker')) document.getElementById('stock-ticker').innerText = data.ticker || '--';
+        if (document.getElementById('stock-name')) document.getElementById('stock-name').innerText = data.company_name || data.ticker;
+        if (document.getElementById('stock-price')) document.getElementById('stock-price').innerText = data.current_price ? 'Rp ' + data.current_price.toLocaleString('id-ID') : '--';
+        
+        if (data.analysis && data.analysis.final_recommendation) {
+            const rec = data.analysis.final_recommendation;
+            const recBadge = document.getElementById('recommendation-badge');
+            if (recBadge) {
+                recBadge.innerText = rec;
+                recBadge.className = rec.includes('BUY') ? 'text-xl font-black text-emerald-400' : (rec.includes('SELL') ? 'text-xl font-black text-red-400' : 'text-xl font-black text-amber-400');
+            }
+        }
+    }
+
+    function switchAiExplanationTab(tabName) {
+        if (!currentAnalysisData || !currentAnalysisData.analysis || !currentAnalysisData.analysis.ai_explanations) return;
+        const exp = currentAnalysisData.analysis.ai_explanations[tabName];
+        if (!exp) return;
+
+        ['scalping', 'swing', 'value_investing'].forEach(t => {
+            const btn = document.getElementById(`ai-tab-${t}`);
+            if (btn) {
+                if (t === tabName) {
+                    btn.className = 'flex-1 py-1.5 px-1.5 rounded-lg text-[11px] font-bold transition-all duration-200 flex items-center justify-center space-x-1 bg-amber-500/20 text-amber-300 border border-amber-500/30 shadow-sm';
+                } else {
+                    btn.className = 'flex-1 py-1.5 px-1.5 rounded-lg text-[11px] font-bold transition-all duration-200 flex items-center justify-center space-x-1 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50';
+                }
+            }
+        });
+
+        const badge = document.getElementById('ai-signal-badge');
+        if (badge) {
+            badge.innerText = exp.status_signal || 'NEUTRAL';
+        }
+
+        const bulletsList = document.getElementById('ai-bullets-list');
+        if (bulletsList && exp.bullets) {
+            bulletsList.innerHTML = exp.bullets.map(b => `<li class="flex items-start gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-amber-400 mt-1"></i> <span>${b}</span></li>`).join('');
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Stock Analyst V8{% endblock %}</title>
+    
+    <!-- Anti-FOUC Theme Detection Script (Blocking execution in head) -->
+    <script>
+        (function() {
+            var savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- ApexCharts CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'selector',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Outfit', 'Inter', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root, [data-theme="dark"] {
+            --bg-main: #0b1220;
+            --card-bg: rgba(17, 24, 39, 0.6);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --text-subtle: #64748b;
+            --header-bg: rgba(7, 11, 20, 0.85);
+            --sidebar-bg: #070b14;
+            --sidebar-hover: rgba(30, 41, 59, 0.5);
+            --input-bg: rgba(15, 23, 42, 0.6);
+            --input-border: rgba(255, 255, 255, 0.1);
+
+            --color-emerald-text: #10b981;
+            --color-emerald-bg: rgba(16, 185, 129, 0.1);
+            --color-emerald-border: rgba(16, 185, 129, 0.3);
+
+            --color-red-text: #ef4444;
+            --color-red-bg: rgba(239, 68, 68, 0.1);
+            --color-red-border: rgba(239, 68, 68, 0.3);
+
+            --color-amber-text: #f59e0b;
+            --color-amber-bg: rgba(245, 158, 11, 0.1);
+            --color-amber-border: rgba(245, 158, 11, 0.3);
+
+            --chart-grid: rgba(255, 255, 255, 0.06);
+            --chart-text: #94a3b8;
+        }
+
+        [data-theme="light"] {
+            --bg-main: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.72);
+            --card-border: rgba(15, 23, 42, 0.08);
+            --card-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-subtle: #64748b;
+            --header-bg: rgba(255, 255, 255, 0.85);
+            --sidebar-bg: #ffffff;
+            --sidebar-hover: rgba(241, 245, 249, 0.8);
+            --input-bg: rgba(255, 255, 255, 0.9);
+            --input-border: rgba(15, 23, 42, 0.12);
+
+            --color-emerald-text: #059669;
+            --color-emerald-bg: #ecfdf5;
+            --color-emerald-border: rgba(16, 185, 129, 0.2);
+
+            --color-red-text: #dc2626;
+            --color-red-bg: #fef2f2;
+            --color-red-border: rgba(239, 68, 68, 0.2);
+
+            --color-amber-text: #d97706;
+            --color-amber-bg: #fffbeb;
+            --color-amber-border: rgba(245, 158, 11, 0.2);
+
+            --chart-grid: rgba(15, 23, 42, 0.08);
+            --chart-text: #475569;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(14, 165, 233, 0.05) 0px, transparent 50%),
+                radial-gradient(at 90% 10%, rgba(16, 185, 129, 0.04) 0px, transparent 50%),
+                radial-gradient(at 50% 80%, rgba(99, 102, 241, 0.05) 0px, transparent 50%);
+            background-attachment: fixed;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.18);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        [data-theme="light"] .glass-card:hover {
+            border-color: rgba(15, 23, 42, 0.15) !important;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08) !important;
+        }
+
+        /* Light Theme Component Overrides */
+        [data-theme="light"] body {
+            background-color: var(--bg-main) !important;
+            color: var(--text-main) !important;
+        }
+
+        [data-theme="light"] .glass-card {
+            background: var(--card-bg) !important;
+            border-color: var(--card-border) !important;
+            box-shadow: var(--card-shadow) !important;
+        }
+
+        [data-theme="light"] .text-white,
+        [data-theme="light"] .text-slate-100,
+        [data-theme="light"] .text-slate-200,
+        [data-theme="light"] .text-slate-300 {
+            color: var(--text-main) !important;
+        }
+        [data-theme="light"] .text-slate-400 {
+            color: var(--text-muted) !important;
+        }
+        [data-theme="light"] .text-slate-500 {
+            color: var(--text-subtle) !important;
+        }
+
+        [data-theme="light"] header {
+            background-color: var(--header-bg) !important;
+            border-color: var(--card-border) !important;
+        }
+        [data-theme="light"] aside {
+            background-color: var(--sidebar-bg) !important;
+            border-color: var(--card-border) !important;
+        }
+        [data-theme="light"] nav a:hover {
+            background-color: var(--sidebar-hover) !important;
+        }
+
+        [data-theme="light"] .border-slate-800,
+        [data-theme="light"] .border-slate-800\/80,
+        [data-theme="light"] .border-slate-800\/60,
+        [data-theme="light"] .border-slate-700,
+        [data-theme="light"] .border-white\/10 {
+            border-color: var(--card-border) !important;
+        }
+
+        [data-theme="light"] input,
+        [data-theme="light"] select,
+        [data-theme="light"] textarea {
+            background-color: var(--input-bg) !important;
+            border-color: var(--input-border) !important;
+            color: var(--text-main) !important;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+
+        /* Desktop layout constraints */
+        @media (min-width: 768px) {
+            body {
+                height: 100vh;
+                overflow: hidden;
+            }
+        }
+
+        /* AI Assistant Panel Styles */
+        #ai-sidebar {
+            width: 0px;
+            min-width: 0px;
+            border-left-width: 0px;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(100%);
+            position: relative;
+            z-index: 30;
+        }
+        
+        #ai-sidebar:not(.translate-x-full) {
+            width: 420px;
+            min-width: 420px;
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+            transform: translateX(0);
+        }
+
+        @media (max-width: 767px) {
+            #ai-sidebar {
+                position: fixed !important;
+                top: 0;
+                right: 0;
+                height: 100%;
+                width: 100% !important;
+                min-width: 100% !important;
+                z-index: 50;
+            }
+            #ai-sidebar.translate-x-full {
+                transform: translateX(100%) !important;
+            }
+            #ai-sidebar:not(.translate-x-full) {
+                transform: translateX(0) !important;
+            }
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="text-slate-100 font-sans min-h-screen antialiased bg-[#050811] flex flex-col md:flex-row">
+
+    <!-- Left Vertical Sidebar (Collapsible & Expandable) -->
+    <aside id="sidebar" class="w-full md:w-72 flex-shrink-0 bg-[#070b14]/90 backdrop-blur-xl border-r border-white/10 flex flex-col justify-between p-6 sticky top-0 md:h-screen z-40 shadow-2xl transition-all duration-300 ease-in-out">
+        
+        <div>
+            <!-- Header Sidebar (Logo, Version Tag & Collapse Button) -->
+            <div class="flex items-center justify-between pb-6 mb-6 border-b border-slate-800/80">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-slate-950 font-bold shadow-lg shadow-cyan-500/20 border border-cyan-400/30 flex-shrink-0">
+                        <i class="fa-solid fa-microchip text-lg"></i>
+                    </div>
+                    <div class="sidebar-text transition-opacity duration-300">
+                        <h1 class="text-base font-extrabold tracking-tight text-white font-outfit whitespace-nowrap">AI STOCK ANALYST</h1>
+                        <span class="inline-block px-2 py-0.5 text-[9px] font-bold tracking-widest text-cyan-400 bg-cyan-950/80 border border-cyan-500/30 rounded-md uppercase">VERSION 8.8</span>
+                    </div>
+                </div>
+                <!-- Desktop Collapse Toggle -->
+                <button onclick="toggleSidebar()" id="sidebar-toggle-btn" title="Toggle Sidebar" class="hidden md:flex items-center justify-center w-8 h-8 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 border border-slate-800/80 transition-all">
+                    <i id="sidebar-toggle-icon" class="fa-solid fa-chevron-left text-xs transition-transform duration-300"></i>
+                </button>
+                <!-- Mobile Toggle -->
+                <button onclick="document.getElementById('nav-menu').classList.toggle('hidden')" class="md:hidden text-slate-400 hover:text-white p-2">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Navigation List -->
+            {% set active_class = "flex items-center gap-3.5 px-4 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500/20 to-blue-600/10 text-cyan-400 font-bold border-l-4 border-cyan-400 shadow-sm shadow-cyan-500/10 transition-all duration-200" %}
+            {% set inactive_class = "flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/40 font-medium transition-all duration-200" %}
+
+            <nav id="nav-menu" class="hidden md:flex flex-col space-y-2">
+                <a href="/" id="nav-dashboard" title="Dashboard" class="{{ active_class if request.path == '/' else inactive_class }}">
+                    <i class="fa-solid fa-table-cells-large text-base w-5 text-center flex-shrink-0"></i>
+                    <span class="text-sm sidebar-text whitespace-nowrap">Dashboard</span>
+                </a>
+                <a href="/analysis" id="nav-analysis" title="Stock Analysis" class="{{ active_class if request.path.startswith('/analysis') else inactive_class }}">
+                    <i class="fa-solid fa-chart-line text-base w-5 text-center flex-shrink-0"></i>
+                    <span class="text-sm sidebar-text whitespace-nowrap">Stock Analysis</span>
+                </a>
+                <a href="/market-intelligence" id="nav-mi" title="Market Intelligence" class="{{ active_class if request.path == '/market-intelligence' else inactive_class }}">
+                    <i class="fa-solid fa-earth-americas text-base w-5 text-center flex-shrink-0"></i>
+                    <span class="text-sm sidebar-text whitespace-nowrap">Market Intelligence</span>
+                </a>
+                <a href="/portfolio" id="nav-portfolio" title="Portfolio Management" class="{{ active_class if request.path == '/portfolio' else inactive_class }}">
+                    <i class="fa-solid fa-wallet text-base w-5 text-center flex-shrink-0"></i>
+                    <span class="text-sm sidebar-text whitespace-nowrap">Portfolio Management</span>
+                </a>
+                <a href="/watchlist" id="nav-watchlist" title="Watchlist" class="{{ active_class if request.path == '/watchlist' else inactive_class }}">
+                    <i class="fa-solid fa-star text-base w-5 text-center flex-shrink-0"></i>
+                    <span class="text-sm sidebar-text whitespace-nowrap">Watchlist</span>
+                </a>
+                <a href="/profile" id="nav-profile" title="Profile" class="{{ active_class if request.path == '/profile' else inactive_class }}">
+                    <i class="fa-solid fa-user-gear text-base w-5 text-center flex-shrink-0"></i>
+                    <span class="text-sm sidebar-text whitespace-nowrap">Profile</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Sidebar Footer & Server Status -->
+        <div class="mt-8 pt-6 border-t border-slate-800/80 space-y-4">
+            <!-- Server Status Widget -->
+            <div id="sidebar-footer-widget" class="p-3 rounded-xl bg-slate-900/60 border border-slate-800/80 flex items-center justify-between shadow-inner">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider sidebar-text whitespace-nowrap">SERVER ONLINE</span>
+                </div>
+            </div>
+
+            <!-- Sign Out Action Button -->
+            <a href="/logout" id="btn-sidebar-signout" title="Sign Out" class="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl border border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:text-red-300 font-bold text-xs transition-all duration-200 shadow-md">
+                <i class="fa-solid fa-right-from-bracket flex-shrink-0"></i>
+                <span class="sidebar-text whitespace-nowrap">Sign Out</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-grow min-w-0 flex flex-row relative h-screen overflow-hidden">
+        
+        <!-- Scroll Container for Views -->
+        <div id="main-content-scroll" class="flex-grow min-w-0 flex flex-col h-full overflow-y-auto transition-all duration-300">
+            
+            <!-- Global Sticky Header -->
+            <header class="sticky top-0 z-30 w-full bg-[#070b14]/85 backdrop-blur-md border-b border-slate-800/80 px-6 py-2.5 flex items-center justify-between shrink-0">
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs">
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">IHSG:</span>
+                        <span id="hdr-ihsg-val" class="font-extrabold text-white">7,142.45</span>
+                        <span id="hdr-ihsg-change" class="font-bold flex items-center gap-1"></span>
+                    </div>
+                    <span class="text-slate-800 hidden sm:inline">|</span>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">REGIME:</span>
+                        <span id="hdr-regime-val" class="font-black text-cyan-400">BULL MARKET</span>
+                    </div>
+                    <span class="text-slate-800 hidden sm:inline">|</span>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">MARKET HEALTH:</span>
+                        <span id="hdr-health-val" class="font-extrabold text-emerald-400">78/100</span>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions: Search Bar, Theme Toggle & AI Assistant -->
+                <div class="flex items-center gap-3">
+                    <!-- Global Search Bar -->
+                    <div class="relative hidden sm:block">
+                        <input type="text" id="global-search" placeholder="Cari saham (Contoh: BBCA)..." class="w-48 lg:w-64 bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-1.5 pl-8 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 transition-all" />
+                        <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-slate-500 text-xs"></i>
+                    </div>
+
+                    <!-- Theme Toggle Button -->
+                    <button id="theme-toggle-btn" onclick="toggleTheme()" class="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/60 text-amber-400 hover:text-amber-300 transition-all cursor-pointer shadow-sm" title="Switch Theme (Light / Dark)">
+                        <i id="theme-toggle-icon" class="fa-solid fa-sun text-xs"></i>
+                    </button>
+
+                    <!-- AI Assistant Drawer Button -->
+                    <button id="ai-trigger" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 text-xs font-bold transition-all cursor-pointer">
+                        <i class="fa-solid fa-robot"></i>
+                        <span>AI Assistant</span>
+                    </button>
+
+                    <!-- Profile Link Badge -->
+                    <a href="/profile" id="hdr-profile-badge" title="Profile & Customization" class="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white transition-all">
+                        <i class="fa-solid fa-user-gear text-xs"></i>
+                    </a>
+                </div>
+            </header>
+
+            <div class="flex-grow p-4 sm:p-6 lg:p-8 space-y-8">
+                <main class="max-w-7xl mx-auto space-y-8">
+                    {% block content %}{% endblock %}
+                </main>
+            </div>
+            
+            <!-- Global Footer -->
+            <footer class="border-t border-slate-800/80 py-6 px-6 text-center text-xs text-slate-500 bg-[#070b14]/50">
+                &copy; 2026 AI Stock Analyst. Institutional Grade Financial Intelligence & Analysis Engine.
+            </footer>
+        </div>
+
+        <!-- AI Assistant Sidebar Drawer -->
+        <div id="ai-sidebar" class="transform translate-x-full transition-all duration-300 ease-in-out shadow-2xl flex flex-col glass-card h-full overflow-hidden" style="background: rgba(8, 12, 24, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);">
+            <!-- Sidebar Header -->
+            <div class="px-5 py-4 border-b border-slate-800/80 flex items-center justify-between bg-slate-900/60 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400">
+                        <i class="fa-solid fa-robot text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white font-outfit">AI Analyst Assistant</h3>
+                        <p class="text-[10px] text-slate-400">Tanyakan apapun tentang pasar & analisa</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="ai-clear-chat" title="Clear Chat" class="p-1.5 text-slate-400 hover:text-red-400 rounded-lg hover:bg-slate-800/80 transition-colors">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                    <button id="ai-close" title="Close Drawer" class="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800/80 transition-colors">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages Container -->
+            <div id="ai-messages" class="flex-grow overflow-y-auto p-4 space-y-4 text-xs font-sans"></div>
+
+            <!-- Input Form -->
+            <div class="p-3 border-t border-slate-800/80 bg-slate-900/60 shrink-0">
+                <form id="ai-chat-form" class="flex gap-2">
+                    <input type="text" id="ai-chat-input" placeholder="Tanyakan seputar saham IHSG..." class="flex-grow bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 transition-all" />
+                    <button type="submit" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-xs hover:shadow-lg hover:shadow-cyan-500/20 transition-all flex items-center justify-center">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Base Scripts -->
+    <script>
+        // Collapsible Sidebar Controller
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const toggleIcon = document.getElementById('sidebar-toggle-icon');
+            if (!sidebar) return;
+            const isCollapsed = sidebar.classList.contains('md:w-20');
+
+            if (isCollapsed) {
+                sidebar.classList.remove('md:w-20', 'px-3');
+                sidebar.classList.add('md:w-72', 'p-6');
+                if (toggleIcon) toggleIcon.className = "fa-solid fa-chevron-left text-xs transition-transform duration-300";
+                document.querySelectorAll('.sidebar-text').forEach(el => el.classList.remove('hidden'));
+            } else {
+                sidebar.classList.remove('md:w-72', 'p-6');
+                sidebar.classList.add('md:w-20', 'px-3');
+                if (toggleIcon) toggleIcon.className = "fa-solid fa-chevron-right text-xs transition-transform duration-300";
+                document.querySelectorAll('.sidebar-text').forEach(el => el.classList.add('hidden'));
+            }
+        }
+
+        // Global Search Input
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('global-search');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const val = e.target.value.trim();
+                        if (val) {
+                            window.location.href = `/analysis?ticker=${encodeURIComponent(val)}`;
+                        }
+                    }
+                });
+            }
+        });
+
+        // Theme Manager
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            let currentTheme = 'dark';
+            if (savedTheme) {
+                currentTheme = savedTheme;
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+                currentTheme = 'light';
+            }
+            setTheme(currentTheme);
+        }
+
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            const toggleIcon = document.getElementById('theme-toggle-icon');
+            const toggleBtn = document.getElementById('theme-toggle-btn');
+            if (toggleIcon) {
+                if (theme === 'light') {
+                    toggleIcon.className = 'fa-solid fa-moon text-xs text-indigo-600';
+                    if (toggleBtn) toggleBtn.setAttribute('title', 'Switch to Dark Theme');
+                } else {
+                    toggleIcon.className = 'fa-solid fa-sun text-xs text-amber-400';
+                    if (toggleBtn) toggleBtn.setAttribute('title', 'Switch to Light Theme');
+                }
+            }
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        }
+
+        // Global Toast Notification Helper
+        function showToast(msg, type = 'info') {
+            const toast = document.createElement('div');
+            const bgClass = type === 'error' ? 'bg-red-500/90 border-red-400 text-white' : (type === 'success' ? 'bg-emerald-500/90 border-emerald-400 text-white' : 'bg-cyan-600/90 border-cyan-400 text-white');
+            toast.className = `fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl border backdrop-blur-md shadow-2xl font-bold text-xs transition-all transform duration-300 flex items-center gap-2 ${bgClass}`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-triangle-exclamation' : 'fa-circle-info'}"></i> <span>${msg}</span>`;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        // AI Assistant Sidebar Controller
+        document.addEventListener('DOMContentLoaded', () => {
+            const aiTrigger = document.getElementById('ai-trigger');
+            const aiSidebar = document.getElementById('ai-sidebar');
+            const aiClose = document.getElementById('ai-close');
+            const aiClearChat = document.getElementById('ai-clear-chat');
+            const aiMessages = document.getElementById('ai-messages');
+            const aiChatForm = document.getElementById('ai-chat-form');
+            const aiChatInput = document.getElementById('ai-chat-input');
+
+            if (aiTrigger && aiSidebar) {
+                aiTrigger.addEventListener('click', () => {
+                    aiSidebar.classList.toggle('translate-x-full');
+                    if (!aiSidebar.classList.contains('translate-x-full') && aiMessages && aiMessages.children.length === 0) {
+                        appendAiMessage('bot', 'Halo! Saya AI Analyst Assistant. Ada yang ingin Anda tanyakan mengenai IHSG, analisa saham, atau portofolio Anda hari ini?');
+                    }
+                });
+            }
+
+            if (aiClose && aiSidebar) {
+                aiClose.addEventListener('click', () => aiSidebar.classList.add('translate-x-full'));
+            }
+
+            if (aiClearChat && aiMessages) {
+                aiClearChat.addEventListener('click', () => {
+                    aiMessages.innerHTML = '';
+                    appendAiMessage('bot', 'Riwayat percakapan telah dibersihkan.');
+                });
+            }
+
+            if (aiChatForm) {
+                aiChatForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const text = aiChatInput.value.trim();
+                    if (!text) return;
+
+                    appendAiMessage('user', text);
+                    aiChatInput.value = '';
+
+                    setTimeout(() => {
+                        appendAiMessage('bot', `Terima kasih. Pertanyaan Anda "${text}" sedang diproses oleh AI Engine.`);
+                    }, 800);
+                });
+            }
+
+            function appendAiMessage(sender, text) {
+                if (!aiMessages) return;
+                const msgDiv = document.createElement('div');
+                if (sender === 'user') {
+                    msgDiv.className = 'ml-auto max-w-[85%] bg-cyan-500/20 border border-cyan-500/40 text-cyan-200 p-3 rounded-2xl rounded-tr-none shadow-sm';
+                } else {
+                    msgDiv.className = 'mr-auto max-w-[85%] bg-slate-900 border border-slate-800 text-slate-200 p-3 rounded-2xl rounded-tl-none shadow-sm';
+                }
+                msgDiv.innerText = text;
+                aiMessages.appendChild(msgDiv);
+                aiMessages.scrollTop = aiMessages.scrollHeight;
+            }
+        });
+    </script>
+    {% block page_scripts %}{% endblock %}
+</body>
+</html>

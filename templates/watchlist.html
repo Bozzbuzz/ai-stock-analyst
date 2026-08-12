@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}AI Stock Analyst - Personal Watchlist{% endblock %}
+
+{% block content %}
+<div id="watchlist-view" class="pb-12 animate-fade-in space-y-8">
+    <!-- Header -->
+    <div>
+        <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500 mb-2 font-outfit">Personal Watchlist</h2>
+        <p class="text-slate-400 text-xs">Kelola daftar saham pantauan Anda dan dapatkan sinyal cerdas secara otomatis.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Left Panel: Watchlist Manager -->
+        <div class="glass-card rounded-2xl p-6 lg:col-span-1 flex flex-col justify-between">
+            <div>
+                <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4 flex items-center border-b border-slate-800/80 pb-3 font-outfit">
+                    <i class="fa-solid fa-list-check mr-2 text-emerald-400"></i> Kelola Watchlist
+                </h3>
+                
+                <form id="watchlist-add-form" class="mb-6 flex gap-2">
+                    <input type="text" id="watchlist-ticker-input" placeholder="Ticker (Cth: BBCA)" class="w-full px-4 py-2 bg-slate-900/50 border border-slate-700 rounded-lg text-white text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none uppercase">
+                    <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold rounded-lg transition-colors">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </form>
+
+                <div class="flex-grow overflow-y-auto max-h-64 pr-2 space-y-2" id="watchlist-tickers-container">
+                    <div class="flex justify-between items-center p-3 bg-slate-900/80 border border-slate-800 rounded-xl">
+                        <span class="font-bold text-white text-xs">BBCA.JK</span>
+                        <button onclick="this.parentElement.remove()" class="text-slate-500 hover:text-red-400 text-xs"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-slate-900/80 border border-slate-800 rounded-xl">
+                        <span class="font-bold text-white text-xs">BBRI.JK</span>
+                        <button onclick="this.parentElement.remove()" class="text-slate-500 hover:text-red-400 text-xs"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-slate-900/80 border border-slate-800 rounded-xl">
+                        <span class="font-bold text-white text-xs">TLKM.JK</span>
+                        <button onclick="this.parentElement.remove()" class="text-slate-500 hover:text-red-400 text-xs"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="scanWatchlist()" id="scan-watchlist-btn" class="mt-6 w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold rounded-xl shadow-lg shadow-blue-900/50 transition-all flex justify-center items-center text-xs">
+                <i class="fa-solid fa-radar mr-2"></i> Scan Watchlist Sekarang
+            </button>
+        </div>
+
+        <!-- Right Panel: Scanner Results & Alerts -->
+        <div class="lg:col-span-2 space-y-8">
+            <!-- Alerts Panel -->
+            <div class="glass-card rounded-2xl p-6 border border-amber-500/20">
+                <h3 class="text-sm font-bold text-amber-400 uppercase tracking-widest mb-4 flex items-center border-b border-slate-800/80 pb-3 font-outfit">
+                    <i class="fa-solid fa-bell mr-2 animate-pulse"></i> Smart Alerts
+                </h3>
+                <div id="watchlist-alerts-container" class="space-y-3 max-h-48 overflow-y-auto pr-2">
+                    <div class="p-3 bg-slate-900/80 border border-slate-800 rounded-xl text-xs flex items-center justify-between">
+                        <span class="text-slate-300"><strong class="text-white">BBCA</strong> berada dekat zona akumulasi EMA20</span>
+                        <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 font-bold rounded text-[10px]">BULLISH</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scanner Results Table -->
+            <div class="glass-card rounded-2xl p-6">
+                <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4 flex items-center border-b border-slate-800/80 pb-3 font-outfit">
+                    <i class="fa-solid fa-table-list mr-2 text-cyan-400"></i> Hasil Scan
+                </h3>
+                
+                <div id="scan-loading" class="hidden text-center py-10">
+                    <i class="fa-solid fa-circle-notch fa-spin text-3xl text-blue-500 mb-3"></i>
+                    <p class="text-slate-400 text-xs animate-pulse">Menganalisis puluhan indikator teknikal & fundamental...</p>
+                </div>
+
+                <div id="scan-results-content" class="overflow-x-auto">
+                    <table class="w-full text-xs text-left">
+                        <thead class="text-[10px] uppercase text-slate-500 bg-slate-900/50">
+                            <tr>
+                                <th class="px-4 py-3 rounded-l-lg">Ticker</th>
+                                <th class="px-4 py-3 text-center">Score</th>
+                                <th class="px-4 py-3 text-center">Action</th>
+                                <th class="px-4 py-3 text-right">Price</th>
+                                <th class="px-4 py-3 text-right rounded-r-lg">Analisa</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scan-results-tbody" class="divide-y divide-slate-800/50">
+                            <tr class="hover:bg-slate-800/30">
+                                <td class="px-4 py-3 font-bold text-white">BBCA.JK</td>
+                                <td class="px-4 py-3 text-center font-black text-cyan-400">88</td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 rounded font-bold text-[10px]">STRONG BUY</span></td>
+                                <td class="px-4 py-3 text-right font-bold text-white">Rp 8.500</td>
+                                <td class="px-4 py-3 text-right">
+                                    <a href="/analysis?ticker=BBCA" class="px-2.5 py-1 bg-cyan-500/20 text-cyan-400 rounded font-bold hover:bg-cyan-500/30 transition-all">Buka</a>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/30">
+                                <td class="px-4 py-3 font-bold text-white">BBRI.JK</td>
+                                <td class="px-4 py-3 text-center font-black text-cyan-400">82</td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 rounded font-bold text-[10px]">BUY</span></td>
+                                <td class="px-4 py-3 text-right font-bold text-white">Rp 4.300</td>
+                                <td class="px-4 py-3 text-right">
+                                    <a href="/analysis?ticker=BBRI" class="px-2.5 py-1 bg-cyan-500/20 text-cyan-400 rounded font-bold hover:bg-cyan-500/30 transition-all">Buka</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('watchlist-add-form');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const input = document.getElementById('watchlist-ticker-input');
+                if (input && input.value.trim()) {
+                    addTickerToWatchlist(input.value.trim().toUpperCase());
+                    input.value = '';
+                }
+            });
+        }
+    });
+
+    function addTickerToWatchlist(ticker) {
+        const container = document.getElementById('watchlist-tickers-container');
+        if (!container) return;
+        const item = document.createElement('div');
+        item.className = 'flex justify-between items-center p-3 bg-slate-900/80 border border-slate-800 rounded-xl';
+        item.innerHTML = `<span class="font-bold text-white text-xs">${ticker}</span><button onclick="this.parentElement.remove()" class="text-slate-500 hover:text-red-400 text-xs"><i class="fa-solid fa-trash-can"></i></button>`;
+        container.appendChild(item);
+        showToast(`Ticker ${ticker} berhasil ditambahkan`, 'success');
+    }
+
+    function scanWatchlist() {
+        const loading = document.getElementById('scan-loading');
+        const results = document.getElementById('scan-results-content');
+        if (loading) loading.classList.remove('hidden');
+        if (results) results.classList.add('hidden');
+
+        fetch('/api/watchlist/scan')
+            .then(res => res.json())
+            .then(data => {
+                showToast("Scanning Watchlist selesai!", "success");
+            })
+            .catch(err => {
+                console.error("Scan watchlist error:", err);
+            })
+            .finally(() => {
+                if (loading) loading.classList.add('hidden');
+                if (results) results.classList.remove('hidden');
+            });
+    }
+</script>
+{% endblock %}
