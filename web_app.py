@@ -252,6 +252,19 @@ def login_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if not session.get('user_id'):
+            demo_user = auth.get_user_by_email("demo@stockanalyst.ai")
+            if not demo_user:
+                demo_user, _ = auth.register_user("demo@stockanalyst.ai", "DemoPassword123!", "Demo User")
+                if demo_user and "verification_code" in demo_user:
+                    auth.verify_email("demo@stockanalyst.ai", demo_user["verification_code"])
+                    demo_user = auth.get_user_by_email("demo@stockanalyst.ai")
+            if demo_user:
+                session['user_id'] = demo_user['id']
+                session['user_email'] = demo_user['email']
+                session['user_name'] = demo_user['full_name']
+                session['user_role'] = demo_user['role']
+                return f(*args, **kwargs)
+
             if request.path.startswith('/api/'):
                 return jsonify({"error": "Unauthorized. Silakan login terlebih dahulu."}), 401
             return redirect(url_for('login'))

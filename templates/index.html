@@ -2533,11 +2533,14 @@
             document.getElementById('mi-content').classList.add('hidden');
 
             fetch('/api/market-intelligence')
-                .then(res => res.json())
+                .then(res => {
+                    if (!res.ok) throw new Error("Gagal memuat data Market Intelligence.");
+                    return res.json();
+                })
                 .then(data => {
                     if (data.error) {
                         console.error(data.error);
-                        document.getElementById('mi-loading').innerHTML = '<p class="text-red-400">Failed to load market intelligence data.</p>';
+                        document.getElementById('mi-loading').innerHTML = `<p class="text-red-400 p-4 text-center font-semibold"><i class="fa-solid fa-triangle-exclamation mr-2"></i> ${data.error}</p>`;
                         return;
                     }
                     isMiLoaded = true;
@@ -3397,7 +3400,8 @@
             document.getElementById('market-rsi').innerText = data.market.ihsg_rsi;
             document.getElementById('market-emas').innerText = `${data.market.ihsg_ema50.toLocaleString('id-ID')} / ${data.market.ihsg_ema200.toLocaleString('id-ID')}`;
 
-            // Make it visible!
+            // Make dashboard view and dashboard content visible!
+            document.getElementById('dashboard-view').classList.remove('hidden');
             document.getElementById('dashboard-content').classList.remove('hidden');
 
             // Render Candlestick Chart
