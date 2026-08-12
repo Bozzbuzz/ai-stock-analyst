@@ -1,1 +1,50 @@
-{}
+{
+    "BBRI.JK": {
+        "ticker": "BBRI.JK",
+        "company_name": "Bank Rakyat Indonesia (Persero)",
+        "price": 3130.0,
+        "score": 55.0,
+        "trend": "BULLISH",
+        "mos": 25.77,
+        "recommendation": "AVOID",
+        "risk_reward": "N/A",
+        "buy_low": 2954,
+        "buy_high": 3074
+    },
+    "TLKM.JK": {
+        "ticker": "TLKM.JK",
+        "company_name": "Telkom Indonesia (Persero) Tbk.",
+        "price": 2590.0,
+        "score": 52.0,
+        "trend": "BEARISH",
+        "mos": -15.76,
+        "recommendation": "AVOID",
+        "risk_reward": "1:0.98",
+        "buy_low": 2519,
+        "buy_high": 2621
+    },
+    "BBCA.JK": {
+        "ticker": "BBCA.JK",
+        "company_name": "Bank Central Asia Tbk",
+        "price": 6350.0,
+        "score": 48.0,
+        "trend": "SIDEWAYS",
+        "mos": -32.62,
+        "recommendation": "AVOID",
+        "risk_reward": "1:0.42",
+        "buy_low": 6194,
+        "buy_high": 6446
+    },
+    "ASII.JK": {
+        "ticker": "ASII.JK",
+        "company_name": "Astra International Tbk",
+        "price": 4860.0,
+        "score": 43.0,
+        "trend": "BEARISH",
+        "mos": 47.97,
+        "recommendation": "WAIT",
+        "risk_reward": "1:1.16",
+        "buy_low": 4714,
+        "buy_high": 4906
+    }
+}

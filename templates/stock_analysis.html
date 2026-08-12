@@ -77,13 +77,11 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
-            <!-- Current Price -->
             <div class="bg-slate-900/60 px-5 py-3 rounded-xl border border-slate-800/80 text-right min-w-[120px]">
                 <span class="block text-[10px] text-slate-500 uppercase font-bold tracking-wider">Harga Sekarang</span>
                 <span class="text-xl font-extrabold text-white" id="stock-price">--</span>
             </div>
 
-            <!-- Recommendation Badge -->
             <div class="px-5 py-3 rounded-xl border text-center min-w-[150px]" id="recommendation-card">
                 <span class="block text-[10px] uppercase font-bold tracking-wider opacity-60">Rekomendasi</span>
                 <span class="text-xl font-black" id="recommendation-badge">--</span>
@@ -117,7 +115,6 @@
                     </div>
                 </div>
 
-                <!-- 3-Tab Navigation Bar -->
                 <div class="flex space-x-1 bg-slate-900/80 p-1.5 rounded-xl border border-slate-800/80 mb-3 relative z-10">
                     <button id="ai-tab-scalping" onclick="switchAiExplanationTab('scalping')" class="flex-1 py-1.5 px-1.5 rounded-lg text-[11px] font-bold transition-all duration-200 flex items-center justify-center space-x-1 bg-amber-500/20 text-amber-300 border border-amber-500/30 shadow-sm">
                         <i class="fa-solid fa-bolt text-amber-400"></i>
@@ -133,7 +130,6 @@
                     </button>
                 </div>
 
-                <!-- Tab Content Container -->
                 <div id="ai-tab-container" class="relative z-10 space-y-3">
                     <div id="ai-signal-card" class="p-2.5 rounded-xl border flex items-center justify-between bg-slate-800/40 border-slate-700/50 text-slate-200">
                         <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">STATUS SINYAL</span>
@@ -141,8 +137,8 @@
                     </div>
 
                     <div id="ai-metrics-grid" class="grid grid-cols-2 gap-2 text-xs">
-                        <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-800/80 animate-pulse"><div class="h-2 bg-slate-700/50 rounded w-12 mb-1"></div><div class="h-3 bg-slate-700/70 rounded w-20"></div></div>
-                        <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-800/80 animate-pulse"><div class="h-2 bg-slate-700/50 rounded w-12 mb-1"></div><div class="h-3 bg-slate-700/70 rounded w-20"></div></div>
+                        <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-800/80"><span class="text-slate-400 block text-[9px]">BUY ZONE</span><span id="ai-m-buy" class="font-bold text-white">--</span></div>
+                        <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-800/80"><span class="text-slate-400 block text-[9px]">STOP LOSS</span><span id="ai-m-sl" class="font-bold text-red-400">--</span></div>
                     </div>
 
                     <div class="pt-2 border-t border-slate-800/80">
@@ -157,7 +153,7 @@
 
         <!-- Historical Score Trend -->
         <div class="glass-card rounded-2xl p-6 lg:col-span-2 flex flex-col">
-            <h3 class="text-lg font-bold text-white flex items-center space-x-2 pb-4 border-b border-slate-800/80 mb-2">
+            <h3 class="text-lg font-bold text-white flex items-center space-x-2 pb-4 border-b border-slate-800/80 mb-2 font-outfit">
                 <i class="fa-solid fa-timeline text-cyan-400"></i>
                 <span>Perubahan Skor 30 Hari Terakhir</span>
             </h3>
@@ -167,13 +163,13 @@
         </div>
     </div>
 
-    <!-- 5-Card Pillar Scores -->
+    <!-- 5 Pillar Cards (Final, Value, Tech, Risk, Market) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-        <!-- 1. Final Score Card -->
+        <!-- 1. Final Score -->
         <div class="glass-card rounded-2xl p-5 flex flex-col items-center justify-between text-center relative overflow-hidden border border-slate-800/80 hover:border-cyan-500/40 transition-all duration-300 shadow-xl bg-slate-900/60 backdrop-blur-xl">
             <div class="w-full">
                 <div class="flex items-center justify-between mb-1">
-                    <h4 class="text-xs font-black text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                    <h4 class="text-xs font-black text-slate-300 uppercase tracking-wider flex items-center gap-1.5 font-outfit">
                         Final Score
                         <i id="circuit-breaker-badge" class="fa-solid fa-triangle-exclamation text-red-400 hidden cursor-pointer animate-pulse" title="Dibatasi oleh Risk Circuit Breaker"></i>
                     </h4>
@@ -192,14 +188,20 @@
                     <div id="risk-contrib-bar" class="bg-emerald-400 h-full" style="width: 0%"></div>
                     <div id="market-contrib-bar" class="bg-purple-400 h-full rounded-r-full" style="width: 0%"></div>
                 </div>
+                <div class="flex justify-between text-[8px] text-slate-400 mt-1.5 font-mono font-bold">
+                    <span class="text-amber-400">VAL 40%</span>
+                    <span class="text-cyan-400">TEC 25%</span>
+                    <span class="text-emerald-400">RSK 20%</span>
+                    <span class="text-purple-400">MKT 15%</span>
+                </div>
             </div>
         </div>
 
-        <!-- 2. Value Score Card -->
+        <!-- 2. Value Score -->
         <div class="glass-card rounded-2xl p-5 flex flex-col items-center justify-between text-center relative overflow-hidden border border-slate-800/80 hover:border-amber-500/40 transition-all duration-300 shadow-xl bg-slate-900/60 backdrop-blur-xl">
             <div class="w-full">
                 <div class="flex items-center justify-between mb-1">
-                    <h4 class="text-xs font-black text-slate-300 uppercase tracking-wider">Value Score</h4>
+                    <h4 class="text-xs font-black text-slate-300 uppercase tracking-wider font-outfit">Value Score</h4>
                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">40%</span>
                 </div>
                 <div id="value-score-chart" class="flex justify-center items-center my-1"></div>
@@ -222,11 +224,11 @@
             </div>
         </div>
 
-        <!-- 3. Tech Score Card -->
+        <!-- 3. Tech Score -->
         <div class="glass-card rounded-2xl p-5 flex flex-col items-center justify-between text-center relative overflow-hidden border border-slate-800/80 hover:border-cyan-500/40 transition-all duration-300 shadow-xl bg-slate-900/60 backdrop-blur-xl">
             <div class="w-full">
                 <div class="flex items-center justify-between mb-1">
-                    <h4 class="text-xs font-black text-slate-300 uppercase tracking-wider">Tech Score</h4>
+                    <h4 class="text-xs font-black text-slate-300 uppercase tracking-wider font-outfit">Tech Score</h4>
                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">25%</span>
                 </div>
                 <div id="tech-score-chart" class="flex justify-center items-center my-1"></div>
@@ -249,11 +251,11 @@
             </div>
         </div>
 
-        <!-- 4. Risk Score Card -->
+        <!-- 4. Risk Score -->
         <div class="glass-card rounded-2xl p-5 flex flex-col items-center justify-between text-center relative overflow-hidden border border-slate-800/80 hover:border-emerald-500/40 transition-all duration-300 shadow-xl bg-slate-900/60 backdrop-blur-xl">
             <div class="w-full">
                 <div class="flex items-center justify-between mb-1">
-                    <h4 class="text-xs font-black text-slate-300 uppercase tracking-wider">Risk Score</h4>
+                    <h4 class="text-xs font-black text-slate-300 uppercase tracking-wider font-outfit">Risk Score</h4>
                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">20%</span>
                 </div>
                 <div id="risk-score-chart" class="flex justify-center items-center my-1"></div>
@@ -276,11 +278,11 @@
             </div>
         </div>
 
-        <!-- 5. Market Score Card -->
+        <!-- 5. Market Score -->
         <div class="glass-card rounded-2xl p-5 flex flex-col items-center justify-between text-center relative overflow-hidden border border-slate-800/80 hover:border-purple-500/40 transition-all duration-300 shadow-xl bg-slate-900/60 backdrop-blur-xl">
             <div class="w-full">
                 <div class="flex items-center justify-between mb-1">
-                    <h4 class="text-xs font-black text-slate-300 uppercase tracking-wider">Market Score</h4>
+                    <h4 class="text-xs font-black text-slate-300 uppercase tracking-wider font-outfit">Market Score</h4>
                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">15%</span>
                 </div>
                 <div id="market-score-chart" class="flex justify-center items-center my-1"></div>
@@ -308,7 +310,7 @@
     <div class="glass-card rounded-2xl p-6">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
             <div>
-                <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+                <h3 class="text-lg font-bold text-white flex items-center space-x-2 font-outfit">
                     <i class="fa-solid fa-chart-candlestick text-cyan-400"></i>
                     <span>Grafik Harga Interaktif</span>
                 </h3>
@@ -327,7 +329,7 @@
         <!-- Trading Plan Card -->
         <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
             <div>
-                <h3 class="text-lg font-bold text-white flex items-center space-x-2 pb-4 border-b border-slate-800/80 mb-5">
+                <h3 class="text-lg font-bold text-white flex items-center space-x-2 pb-4 border-b border-slate-800/80 mb-5 font-outfit">
                     <i class="fa-solid fa-map text-emerald-400"></i>
                     <span>Rencana Trading (Trading Plan)</span>
                 </h3>
@@ -366,12 +368,31 @@
                     </div>
                 </div>
             </div>
+
+            <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800/80">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-slate-400">Rasio Risk / Reward:</span>
+                    <span class="text-xs font-bold text-white inline-flex items-center px-2 py-0.5 rounded bg-slate-800 border border-slate-700">
+                        1 : <span id="plan-rr-ratio" class="ml-1 text-cyan-400 font-extrabold">--</span>
+                    </span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 text-xs pt-1 border-t border-slate-800/60 mt-2">
+                    <div>
+                        <span class="text-slate-500">Estimasi Risk:</span>
+                        <span class="block font-bold text-red-400" id="plan-risk-val">--</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500">Estimasi Reward:</span>
+                        <span class="block font-bold text-emerald-400" id="plan-reward-val">--</span>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- Fair Value Analysis Card -->
         <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
             <div>
-                <h3 class="text-lg font-bold text-white flex items-center space-x-2 pb-4 border-b border-slate-800/80 mb-5">
+                <h3 class="text-lg font-bold text-white flex items-center space-x-2 pb-4 border-b border-slate-800/80 mb-5 font-outfit">
                     <i class="fa-solid fa-scale-balanced text-amber-400"></i>
                     <span>Analisis Nilai Wajar (Fair Value)</span>
                 </h3>
@@ -391,6 +412,17 @@
                             <span class="font-extrabold text-emerald-400 ml-1" id="fv-status">--</span>
                         </div>
                     </div>
+
+                    <div class="w-full mt-4 pt-2 border-t border-slate-800/40">
+                        <div class="flex justify-between text-[10px] text-slate-400 mb-1">
+                            <span>Margin of Safety Position</span>
+                            <span id="fv-mos-gauge-val" class="font-bold text-slate-300">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-2 relative overflow-hidden">
+                            <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-slate-600 z-10"></div>
+                            <div id="fv-mos-bar" class="absolute h-full transition-all duration-300 bg-emerald-400" style="width: 0%; left: 50%;"></div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="space-y-4 text-sm">
@@ -402,10 +434,76 @@
                         <span class="text-slate-400">PE Fair Value</span>
                         <span class="font-bold text-white" id="fv-pe-fair">--</span>
                     </div>
+                    <div class="flex justify-between items-center py-1.5 border-b border-slate-800/40">
+                        <span class="text-slate-400">Earning Per Share (EPS)</span>
+                        <span class="font-bold text-white" id="fv-eps">--</span>
+                    </div>
+                    <div class="flex justify-between items-center py-1.5">
+                        <span class="text-slate-400 flex items-center gap-1.5">
+                            Book Value Per Share (BVPS)
+                            <i id="bvps-warning-icon" class="fa-solid fa-triangle-exclamation text-amber-500 hidden cursor-pointer" title=""></i>
+                        </span>
+                        <span class="font-bold text-white" id="fv-bvps">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-amber-400/5 p-4 rounded-xl border border-amber-400/10 mt-6 flex items-start space-x-3 text-xs text-amber-200">
+                <i class="fa-solid fa-gift text-sm text-amber-400 mt-0.5"></i>
+                <div>
+                    <span class="font-semibold block mb-0.5">Bonus Valuasi: +<span id="fv-bonus">0</span> Poin</span>
+                    <span class="text-slate-400" id="fv-bonus-text">--</span>
                 </div>
             </div>
         </div>
 
+    </div>
+
+    <!-- News Sentiment Section -->
+    <div class="glass-card rounded-2xl p-6">
+        <h3 class="text-lg font-bold text-white flex items-center space-x-2 pb-4 border-b border-slate-800/80 mb-5 font-outfit">
+            <i class="fa-solid fa-newspaper text-cyan-400"></i>
+            <span>Analisis Sentimen Berita Terkait</span>
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center bg-slate-900/40 p-5 rounded-2xl border border-slate-800/60 mb-6">
+            <div class="text-center md:text-left">
+                <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider block mb-1">Sentimen Berita Utama</span>
+                <span class="text-xl font-extrabold text-white px-3 py-1.5 rounded-lg inline-block" id="news-sentiment-badge">NETRAL</span>
+            </div>
+            
+            <div class="md:col-span-2 space-y-2">
+                <div class="flex justify-between text-xs text-slate-400">
+                    <span>Distribusi Sentimen Berita:</span>
+                    <span class="font-bold text-white"><span id="news-total-count">0</span> Berita Teranalisis</span>
+                </div>
+                
+                <div class="flex h-3.5 overflow-hidden bg-slate-800 rounded-full w-full border border-slate-700/30">
+                    <div id="news-pos-bar" class="bg-emerald-500 transition-all duration-500" style="width: 0%" title="Positif"></div>
+                    <div id="news-neu-bar" class="bg-slate-500 transition-all duration-500" style="width: 0%" title="Netral"></div>
+                    <div id="news-neg-bar" class="bg-red-500 transition-all duration-500" style="width: 0%" title="Negatif"></div>
+                </div>
+                
+                <div class="flex flex-wrap justify-between text-[11px] pt-1">
+                    <span class="text-emerald-400 flex items-center">
+                        <span class="w-2.5 h-2.5 rounded bg-emerald-500 mr-1.5 inline-block"></span>
+                        Positif: <span id="news-pos-pct" class="font-bold ml-1">0%</span> (<span id="news-pos-cnt">0</span>)
+                    </span>
+                    <span class="text-slate-400 flex items-center">
+                        <span class="w-2.5 h-2.5 rounded bg-slate-500 mr-1.5 inline-block"></span>
+                        Netral: <span id="news-neu-pct" class="font-bold ml-1">0%</span> (<span id="news-neu-cnt">0</span>)
+                    </span>
+                    <span class="text-red-400 flex items-center">
+                        <span class="w-2.5 h-2.5 rounded bg-red-500 mr-1.5 inline-block"></span>
+                        Negatif: <span id="news-neg-pct" class="font-bold ml-1">0%</span> (<span id="news-neg-cnt">0</span>)
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div id="news-list" class="space-y-4 max-h-[500px] overflow-y-auto pr-2">
+            <!-- Dynamic News List -->
+        </div>
     </div>
 </div>
 {% endblock %}
@@ -413,6 +511,13 @@
 {% block page_scripts %}
 <script>
     let currentAnalysisData = null;
+    let candlestickChartInstance = null;
+    let finalScoreChartInstance = null;
+    let valueScoreChartInstance = null;
+    let techScoreChartInstance = null;
+    let riskScoreChartInstance = null;
+    let marketScoreChartInstance = null;
+    let historicalTrendChartInstance = null;
 
     document.addEventListener('DOMContentLoaded', () => {
         const searchForm = document.getElementById('search-form');
@@ -426,14 +531,25 @@
             });
         }
 
-        // Check if URL has ?ticker=BBCA
         const urlParams = new URLSearchParams(window.location.search);
         const tickerParam = urlParams.get('ticker');
         if (tickerParam) {
             document.getElementById('ticker-input').value = tickerParam;
             analyzeTicker(tickerParam);
+        } else {
+            // Default analyze BBCA if no ticker specified
+            analyzeTicker('BBCA');
         }
     });
+
+    function formatCurr(val, currency = 'IDR') {
+        if (val === null || val === undefined) return 'N/A';
+        if (currency === 'IDR') {
+            return 'Rp ' + Math.round(val).toLocaleString('id-ID');
+        } else {
+            return currency + ' ' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+    }
 
     function analyzeTicker(ticker) {
         if (!ticker) return;
@@ -453,7 +569,7 @@
             })
             .then(data => {
                 currentAnalysisData = data;
-                renderAnalysisData(data);
+                renderDashboard(data);
                 if (loadingState) loadingState.classList.add('hidden');
                 if (contentState) contentState.classList.remove('hidden');
             })
@@ -466,26 +582,184 @@
             });
     }
 
-    function renderAnalysisData(data) {
-        if (!data) return;
-
-        if (document.getElementById('stock-ticker')) document.getElementById('stock-ticker').innerText = data.ticker || '--';
-        if (document.getElementById('stock-name')) document.getElementById('stock-name').innerText = data.company_name || data.ticker;
-        if (document.getElementById('stock-price')) document.getElementById('stock-price').innerText = data.current_price ? 'Rp ' + data.current_price.toLocaleString('id-ID') : '--';
-        
-        if (data.analysis && data.analysis.final_recommendation) {
-            const rec = data.analysis.final_recommendation;
-            const recBadge = document.getElementById('recommendation-badge');
-            if (recBadge) {
-                recBadge.innerText = rec;
-                recBadge.className = rec.includes('BUY') ? 'text-xl font-black text-emerald-400' : (rec.includes('SELL') ? 'text-xl font-black text-red-400' : 'text-xl font-black text-amber-400');
-            }
+    function renderGaugeChart(selector, scoreVal, colorHex, existingChartInstance) {
+        if (existingChartInstance) {
+            existingChartInstance.destroy();
         }
+
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        const chartMode = isLight ? 'light' : 'dark';
+        const trackBg = isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255, 255, 255, 0.08)';
+        const textColor = isLight ? '#0f172a' : '#ffffff';
+
+        const options = {
+            series: [scoreVal],
+            chart: {
+                type: 'radialBar',
+                height: 160,
+                offsetY: -5,
+                sparkline: { enabled: true },
+                background: 'transparent'
+            },
+            theme: { mode: chartMode },
+            plotOptions: {
+                radialBar: {
+                    startAngle: -135,
+                    endAngle: 135,
+                    hollow: { size: '65%', background: 'transparent' },
+                    track: { background: trackBg, strokeWidth: '97%', margin: 4 },
+                    dataLabels: {
+                        name: { show: false },
+                        value: {
+                            offsetY: 6,
+                            fontSize: '24px',
+                            fontWeight: '800',
+                            color: textColor,
+                            formatter: function(val) { return val; }
+                        }
+                    }
+                }
+            },
+            fill: { colors: [colorHex] },
+            stroke: { dashArray: 0 }
+        };
+
+        const chartNode = document.querySelector(selector);
+        if (!chartNode) return null;
+
+        const newChart = new ApexCharts(chartNode, options);
+        newChart.render();
+        return newChart;
+    }
+
+    function renderDashboard(data) {
+        const currency = data.currency || 'IDR';
+
+        // 1. Header
+        document.getElementById('stock-ticker').innerText = data.full_ticker || data.ticker;
+        document.getElementById('stock-name').innerText = data.company_name;
+        document.getElementById('stock-sector').innerText = data.sector;
+        document.getElementById('stock-industry').innerText = data.industry;
+        document.getElementById('stock-currency-badge').innerText = currency;
+        document.getElementById('stock-price').innerText = formatCurr(data.technical.price, currency);
+
+        // Recommendation Badge
+        const rec = data.recommendation;
+        const recBadge = document.getElementById('recommendation-badge');
+        const recCard = document.getElementById('recommendation-card');
+        recBadge.innerText = rec;
+        recCard.className = "px-5 py-3 rounded-xl border text-center min-w-[150px] ";
+        if (rec === "STRONG BUY") recCard.classList.add("bg-emerald-500/10", "border-emerald-500/30", "text-emerald-400");
+        else if (rec === "BUY") recCard.classList.add("bg-teal-500/10", "border-teal-500/30", "text-teal-400");
+        else if (rec === "ACCUMULATE") recCard.classList.add("bg-cyan-500/10", "border-cyan-500/30", "text-cyan-400");
+        else if (rec === "HOLD") recCard.classList.add("bg-amber-500/10", "border-amber-500/30", "text-amber-400");
+        else recCard.classList.add("bg-red-500/10", "border-red-500/30", "text-red-400");
+
+        // 2. Pillars Scores & Gauges
+        const valScore = data.fundamental.value_score || 0;
+        const techScore = data.technical.technical_score || 0;
+        const riskScore = data.trading_plan.risk_score || 0;
+        const marketScore = (data.market && data.market.market_score !== undefined) ? data.market.market_score : (data.scoring.market_score || 50);
+
+        let finalGaugeColor = '#0ea5e9';
+        if (data.scoring.final_score >= 75) finalGaugeColor = '#10b981';
+        else if (data.scoring.final_score >= 55) finalGaugeColor = '#f59e0b';
+        else finalGaugeColor = '#ef4444';
+
+        finalScoreChartInstance = renderGaugeChart('#final-score-chart', data.scoring.final_score, finalGaugeColor, finalScoreChartInstance);
+        valueScoreChartInstance = renderGaugeChart('#value-score-chart', valScore, '#f59e0b', valueScoreChartInstance);
+        techScoreChartInstance = renderGaugeChart('#tech-score-chart', techScore, '#06b6d4', techScoreChartInstance);
+        riskScoreChartInstance = renderGaugeChart('#risk-score-chart', riskScore, '#10b981', riskScoreChartInstance);
+        marketScoreChartInstance = renderGaugeChart('#market-score-chart', marketScore, '#a855f7', marketScoreChartInstance);
+
+        // Details
+        document.getElementById('val-detail-per').innerText = data.fundamental.per !== null && data.fundamental.per !== undefined ? data.fundamental.per.toFixed(1) : 'N/A';
+        document.getElementById('val-detail-pbv').innerText = data.fundamental.pbv !== null && data.fundamental.pbv !== undefined ? data.fundamental.pbv.toFixed(2) : 'N/A';
+        document.getElementById('val-detail-roe').innerText = data.fundamental.roe !== null && data.fundamental.roe !== undefined ? data.fundamental.roe.toFixed(1) + '%' : 'N/A';
+
+        document.getElementById('tech-detail-rsi').innerText = data.technical.rsi !== null && data.technical.rsi !== undefined ? data.technical.rsi.toFixed(1) : 'N/A';
+        document.getElementById('tech-detail-trend').innerText = data.technical.trend || 'N/A';
+        document.getElementById('tech-detail-macd').innerText = data.technical.macd !== null && data.technical.macd !== undefined ? data.technical.macd.toFixed(1) : 'N/A';
+
+        document.getElementById('risk-detail-rr').innerText = data.trading_plan.rr_ratio ? '1:' + data.trading_plan.rr_ratio : 'N/A';
+        document.getElementById('risk-detail-sl').innerText = data.trading_plan.stop_loss ? formatCurr(data.trading_plan.stop_loss, currency) : 'N/A';
+        document.getElementById('risk-detail-tp').innerText = data.trading_plan.tp1 ? formatCurr(data.trading_plan.tp1, currency) : 'N/A';
+
+        document.getElementById('market-detail-regime').innerText = data.market ? (data.market.market_regime || 'N/A') : 'N/A';
+        document.getElementById('market-detail-strength').innerText = data.market ? (data.market.market_strength || 'N/A') : 'N/A';
+        document.getElementById('market-detail-rsi').innerText = data.market && data.market.ihsg_rsi !== undefined ? data.market.ihsg_rsi : 'N/A';
+
+        let confVal = data.scoring.confidence;
+        if (confVal && typeof confVal === 'string' && confVal.endsWith('%')) {
+            // Keep as is
+        } else if (confVal !== null && confVal !== undefined) {
+            confVal = confVal + '%';
+        } else {
+            confVal = 'N/A';
+        }
+        document.getElementById('confidence-val').innerText = confVal;
+
+        // Contribution bars
+        document.getElementById('value-contrib-bar').style.width = (valScore * 0.40) + '%';
+        document.getElementById('tech-contrib-bar').style.width = (techScore * 0.25) + '%';
+        document.getElementById('risk-contrib-bar').style.width = (riskScore * 0.20) + '%';
+        document.getElementById('market-contrib-bar').style.width = (marketScore * 0.15) + '%';
+
+        // 3. Trading Plan
+        document.getElementById('plan-buy-zone').innerText = `${formatCurr(data.trading_plan.buy_low, currency)} - ${formatCurr(data.trading_plan.buy_high, currency)}`;
+        document.getElementById('plan-stop-loss').innerText = formatCurr(data.trading_plan.stop_loss, currency);
+        document.getElementById('plan-tp1').innerText = formatCurr(data.trading_plan.tp1, currency);
+        document.getElementById('plan-s1').innerText = formatCurr(data.trading_plan.support_1, currency);
+        document.getElementById('plan-s2').innerText = formatCurr(data.trading_plan.support_2, currency);
+        document.getElementById('plan-r1').innerText = formatCurr(data.trading_plan.resistance_1, currency);
+        document.getElementById('plan-r2').innerText = formatCurr(data.trading_plan.resistance_2, currency);
+        document.getElementById('plan-rr-ratio').innerText = data.trading_plan.rr_ratio;
+        document.getElementById('plan-risk-val').innerText = formatCurr(data.trading_plan.risk, currency);
+        document.getElementById('plan-reward-val').innerText = formatCurr(data.trading_plan.reward, currency);
+
+        // 4. Fair Value Analysis
+        document.getElementById('fv-intrinsic').innerText = formatCurr(data.fair_value.intrinsic_value, currency);
+        const mos = data.fair_value.margin_of_safety;
+        const fvMos = document.getElementById('fv-mos');
+        if (mos !== null) {
+            fvMos.innerText = (mos >= 0 ? '+' : '') + mos.toFixed(2) + '%';
+            fvMos.className = mos >= 0 ? "font-extrabold text-emerald-400 ml-1" : "font-extrabold text-red-400 ml-1";
+        } else {
+            fvMos.innerText = 'N/A';
+        }
+
+        document.getElementById('fv-status').innerText = data.fair_value.valuation_status;
+        document.getElementById('fv-graham').innerText = formatCurr(data.fair_value.graham_value, currency);
+        document.getElementById('fv-pe-fair').innerText = formatCurr(data.fair_value.pe_fair_value, currency);
+        document.getElementById('fv-eps').innerText = data.fair_value.eps !== null ? data.fair_value.eps.toFixed(2) : 'N/A';
+        document.getElementById('fv-bvps').innerText = data.fair_value.book_value !== null ? data.fair_value.book_value.toFixed(2) : 'N/A';
+        document.getElementById('fv-bonus').innerText = data.fair_value.valuation_bonus;
+
+        // Render AI Explanation
+        if (data.ai_explanation) {
+            renderAiExplanation(data.ai_explanation);
+        } else if (data.analysis && data.analysis.ai_explanations) {
+            renderAiExplanation(data.analysis.ai_explanations);
+        }
+
+        // Render Candlestick Chart
+        renderCandlestickChart(data);
+
+        // Render News Sentiment
+        renderNewsSentiment(data);
+    }
+
+    function renderAiExplanation(expData) {
+        if (!expData) return;
+        switchAiExplanationTab('swing');
     }
 
     function switchAiExplanationTab(tabName) {
-        if (!currentAnalysisData || !currentAnalysisData.analysis || !currentAnalysisData.analysis.ai_explanations) return;
-        const exp = currentAnalysisData.analysis.ai_explanations[tabName];
+        if (!currentAnalysisData) return;
+        const expObj = currentAnalysisData.ai_explanation || (currentAnalysisData.analysis && currentAnalysisData.analysis.ai_explanations);
+        if (!expObj) return;
+
+        const exp = expObj[tabName] || expObj.swing;
         if (!exp) return;
 
         ['scalping', 'swing', 'value_investing'].forEach(t => {
@@ -500,14 +774,69 @@
         });
 
         const badge = document.getElementById('ai-signal-badge');
-        if (badge) {
-            badge.innerText = exp.status_signal || 'NEUTRAL';
-        }
+        if (badge) badge.innerText = exp.status_signal || 'NEUTRAL';
 
         const bulletsList = document.getElementById('ai-bullets-list');
         if (bulletsList && exp.bullets) {
             bulletsList.innerHTML = exp.bullets.map(b => `<li class="flex items-start gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-amber-400 mt-1"></i> <span>${b}</span></li>`).join('');
         }
+    }
+
+    function renderCandlestickChart(data) {
+        if (candlestickChartInstance) {
+            candlestickChartInstance.destroy();
+        }
+
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        const chartMode = isLight ? 'light' : 'dark';
+        const gridColor = isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255, 255, 255, 0.06)';
+        const textColor = isLight ? '#475569' : '#94a3b8';
+
+        const ohlc = data.ohlc || [];
+        const seriesData = ohlc.map(item => ({
+            x: new Date(item.date),
+            y: [item.open, item.high, item.low, item.close]
+        }));
+
+        const options = {
+            series: [{ name: 'Price', type: 'candlestick', data: seriesData }],
+            chart: {
+                type: 'candlestick',
+                height: 400,
+                background: 'transparent',
+                toolbar: { show: true }
+            },
+            theme: { mode: chartMode },
+            grid: { borderColor: gridColor },
+            xaxis: { type: 'datetime', labels: { style: { colors: textColor } } },
+            yaxis: { tooltip: { enabled: true }, labels: { style: { colors: textColor } } }
+        };
+
+        const container = document.querySelector('#candlestick-chart');
+        if (container) {
+            candlestickChartInstance = new ApexCharts(container, options);
+            candlestickChartInstance.render();
+        }
+    }
+
+    function renderNewsSentiment(data) {
+        const newsList = data.news || [];
+        const listContainer = document.getElementById('news-list');
+        if (!listContainer) return;
+
+        if (newsList.length === 0) {
+            listContainer.innerHTML = `<div class="text-center py-8 text-slate-500 text-xs">Tidak ada berita terbaru.</div>`;
+            return;
+        }
+
+        listContainer.innerHTML = newsList.map(item => `
+            <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800 flex items-start gap-4">
+                <div class="flex-grow">
+                    <h4 class="text-xs font-bold text-white mb-1"><a href="${item.link || '#'}" target="_blank" class="hover:text-cyan-400">${item.title}</a></h4>
+                    <p class="text-[11px] text-slate-400 line-clamp-2">${item.snippet || item.publisher || ''}</p>
+                </div>
+            </div>
+        `).join('');
     }
 </script>
 {% endblock %}

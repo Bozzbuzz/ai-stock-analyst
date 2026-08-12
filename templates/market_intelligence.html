@@ -31,7 +31,7 @@
     <!-- Content for MI -->
     <div id="mi-content" class="hidden space-y-10">
         
-        <!-- Main Grid Layout: Left 8 Columns (Macro Metrics), Right 4 Columns (Actionable/Time-Sensitive) -->
+        <!-- Main Grid Layout -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
             
             <!-- Left 8 Columns Container -->
@@ -132,6 +132,18 @@
                     </div>
                 </div>
 
+                <!-- Sector Rotation Ranking -->
+                <div class="glass-card rounded-2xl p-6 border border-slate-800">
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center justify-between pb-4 border-b border-slate-800/80 mb-5 font-outfit">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-arrows-spin text-indigo-400"></i> Sector Rotation Ranking (All 12 IDX Sectors)</span>
+                        <span class="text-xs text-slate-400 font-normal">Sorted by Relative Strength</span>
+                    </h3>
+
+                    <div class="space-y-3" id="mi-sectors-container">
+                        <!-- Dynamic 12 Sectors injected by JS -->
+                    </div>
+                </div>
+
                 <!-- Relative Strength Ranking (vs IHSG) -->
                 <div class="glass-card rounded-2xl p-6 border border-slate-800">
                     <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center justify-between pb-4 border-b border-slate-800/80 mb-5 font-outfit">
@@ -157,10 +169,55 @@
                     </div>
                 </div>
 
+                <!-- Macro Commodities -->
+                <div class="glass-card rounded-2xl p-6 border border-slate-800">
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2 pb-4 border-b border-slate-800/80 mb-5 font-outfit">
+                        <i class="fa-solid fa-globe text-blue-400"></i> Macro & Global Commodities Dashboard
+                    </h3>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="mi-macro-container">
+                        <!-- Injected dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- AI Market Summary -->
+                <div class="glass-card p-6 rounded-2xl border border-cyan-500/30 bg-gradient-to-br from-cyan-950/20 via-slate-900 to-slate-950 relative overflow-hidden">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="p-2 rounded-xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
+                            <i class="fa-solid fa-brain text-sm"></i>
+                        </div>
+                        <h4 class="text-sm font-bold text-white font-outfit">AI Market Summary</h4>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4" id="mi-ai-narrative">
+                        Memuat ringkasan sintesis AI pasar...
+                    </p>
+                    <div class="pt-3 border-t border-slate-800 text-[11px] text-slate-400 flex justify-between">
+                        <span>Rekomendasi Sektor: <strong class="text-emerald-400" id="mi-ai-sec">Banking, Energy</strong></span>
+                    </div>
+                </div>
+
             </div><!-- End Left 8 Columns -->
 
             <!-- Right 4 Columns Sidebar -->
             <div class="lg:col-span-4 space-y-6">
+                <!-- Live AI Alerts -->
+                <div class="glass-card p-6 rounded-2xl border border-slate-800 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-sm font-bold text-white font-outfit flex items-center gap-2">
+                            <i class="fa-solid fa-bolt text-amber-400 animate-pulse"></i> Live AI Alerts
+                        </h4>
+                        <div class="flex items-center gap-2">
+                            <button onclick="fetchMarketIntelligence()" title="Refresh Live Alerts" class="text-slate-400 hover:text-cyan-400 text-xs transition-colors p-1.5 rounded-lg hover:bg-slate-800/80">
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </button>
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        </div>
+                    </div>
+                    <div class="space-y-3 max-h-72 overflow-y-auto pr-1" id="mi-alerts-feed">
+                        <!-- Dynamic alerts -->
+                    </div>
+                </div>
+
                 <!-- Technical Scanner -->
                 <div class="glass-card rounded-2xl p-5 border border-slate-800">
                     <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-3 font-outfit flex items-center gap-2">
@@ -168,17 +225,21 @@
                     </h4>
 
                     <div class="grid grid-cols-2 gap-2.5" id="mi-scanner-cards-container">
-                        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 text-center text-xs">
-                            <span class="text-slate-400 block text-[10px]">BULLISH BREAKOUT</span>
-                            <span class="font-bold text-emerald-400 block text-sm mt-1">BBCA, BMRI</span>
-                        </div>
-                        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 text-center text-xs">
-                            <span class="text-slate-400 block text-[10px]">OVERSOLD RSI</span>
-                            <span class="font-bold text-cyan-400 block text-sm mt-1">TLKM, ASII</span>
-                        </div>
+                        <!-- Injected dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Economic Calendar Widget -->
+                <div class="glass-card p-5 rounded-2xl border border-slate-800">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-3 font-outfit flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-days text-cyan-400"></i> Economic Calendar
+                    </h4>
+                    <div class="space-y-3 text-xs" id="mi-sidebar-calendar">
+                        <!-- Injected dynamically -->
                     </div>
                 </div>
             </div>
+
         </div>
     </div>
 </div>
@@ -198,14 +259,17 @@
         if (contentEl) contentEl.classList.add('hidden');
 
         fetch('/api/market-intelligence')
-            .then(res => res.json())
+            .then(res => {
+                if (!res.ok) throw new Error("Gagal memuat Market Intelligence dari server");
+                return res.json();
+            })
             .then(data => {
                 if (!data) return;
                 renderMarketIntelligenceData(data);
             })
             .catch(err => {
                 console.error("Error loading Market Intelligence:", err);
-                showToast("Terjadi kesalahan saat memuat Market Intelligence", "error");
+                if (loadingEl) loadingEl.innerHTML = `<p class="text-red-400 p-4 text-center font-semibold"><i class="fa-solid fa-triangle-exclamation mr-2"></i> ${err.message}</p>`;
             })
             .finally(() => {
                 if (loadingEl) loadingEl.classList.add('hidden');
@@ -214,29 +278,174 @@
     }
 
     function renderMarketIntelligenceData(data) {
-        if (data.market_overview) {
-            const mo = data.market_overview;
-            if (document.getElementById('mi-ihsg-val')) document.getElementById('mi-ihsg-val').innerText = mo.ihsg_price ? mo.ihsg_price.toLocaleString('id-ID') : '--';
-            if (document.getElementById('mi-ihsg-1d')) document.getElementById('mi-ihsg-1d').innerText = (mo.ihsg_1d >= 0 ? '+' : '') + (mo.ihsg_1d || 0) + '% 1D';
-            if (document.getElementById('mi-regime-badge')) document.getElementById('mi-regime-badge').innerText = mo.market_regime || 'NEUTRAL';
-            if (document.getElementById('mi-health-val')) document.getElementById('mi-health-val').innerText = mo.market_health_score || 50;
-            if (document.getElementById('mi-fg-val')) document.getElementById('mi-fg-val').innerText = mo.fear_greed_score || 50;
-            if (document.getElementById('mi-fg-lbl')) document.getElementById('mi-fg-lbl').innerText = mo.fear_greed_score >= 60 ? 'GREED' : (mo.fear_greed_score <= 40 ? 'FEAR' : 'NEUTRAL');
+        // 1. Header
+        if (data.header) {
+            if (document.getElementById('mi-current-date')) document.getElementById('mi-current-date').innerText = data.header.date || '--';
+            if (document.getElementById('mi-current-time')) document.getElementById('mi-current-time').innerText = data.header.time || '--';
+            if (document.getElementById('mi-market-status')) {
+                const statusStr = data.header.status || 'OPEN';
+                document.getElementById('mi-market-status').innerText = statusStr;
+                document.getElementById('mi-market-status').className = `px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${statusStr === 'OPEN' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' : 'bg-amber-500/20 text-amber-400 border border-amber-500/40'}`;
+            }
         }
 
-        if (data.relative_strength_rankings && Array.isArray(data.relative_strength_rankings)) {
+        // 2. Overview KPIs
+        if (data.market_overview) {
+            const mo = data.market_overview;
+            const priceVal = (mo.ihsg_price !== null && mo.ihsg_price !== undefined) ? mo.ihsg_price.toLocaleString('id-ID') : '--';
+            const d1 = mo.ihsg_1d || 0;
+            const m1 = mo.ihsg_1m || 0;
+
+            if (document.getElementById('mi-ihsg-val')) document.getElementById('mi-ihsg-val').innerText = priceVal;
+            if (document.getElementById('mi-ihsg-changes')) {
+                const d1Color = d1 >= 0 ? 'text-emerald-400' : 'text-red-400';
+                const m1Color = m1 >= 0 ? 'text-emerald-400' : 'text-red-400';
+                document.getElementById('mi-ihsg-changes').innerHTML = `
+                    <span class="${d1Color}">${d1 >= 0 ? '+' : ''}${d1}% 1D</span>
+                    <span class="text-slate-500">|</span>
+                    <span class="${m1Color}">${m1 >= 0 ? '+' : ''}${m1}% 1M</span>
+                `;
+            }
+            if (document.getElementById('mi-regime-badge')) {
+                const regimeStr = mo.market_regime || 'NEUTRAL';
+                document.getElementById('mi-regime-badge').innerText = regimeStr;
+                document.getElementById('mi-regime-badge').className = `text-lg font-black uppercase font-outfit mt-1 ${regimeStr === 'BULL MARKET' ? 'text-emerald-400' : (regimeStr === 'BEAR MARKET' ? 'text-red-400' : 'text-cyan-400')}`;
+            }
+            if (document.getElementById('mi-health-val')) document.getElementById('mi-health-val').innerText = mo.market_health_score || 50;
+            if (document.getElementById('mi-health-bar')) document.getElementById('mi-health-bar').style.width = (mo.market_health_score || 50) + '%';
+            
+            if (document.getElementById('mi-fg-val')) document.getElementById('mi-fg-val').innerText = mo.fear_greed_score || 50;
+            if (document.getElementById('mi-fg-bar')) document.getElementById('mi-fg-bar').style.width = (mo.fear_greed_score || 50) + '%';
+            
+            if (document.getElementById('mi-opp-val')) document.getElementById('mi-opp-val').innerText = mo.opportunity_score || 50;
+            if (document.getElementById('mi-opp-bar')) document.getElementById('mi-opp-bar').style.width = (mo.opportunity_score || 50) + '%';
+            
+            if (document.getElementById('mi-risk-lbl')) document.getElementById('mi-risk-lbl').innerText = (mo.risk_meter || 'MODERATE') + " RISK";
+
+            // Sticky Header Sync
+            if (document.getElementById('hdr-ihsg-val')) document.getElementById('hdr-ihsg-val').innerText = priceVal;
+            if (document.getElementById('hdr-regime-val')) document.getElementById('hdr-regime-val').innerText = mo.market_regime || 'NEUTRAL';
+            if (document.getElementById('hdr-health-val')) document.getElementById('hdr-health-val').innerText = (mo.market_health_score || 50) + '/100';
+        }
+
+        // 3. Market Breadth
+        if (data.market_breadth) {
+            const mb = data.market_breadth;
+            if (document.getElementById('mi-advance')) document.getElementById('mi-advance').innerText = mb.advance || 0;
+            if (document.getElementById('mi-decline')) document.getElementById('mi-decline').innerText = mb.decline || 0;
+            if (document.getElementById('mi-ad-ratio')) document.getElementById('mi-ad-ratio').innerText = mb.ad_ratio || 1.0;
+            if (document.getElementById('mi-new-high')) document.getElementById('mi-new-high').innerText = mb.new_highs || mb.new_high || 0;
+            if (document.getElementById('mi-new-low')) document.getElementById('mi-new-low').innerText = mb.new_lows || mb.new_low || 0;
+            if (document.getElementById('mi-ema50-pct')) document.getElementById('mi-ema50-pct').innerText = (mb.pct_above_ema50 || 60) + '%';
+            if (document.getElementById('mi-ema200-pct')) document.getElementById('mi-ema200-pct').innerText = (mb.pct_above_ema200 || 54) + '%';
+        }
+
+        // 4. Sector Rotation
+        if (data.sector_rotation) {
+            const sectorsContainer = document.getElementById('mi-sectors-container');
+            if (sectorsContainer) {
+                sectorsContainer.innerHTML = data.sector_rotation.map(sec => {
+                    const ret1m = sec.return_1mo || 0;
+                    let width = Math.min(Math.abs(ret1m) * 8, 100);
+                    let col = ret1m >= 0 ? 'bg-emerald-400' : 'bg-red-400';
+                    return `
+                        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800/80 hover:border-slate-700 transition-all">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-white text-xs">${sec.sector || 'Sector'}</span>
+                                    <span class="px-2 py-0.5 text-[9px] font-bold rounded bg-slate-800 text-cyan-400 border border-slate-700">RS: ${sec.rs_score || 50}</span>
+                                </div>
+                                <span class="text-xs font-black ${ret1m >= 0 ? 'text-emerald-400' : 'text-red-400'}">${ret1m >= 0 ? '+' : ''}${ret1m}% (1M)</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden flex ${ret1m < 0 ? 'justify-end' : 'justify-start'}">
+                                <div class="${col} h-full rounded-full" style="width: ${width}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // 5. RS Ranking Table
+        const rsArray = data.rs_ranking || data.relative_strength_rankings;
+        if (rsArray) {
             const tbody = document.getElementById('mi-rs-container');
             if (tbody) {
-                tbody.innerHTML = data.relative_strength_rankings.slice(0, 10).map(r => `
-                    <tr class="hover:bg-slate-800/30">
-                        <td class="px-3 py-2 font-bold text-white"><a href="/analysis?ticker=${r.ticker}" class="hover:text-cyan-400">${r.ticker}</a></td>
-                        <td class="px-3 py-2 text-slate-300">${r.company_name || r.ticker}</td>
-                        <td class="px-3 py-2 text-right font-bold ${r.ret_1d >= 0 ? 'text-emerald-400' : 'text-red-400'}">${(r.ret_1d >= 0 ? '+' : '') + (r.ret_1d || 0)}%</td>
-                        <td class="px-3 py-2 text-right font-bold ${r.ret_1w >= 0 ? 'text-emerald-400' : 'text-red-400'}">${(r.ret_1w >= 0 ? '+' : '') + (r.ret_1w || 0)}%</td>
-                        <td class="px-3 py-2 text-right font-bold ${r.ret_1m >= 0 ? 'text-emerald-400' : 'text-red-400'}">${(r.ret_1m >= 0 ? '+' : '') + (r.ret_1m || 0)}%</td>
-                        <td class="px-3 py-2 text-center font-black text-cyan-400">${r.rs_score || 50}</td>
-                        <td class="px-3 py-2 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${r.rs_score >= 70 ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-slate-800 text-slate-400'}">${r.rs_rating || 'NEUTRAL'}</span></td>
-                    </tr>
+                tbody.innerHTML = rsArray.map(r => {
+                    const ratingStr = r.rating || r.rs_rating || 'NEUTRAL';
+                    let badgeClass = "bg-slate-800 text-slate-300";
+                    if (ratingStr.includes("BUY")) badgeClass = "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold";
+                    else if (ratingStr === "ACCUMULATE") badgeClass = "bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 font-bold";
+                    else if (ratingStr === "AVOID") badgeClass = "bg-red-500/20 text-red-400 border border-red-500/30 font-bold";
+
+                    const r1d = r.ret_1d || 0;
+                    const r1w = r.ret_1w || 0;
+                    const r1m = r.ret_1m || 0;
+
+                    return `
+                        <tr class="hover:bg-slate-800/40 transition-colors cursor-pointer" onclick="window.location.href='/analysis?ticker=${r.ticker}'">
+                            <td class="px-3 py-2.5 font-bold text-white">${r.ticker}</td>
+                            <td class="px-3 py-2.5 text-slate-300 text-[11px] truncate max-w-[140px]">${r.company || r.company_name || r.ticker}</td>
+                            <td class="px-3 py-2.5 text-right font-bold ${r1d >= 0 ? 'text-emerald-400' : 'text-red-400'}">${r1d >= 0 ? '+' : ''}${r1d}%</td>
+                            <td class="px-3 py-2.5 text-right font-medium text-slate-300">${r1w >= 0 ? '+' : ''}${r1w}%</td>
+                            <td class="px-3 py-2.5 text-right font-medium text-slate-300">${r1m >= 0 ? '+' : ''}${r1m}%</td>
+                            <td class="px-3 py-2.5 text-center font-black text-cyan-400">${r.rs_score || 50}</td>
+                            <td class="px-3 py-2.5 text-center"><span class="px-2 py-0.5 rounded text-[9px] ${badgeClass}">${ratingStr}</span></td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        // 6. Macro Assets
+        if (data.macro_assets) {
+            const macroContainer = document.getElementById('mi-macro-container');
+            if (macroContainer) {
+                macroContainer.innerHTML = data.macro_assets.map(m => `
+                    <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 hover:border-slate-700 transition-all">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-white text-xs">${m.symbol || 'Asset'}</span>
+                            <span class="text-[10px] font-bold ${(m.change || '').includes('+') ? 'text-emerald-400' : 'text-red-400'}">${m.change || '0%'}</span>
+                        </div>
+                        <div class="text-sm font-black text-slate-200">${m.value || '--'}</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // 7. AI Summary & Alerts
+        if (data.ai_summary) {
+            if (document.getElementById('mi-ai-narrative')) document.getElementById('mi-ai-narrative').innerHTML = data.ai_summary.narrative || 'Analisis AI menunjukkan pasar dalam fase konsolidasi sehat.';
+            if (document.getElementById('mi-ai-sec')) document.getElementById('mi-ai-sec').innerText = (data.ai_summary.recommended_sectors || []).join(', ') || 'Banking, Energy';
+        }
+
+        if (data.ai_alerts) {
+            const alertsContainer = document.getElementById('mi-alerts-feed');
+            if (alertsContainer) {
+                alertsContainer.innerHTML = data.ai_alerts.map(a => `
+                    <div onclick="window.location.href='/analysis?ticker=${a.ticker}'" class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-cyan-500/50 transition-all cursor-pointer">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="px-2 py-0.5 text-[9px] font-extrabold rounded bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 uppercase">${a.type}</span>
+                            <span class="text-xs font-bold text-white">${a.ticker}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-300">${a.msg || ''}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // 8. Sidebar Calendar
+        if (data.sidebar && data.sidebar.economic_calendar) {
+            const calContainer = document.getElementById('mi-sidebar-calendar');
+            if (calContainer) {
+                calContainer.innerHTML = data.sidebar.economic_calendar.map(c => `
+                    <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-cyan-400">${c.date || ''}</span>
+                            <span class="px-1.5 py-0.5 text-[9px] font-bold rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">${c.impact || ''}</span>
+                        </div>
+                        <div class="text-white font-semibold text-[11px]">${c.event || ''}</div>
+                    </div>
                 `).join('');
             }
         }

@@ -1812,3 +1812,263 @@
 2026-08-12 15:38:26 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\Scripts\\run_tests.py', reloading
 2026-08-12 15:38:26 [INFO] werkzeug:  * Restarting with stat
 2026-08-12 15:38:27 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 15:38:31 [INFO] scanner: Logging configured successfully.
+2026-08-12 15:38:31 [INFO] scanner: Logging configured successfully.
+2026-08-12 15:38:32 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 15:38:32 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 15:38:32 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 15:38:32 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 15:40:12 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 15:40:12] "GET / HTTP/1.1" 200 -
+2026-08-12 15:40:29 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 15:40:29] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-12 15:40:41 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 15:40:41] "GET / HTTP/1.1" 200 -
+2026-08-12 15:40:49 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 15:40:49] "GET /portfolio HTTP/1.1" 200 -
+2026-08-12 15:40:51 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 15:40:51 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 15:40:51 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 15:40:51] "GET / HTTP/1.1" 200 -
+2026-08-12 15:40:51 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 15:40:51 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 15:40:56 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 15:40:56] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-12 15:40:56 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 15:40:57 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 15:40:57 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 15:40:57 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 15:40:57 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 15:40:58 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 15:40:58 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 15:40:58 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 15:40:58 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 15:40:59 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 15:41:01 [ERROR] yfinance: $ADRO.JK: possibly delisted; no price data found  (period=1y)
+2026-08-12 15:41:01 [ERROR] yfinance: 
+1 Failed download:
+2026-08-12 15:41:01 [ERROR] yfinance: ['ADRO.JK']: possibly delisted; no price data found  (period=1y)
+2026-08-12 15:41:01 [ERROR] yfinance: $BBCA.JK: possibly delisted; no price data found  (period=5d)
+2026-08-12 15:41:01 [ERROR] yfinance: 
+1 Failed download:
+2026-08-12 15:41:01 [ERROR] yfinance: ['BBCA.JK']: possibly delisted; no price data found  (period=5d)
+2026-08-12 15:41:02 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 15:41:02] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-12 15:41:03 [ERROR] yfinance: $ADRO: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 15:41:03 [ERROR] yfinance: 
+1 Failed download:
+2026-08-12 15:41:03 [ERROR] yfinance: ['ADRO']: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 15:41:03 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 15:41:03] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 15:45:30 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 15:45:30] "GET / HTTP/1.1" 200 -
+2026-08-12 15:45:34 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 15:45:34] "GET / HTTP/1.1" 200 -
+2026-08-12 15:50:04 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-12 15:50:04 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-12 15:50:08 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 15:50:09 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 15:50:15 [INFO] scanner: Logging configured successfully.
+2026-08-12 15:50:15 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 15:50:15 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 15:50:15 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 16:02:39 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:02:39] "GET / HTTP/1.1" 200 -
+2026-08-12 16:02:47 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:02:47] "GET / HTTP/1.1" 200 -
+2026-08-12 16:02:50 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:02:50] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-12 16:03:05 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:03:05] "GET /portfolio HTTP/1.1" 200 -
+2026-08-12 16:03:12 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:03:12] "GET / HTTP/1.1" 200 -
+2026-08-12 16:03:13 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 16:03:13 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:03:13] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-12 16:03:13 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 16:03:13 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 16:03:14 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:03:14] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-12 16:03:14 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 16:03:14 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 16:03:14 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 16:03:14 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 16:03:14 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 16:03:14 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 16:03:14 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 16:03:14 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 16:03:14 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 16:03:14 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 16:03:14 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 16:03:14 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 16:03:14 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:03:14] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 16:03:15 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:03:15] "GET /portfolio HTTP/1.1" 200 -
+2026-08-12 16:03:16 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:03:16] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-12 16:03:16 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 16:03:16 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 16:03:16 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 16:03:16 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:03:16] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-12 16:03:16 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 16:03:16 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 16:03:16 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 16:03:16 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 16:03:16 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 16:03:16 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 16:03:16 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 16:03:16 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 16:03:17 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 16:03:17 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 16:03:17 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 16:03:17 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 16:03:17 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:03:17] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 16:03:23 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:03:23] "GET /?tab=stock-analysis HTTP/1.1" 200 -
+2026-08-12 16:05:04 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:05:04] "[32mGET /logout HTTP/1.1[0m" 302 -
+2026-08-12 16:05:04 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:05:04] "GET /login HTTP/1.1" 200 -
+2026-08-12 16:05:08 [INFO] auth: Google OAuth user updated/logged in: alex.quant@gmail.com
+2026-08-12 16:05:08 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:05:08] "[32mGET /auth/google?email=alex.quant@gmail.com&name=Alex%20Quant HTTP/1.1[0m" 302 -
+2026-08-12 16:05:08 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:05:08] "GET / HTTP/1.1" 200 -
+2026-08-12 16:08:29 [INFO] scanner: Logging configured successfully.
+2026-08-12 16:08:36 [INFO] scanner.providers: Loaded cached fundamental info for BREN.JK
+2026-08-12 16:12:47 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:12:47] "GET / HTTP/1.1" 200 -
+2026-08-12 16:12:55 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:12:55] "GET /portfolio HTTP/1.1" 200 -
+2026-08-12 16:12:58 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:12:58] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-12 16:12:58 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 16:12:58 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 16:12:58 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 16:12:58 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 16:12:58 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 16:12:58 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 16:12:58 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:12:58] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-12 16:12:58 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 16:12:59 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 16:12:59 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 16:12:59 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 16:12:59 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 16:12:59 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 16:12:59 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 16:12:59 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 16:12:59 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 16:12:59 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:12:59] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 16:20:36 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-12 16:20:37 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-12 16:20:38 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 16:20:39 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 16:20:42 [INFO] scanner: Logging configured successfully.
+2026-08-12 16:20:42 [INFO] scanner: Logging configured successfully.
+2026-08-12 16:20:42 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 16:20:42 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 16:20:42 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 16:20:42 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 16:21:54 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-12 16:21:54 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-12 16:21:54 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 16:21:55 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 16:21:57 [INFO] scanner: Logging configured successfully.
+2026-08-12 16:21:57 [INFO] scanner: Logging configured successfully.
+2026-08-12 16:21:57 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 16:21:57 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 16:21:57 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 16:21:57 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 16:23:04 [INFO] scanner: Logging configured successfully.
+2026-08-12 16:23:05 [INFO] auth: User successfully registered: demo@stockanalyst.ai (ID: 4)
+2026-08-12 16:23:05 [INFO] auth: Email verified for user: demo@stockanalyst.ai
+2026-08-12 16:23:41 [INFO] scanner: Logging configured successfully.
+2026-08-12 16:27:24 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:27:24] "GET /?tab=market-intelligence HTTP/1.1" 200 -
+2026-08-12 16:27:35 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:27:35] "GET /?tab=market-intelligence HTTP/1.1" 200 -
+2026-08-12 16:28:07 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:28:07] "GET /?tab=market-intelligence HTTP/1.1" 200 -
+2026-08-12 16:28:19 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:28:19] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-12 16:28:36 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:28:36] "GET /portfolio HTTP/1.1" 200 -
+2026-08-12 16:28:43 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:28:43] "GET /?tab=stock-analysis HTTP/1.1" 200 -
+2026-08-12 16:28:45 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 16:28:45 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 16:28:45 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 16:28:46 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:28:46] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-12 16:28:46 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 16:28:46 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 16:28:46 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 16:28:47 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 16:28:47 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:28:47] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-12 16:28:47 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 16:28:47 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 16:28:47 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 16:28:47 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 16:28:47 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 16:28:47 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 16:28:48 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 16:28:49 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:28:49] "GET / HTTP/1.1" 200 -
+2026-08-12 16:28:49 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 16:28:50 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 16:28:50] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 17:39:26 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:39:26] "GET / HTTP/1.1" 200 -
+2026-08-12 17:39:29 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:39:29] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-12 17:44:30 [INFO] scanner: Logging configured successfully.
+2026-08-12 17:47:41 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:47:41] "GET / HTTP/1.1" 200 -
+2026-08-12 17:47:44 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:47:44] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-12 17:47:58 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:47:58] "GET / HTTP/1.1" 200 -
+2026-08-12 17:48:02 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:48:02] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-12 17:48:41 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:48:41] "GET /portfolio HTTP/1.1" 200 -
+2026-08-12 17:48:43 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 17:48:44 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 17:48:44 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:48:44] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-12 17:48:44 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:48:44] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-12 17:48:45 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 17:48:45 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 17:48:45 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 17:48:45 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 17:48:45 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 17:48:46 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 17:48:46 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 17:48:46 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 17:48:46 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 17:48:46 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 17:48:46 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 17:48:46 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 17:48:46 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 17:48:46 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:48:46] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 17:48:51 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:48:51] "GET /?tab=stock-analysis HTTP/1.1" 200 -
+2026-08-12 17:48:55 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:48:55] "GET / HTTP/1.1" 200 -
+2026-08-12 17:51:07 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:51:07] "GET / HTTP/1.1" 200 -
+2026-08-12 17:51:14 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:51:14] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-12 17:51:17 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:51:17] "GET /portfolio HTTP/1.1" 200 -
+2026-08-12 17:51:19 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:51:19] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-12 17:51:19 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:51:19] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-12 17:51:20 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 17:51:20 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 17:51:20 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 17:51:20 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 17:51:20 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 17:51:20 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 17:51:20 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 17:51:20 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 17:51:21 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 17:51:21 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 17:51:21 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 17:51:21 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 17:51:21 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 17:51:21 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 17:51:21 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 17:51:21 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:51:21] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 17:51:24 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:51:24] "GET / HTTP/1.1" 200 -
+2026-08-12 17:52:15 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:52:15] "GET / HTTP/1.1" 200 -
+2026-08-12 17:52:20 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:52:20] "GET /portfolio HTTP/1.1" 200 -
+2026-08-12 17:52:29 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 17:52:29 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 17:52:29 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 17:52:29 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 17:52:29 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 17:52:29 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 17:52:30 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 17:52:30 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:52:30] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-12 17:52:30 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:52:30] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-12 17:52:31 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 17:52:31 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 17:52:31 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:52:31] "GET /portfolio HTTP/1.1" 200 -
+2026-08-12 17:52:31 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 17:52:31 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 17:52:31 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 17:52:31 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 17:52:33 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 17:52:33 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 17:52:34 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:52:34] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 17:52:35 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 17:52:35 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 17:52:35 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 17:52:35 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 17:52:35 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 17:52:35 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 17:52:35 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 17:52:37 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 17:52:37 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 17:52:37 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 17:52:37 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 17:52:38 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 17:52:39 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 17:52:39 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 17:52:39 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:52:39] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-12 17:52:41 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:52:41] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-12 17:52:44 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 17:52:44 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 17:52:44] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 17:52:58 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-12 17:52:58 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading

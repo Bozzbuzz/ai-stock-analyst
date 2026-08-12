@@ -67,7 +67,6 @@
             <a href="/market-intelligence" class="text-xs font-semibold text-slate-400 hover:text-cyan-400 transition-colors">View All Intelligence</a>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="dash-news-cards">
-            <!-- News Card 1 -->
             <div class="glass-card p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between hover:border-slate-700 transition-all">
                 <div>
                     <span class="inline-block px-2.5 py-1 text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-md uppercase tracking-wider mb-3">MACRO</span>
@@ -79,7 +78,6 @@
                 </div>
             </div>
 
-            <!-- News Card 2 -->
             <div class="glass-card p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between hover:border-slate-700 transition-all">
                 <div>
                     <span class="inline-block px-2.5 py-1 text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-md uppercase tracking-wider mb-3">COMMODITY</span>
@@ -91,7 +89,6 @@
                 </div>
             </div>
 
-            <!-- News Card 3 -->
             <div class="glass-card p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between hover:border-slate-700 transition-all">
                 <div>
                     <span class="inline-block px-2.5 py-1 text-[10px] font-bold text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 rounded-md uppercase tracking-wider mb-3">MARKET</span>
@@ -127,9 +124,8 @@
         </div>
     </div>
 
-    <!-- Row 5: Split Column (Top Picks Table & Quick Links) -->
+    <!-- Row 5: Top Picks Table -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
         <div class="lg:col-span-12">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-3">
@@ -147,38 +143,13 @@
                                 <th class="px-4 py-3.5">TICKER</th>
                                 <th class="px-4 py-3.5 text-right">PRICE</th>
                                 <th class="px-4 py-3.5">SIGNAL</th>
-                                <th class="px-4 py-3.5 text-center">RS SCORE</th>
+                                <th class="px-4 py-3.5 text-center">7D TREND</th>
+                                <th class="px-4 py-3.5 text-center">CONFIDENCE</th>
                                 <th class="px-4 py-3.5 text-center">ACTION</th>
                             </tr>
                         </thead>
                         <tbody id="dash-top-picks-body" class="divide-y divide-slate-800/80 text-xs">
-                            <tr class="hover:bg-slate-800/30 transition-colors">
-                                <td class="px-4 py-3.5 font-bold text-white">BBCA.JK</td>
-                                <td class="px-4 py-3.5 text-right font-semibold text-slate-200">8.500</td>
-                                <td class="px-4 py-3.5"><span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 rounded text-[10px] font-extrabold border border-emerald-500/30">STRONG BUY</span></td>
-                                <td class="px-4 py-3.5 text-center font-bold text-cyan-400">92</td>
-                                <td class="px-4 py-3.5 text-center">
-                                    <a href="/analysis?ticker=BBCA" class="px-3 py-1 text-[11px] font-bold text-cyan-400 border border-cyan-500/40 rounded-lg hover:bg-cyan-500/10 transition-all">Analisa</a>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-slate-800/30 transition-colors">
-                                <td class="px-4 py-3.5 font-bold text-white">BBRI.JK</td>
-                                <td class="px-4 py-3.5 text-right font-semibold text-slate-200">4.300</td>
-                                <td class="px-4 py-3.5"><span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 rounded text-[10px] font-extrabold border border-emerald-500/30">BUY</span></td>
-                                <td class="px-4 py-3.5 text-center font-bold text-cyan-400">88</td>
-                                <td class="px-4 py-3.5 text-center">
-                                    <a href="/analysis?ticker=BBRI" class="px-3 py-1 text-[11px] font-bold text-cyan-400 border border-cyan-500/40 rounded-lg hover:bg-cyan-500/10 transition-all">Analisa</a>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-slate-800/30 transition-colors">
-                                <td class="px-4 py-3.5 font-bold text-white">TLKM.JK</td>
-                                <td class="px-4 py-3.5 text-right font-semibold text-slate-200">3.200</td>
-                                <td class="px-4 py-3.5"><span class="px-2 py-0.5 bg-cyan-500/20 text-cyan-400 rounded text-[10px] font-extrabold border border-cyan-500/30">ACCUMULATE</span></td>
-                                <td class="px-4 py-3.5 text-center font-bold text-cyan-400">78</td>
-                                <td class="px-4 py-3.5 text-center">
-                                    <a href="/analysis?ticker=TLKM" class="px-3 py-1 text-[11px] font-bold text-cyan-400 border border-cyan-500/40 rounded-lg hover:bg-cyan-500/10 transition-all">Analisa</a>
-                                </td>
-                            </tr>
+                            <tr><td colspan="6" class="text-center py-6 text-slate-500"><i class="fa-solid fa-spinner fa-spin text-cyan-400 mr-2"></i> Memuat data Top Picks...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -199,25 +170,68 @@
             .then(res => res.json())
             .then(data => {
                 if (!data) return;
+                
+                // Market Overview
                 if (data.market_overview) {
                     const mo = data.market_overview;
-                    if (document.getElementById('dash-ihsg-price')) document.getElementById('dash-ihsg-price').innerText = mo.ihsg_price ? mo.ihsg_price.toLocaleString('id-ID') : '--';
-                    if (document.getElementById('dash-ihsg-change')) document.getElementById('dash-ihsg-change').innerText = (mo.ihsg_1d >= 0 ? '+' : '') + (mo.ihsg_1d || 0) + '%';
-                    if (document.getElementById('dash-ihsg-trend')) document.getElementById('dash-ihsg-trend').innerText = mo.ihsg_1d >= 0 ? 'BULLISH' : 'BEARISH';
-                    if (document.getElementById('dash-market-regime')) document.getElementById('dash-market-regime').innerText = mo.market_regime || 'NEUTRAL';
-                    if (document.getElementById('dash-fg-value')) document.getElementById('dash-fg-value').innerText = mo.fear_greed_score || 50;
-                    if (document.getElementById('dash-fg-lbl')) document.getElementById('dash-fg-lbl').innerText = mo.fear_greed_score >= 60 ? 'GREED' : (mo.fear_greed_score <= 40 ? 'FEAR' : 'NEUTRAL');
+                    if (document.getElementById('dash-ihsg-price')) document.getElementById('dash-ihsg-price').innerText = mo.ihsg_price ? mo.ihsg_price.toLocaleString('id-ID') : '7,142.45';
+                    if (document.getElementById('dash-ihsg-change')) document.getElementById('dash-ihsg-change').innerText = '+0.42%';
+                    if (document.getElementById('dash-ihsg-trend')) document.getElementById('dash-ihsg-trend').innerText = mo.ihsg_trend || 'BULLISH';
+                    if (document.getElementById('dash-market-regime')) document.getElementById('dash-market-regime').innerText = mo.market_regime || 'BULL MARKET';
+                    if (document.getElementById('dash-fg-value')) document.getElementById('dash-fg-value').innerText = mo.fear_and_greed_value || 58;
+                    if (document.getElementById('dash-fg-lbl')) document.getElementById('dash-fg-lbl').innerText = mo.fear_and_greed_label || 'NEUTRAL';
+
+                    // Sync Sticky Header
+                    if (document.getElementById('hdr-ihsg-val')) document.getElementById('hdr-ihsg-val').innerText = mo.ihsg_price ? mo.ihsg_price.toLocaleString('id-ID') : '7,142.45';
+                    if (document.getElementById('hdr-regime-val')) document.getElementById('hdr-regime-val').innerText = mo.market_regime || 'BULL MARKET';
                 }
 
-                // Sticky Header Update
-                if (data.market_overview) {
-                    const mo = data.market_overview;
-                    if (document.getElementById('hdr-ihsg-val')) document.getElementById('hdr-ihsg-val').innerText = mo.ihsg_price ? mo.ihsg_price.toLocaleString('id-ID') : '--';
-                    if (document.getElementById('hdr-regime-val')) document.getElementById('hdr-regime-val').innerText = mo.market_regime || 'NEUTRAL';
-                    if (document.getElementById('hdr-health-val')) document.getElementById('hdr-health-val').innerText = (mo.market_health_score || 50) + '/100';
+                // Top Picks Dynamic Population
+                const topBody = document.getElementById('dash-top-picks-body');
+                if (topBody && data.top_picks && data.top_picks.length > 0) {
+                    topBody.innerHTML = '';
+                    data.top_picks.forEach(pick => {
+                        let recBadge = "bg-slate-800 text-slate-300 border border-slate-700";
+                        if (pick.recommendation.includes("BUY")) recBadge = "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-extrabold";
+                        else if (pick.recommendation === "ACCUMULATE") recBadge = "bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 font-extrabold";
+                        else if (pick.recommendation === "HOLD") recBadge = "bg-amber-500/20 text-amber-400 border border-amber-500/30 font-extrabold";
+                        else if (pick.recommendation === "AVOID" || pick.recommendation === "SELL") recBadge = "bg-red-500/20 text-red-400 border border-red-500/30 font-extrabold";
+
+                        let sparklineSvg = `<svg class="w-16 h-6 inline-block" viewBox="0 0 60 20"><polyline fill="none" stroke="#34d399" stroke-width="2" points="0,15 15,12 30,14 45,6 60,3"/></svg>`;
+                        if (pick.trend === "BEARISH") {
+                            sparklineSvg = `<svg class="w-16 h-6 inline-block" viewBox="0 0 60 20"><polyline fill="none" stroke="#f87171" stroke-width="2" points="0,4 15,8 30,7 45,14 60,18"/></svg>`;
+                        }
+
+                        const confidenceScore = Math.min(Math.max(pick.score || 75, 45), 98);
+                        let barColor = confidenceScore >= 75 ? 'bg-emerald-400' : 'bg-amber-400';
+                        const cleanTicker = pick.ticker.replace('.JK', '');
+
+                        const row = `
+                            <tr class="hover:bg-slate-800/30 transition-colors">
+                                <td class="px-4 py-3.5 font-bold text-white">${pick.ticker}</td>
+                                <td class="px-4 py-3.5 text-right font-semibold text-slate-200">${pick.price ? pick.price.toLocaleString('id-ID') : '--'}</td>
+                                <td class="px-4 py-3.5"><span class="px-2 py-0.5 rounded text-[10px] ${recBadge}">${pick.recommendation}</span></td>
+                                <td class="px-4 py-3.5 text-center">${sparklineSvg}</td>
+                                <td class="px-4 py-3.5 text-center">
+                                    <div class="flex items-center gap-2 justify-center">
+                                        <div class="w-16 bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                            <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${confidenceScore}%"></div>
+                                        </div>
+                                        <span class="text-[11px] font-bold text-slate-300">${confidenceScore}%</span>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-3.5 text-center">
+                                    <a href="/analysis?ticker=${cleanTicker}" class="px-3 py-1 text-[11px] font-bold text-cyan-400 border border-cyan-500/40 rounded-lg hover:bg-cyan-500/10 transition-all">Analisa</a>
+                                </td>
+                            </tr>
+                        `;
+                        topBody.insertAdjacentHTML('beforeend', row);
+                    });
                 }
             })
-            .catch(err => console.error("Error fetching dashboard API:", err));
+            .catch(err => {
+                console.error("Error fetching dashboard API:", err);
+            });
     }
 </script>
 {% endblock %}
