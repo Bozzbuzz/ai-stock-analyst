@@ -1,4 +1,13 @@
-def generate_recommendation(final_score, technical_score, rr_ratio, trend, market_regime):
+def generate_recommendation(
+    final_score,
+    technical_score,
+    rr_ratio,
+    trend,
+    market_regime,
+    daily_turnover_avg=None,
+    daily_volume_avg=None,
+    market_score=None
+):
     # =====================================
     # PROTECTION LAYER (MUTLAK)
     # =====================================
@@ -6,55 +15,75 @@ def generate_recommendation(final_score, technical_score, rr_ratio, trend, marke
         return "AVOID"
 
     # =====================================
-    # MARKET PENALTY LAYER (Ide Brilian Anda)
+    # MARKET PENALTY LAYER (V8.2: Market Score is already in Final Score)
     # =====================================
-    market_penalty = 0
-
-    if market_regime == "BEAR MARKET":
-        market_penalty = 10
-    elif market_regime == "SIDEWAYS / RECOVERY":
-        market_penalty = 5
-
-    # Skor yang sudah disesuaikan dengan "Cuaca Makro" IHSG
-    adjusted_score = final_score - market_penalty
+    # Since V8.2 incorporates Market Score (15%) directly into Final Score,
+    # we use final_score directly as adjusted_score to prevent double-counting.
+    adjusted_score = final_score
 
     # =====================================
-    # LOGIKA REKOMENDASI (Menggunakan Adjusted Score)
+    # LOGIKA REKOMENDASI BASE
     # =====================================
+    rec = "WAIT"
     
     # Skenario 1: Saham sedang BEARISH (Downtrend)
     if trend == "BEARISH":
         if technical_score < 10: 
-            return "WAIT"
-        if adjusted_score >= 75: 
-            return "ACCUMULATE"
+            rec = "WAIT"
+        elif adjusted_score >= 75: 
+            rec = "ACCUMULATE"
         elif adjusted_score >= 60: 
-            return "HOLD"
+            rec = "HOLD"
         else: 
-            return "WAIT"
+            rec = "WAIT"
 
     # Skenario 2: Saham sedang RECOVERY (Mulai Reversal)
     elif trend == "RECOVERY":
         if adjusted_score >= 80: 
-            return "BUY"
+            rec = "ACCUMULATE"  # Maks ACCUMULATE di Recovery (belum konfirmasi breakout EMA50)
         elif adjusted_score >= 65: 
-            return "ACCUMULATE"
+            rec = "ACCUMULATE"
         elif adjusted_score >= 50: 
-            return "HOLD"
+            rec = "HOLD"
         else: 
-            return "WAIT"
+            rec = "WAIT"
 
-    # Skenario 3: Saham sedang BULLISH (Uptrend Nyata)
+    # Skenario 3: Saham sedang SIDEWAYS (Konsolidasi)
+    elif trend == "SIDEWAYS":
+        if adjusted_score >= 80:
+            rec = "ACCUMULATE"
+        elif adjusted_score >= 60:
+            rec = "HOLD"
+        else:
+            rec = "WAIT"
+
+    # Skenario 4: Saham sedang BULLISH (Uptrend Nyata)
     else:
         if technical_score < 20: 
-            return "WAIT"
-        if adjusted_score >= 85: 
-            return "STRONG BUY"
+            rec = "WAIT"
+        elif adjusted_score >= 85: 
+            rec = "STRONG BUY"
         elif adjusted_score >= 75: 
-            return "BUY"
+            rec = "BUY"
         elif adjusted_score >= 65: 
-            return "ACCUMULATE"
+            rec = "ACCUMULATE"
         elif adjusted_score >= 55: 
-            return "HOLD"
+            rec = "HOLD"
         else: 
-            return "WAIT"
+            rec = "WAIT"
+
+    # =====================================
+    # LIQUIDITY CHECK OVERRIDE (Quick Win #1)
+    # =====================================
+    is_low_liquidity = False
+    if daily_turnover_avg is not None and daily_turnover_avg > 0:
+        if daily_turnover_avg < 500_000_000:  # Rata-rata transaksi < Rp 500 Juta/hari
+            is_low_liquidity = True
+    elif daily_volume_avg is not None and daily_volume_avg > 0:
+        if daily_volume_avg < 1_000_000:  # Rata-rata volume < 1 juta lembar
+            is_low_liquidity = True
+
+    if is_low_liquidity and rec in ("STRONG BUY", "BUY", "ACCUMULATE"):
+        rec = "HOLD"
+
+    return rec

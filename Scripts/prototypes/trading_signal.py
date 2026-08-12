@@ -15,13 +15,14 @@ current_price = df["Close"].iloc[-1]
 
 support = df["Low"].tail(20).min()
 
-resistance = df["High"].tail(20).max()
+resistance_20 = df["High"].tail(20).max()
+resistance_120 = df["High"].max() # Max of 6 months data
 
 buy_area_low = round(support * 1.00, 0)
 buy_area_high = round(support * 1.03, 0)
 
-tp1 = round(resistance * 0.98, 0)
-tp2 = round(resistance * 1.05, 0)
+tp1 = round(resistance_20, 0)
+tp2 = round(resistance_120, 0)
 
 stop_loss = round(support * 0.97, 0)
 
@@ -35,8 +36,8 @@ print("Harga Saat Ini:", current_price)
 print()
 
 print("Support      :", support)
-print("Resistance   :", resistance)
-
+print("Resistance 1 :", resistance_20)
+print("Resistance 2 :", resistance_120)
 print()
 
 print("BUY AREA     :", buy_area_low, "-", buy_area_high)

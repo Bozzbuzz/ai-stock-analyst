@@ -1,10 +1,12 @@
-def calculate_risk(price, support1, resistance1):
+from providers import RiskResult
+
+def calculate_risk(price, support1, resistance1, support2=0.0, resistance2=0.0):
     # Mengonversi output harga langsung menjadi Integer agar bersih (.0 hilang)
     buy_low = int(round(support1 * 0.98, 0))
     buy_high = int(round(support1 * 1.02, 0))
     stop_loss = int(round(buy_low * 0.97, 0))
     
-    tp1 = int(round(resistance1, 0))
+    tp1 = int(round(resistance1 * 0.98, 0))  # Deliberate 2% execution buffer before resistance wall
     price = int(round(price, 0))
 
     # ====================================================
@@ -21,29 +23,39 @@ def calculate_risk(price, support1, resistance1):
         risk = price - stop_loss
         reward = tp1 - price
         
-        # Amankan pembagian jika ada kondisi langka nilai risk tepat 0
-        if risk == 0:
+        # Proteksi: Jika harga sudah di atas TP1, reward negatif → tidak layak beli
+        if reward <= 0:
             rr_ratio = 0.0
+            risk_score = 40
+        elif risk == 0:
+            # Amankan pembagian jika ada kondisi langka nilai risk tepat 0
+            rr_ratio = 0.0
+            risk_score = 40
         else:
             rr_ratio = round(reward / risk, 2)
             
-        # Pemetaan Skor Berdasarkan Rasio Risk Reward
-        if rr_ratio < 1.0:
-            risk_score = 40
-        elif rr_ratio < 1.5:
-            risk_score = 60
-        elif rr_ratio < 2.0:
-            risk_score = 80
-        else:
-            risk_score = 100
+            # Pemetaan Skor Berdasarkan Rasio Risk Reward
+            if rr_ratio < 1.0:
+                risk_score = 40
+            elif rr_ratio < 1.5:
+                risk_score = 60
+            elif rr_ratio < 2.0:
+                risk_score = 80
+            else:
+                risk_score = 100
 
-    return {
-        "buy_low": buy_low,
-        "buy_high": buy_high,
-        "stop_loss": stop_loss,
-        "tp1": tp1,
-        "risk": int(round(risk, 0)),
-        "reward": int(round(reward, 0)),
-        "rr_ratio": rr_ratio,
-        "risk_score": risk_score
-    }
+    return RiskResult(
+        support_1=support1,
+        support_2=support2,
+        resistance_1=resistance1,
+        resistance_2=resistance2,
+        buy_low=buy_low,
+        buy_high=buy_high,
+        stop_loss=stop_loss,
+        tp1=tp1,
+        tp2=resistance2,
+        risk=int(round(risk, 0)),
+        reward=int(round(reward, 0)),
+        rr_ratio=rr_ratio,
+        risk_score=risk_score
+    )

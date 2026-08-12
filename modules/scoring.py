@@ -1,41 +1,62 @@
-def calculate_final_score(value_score, technical_score, risk_score, max_score_used=100):
+from providers import ScoreResult
+
+def calculate_final_score(
+    value_score,
+    technical_score,
+    risk_score,
+    market_score=50.0,
+    growth_score=0.0,
+    sentiment_score=50.0,
+    max_score_used=100,
+    data_completeness=None,
+    valuation_bonus=0.0
+):
     # =====================================
-    # WEIGHTING MODEL (Filosofi Anda)
+    # WEIGHTING MODEL V8.2 (Value 40%, Technical 25%, Risk 20%, Market 15%)
     # =====================================
-    value_weight = 0.50
-    technical_weight = 0.30
+    value_weight = 0.40
+    technical_weight = 0.25
     risk_weight = 0.20
+    market_weight = 0.15
 
     raw_final = (
         (value_score * value_weight)
-        +
-        (technical_score * technical_weight)
-        +
-        (risk_score * risk_weight)
+        + (technical_score * technical_weight)
+        + (risk_score * risk_weight)
+        + (market_score * market_weight)
     )
     
     final_score = round(raw_final)
+    capped = False
 
     # =====================================
     # CIRCUIT BREAKER LOGIC (Rem Darurat)
     # =====================================
-    # Jika manajemen risiko sangat buruk (Risk Score = 40 / AVOID karena RR Ratio < 1),
-    # Berikan penalti batas atas pada final score agar tidak memicu status "BUY/ACCUMULATE" secara tidak sengaja.
     if risk_score <= 40:
-        # Batasi final score maksimal di angka 55 (Otomatis masuk kategori HOLD/WAIT)
         final_score = min(final_score, 55)
+        capped = True
         
     # =====================================
-    # DYNAMIC CONFIDENCE CALCULATION
+    # IMPROVED CONFIDENCE CALCULATION
     # =====================================
-    # Confidence dihitung dari seberapa lengkap data fundamental yang berhasil di-extract (max_score_used)
-    # Jika max_score_used dari fundamental murni 100, confidence = 100% dari final_score.
-    if max_score_used < 100:
+    if data_completeness is not None:
+        confidence = round(final_score * max(0.2, min(1.0, data_completeness)))
+    elif max_score_used < 100:
         confidence = round(final_score * (max_score_used / 100))
     else:
         confidence = final_score
 
-    return {
-        "final_score": final_score,
-        "confidence": confidence
-    }
+    # Apply valuation bonus
+    final_score_with_bonus = min(final_score + valuation_bonus, 100)
+    
+    # Cap final score with bonus also if circuit breaker triggered
+    if capped:
+        final_score_with_bonus = min(final_score_with_bonus, 55)
+
+    return ScoreResult(
+        base_score=final_score,
+        valuation_bonus=valuation_bonus,
+        final_score=final_score_with_bonus,
+        confidence=f"{confidence}%",
+        capped_by_circuit_breaker=capped
+    )

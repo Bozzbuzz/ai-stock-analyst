@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication | AI Stock Analyst</title>
+
+    <!-- Anti-FOUC Theme Detection Script -->
+    <script>
+        (function() {
+            var savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'selector',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Outfit', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root, [data-theme="dark"] {
+            --bg-main: #0b1220;
+            --card-bg: rgba(17, 24, 39, 0.65);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --text-subtle: #64748b;
+            --input-bg: rgba(15, 23, 42, 0.7);
+            --input-border: rgba(255, 255, 255, 0.12);
+        }
+
+        [data-theme="light"] {
+            --bg-main: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-border: rgba(15, 23, 42, 0.08);
+            --card-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-subtle: #64748b;
+            --input-bg: rgba(255, 255, 255, 0.95);
+            --input-border: rgba(15, 23, 42, 0.15);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-cyan-500 selection:text-white">
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 min-h-screen">
+        
+        <!-- LEFT HERO COLUMN (Canvas Network & Branding) -->
+        <div class="relative hidden lg:flex flex-col justify-between p-12 overflow-hidden bg-slate-950">
+            <canvas id="networkCanvas" class="absolute inset-0 w-full h-full opacity-60 pointer-events-none"></canvas>
+            
+            <div class="relative z-10 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-cyan-400 to-emerald-400 p-[2px] shadow-lg shadow-cyan-500/20">
+                        <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+                            <i class="fa-solid fa-chart-line text-cyan-400 text-lg"></i>
+                        </div>
+                    </div>
+                    <span class="text-xl font-black tracking-tight text-white font-outfit">
+                        AI STOCK <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">ANALYST</span>
+                    </span>
+                </div>
+
+                <button id="theme-toggle-btn" onclick="toggleTheme()" class="w-9 h-9 rounded-xl glass-card flex items-center justify-center hover:scale-105 transition-all cursor-pointer">
+                    <i id="theme-toggle-icon" class="fa-solid fa-sun text-sm text-amber-400"></i>
+                </button>
+            </div>
+
+            <div class="relative z-10 max-w-lg my-auto py-12">
+                <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold mb-6">
+                    <span class="flex h-2 w-2 rounded-full bg-cyan-400 animate-ping"></span>
+                    <span>Institutional Grade Intelligence v8</span>
+                </div>
+                <h1 class="text-4xl lg:text-5xl font-black text-white font-outfit leading-tight mb-6">
+                    Predict Market Regimes With Deep AI Analytics.
+                </h1>
+                <p class="text-slate-400 text-base leading-relaxed mb-8">
+                    Get fundamental scoring, technical indicators, intrinsic valuation, risk management, and AI explanations in seconds.
+                </p>
+            </div>
+
+            <div class="relative z-10 pt-6 border-t border-slate-800/80 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="flex -space-x-2">
+                        <div class="w-8 h-8 rounded-full border-2 border-slate-950 bg-cyan-600 flex items-center justify-center text-white text-xs font-bold">A</div>
+                        <div class="w-8 h-8 rounded-full border-2 border-slate-950 bg-emerald-600 flex items-center justify-center text-white text-xs font-bold">S</div>
+                        <div class="w-8 h-8 rounded-full border-2 border-slate-950 bg-indigo-600 flex items-center justify-center text-white text-xs font-bold">M</div>
+                    </div>
+                    <span class="text-xs text-slate-400 font-medium">Trusted by 50,000+ Quant Analysts</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT FORM COLUMN (Auth Forms) -->
+        <div class="relative flex flex-col justify-between p-6 lg:p-12 bg-[#0A0C10] w-full min-h-screen overflow-y-auto">
+            
+            <div class="w-full max-w-md m-auto py-6">
+                
+                <!-- Card Container -->
+                <div class="glass-card rounded-3xl p-6 sm:p-10 shadow-2xl relative border border-slate-800">
+                    
+                    <!-- Alert Notification Banner -->
+                    <div id="auth-alert" class="hidden mb-6 p-4 rounded-xl text-xs font-medium flex items-start space-x-2 shadow-md">
+                        <i id="auth-alert-icon" class="fa-solid fa-circle-exclamation text-sm mt-0.5 flex-shrink-0"></i>
+                        <span id="auth-alert-msg" class="flex-grow"></span>
+                    </div>
+
+                    <!-- TAB NAVIGATION -->
+                    <div id="tab-navigation" class="flex p-1 bg-slate-900/80 rounded-xl border border-slate-800 mb-8 font-outfit">
+                        <button onclick="switchTab('signin')" id="tab-btn-signin" class="flex-1 py-2.5 px-3 text-xs font-bold rounded-lg transition-all text-white bg-slate-800 shadow">
+                            Sign In
+                        </button>
+                        <button onclick="switchTab('signup')" id="tab-btn-signup" class="flex-1 py-2.5 px-3 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-white">
+                            Sign Up
+                        </button>
+                    </div>
+
+                    <!-- 1. SIGN IN FORM -->
+                    <div id="form-signin" class="space-y-6">
+                        <div class="text-center mb-6">
+                            <h2 class="text-2xl font-extrabold text-white font-outfit mb-1">Welcome Back</h2>
+                            <p class="text-xs text-slate-400">Enter your credentials to access your portfolio</p>
+                        </div>
+
+                        <!-- Google Sign-In Button -->
+                        <div class="grid grid-cols-1 gap-3">
+                            <a href="/auth/google" onclick="handleGoogleClick(event)" class="w-full flex items-center justify-center gap-3 py-3 px-4 bg-white hover:bg-slate-100 text-slate-900 font-bold rounded-xl transition-all text-xs shadow-md">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24">
+                                    <path fill="#EA4335" d="M12.24 10.285V14.4h6.887c-.275 1.565-1.88 4.604-6.887 4.604-4.33 0-7.859-3.578-7.859-8s3.53-8 7.859-8c2.46 0 4.105 1.025 5.047 1.926l3.25-3.125C18.29 1.87 15.435 1 12.24 1 5.926 1 12.24s4.926 11.24 11.24 11.24c6.59 0 11.01-4.63 11.01-11.24 0-.756-.08-1.333-.178-1.955H12.24z"/>
+                                </svg>
+                                Sign in with Google
+                            </a>
+                        </div>
+
+                        <div class="flex items-center my-4">
+                            <div class="flex-grow border-t border-slate-800"></div>
+                            <span class="mx-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest">OR EMAIL</span>
+                            <div class="flex-grow border-t border-slate-800"></div>
+                        </div>
+
+                        <form onsubmit="submitSignIn(event)" class="space-y-4">
+                            <div>
+                                <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Email Address</label>
+                                <input type="email" id="signin-email" placeholder="name@company.com" required class="w-full px-4 py-3 bg-slate-900/80 border border-slate-800 rounded-xl text-white text-xs focus:ring-2 focus:ring-cyan-500 focus:outline-none transition-all">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Password</label>
+                                    <button type="button" onclick="switchTab('forgot')" class="text-xs text-cyan-400 hover:text-cyan-300 font-semibold transition-colors">Forgot password?</button>
+                                </div>
+                                <input type="password" id="signin-password" placeholder="••••••••" required class="w-full px-4 py-3 bg-slate-900/80 border border-slate-800 rounded-xl text-white text-xs focus:ring-2 focus:ring-cyan-500 focus:outline-none transition-all">
+                            </div>
+
+                            <div class="flex items-center justify-between pt-1">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" id="signin-remember" class="w-4 h-4 rounded bg-slate-900 border-slate-800 text-cyan-500 focus:ring-cyan-500/20">
+                                    <span class="text-xs text-slate-400">Remember me</span>
+                                </label>
+                            </div>
+
+                            <button type="submit" id="btn-signin-submit" class="w-full py-3.5 bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-400 hover:opacity-90 text-white font-bold rounded-xl shadow-lg shadow-cyan-950/40 transition-all text-xs tracking-wider uppercase cursor-pointer">
+                                Sign In
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- 2. SIGN UP FORM -->
+                    <div id="form-signup" class="hidden space-y-5">
+                        <div class="text-center mb-4">
+                            <h2 class="text-2xl font-extrabold text-white font-outfit mb-1">Create Account</h2>
+                            <p class="text-xs text-slate-400">Join AI Stock Analyst for institutional analytics</p>
+                        </div>
+
+                        <form onsubmit="submitSignUp(event)" class="space-y-4">
+                            <div>
+                                <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Full Name</label>
+                                <input type="text" id="signup-name" placeholder="Alex Quant" required class="w-full px-4 py-2.5 bg-slate-900/80 border border-slate-800 rounded-xl text-white text-xs focus:ring-2 focus:ring-cyan-500 focus:outline-none">
+                            </div>
+
+                            <div>
+                                <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Email Address</label>
+                                <input type="email" id="signup-email" placeholder="alex@company.com" required class="w-full px-4 py-2.5 bg-slate-900/80 border border-slate-800 rounded-xl text-white text-xs focus:ring-2 focus:ring-cyan-500 focus:outline-none">
+                            </div>
+
+                            <div>
+                                <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Password</label>
+                                <input type="password" id="signup-password" oninput="checkPasswordStrength()" placeholder="Min 8 chars (letters & numbers)" required class="w-full px-4 py-2.5 bg-slate-900/80 border border-slate-800 rounded-xl text-white text-xs focus:ring-2 focus:ring-cyan-500 focus:outline-none">
+                                
+                                <!-- Password Strength Indicator -->
+                                <div class="mt-2 space-y-1">
+                                    <div class="w-full bg-slate-800 rounded-full h-1 flex overflow-hidden">
+                                        <div id="strength-bar" class="h-full w-0 transition-all duration-300 bg-red-500"></div>
+                                    </div>
+                                    <span id="strength-text" class="text-[10px] font-semibold text-slate-500">Min 8 characters with letters & numbers</span>
+                                </div>
+                            </div>
+
+                            <button type="submit" id="btn-signup-submit" class="w-full py-3.5 bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-400 hover:opacity-90 text-white font-bold rounded-xl shadow-lg shadow-cyan-950/40 transition-all text-xs tracking-wider uppercase cursor-pointer">
+                                Create Account
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- 3. FORGOT / RESET PASSWORD FORM -->
+                    <div id="form-forgot" class="hidden space-y-5">
+                        <div class="text-center mb-4">
+                            <h2 class="text-2xl font-extrabold text-white font-outfit mb-1" id="forgot-title">Reset Password</h2>
+                            <p class="text-xs text-slate-400" id="forgot-subtitle">Enter your email to receive a password reset link</p>
+                        </div>
+
+                        <!-- Request Reset Link Sub-Form -->
+                        <form id="forgot-request-form" onsubmit="submitForgotPassword(event)" class="space-y-4">
+                            <div>
+                                <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Email Address</label>
+                                <input type="email" id="forgot-email" placeholder="name@company.com" required class="w-full px-4 py-3 bg-slate-900/80 border border-slate-800 rounded-xl text-white text-xs focus:ring-2 focus:ring-cyan-500 focus:outline-none">
+                            </div>
+                            <button type="submit" id="btn-forgot-submit" class="w-full py-3.5 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-xl transition-all text-xs uppercase tracking-wider cursor-pointer">
+                                Send Reset Link
+                            </button>
+                        </form>
+
+                        <!-- Perform Password Reset Sub-Form (Hidden by default, shown if token present) -->
+                        <form id="forgot-reset-form" onsubmit="submitResetPassword(event)" class="hidden space-y-4">
+                            <div>
+                                <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">New Password</label>
+                                <input type="password" id="reset-new-password" placeholder="Min 8 chars (letters & numbers)" required class="w-full px-4 py-3 bg-slate-900/80 border border-slate-800 rounded-xl text-white text-xs focus:ring-2 focus:ring-cyan-500 focus:outline-none">
+                            </div>
+                            <button type="submit" id="btn-reset-submit" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl transition-all text-xs uppercase tracking-wider cursor-pointer">
+                                Update Password
+                            </button>
+                        </form>
+
+                        <div class="text-center pt-2">
+                            <button onclick="switchTab('signin')" class="text-xs text-slate-400 hover:text-white transition-colors font-semibold">
+                                <i class="fa-solid fa-arrow-left mr-1"></i> Back to Sign In
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Footer copyright -->
+                <div class="w-full text-center mt-8">
+                    <p class="text-[10px] text-slate-600 tracking-wider">
+                        © 2026 AI Stock Analyst. Institutional Grade Intelligence.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- EMAIL VERIFICATION MODAL -->
+    <div id="verifyModal" class="fixed inset-0 z-50 flex items-center justify-center hidden p-4">
+        <div class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm"></div>
+        <div class="relative w-full max-w-sm glass-card border border-slate-800 rounded-2xl p-6 shadow-2xl z-10 text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-envelope-circle-check"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white font-outfit">Email Verification</h3>
+            <p class="text-xs text-slate-400">Enter the 6-digit code sent to your email.</p>
+            
+            <div id="demo-code-box" class="p-3 bg-cyan-500/10 border border-cyan-500/30 rounded-xl text-cyan-300 text-xs font-mono">
+                Verification Code: <span id="demo-code-val" class="font-bold text-white text-sm"></span>
+            </div>
+
+            <form onsubmit="submitEmailVerification(event)" class="space-y-4">
+                <input type="text" id="verify-code-input" maxlength="6" placeholder="123456" required class="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-center text-xl tracking-widest font-mono text-white focus:outline-none focus:border-cyan-500">
+                <button type="submit" class="w-full py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-xl text-xs uppercase tracking-wider cursor-pointer">
+                    Verify & Login
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- GOOGLE ACCOUNT SELECTOR MODAL (Fallback Demo) -->
+    <div id="googleModal" class="fixed inset-0 z-50 flex items-center justify-center hidden p-4">
+        <div class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm"></div>
+        <div class="relative w-full max-w-sm bg-[#0f172a] border border-slate-800 rounded-2xl p-6 shadow-2xl z-10">
+            <div class="flex flex-col items-center text-center mb-6">
+                <svg class="w-10 h-10 mb-2" viewBox="0 0 24 24">
+                    <path fill="#EA4335" d="M12.24 10.285V14.4h6.887c-.275 1.565-1.88 4.604-6.887 4.604-4.33 0-7.859-3.578-7.859-8s3.53-8 7.859-8c2.46 0 4.105 1.025 5.047 1.926l3.25-3.125C18.29 1.87 15.435 1 12.24 1 5.926 1 12.24s4.926 11.24 11.24 11.24c6.59 0 11.01-4.63 11.01-11.24 0-.756-.08-1.333-.178-1.955H12.24z"/>
+                </svg>
+                <h3 class="text-base font-bold text-white">Sign in with Google</h3>
+                <p class="text-xs text-slate-400">Choose an account to continue</p>
+            </div>
+
+            <div class="space-y-2.5">
+                <button onclick="selectGoogleDemo('alex.quant@gmail.com', 'Alex Quant')" class="w-full flex items-center gap-3 p-3 rounded-xl border border-slate-800 hover:bg-slate-900 text-left transition-colors">
+                    <div class="w-8 h-8 rounded-full bg-cyan-600 flex items-center justify-center text-white font-bold text-xs">A</div>
+                    <div>
+                        <p class="text-xs font-bold text-white">Alex Quant</p>
+                        <p class="text-[10px] text-slate-400">alex.quant@gmail.com</p>
+                    </div>
+                </button>
+                <button onclick="selectGoogleDemo('sarah.trader@gmail.com', 'Sarah Trader')" class="w-full flex items-center gap-3 p-3 rounded-xl border border-slate-800 hover:bg-slate-900 text-left transition-colors">
+                    <div class="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-white font-bold text-xs">S</div>
+                    <div>
+                        <p class="text-xs font-bold text-white">Sarah Trader</p>
+                        <p class="text-[10px] text-slate-400">sarah.trader@gmail.com</p>
+                    </div>
+                </button>
+            </div>
+            <button onclick="document.getElementById('googleModal').classList.add('hidden')" class="w-full text-center py-2 text-xs text-slate-500 hover:text-slate-300 mt-3 font-semibold">
+                Cancel
+            </button>
+        </div>
+    </div>
+
+    <!-- CANVAS & SCRIPT LOGIC -->
+    <script>
+        // Check URL params for reset_token or alert messages
+        let activeResetToken = null;
+        let pendingVerificationEmail = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('reset_token')) {
+                activeResetToken = params.get('reset_token');
+                switchTab('forgot');
+                document.getElementById('forgot-title').innerText = 'Set New Password';
+                document.getElementById('forgot-subtitle').innerText = 'Enter your new password below';
+                document.getElementById('forgot-request-form').classList.add('hidden');
+                document.getElementById('forgot-reset-form').classList.remove('hidden');
+            }
+        });
+
+        function showAlert(msg, isError = true) {
+            const banner = document.getElementById('auth-alert');
+            const icon = document.getElementById('auth-alert-icon');
+            const text = document.getElementById('auth-alert-msg');
+
+            text.innerText = msg;
+            banner.classList.remove('hidden', 'bg-red-500/10', 'border-red-500/30', 'text-red-300', 'bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300');
+            
+            if (isError) {
+                banner.classList.add('bg-red-500/10', 'border', 'border-red-500/30', 'text-red-300');
+                icon.className = 'fa-solid fa-triangle-exclamation text-red-400 text-sm mt-0.5 flex-shrink-0';
+            } else {
+                banner.classList.add('bg-emerald-500/10', 'border', 'border-emerald-500/30', 'text-emerald-300');
+                icon.className = 'fa-solid fa-circle-check text-emerald-400 text-sm mt-0.5 flex-shrink-0';
+            }
+        }
+
+        function hideAlert() {
+            document.getElementById('auth-alert').classList.add('hidden');
+        }
+
+        function switchTab(tab) {
+            hideAlert();
+            document.getElementById('form-signin').classList.add('hidden');
+            document.getElementById('form-signup').classList.add('hidden');
+            document.getElementById('form-forgot').classList.add('hidden');
+
+            const tabNav = document.getElementById('tab-navigation');
+            const btnSignin = document.getElementById('tab-btn-signin');
+            const btnSignup = document.getElementById('tab-btn-signup');
+
+            if (tab === 'signin') {
+                tabNav.classList.remove('hidden');
+                document.getElementById('form-signin').classList.remove('hidden');
+                btnSignin.className = 'flex-1 py-2.5 px-3 text-xs font-bold rounded-lg transition-all text-white bg-slate-800 shadow';
+                btnSignup.className = 'flex-1 py-2.5 px-3 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-white';
+            } else if (tab === 'signup') {
+                tabNav.classList.remove('hidden');
+                document.getElementById('form-signup').classList.remove('hidden');
+                btnSignup.className = 'flex-1 py-2.5 px-3 text-xs font-bold rounded-lg transition-all text-white bg-slate-800 shadow';
+                btnSignin.className = 'flex-1 py-2.5 px-3 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-white';
+            } else if (tab === 'forgot') {
+                tabNav.classList.add('hidden');
+                document.getElementById('form-forgot').classList.remove('hidden');
+            }
+        }
+
+        function checkPasswordStrength() {
+            const pass = document.getElementById('signup-password').value;
+            const bar = document.getElementById('strength-bar');
+            const txt = document.getElementById('strength-text');
+
+            if (!pass) {
+                bar.style.width = '0%';
+                txt.innerText = 'Min 8 characters with letters & numbers';
+                txt.className = 'text-[10px] font-semibold text-slate-500';
+                return;
+            }
+
+            let score = 0;
+            if (pass.length >= 8) score += 40;
+            if (/[a-zA-Z]/.test(pass)) score += 30;
+            if (/[0-9]/.test(pass)) score += 30;
+
+            bar.style.width = score + '%';
+            if (score < 70) {
+                bar.className = 'h-full transition-all duration-300 bg-amber-500';
+                txt.innerText = 'Weak: Require min 8 chars with letters & numbers';
+                txt.className = 'text-[10px] font-semibold text-amber-400';
+            } else {
+                bar.className = 'h-full transition-all duration-300 bg-emerald-500';
+                txt.innerText = 'Strong Password';
+                txt.className = 'text-[10px] font-semibold text-emerald-400';
+            }
+        }
+
+        function submitSignIn(e) {
+            e.preventDefault();
+            hideAlert();
+
+            const email = document.getElementById('signin-email').value;
+            const password = document.getElementById('signin-password').value;
+            const remember_me = document.getElementById('signin-remember').checked;
+            const btn = document.getElementById('btn-signin-submit');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Signing in...';
+
+            fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password, remember_me })
+            })
+            .then(res => res.json())
+            .then(data => {
+                btn.disabled = false;
+                btn.innerHTML = 'Sign In';
+
+                if (data.error) {
+                    showAlert(data.error, true);
+                } else {
+                    showAlert('Login berhasil! Mengalihkan...', false);
+                    setTimeout(() => { window.location.href = '/'; }, 800);
+                }
+            })
+            .catch(err => {
+                btn.disabled = false;
+                btn.innerHTML = 'Sign In';
+                showAlert('Gagal terhubung ke server.', true);
+            });
+        }
+
+        function submitSignUp(e) {
+            e.preventDefault();
+            hideAlert();
+
+            const full_name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const btn = document.getElementById('btn-signup-submit');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Creating account...';
+
+            fetch('/api/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ full_name, email, password })
+            })
+            .then(res => res.json())
+            .then(data => {
+                btn.disabled = false;
+                btn.innerHTML = 'Create Account';
+
+                if (data.error) {
+                    showAlert(data.error, true);
+                } else {
+                    pendingVerificationEmail = data.email;
+                    document.getElementById('demo-code-val').innerText = data.verification_code;
+                    document.getElementById('verifyModal').classList.remove('hidden');
+                }
+            })
+            .catch(err => {
+                btn.disabled = false;
+                btn.innerHTML = 'Create Account';
+                showAlert('Gagal terhubung ke server.', true);
+            });
+        }
+
+        function submitEmailVerification(e) {
+            e.preventDefault();
+            const code = document.getElementById('verify-code-input').value;
+
+            fetch('/api/auth/verify-email', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: pendingVerificationEmail, code })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) {
+                    alert(data.error);
+                } else {
+                    document.getElementById('verifyModal').classList.add('hidden');
+                    switchTab('signin');
+                    showAlert('Email berhasil diverifikasi! Silakan login.', false);
+                }
+            });
+        }
+
+        function submitForgotPassword(e) {
+            e.preventDefault();
+            hideAlert();
+
+            const email = document.getElementById('forgot-email').value;
+            const btn = document.getElementById('btn-forgot-submit');
+            btn.disabled = true;
+
+            fetch('/api/auth/forgot-password', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email })
+            })
+            .then(res => res.json())
+            .then(data => {
+                btn.disabled = false;
+                if (data.error) {
+                    showAlert(data.error, true);
+                } else {
+                    showAlert(`Tautan reset dibuat! Silakan gunakan tautan ini:\n${data.reset_link}`, false);
+                }
+            });
+        }
+
+        function submitResetPassword(e) {
+            e.preventDefault();
+            hideAlert();
+
+            const new_password = document.getElementById('reset-new-password').value;
+            const btn = document.getElementById('btn-reset-submit');
+            btn.disabled = true;
+
+            fetch('/api/auth/reset-password', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ token: activeResetToken, new_password })
+            })
+            .then(res => res.json())
+            .then(data => {
+                btn.disabled = false;
+                if (data.error) {
+                    showAlert(data.error, true);
+                } else {
+                    switchTab('signin');
+                    showAlert(data.message, false);
+                }
+            });
+        }
+
+        function handleGoogleClick(e) {
+            // Check if fallback modal is needed for local test mode
+            e.preventDefault();
+            document.getElementById('googleModal').classList.remove('hidden');
+        }
+
+        function selectGoogleDemo(email, name) {
+            window.location.href = `/auth/google?email=${encodeURIComponent(email)}&name=${encodeURIComponent(name)}`;
+        }
+
+        // Canvas Animation Script
+        const canvas = document.getElementById('networkCanvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = canvas.offsetWidth;
+            let height = canvas.height = canvas.offsetHeight;
+
+            window.addEventListener('resize', () => {
+                if (!canvas) return;
+                width = canvas.width = canvas.offsetWidth;
+                height = canvas.height = canvas.offsetHeight;
+            });
+
+            const particles = [];
+            const numParticles = 35;
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 0.4;
+                    this.vy = (Math.random() - 0.5) * 0.4;
+                    this.radius = Math.random() * 2 + 1;
+                    this.color = Math.random() > 0.5 ? 'rgba(34, 211, 238, 0.7)' : 'rgba(59, 130, 246, 0.7)';
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.x < 0 || this.x > width) this.vx *= -1;
+                    if (this.y < 0 || this.y > height) this.vy *= -1;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < numParticles; i++) particles.push(new Particle());
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => { p.update(); p.draw(); });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            let currentTheme = 'dark';
+            if (savedTheme) {
+                currentTheme = savedTheme;
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+                currentTheme = 'light';
+            }
+            setTheme(currentTheme);
+        }
+
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            const toggleIcon = document.getElementById('theme-toggle-icon');
+            if (toggleIcon) {
+                toggleIcon.className = theme === 'light' ? 'fa-solid fa-moon text-sm text-indigo-600' : 'fa-solid fa-sun text-sm text-amber-400';
+            }
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        }
+    </script>
+</body>
+</html>

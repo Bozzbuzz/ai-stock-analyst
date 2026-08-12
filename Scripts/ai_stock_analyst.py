@@ -1,6 +1,14 @@
 import sys
+import os
+# Add project root directory to path for loading config, cache, etc.
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import yfinance as yf
 import pandas as pd
+import logging
+from logging_config import setup_logging
+
+setup_logging()
+logger = logging.getLogger("scanner.analyst")
 
 from modules.fundamental import calculate_fundamental
 from modules.technical import calculate_technical
@@ -9,6 +17,7 @@ from modules.scoring import calculate_final_score
 from modules.recommendation import generate_recommendation
 from modules.market_regime import calculate_market_regime
 from modules.fair_value import calculate_fair_value
+from modules.support_resistance import calculate_support_resistance
 
 # =====================================
 # INPUT
@@ -28,9 +37,11 @@ ticker = ticker_input + ".JK"
 # DOWNLOAD DATA
 # =====================================
 
-stock = yf.Ticker(ticker)
-
-info = stock.info
+from providers import YahooProvider
+from cache import LocalCache
+cache = LocalCache()
+provider = YahooProvider(cache=cache)
+info = provider.get_fundamental_data(ticker)
 
 df = yf.download(
     ticker,
@@ -60,40 +71,27 @@ market = calculate_market_regime()
 
 fair_value = calculate_fair_value(
     info,
-    technical["price"]
+    technical.price
 )
 # =====================================
 # SUPPORT RESISTANCE (ADAPTIVE STRUCTURAL)
 # =====================================
-price = technical["price"]
-ema20 = technical["ema20"]
+sr_data = calculate_support_resistance(df, technical.price, technical.ema20)
+support_1 = sr_data["support_1"]
+support_2 = sr_data["support_2"]
+resistance_1 = sr_data["resistance_1"]
+resistance_2 = sr_data["resistance_2"]
 
-# Ambil data swing structural terdekat
-recent_low_10 = round(df["Low"].tail(10).min(), 0)
-recent_low_20 = round(df["Low"].tail(20).min(), 0)
-absolute_low_120 = round(df["Low"].tail(120).min(), 0)
-
-# Support 1: Lantai agresif terdekat (Batas aman dinamis)
-support_1 = round(max(recent_low_10, min(price, ema20)), 0)
-
-# Support 2: Menggunakan swing low 20 hari sebagai benteng struktural. 
-# Jika ternyata harga saat ini sudah merosot di bawah itu, gunakan absolute low 120 hari.
-if support_1 > recent_low_20:
-    support_2 = recent_low_20
-else:
-    support_2 = absolute_low_120
-
-# Target Perlawanan Harga (Resistance)
-resistance_1 = round(df["High"].tail(20).max(), 0)
-resistance_2 = round(df["High"].tail(120).max(), 0)
 # =====================================
 # RISK MODULE
 # =====================================
 
 risk = calculate_risk(
-    technical["price"],
+    technical.price,
     support_1,
-    resistance_1
+    resistance_1,
+    support_2,
+    resistance_2
 )
 
 # =====================================
@@ -101,21 +99,26 @@ risk = calculate_risk(
 # =====================================
 
 score = calculate_final_score(
-    fundamental["value_score"],
-    technical["technical_score"],
-    risk["risk_score"]
+    value_score=fundamental.value_score,
+    technical_score=technical.technical_score,
+    risk_score=risk.risk_score,
+    market_score=market["market_score"],
+    max_score_used=fundamental.max_score,
+    valuation_bonus=fair_value.valuation_bonus
 )
+final_score_with_bonus = score.final_score
 
 # =====================================
 # RECOMMENDATION
 # =====================================
 
 recommendation = generate_recommendation(
-    score["final_score"],
-    technical["technical_score"],
-    risk["rr_ratio"],
-    technical["trend"],
-    market["market_regime"]
+    final_score_with_bonus,
+    technical.technical_score,
+    risk.rr_ratio,
+    technical.trend,
+    market["market_regime"],
+    market_score=market.get("market_score")
 )
 
 # =====================================
@@ -123,7 +126,7 @@ recommendation = generate_recommendation(
 # =====================================
 
 print("=" * 80)
-print("AI STOCK ANALYST V6 MODULAR")
+print("AI STOCK ANALYST V8")
 print("=" * 80)
 
 print()
@@ -149,41 +152,41 @@ print()
 print("VALUE SCORE")
 print("-" * 80)
 
-print("PER             :", fundamental["per"])
-print("PBV             :", fundamental["pbv"])
-print("ROE             :", fundamental["roe"])
+print("PER             :", fundamental.per)
+print("PBV             :", fundamental.pbv)
+print("ROE             :", fundamental.roe)
 
 print()
 
-print("VALUE SCORE     :", fundamental["value_score"])
+print("VALUE SCORE     :", fundamental.value_score)
 
 print()
 
-print()
+
 print("FAIR VALUE ANALYSIS")
 print("-" * 80)
 
-print("EPS             :", fair_value["eps"])
-print("BOOK VALUE      :", fair_value["book_value"])
+print("EPS             :", fair_value.eps)
+print("BOOK VALUE      :", fair_value.book_value)
 
 print()
 
-print("GRAHAM VALUE    :", fair_value["graham_value"])
-print("PE FAIR VALUE   :", fair_value["pe_fair_value"])
+print("GRAHAM VALUE    :", fair_value.graham_value)
+print("PE FAIR VALUE   :", fair_value.pe_fair_value)
 
 print()
 
-print("INTRINSIC VALUE :", fair_value["intrinsic_value"])
+print("INTRINSIC VALUE :", fair_value.intrinsic_value)
 
 print(
     "MOS             :",
-    fair_value["margin_of_safety"],
+    fair_value.margin_of_safety,
     "%"
 )
 
 print(
     "STATUS          :",
-    fair_value["valuation_status"]
+    fair_value.valuation_status
 )
 
 print()
@@ -191,30 +194,30 @@ print()
 print("TECHNICAL")
 print("-" * 80)
 
-print("PRICE           :", technical["price"])
+print("PRICE           :", technical.price)
 
-print("EMA20           :", technical["ema20"])
-print("EMA50           :", technical["ema50"])
-print("EMA200          :", technical["ema200"])
-
-print()
-
-print("RSI             :", technical["rsi"])
-
-print("MACD            :", technical["macd"])
-print("MACD SIGNAL     :", technical["macd_signal"])
-print("MACD HIST       :", technical["macd_hist"])
+print("EMA20           :", technical.ema20)
+print("EMA50           :", technical.ema50)
+print("EMA200          :", technical.ema200)
 
 print()
 
-print("VOLUME          :", technical["volume"])
-print("VOLUME MA20     :", technical["volume_ma20"])
+print("RSI             :", technical.rsi)
+
+print("MACD            :", technical.macd)
+print("MACD SIGNAL     :", technical.macd_signal)
+print("MACD HIST       :", technical.macd_hist)
 
 print()
 
-print("TECH SCORE      :", technical["technical_score"])
+print("VOLUME          :", technical.volume)
+print("VOLUME MA20     :", technical.volume_ma20)
 
-print("TREND           :", technical["trend"])
+print()
+
+print("TECH SCORE      :", technical.technical_score)
+
+print("TREND           :", technical.trend)
 
 print()
 
@@ -229,35 +232,47 @@ print("RESISTANCE 2    :", resistance_2)
 
 print()
 
-print("BUY ZONE        :", risk["buy_low"], "-", risk["buy_high"])
+print("BUY ZONE        :", risk.buy_low, "-", risk.buy_high)
 
-print("STOP LOSS       :", risk["stop_loss"])
+print("STOP LOSS       :", risk.stop_loss)
 
-print("TP1             :", risk["tp1"])
+print("TP1             :", risk.tp1)
 print("TP2             :", resistance_2)
 
 print()
 
-print("RISK            :", risk["risk"])
-print("REWARD          :", risk["reward"])
+print("RISK            :", risk.risk)
+print("REWARD          :", risk.reward)
 
-print("RR RATIO        : 1 :", risk["rr_ratio"])
+print("RR RATIO        : 1 :", risk.rr_ratio)
 
 print()
 
 print("FINAL RESULT")
 print("-" * 80)
 
-print("VALUE SCORE     :", fundamental["value_score"])
-print("TECH SCORE      :", technical["technical_score"])
-print("RISK SCORE      :", risk["risk_score"])
+print("VALUE SCORE     :", fundamental.value_score)
+print("TECH SCORE      :", technical.technical_score)
+print("RISK SCORE      :", risk.risk_score)
 print("MARKET SCORE    :", market["market_score"])
 
 print()
 
-print("FINAL SCORE     :", score["final_score"])
+print("BASE SCORE      :", score.final_score)
 
-print("CONFIDENCE      :", score["confidence"], "%")
+print(
+    "VALUATION BONUS :",
+    fair_value.valuation_bonus
+)
+
+print()
+
+print(
+    "FINAL SCORE     :",
+    final_score_with_bonus
+)
+
+print("CONFIDENCE      :", score.confidence)
 
 print()
 

@@ -1,0 +1,1630 @@
+2026-07-26 12:54:40 [INFO] scanner: Logging configured successfully.
+2026-07-26 12:54:40 [INFO] scanner.main: Loading watchlist from CLI arguments.
+2026-07-26 12:54:40 [INFO] scanner.main: Starting scanner for 3 stocks...
+2026-07-26 12:54:40 [INFO] scanner.main: Caching IHSG Market Regime...
+2026-07-26 12:54:40 [INFO] scanner.providers: Initiating batch download for 6 tickers via Yahoo Finance...
+2026-07-26 12:54:41 [ERROR] yfinance: HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BBRI"}}}
+2026-07-26 12:54:41 [ERROR] yfinance: HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BMRI"}}}
+2026-07-26 12:54:42 [ERROR] yfinance: $BMRI: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-07-26 12:54:42 [ERROR] yfinance: $BBRI: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-07-26 12:54:42 [ERROR] yfinance: 
+2 Failed downloads:
+2026-07-26 12:54:42 [ERROR] yfinance: ['BMRI', 'BBRI']: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-07-26 12:54:42 [INFO] scanner.main: Using ThreadPoolExecutor with 3 dynamic workers...
+2026-07-26 12:54:42 [INFO] scanner.main: Starting analysis for BBCA.JK...
+2026-07-26 12:54:42 [INFO] scanner.main: Loaded batch data for BBCA.JK
+2026-07-26 12:54:42 [INFO] scanner.main: Starting analysis for BBRI.JK...
+2026-07-26 12:54:42 [INFO] scanner.providers: Fetching fundamental info for BBCA.JK from Yahoo Finance...
+2026-07-26 12:54:42 [INFO] scanner.main: Loaded batch data for BBRI.JK
+2026-07-26 12:54:42 [INFO] scanner.main: Starting analysis for BMRI.JK...
+2026-07-26 12:54:42 [INFO] scanner.providers: Fetching fundamental info for BBRI.JK from Yahoo Finance...
+2026-07-26 12:54:42 [INFO] scanner.main: Loaded batch data for BMRI.JK
+2026-07-26 12:54:42 [INFO] scanner.providers: Fetching fundamental info for BMRI.JK from Yahoo Finance...
+2026-07-26 12:54:43 [INFO] scanner.main: Finished analysis for BBRI.JK successfully.
+2026-07-26 12:54:43 [INFO] scanner.main: Finished analysis for BMRI.JK successfully.
+2026-07-26 12:54:43 [INFO] scanner.main: Finished analysis for BBCA.JK successfully.
+2026-07-26 12:54:43 [INFO] scanner.main: Scan completed in 3.46 seconds
+2026-07-26 12:54:43 [INFO] scanner.main: Exporting scan reports...
+2026-07-26 12:54:43 [INFO] scanner.export: Successfully exported JSON to C:\Users\PC\Documents\AI-STOCK-ANALYST\outputs\scan_results_20260726_125443.json
+2026-07-26 12:54:43 [INFO] scanner.export: Successfully exported CSV to C:\Users\PC\Documents\AI-STOCK-ANALYST\outputs\scan_results_20260726_125443.csv
+2026-07-26 12:54:43 [INFO] scanner.export: Successfully exported Excel to C:\Users\PC\Documents\AI-STOCK-ANALYST\outputs\scan_results_20260726_125443.xlsx
+2026-07-26 12:54:43 [INFO] scanner.main: Reports saved: {'json': 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\outputs\\scan_results_20260726_125443.json', 'csv': 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\outputs\\scan_results_20260726_125443.csv', 'xlsx': 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\outputs\\scan_results_20260726_125443.xlsx'}
+2026-07-26 12:54:48 [INFO] scanner: Logging configured successfully.
+2026-07-26 12:54:48 [INFO] scanner.main: Using default watchlist.
+2026-07-26 12:54:48 [INFO] scanner.main: Starting scanner for 7 stocks...
+2026-07-26 12:54:48 [INFO] scanner.main: Caching IHSG Market Regime...
+2026-07-26 12:54:49 [INFO] scanner.providers: Initiating batch download for 14 tickers via Yahoo Finance...
+2026-07-26 12:54:49 [ERROR] yfinance: $GOTO: possibly delisted; no price data found  (period=1y)
+2026-07-26 12:54:50 [ERROR] yfinance: HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BBNI"}}}
+2026-07-26 12:54:50 [ERROR] yfinance: HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BMRI"}}}
+2026-07-26 12:54:50 [ERROR] yfinance: $TLKM: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-07-26 12:54:50 [ERROR] yfinance: $BBRI: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-07-26 12:54:50 [ERROR] yfinance: $BMRI: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-07-26 12:54:50 [ERROR] yfinance: $BBNI: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-07-26 12:54:50 [ERROR] yfinance: 
+5 Failed downloads:
+2026-07-26 12:54:50 [ERROR] yfinance: ['GOTO']: possibly delisted; no price data found  (period=1y)
+2026-07-26 12:54:50 [ERROR] yfinance: ['TLKM', 'BBRI', 'BMRI', 'BBNI']: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-07-26 12:54:50 [INFO] scanner.main: Using ThreadPoolExecutor with 7 dynamic workers...
+2026-07-26 12:54:50 [INFO] scanner.main: Starting analysis for BBRI.JK...
+2026-07-26 12:54:50 [INFO] scanner.main: Loaded batch data for BBRI.JK
+2026-07-26 12:54:50 [INFO] scanner.main: Starting analysis for BMRI.JK...
+2026-07-26 12:54:50 [INFO] scanner.main: Loaded batch data for BMRI.JK
+2026-07-26 12:54:50 [INFO] scanner.main: Starting analysis for BBCA.JK...
+2026-07-26 12:54:50 [INFO] scanner.main: Loaded batch data for BBCA.JK
+2026-07-26 12:54:50 [INFO] scanner.main: Starting analysis for BBNI.JK...
+2026-07-26 12:54:50 [INFO] scanner.main: Loaded batch data for BBNI.JK
+2026-07-26 12:54:50 [INFO] scanner.main: Starting analysis for ASII.JK...
+2026-07-26 12:54:50 [INFO] scanner.main: Starting analysis for TLKM.JK...
+2026-07-26 12:54:50 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-07-26 12:54:50 [INFO] scanner.main: Loaded batch data for ASII.JK
+2026-07-26 12:54:50 [INFO] scanner.providers: Fetching fundamental info for BBNI.JK from Yahoo Finance...
+2026-07-26 12:54:50 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-07-26 12:54:50 [INFO] scanner.main: Starting analysis for GOTO.JK...
+2026-07-26 12:54:50 [INFO] scanner.main: Loaded batch data for TLKM.JK
+2026-07-26 12:54:50 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-07-26 12:54:50 [INFO] scanner.providers: Fetching fundamental info for ASII.JK from Yahoo Finance...
+2026-07-26 12:54:50 [INFO] scanner.main: Loaded batch data for GOTO.JK
+2026-07-26 12:54:50 [INFO] scanner.providers: Fetching fundamental info for TLKM.JK from Yahoo Finance...
+2026-07-26 12:54:50 [INFO] scanner.providers: Fetching fundamental info for GOTO.JK from Yahoo Finance...
+2026-07-26 12:54:50 [INFO] scanner.main: Finished analysis for BBCA.JK successfully.
+2026-07-26 12:54:50 [INFO] scanner.main: Finished analysis for BMRI.JK successfully.
+2026-07-26 12:54:50 [INFO] scanner.main: Finished analysis for BBRI.JK successfully.
+2026-07-26 12:54:51 [INFO] scanner.main: Finished analysis for TLKM.JK successfully.
+2026-07-26 12:54:51 [INFO] scanner.main: Finished analysis for ASII.JK successfully.
+2026-07-26 12:54:51 [INFO] scanner.main: Finished analysis for GOTO.JK successfully.
+2026-07-26 12:54:51 [INFO] scanner.main: Finished analysis for BBNI.JK successfully.
+2026-07-26 12:54:51 [INFO] scanner.main: Scan completed in 2.74 seconds
+2026-07-26 12:54:51 [INFO] scanner.main: Exporting scan reports...
+2026-07-26 12:54:51 [INFO] scanner.export: Successfully exported JSON to C:\Users\PC\Documents\AI-STOCK-ANALYST\outputs\scan_results_20260726_125451.json
+2026-07-26 12:54:51 [INFO] scanner.export: Successfully exported CSV to C:\Users\PC\Documents\AI-STOCK-ANALYST\outputs\scan_results_20260726_125451.csv
+2026-07-26 12:54:52 [INFO] scanner.export: Successfully exported Excel to C:\Users\PC\Documents\AI-STOCK-ANALYST\outputs\scan_results_20260726_125451.xlsx
+2026-07-26 12:54:52 [INFO] scanner.main: Reports saved: {'json': 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\outputs\\scan_results_20260726_125451.json', 'csv': 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\outputs\\scan_results_20260726_125451.csv', 'xlsx': 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\outputs\\scan_results_20260726_125451.xlsx'}
+2026-08-03 06:11:45 [INFO] scanner: Logging configured successfully.
+2026-08-03 06:11:45 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 06:11:45 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 06:11:49 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\modules\\market_intelligence.py', reloading
+2026-08-03 06:11:51 [INFO] scanner: Logging configured successfully.
+2026-08-03 06:11:51 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 06:11:51 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 06:11:56 [INFO] scanner: Logging configured successfully.
+2026-08-03 06:12:03 [INFO] scanner: Logging configured successfully.
+2026-08-03 06:12:03 [INFO] scanner.main: Loading watchlist from CLI arguments.
+2026-08-03 06:12:03 [INFO] scanner.main: Starting scanner for 3 stocks...
+2026-08-03 06:12:03 [INFO] scanner.main: Caching IHSG Market Regime...
+2026-08-03 06:12:04 [INFO] scanner.providers: Initiating batch download for 6 tickers via Yahoo Finance...
+2026-08-03 06:12:05 [ERROR] yfinance: HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BMRI"}}}
+2026-08-03 06:12:05 [ERROR] yfinance: HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BBRI"}}}
+2026-08-03 06:12:05 [ERROR] yfinance: $BMRI: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-03 06:12:05 [ERROR] yfinance: $BBRI: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-03 06:12:05 [ERROR] yfinance: 
+2 Failed downloads:
+2026-08-03 06:12:05 [ERROR] yfinance: ['BMRI', 'BBRI']: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-03 06:12:05 [INFO] scanner.main: Using ThreadPoolExecutor with 3 dynamic workers...
+2026-08-03 06:12:05 [INFO] scanner.main: Starting analysis for BBCA.JK...
+2026-08-03 06:12:05 [INFO] scanner.main: Loaded batch data for BBCA.JK
+2026-08-03 06:12:05 [INFO] scanner.main: Starting analysis for BBRI.JK...
+2026-08-03 06:12:05 [INFO] scanner.main: Starting analysis for BMRI.JK...
+2026-08-03 06:12:05 [INFO] scanner.main: Loaded batch data for BBRI.JK
+2026-08-03 06:12:05 [INFO] scanner.main: Loaded batch data for BMRI.JK
+2026-08-03 06:12:05 [INFO] scanner.providers: Fetching fundamental info for BBCA.JK from Yahoo Finance...
+2026-08-03 06:12:05 [INFO] scanner.providers: Fetching fundamental info for BBRI.JK from Yahoo Finance...
+2026-08-03 06:12:05 [INFO] scanner.providers: Fetching fundamental info for BMRI.JK from Yahoo Finance...
+2026-08-03 06:12:06 [INFO] scanner.main: Finished analysis for BBCA.JK successfully.
+2026-08-03 06:12:06 [INFO] scanner.main: Finished analysis for BMRI.JK successfully.
+2026-08-03 06:12:06 [INFO] scanner.main: Finished analysis for BBRI.JK successfully.
+2026-08-03 06:12:06 [INFO] scanner.main: Scan completed in 3.27 seconds
+2026-08-03 06:12:06 [INFO] scanner.main: Exporting scan reports...
+2026-08-03 06:12:06 [INFO] scanner.export: Successfully exported JSON to C:\Users\PC\Documents\AI-STOCK-ANALYST\outputs\scan_results_20260803_061206.json
+2026-08-03 06:12:06 [INFO] scanner.export: Successfully exported CSV to C:\Users\PC\Documents\AI-STOCK-ANALYST\outputs\scan_results_20260803_061206.csv
+2026-08-03 06:12:07 [INFO] scanner.export: Successfully exported Excel to C:\Users\PC\Documents\AI-STOCK-ANALYST\outputs\scan_results_20260803_061206.xlsx
+2026-08-03 06:12:07 [INFO] scanner.main: Reports saved: {'json': 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\outputs\\scan_results_20260803_061206.json', 'csv': 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\outputs\\scan_results_20260803_061206.csv', 'xlsx': 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\outputs\\scan_results_20260803_061206.xlsx'}
+2026-08-03 06:12:15 [INFO] scanner: Logging configured successfully.
+2026-08-03 06:12:15 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-08-03 06:12:15 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-08-03 06:12:15 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 06:12:17 [INFO] scanner: Logging configured successfully.
+2026-08-03 06:12:18 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 06:12:18 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 06:12:47 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:12:47] "GET / HTTP/1.1" 200 -
+2026-08-03 06:12:49 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:12:49] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-03 06:12:50 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:12:50 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:12:50 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:12:50 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:12:50 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:12:50 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:12:50 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:12:50 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:12:51 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:12:51] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 06:47:57 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-03 06:48:01 [INFO] scanner: Logging configured successfully.
+2026-08-03 06:48:01 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 06:48:01 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 06:48:02 [INFO] scanner: Logging configured successfully.
+2026-08-03 06:48:02 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-08-03 06:48:02 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-08-03 06:48:02 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 06:48:06 [INFO] scanner: Logging configured successfully.
+2026-08-03 06:48:06 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 06:48:06 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 06:48:24 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:24] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 06:48:26 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:48:26 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:48:26 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:26] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-03 06:48:27 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:27] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 06:48:27 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:48:27 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:27] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 06:48:30 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:30] "GET / HTTP/1.1" 200 -
+2026-08-03 06:48:31 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:48:32 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:32] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 06:48:32 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:32] "GET /api/portfolio/ai-summary HTTP/1.1" 200 -
+2026-08-03 06:48:33 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:48:33 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:33] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-03 06:48:34 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:48:34 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:48:34 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:48:35 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:35] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 06:48:35 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:48:36 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:36] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 06:48:36 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:36] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 06:48:41 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:41] "GET /api/portfolio/ai-summary HTTP/1.1" 200 -
+2026-08-03 06:48:52 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:52] "POST /api/portfolio/add-equity HTTP/1.1" 200 -
+2026-08-03 06:48:53 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:48:53 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:48:53 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:53] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 06:48:53 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:53] "GET / HTTP/1.1" 200 -
+2026-08-03 06:48:53 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:53] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 06:48:55 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:55] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 06:48:56 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:48:56 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:48:56 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:48:56 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:48:56 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:48:56 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:48:56 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:48:57 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 06:48:57 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 06:48:57 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 06:48:58 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:58] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-03 06:48:58 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:48:58 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:58] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 06:48:58 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:48:59 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:48:59 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:59] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 06:48:59 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:48:59] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 06:49:03 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:49:04 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:49:04] "GET /api/portfolio/ai-summary HTTP/1.1" 200 -
+2026-08-03 06:49:04 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:49:04] "GET /api/portfolio/chart?period=1Y HTTP/1.1" 200 -
+2026-08-03 06:49:05 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:49:05 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:49:05] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 06:50:53 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:50:53] "GET / HTTP/1.1" 200 -
+2026-08-03 06:50:55 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:50:55] "GET /api/profile HTTP/1.1" 200 -
+2026-08-03 06:50:55 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:50:55] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-03 06:50:56 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 06:50:56 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 06:50:56 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 06:50:56 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 06:50:56 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 06:50:56 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:50:56] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 06:50:57 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:50:57] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 06:50:57 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:50:57 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:50:57 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:50:57] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 06:50:57 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:50:57] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 06:50:59 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:51:04 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:51:04] "GET /api/portfolio/ai-summary HTTP/1.1" 200 -
+2026-08-03 06:52:39 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\modules\\portfolio_manager.py', reloading
+2026-08-03 06:52:41 [INFO] scanner: Logging configured successfully.
+2026-08-03 06:52:41 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 06:52:41 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 06:53:12 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:53:12] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 06:53:13 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:53:13 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:53:13 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:53:13] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 06:53:13 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:53:13] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 06:53:15 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:53:15] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 06:53:46 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:53:46] "POST /api/portfolio/add-equity HTTP/1.1" 200 -
+2026-08-03 06:53:46 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:53:46 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:53:46 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:53:46] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 06:53:47 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:53:47] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 06:54:29 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:54:33 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\modules\\portfolio_manager.py', reloading
+2026-08-03 06:54:36 [INFO] scanner: Logging configured successfully.
+2026-08-03 06:54:36 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 06:54:36 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 06:54:39 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:54:39 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:54:39] "GET /api/portfolio/chart?period=1Y HTTP/1.1" 200 -
+2026-08-03 06:54:39 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:54:39 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:54:39] "GET /api/portfolio/chart?period=1W HTTP/1.1" 200 -
+2026-08-03 06:54:39 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-03 06:54:42 [INFO] scanner: Logging configured successfully.
+2026-08-03 06:54:42 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 06:54:42 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 06:54:48 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:54:48] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 06:54:49 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:54:49] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-03 06:54:49 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:54:49 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:54:50 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:54:50] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 06:54:50 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:54:50] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 06:54:51 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 06:54:51 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:54:51 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 06:54:51 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:54:51] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 06:55:00 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:55:00] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 06:55:00 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:55:00 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:55:01 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:55:01 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:55:01 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:55:01 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:55:01 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 06:55:01 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:55:01] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 06:55:01 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:55:01] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 06:55:03 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:55:03] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 06:55:57 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:55:57] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 06:55:58 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:55:58 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 06:55:58 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:55:58] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 06:55:58 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:55:58] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 06:55:59 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 06:55:59 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 06:55:59 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 06:55:59 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 06:55:59 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 06:55:59 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 06:56:00 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 06:56:00] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 07:26:06 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\modules\\portfolio_manager.py', reloading
+2026-08-03 07:26:09 [INFO] scanner: Logging configured successfully.
+2026-08-03 07:26:09 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 07:26:09 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 07:26:11 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-03 07:26:14 [INFO] scanner: Logging configured successfully.
+2026-08-03 07:26:14 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 07:26:14 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 07:26:26 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:26:26] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 07:26:26 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 07:26:26 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 07:26:27 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:26:27] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 07:26:27 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:26:27] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 07:26:29 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:26:29] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 07:26:41 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:26:41] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 07:26:41 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 07:26:41 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 07:26:42 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:26:42] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 07:26:42 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:26:42] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 07:26:44 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:26:44] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 07:27:33 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:27:33] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 07:27:34 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 07:27:34 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 07:27:34 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:27:34] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 07:27:34 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:27:34] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 07:27:36 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:27:36] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 07:30:10 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 07:30:11 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:30:11] "GET /api/portfolio/chart?period=ALL HTTP/1.1" 200 -
+2026-08-03 07:30:11 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 07:30:11 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:30:11] "GET /api/portfolio/chart?period=1Y HTTP/1.1" 200 -
+2026-08-03 07:30:12 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 07:30:12 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:30:12] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 07:30:13 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 07:30:14 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:30:14] "GET /api/portfolio/chart?period=1W HTTP/1.1" 200 -
+2026-08-03 07:30:54 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 07:30:54 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:30:54] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 07:30:55 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 07:30:55 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:30:55] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 07:30:56 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 07:30:56 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:30:56] "GET /api/portfolio/chart?period=1W HTTP/1.1" 200 -
+2026-08-03 07:32:27 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:32:27] "GET / HTTP/1.1" 200 -
+2026-08-03 07:32:29 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:32:29] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-03 07:32:30 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 07:32:30 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 07:32:30 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 07:32:30 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 07:32:30 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 07:32:30 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:32:30] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 07:32:32 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:32:32] "GET /api/analyze?ticker=bsde HTTP/1.1" 200 -
+2026-08-03 07:33:17 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 07:33:17] "GET /api/analyze?ticker=pwon HTTP/1.1" 200 -
+2026-08-03 16:17:37 [INFO] scanner: Logging configured successfully.
+2026-08-03 16:17:37 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-08-03 16:17:37 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-08-03 16:17:37 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 16:17:39 [INFO] scanner: Logging configured successfully.
+2026-08-03 16:17:39 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 16:17:39 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 16:17:52 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:17:52] "GET / HTTP/1.1" 200 -
+2026-08-03 16:17:53 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:17:53] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-03 16:17:56 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:17:56] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-03 16:17:57 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:17:57] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 16:19:21 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:19:21] "GET / HTTP/1.1" 200 -
+2026-08-03 16:19:24 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:19:24] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-03 16:19:24 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 16:19:24 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 16:19:24 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 16:19:24 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 16:19:24 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 16:19:24 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 16:19:24 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 16:19:25 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:19:25] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 16:19:26 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:19:26] "GET / HTTP/1.1" 200 -
+2026-08-03 16:19:32 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:19:32] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-03 16:19:35 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 16:19:35 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 16:19:35 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:19:35] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 16:19:43 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:19:43] "GET / HTTP/1.1" 200 -
+2026-08-03 16:19:45 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:19:45] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-03 16:19:46 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 16:19:46 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 16:19:46 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 16:19:46 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 16:19:46 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 16:19:46 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:19:46] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 16:20:05 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\modules\\market_intelligence.py', reloading
+2026-08-03 16:20:06 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 16:20:08 [INFO] scanner: Logging configured successfully.
+2026-08-03 16:20:08 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 16:20:08 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 16:20:51 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\modules\\market_intelligence.py', reloading
+2026-08-03 16:20:51 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 16:20:54 [INFO] scanner: Logging configured successfully.
+2026-08-03 16:20:54 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 16:20:54 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 16:20:59 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\modules\\market_intelligence.py', reloading
+2026-08-03 16:20:59 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 16:21:01 [INFO] scanner: Logging configured successfully.
+2026-08-03 16:21:01 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 16:21:01 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 16:21:44 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:21:44] "GET / HTTP/1.1" 200 -
+2026-08-03 16:21:47 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:21:47] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-03 16:21:49 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 16:21:49 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:21:49] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 16:21:56 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:21:56] "GET / HTTP/1.1" 200 -
+2026-08-03 16:21:58 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:21:58] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-03 16:22:01 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:22:01] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-03 16:22:02 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:22:02] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 16:22:18 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:22:18] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-03 16:24:04 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\modules\\market_intelligence.py', reloading
+2026-08-03 16:24:04 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 16:24:06 [INFO] scanner: Logging configured successfully.
+2026-08-03 16:24:06 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 16:24:06 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 16:24:13 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\modules\\market_intelligence.py', reloading
+2026-08-03 16:24:14 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 16:24:16 [INFO] scanner: Logging configured successfully.
+2026-08-03 16:24:16 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 16:24:16 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 16:25:09 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:25:09] "GET / HTTP/1.1" 200 -
+2026-08-03 16:25:11 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:25:11] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-03 16:25:12 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:25:12] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 16:25:31 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:25:31] "GET /api/analyze?ticker=MAPI HTTP/1.1" 200 -
+2026-08-03 16:25:37 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:25:37] "GET / HTTP/1.1" 200 -
+2026-08-03 16:25:39 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 16:25:40 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 16:25:40 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:25:40] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-03 16:25:41 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 16:25:41 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 16:25:41 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 16:25:41 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:25:41] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 16:25:51 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:25:51] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 16:25:52 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:25:52 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:25:52 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:25:52] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 16:25:53 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:25:53] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 16:25:53 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 16:25:53 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 16:25:53 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 16:25:53 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 16:25:54 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:25:54] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 16:25:58 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:26:05 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:26:05] "GET /api/portfolio/ai-summary HTTP/1.1" 200 -
+2026-08-03 16:42:00 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:42:00] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 16:42:00 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:42:00 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:42:02 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:42:02] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 16:42:02 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:42:02] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 16:42:03 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:42:03] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 16:44:33 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:44:33] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 16:44:33 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:44:34 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:44:34 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:44:34] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 16:44:34 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:44:34] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 16:44:34 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 16:44:34 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 16:44:35 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:44:35] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 16:44:45 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\modules\\portfolio_manager.py', reloading
+2026-08-03 16:44:45 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 16:44:47 [INFO] scanner: Logging configured successfully.
+2026-08-03 16:44:47 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 16:44:47 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 16:44:51 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\modules\\portfolio_manager.py', reloading
+2026-08-03 16:44:51 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 16:44:53 [INFO] scanner: Logging configured successfully.
+2026-08-03 16:44:53 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 16:44:53 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 16:44:58 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-03 16:44:58 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 16:45:01 [INFO] scanner: Logging configured successfully.
+2026-08-03 16:45:01 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 16:45:01 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 16:45:29 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:45:35 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:45:35] "GET /api/portfolio/ai-summary HTTP/1.1" 200 -
+2026-08-03 16:46:09 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:46:09] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 16:46:10 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:46:10 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:46:11 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:46:11] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 16:46:11 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:46:11] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 16:46:12 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 16:46:14 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:46:14] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 16:47:00 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:47:00] "POST /api/portfolio/add-asset HTTP/1.1" 200 -
+2026-08-03 16:47:00 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:47:00 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:47:01 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:47:01] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 16:47:01 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:47:01] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 16:47:31 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:47:31] "POST /api/portfolio/remove-asset HTTP/1.1" 200 -
+2026-08-03 16:47:31 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:47:31 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:47:31 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:47:31] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 16:47:31 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:47:31] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 16:48:17 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:48:17] "POST /api/portfolio/add-asset HTTP/1.1" 200 -
+2026-08-03 16:48:17 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:48:17 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:48:18 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:48:18] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 16:48:18 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:48:18] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 16:48:35 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:48:35] "POST /api/portfolio/add-asset HTTP/1.1" 200 -
+2026-08-03 16:48:36 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:48:36 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:48:36 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:48:36] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 16:48:36 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:48:36] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 16:50:48 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\modules\\portfolio_manager.py', reloading
+2026-08-03 16:50:48 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 16:50:50 [INFO] scanner: Logging configured successfully.
+2026-08-03 16:50:50 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 16:50:50 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 16:50:56 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-03 16:50:56 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 16:50:59 [INFO] scanner: Logging configured successfully.
+2026-08-03 16:50:59 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 16:50:59 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 16:53:04 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:53:04] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 16:53:06 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:53:06 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 16:53:06 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:53:06] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 16:53:07 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:53:07] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 16:53:08 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:53:08] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 16:54:45 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:54:45] "GET /?ticker=bbca HTTP/1.1" 200 -
+2026-08-03 16:54:47 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:54:47] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-03 16:54:48 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:54:48] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 16:54:49 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 16:54:49] "GET /api/analyze?ticker=bbca HTTP/1.1" 200 -
+2026-08-03 17:01:52 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:01:52] "GET /?ticker=bbca HTTP/1.1" 200 -
+2026-08-03 17:01:54 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:01:54] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-03 17:01:54 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 17:01:55 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 17:01:56 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:01:56] "GET /api/analyze?ticker=bbca HTTP/1.1" 200 -
+2026-08-03 17:01:56 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:01:56] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 17:01:59 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:01:59] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 17:01:59 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 17:01:59 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 17:01:59 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:01:59] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 17:01:59 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:01:59] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 17:02:01 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:02:01] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 17:02:39 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:02:39] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 17:02:39 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 17:02:39 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 17:02:40 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:02:40] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 17:02:40 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:02:40] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 17:02:41 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 17:02:41 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:02:41] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 17:11:55 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\modules\\portfolio_manager.py', reloading
+2026-08-03 17:11:56 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 17:11:58 [INFO] scanner: Logging configured successfully.
+2026-08-03 17:11:58 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 17:11:58 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 17:12:02 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\modules\\portfolio_manager.py', reloading
+2026-08-03 17:12:02 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 17:12:05 [INFO] scanner: Logging configured successfully.
+2026-08-03 17:12:05 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 17:12:05 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 17:12:14 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-03 17:12:14 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 17:12:17 [INFO] scanner: Logging configured successfully.
+2026-08-03 17:12:17 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 17:12:17 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 17:17:20 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:17:20] "POST /api/portfolio/add-asset HTTP/1.1" 200 -
+2026-08-03 17:17:20 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 17:17:20 [WARNING] scanner.modules.portfolio_manager: Failed to fetch USDIDR rate: float() argument must be a string or a real number, not 'Series'. Falling back to 15640.
+2026-08-03 17:17:21 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:17:21] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 17:17:21 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:17:21] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 17:18:15 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:18:15] "GET /?tab=stock-analysis HTTP/1.1" 200 -
+2026-08-03 17:18:19 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:18:19] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-03 17:18:20 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:18:20] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 17:18:25 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:18:25] "POST /api/ai-assistant HTTP/1.1" 200 -
+2026-08-03 17:18:47 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\modules\\portfolio_manager.py', reloading
+2026-08-03 17:18:47 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 17:18:49 [INFO] scanner: Logging configured successfully.
+2026-08-03 17:18:49 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 17:18:49 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 17:18:55 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:18:55] "GET /api/analyze?ticker=BMRI HTTP/1.1" 200 -
+2026-08-03 17:19:39 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:19:39] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 17:19:42 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:19:42] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 17:19:42 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:19:42] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 17:19:43 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 17:19:43 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:19:43] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 17:21:14 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\modules\\portfolio_manager.py', reloading
+2026-08-03 17:21:14 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 17:21:17 [INFO] scanner: Logging configured successfully.
+2026-08-03 17:23:08 [INFO] scanner: Logging configured successfully.
+2026-08-03 17:23:08 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-08-03 17:23:08 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-08-03 17:23:08 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 17:23:10 [INFO] scanner: Logging configured successfully.
+2026-08-03 17:23:10 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 17:23:10 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 17:23:20 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:23:20] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 17:23:21 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:23:21] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-03 17:23:22 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:23:22] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 17:23:22 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:23:22] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 17:23:23 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 17:23:23 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:23:23] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 17:26:30 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:26:30] "GET /api/portfolio/chart?period=1Y HTTP/1.1" 200 -
+2026-08-03 17:26:31 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:26:31] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 17:26:32 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:26:32] "GET /api/portfolio/chart?period=1Y HTTP/1.1" 200 -
+2026-08-03 17:30:01 [INFO] werkzeug:  * Detected change in 'C:\\Users\\PC\\Documents\\AI-STOCK-ANALYST\\modules\\portfolio_manager.py', reloading
+2026-08-03 17:30:01 [INFO] werkzeug:  * Restarting with stat
+2026-08-03 17:30:03 [INFO] scanner: Logging configured successfully.
+2026-08-03 17:30:03 [WARNING] werkzeug:  * Debugger is active!
+2026-08-03 17:30:03 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-03 17:31:29 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:31:29] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 17:31:31 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:31:31] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 17:31:31 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:31:31] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 17:31:33 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 17:31:33 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:31:33] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 17:31:48 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:31:48] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 17:31:50 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:31:50] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 17:31:51 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:31:51] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 17:31:51 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 17:31:51 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-03 17:31:52 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:31:52] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-03 17:32:18 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:32:18] "GET /portfolio HTTP/1.1" 200 -
+2026-08-03 17:32:20 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:32:20] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-03 17:32:21 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-03 17:32:22 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:32:22] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-03 17:32:23 [INFO] werkzeug: 127.0.0.1 - - [03/Aug/2026 17:32:23] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-04 16:37:39 [INFO] scanner: Logging configured successfully.
+2026-08-04 16:37:39 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-08-04 16:37:39 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-08-04 16:37:39 [INFO] werkzeug:  * Restarting with stat
+2026-08-04 16:37:41 [INFO] scanner: Logging configured successfully.
+2026-08-04 16:37:41 [WARNING] werkzeug:  * Debugger is active!
+2026-08-04 16:37:41 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-04 16:37:58 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:37:58] "GET / HTTP/1.1" 200 -
+2026-08-04 16:38:17 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:38:17] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-04 16:38:21 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:38:21] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-04 16:38:22 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:38:22] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-04 16:38:38 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:38:38] "POST /api/ai-assistant HTTP/1.1" 200 -
+2026-08-04 16:38:53 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:38:53] "GET /api/analyze?ticker=fore HTTP/1.1" 200 -
+2026-08-04 16:39:42 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:39:42] "GET /api/analyze?ticker=UNVR HTTP/1.1" 200 -
+2026-08-04 16:39:54 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:39:54] "GET /portfolio HTTP/1.1" 200 -
+2026-08-04 16:39:54 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:39:54] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-04 16:39:54 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:39:54] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-04 16:39:56 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:39:56] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-04 16:40:14 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:40:14] "GET /?tab=market-intelligence HTTP/1.1" 200 -
+2026-08-04 16:40:16 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:40:16] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-04 16:40:16 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-04 16:40:16 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-04 16:40:16 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-04 16:40:16 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-04 16:40:17 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-04 16:40:17 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-04 16:40:17 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-04 16:40:17 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-04 16:40:17 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-04 16:40:18 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:40:18] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-04 16:40:18 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:40:18] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-04 16:40:29 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:40:29] "GET /api/analyze?ticker=ADRO HTTP/1.1" 200 -
+2026-08-04 16:40:38 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:40:38] "GET /?tab=market-intelligence HTTP/1.1" 200 -
+2026-08-04 16:40:39 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:40:39] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-04 16:40:42 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:40:42] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-04 16:40:42 [INFO] werkzeug: 127.0.0.1 - - [04/Aug/2026 16:40:42] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-05 07:26:41 [INFO] scanner: Logging configured successfully.
+2026-08-05 07:26:41 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-08-05 07:26:41 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-08-05 07:26:41 [INFO] werkzeug:  * Restarting with stat
+2026-08-05 07:26:43 [INFO] scanner: Logging configured successfully.
+2026-08-05 07:26:43 [WARNING] werkzeug:  * Debugger is active!
+2026-08-05 07:26:43 [INFO] werkzeug:  * Debugger PIN: 432-090-718
+2026-08-05 07:26:54 [INFO] werkzeug: 127.0.0.1 - - [05/Aug/2026 07:26:54] "GET / HTTP/1.1" 200 -
+2026-08-05 07:26:56 [INFO] werkzeug: 127.0.0.1 - - [05/Aug/2026 07:26:56] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-05 07:26:58 [INFO] werkzeug: 127.0.0.1 - - [05/Aug/2026 07:26:58] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-05 07:26:59 [INFO] werkzeug: 127.0.0.1 - - [05/Aug/2026 07:26:59] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-10 17:55:28 [INFO] scanner: Logging configured successfully.
+2026-08-10 17:55:29 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-08-10 17:55:29 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-08-10 17:55:29 [INFO] werkzeug:  * Restarting with stat
+2026-08-10 17:55:34 [INFO] scanner: Logging configured successfully.
+2026-08-10 17:55:34 [WARNING] werkzeug:  * Debugger is active!
+2026-08-10 17:55:34 [INFO] werkzeug:  * Debugger PIN: 104-719-424
+2026-08-10 17:55:34 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 17:55:34] "HEAD / HTTP/1.1" 200 -
+2026-08-10 17:55:34 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 17:55:34] "GET / HTTP/1.1" 200 -
+2026-08-10 17:55:51 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 17:55:51] "GET / HTTP/1.1" 200 -
+2026-08-10 17:55:52 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 17:55:52] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-10 17:56:05 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 17:56:05] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-10 17:56:06 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 17:56:06] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-10 17:57:21 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 17:57:21] "GET /portfolio HTTP/1.1" 200 -
+2026-08-10 17:57:25 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 17:57:25] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-10 17:57:25 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 17:57:25] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-10 17:57:29 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 17:57:29] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-10 17:57:38 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 17:57:38] "GET /api/portfolio/chart?period=1W HTTP/1.1" 200 -
+2026-08-10 17:57:40 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 17:57:40] "GET /api/portfolio/chart?period=1Y HTTP/1.1" 200 -
+2026-08-10 17:57:50 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 17:57:50] "GET / HTTP/1.1" 200 -
+2026-08-10 17:57:52 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 17:57:52] "GET /api/profile HTTP/1.1" 200 -
+2026-08-10 17:57:54 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 17:57:54] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-10 17:57:55 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 17:57:55] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-10 18:58:49 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 18:58:49] "GET /api/analyze?ticker=giaa HTTP/1.1" 200 -
+2026-08-10 19:05:13 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 19:05:13] "GET /api/analyze?ticker=tpia HTTP/1.1" 200 -
+2026-08-10 19:05:43 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 19:05:43] "POST /api/ai-assistant HTTP/1.1" 200 -
+2026-08-10 19:07:00 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 19:07:00] "POST /api/ai-assistant HTTP/1.1" 200 -
+2026-08-10 19:07:20 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 19:07:20] "GET /api/analyze?ticker=giaa HTTP/1.1" 200 -
+2026-08-10 19:08:42 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 19:08:42] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-10 19:08:58 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 19:08:58] "GET /api/analyze?ticker=MDKA HTTP/1.1" 200 -
+2026-08-10 20:05:32 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 20:05:32] "GET /api/analyze?ticker=BBCA HTTP/1.1" 200 -
+2026-08-10 20:20:40 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\modules\\ai_explanation.py', reloading
+2026-08-10 20:20:41 [INFO] werkzeug:  * Restarting with stat
+2026-08-10 20:20:47 [INFO] scanner: Logging configured successfully.
+2026-08-10 20:20:47 [WARNING] werkzeug:  * Debugger is active!
+2026-08-10 20:20:47 [INFO] werkzeug:  * Debugger PIN: 104-719-424
+2026-08-10 20:20:52 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-10 20:20:53 [INFO] werkzeug:  * Restarting with stat
+2026-08-10 20:20:57 [INFO] scanner: Logging configured successfully.
+2026-08-10 20:20:57 [WARNING] werkzeug:  * Debugger is active!
+2026-08-10 20:20:57 [INFO] werkzeug:  * Debugger PIN: 104-719-424
+2026-08-10 20:21:38 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 20:21:38] "HEAD / HTTP/1.1" 200 -
+2026-08-10 20:21:38 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 20:21:38] "GET / HTTP/1.1" 200 -
+2026-08-10 20:21:43 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 20:21:43] "HEAD /api/analyze?ticker=BBCA.JK HTTP/1.1" 200 -
+2026-08-10 20:21:44 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 20:21:44] "GET /api/analyze?ticker=BBCA.JK HTTP/1.1" 200 -
+2026-08-10 20:22:23 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 20:22:23] "GET / HTTP/1.1" 200 -
+2026-08-10 20:22:27 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 20:22:27] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-10 20:22:27 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-10 20:22:28 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 20:22:28] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-10 20:22:34 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 20:22:34] "GET /api/analyze?ticker=BBNI HTTP/1.1" 200 -
+2026-08-10 20:30:11 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 20:30:11] "GET /api/analyze?ticker=MYOR HTTP/1.1" 200 -
+2026-08-10 20:33:13 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 20:33:13] "GET /api/portfolio/ai-summary HTTP/1.1" 200 -
+2026-08-10 21:00:25 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:00:25] "HEAD /api/analyze?ticker=TLKM.JK HTTP/1.1" 200 -
+2026-08-10 21:00:27 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:00:27] "GET /api/analyze?ticker=TLKM.JK HTTP/1.1" 200 -
+2026-08-10 21:00:45 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:00:45] "HEAD /api/analyze?ticker=BBNI.JK HTTP/1.1" 200 -
+2026-08-10 21:00:46 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:00:46] "GET /api/analyze?ticker=BBNI.JK HTTP/1.1" 200 -
+2026-08-10 21:01:01 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:01:01] "GET / HTTP/1.1" 200 -
+2026-08-10 21:01:02 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:01:02] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-10 21:01:04 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-10 21:01:04 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-10 21:01:04 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-10 21:01:05 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:01:05] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-10 21:01:05 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:01:05] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-10 21:02:31 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:02:31] "GET /api/analyze?ticker=PGAS HTTP/1.1" 200 -
+2026-08-10 21:03:12 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:03:12] "GET /api/profile HTTP/1.1" 200 -
+2026-08-10 21:03:14 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:03:14] "GET /portfolio HTTP/1.1" 200 -
+2026-08-10 21:03:15 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:03:15] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-10 21:03:16 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:03:16] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-10 21:03:16 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-10 21:03:16 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-10 21:03:16 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-10 21:03:16 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-10 21:03:16 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-10 21:03:17 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:03:17] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-10 21:05:44 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\providers.py', reloading
+2026-08-10 21:05:45 [INFO] werkzeug:  * Restarting with stat
+2026-08-10 21:05:49 [INFO] scanner: Logging configured successfully.
+2026-08-10 21:05:49 [WARNING] werkzeug:  * Debugger is active!
+2026-08-10 21:05:49 [INFO] werkzeug:  * Debugger PIN: 104-719-424
+2026-08-10 21:05:51 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:05:51] "HEAD /api/analyze?ticker=PGAS.JK HTTP/1.1" 200 -
+2026-08-10 21:05:52 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:05:52] "GET /api/analyze?ticker=PGAS.JK HTTP/1.1" 200 -
+2026-08-10 21:06:13 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\providers.py', reloading
+2026-08-10 21:06:13 [INFO] werkzeug:  * Restarting with stat
+2026-08-10 21:06:16 [INFO] scanner: Logging configured successfully.
+2026-08-10 21:06:17 [WARNING] werkzeug:  * Debugger is active!
+2026-08-10 21:06:17 [INFO] werkzeug:  * Debugger PIN: 104-719-424
+2026-08-10 21:06:54 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-10 21:06:55 [INFO] werkzeug:  * Restarting with stat
+2026-08-10 21:07:00 [INFO] scanner: Logging configured successfully.
+2026-08-10 21:07:00 [WARNING] werkzeug:  * Debugger is active!
+2026-08-10 21:07:00 [INFO] werkzeug:  * Debugger PIN: 104-719-424
+2026-08-10 21:07:00 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-10 21:07:01 [INFO] werkzeug:  * Restarting with stat
+2026-08-10 21:07:06 [INFO] scanner: Logging configured successfully.
+2026-08-10 21:07:06 [WARNING] werkzeug:  * Debugger is active!
+2026-08-10 21:07:06 [INFO] werkzeug:  * Debugger PIN: 104-719-424
+2026-08-10 21:07:06 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:07:06] "GET /portfolio HTTP/1.1" 200 -
+2026-08-10 21:07:11 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:07:11] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-10 21:07:11 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:07:11] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-10 21:07:18 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:07:18] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-10 21:07:36 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:07:36] "GET /api/portfolio/ai-summary HTTP/1.1" 200 -
+2026-08-10 21:07:52 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:07:52] "HEAD /api/analyze?ticker=PGAS.JK&cb=1 HTTP/1.1" 200 -
+2026-08-10 21:07:53 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:07:53] "GET /api/analyze?ticker=PGAS.JK&cb=1 HTTP/1.1" 200 -
+2026-08-10 21:09:14 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:09:14] "HEAD /api/analyze?ticker=BBRI.JK&cb=2 HTTP/1.1" 200 -
+2026-08-10 21:09:18 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:09:18] "GET /api/analyze?ticker=BBRI.JK&cb=2 HTTP/1.1" 200 -
+2026-08-10 21:09:25 [ERROR] yfinance: HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: AAPL.JK"}}}
+2026-08-10 21:09:26 [ERROR] yfinance: $AAPL.JK: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-10 21:09:26 [ERROR] yfinance: 
+1 Failed download:
+2026-08-10 21:09:26 [ERROR] yfinance: ['AAPL.JK']: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-10 21:09:28 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:09:28] "HEAD /api/analyze?ticker=AAPL&cb=3 HTTP/1.1" 200 -
+2026-08-10 21:09:28 [ERROR] yfinance: HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: AAPL.JK"}}}
+2026-08-10 21:09:29 [ERROR] yfinance: $AAPL.JK: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-10 21:09:29 [ERROR] yfinance: 
+1 Failed download:
+2026-08-10 21:09:29 [ERROR] yfinance: ['AAPL.JK']: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-10 21:09:30 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:09:30] "GET /api/analyze?ticker=AAPL&cb=3 HTTP/1.1" 200 -
+2026-08-10 21:09:41 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:09:41] "GET /api/analyze?ticker=BBRI.JK&cb=2 HTTP/1.1" 200 -
+2026-08-10 21:09:41 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:09:41] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-10 21:09:42 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:09:42] "GET /api/analyze?ticker=BBRI.JK&cb=2 HTTP/1.1" 200 -
+2026-08-10 21:10:47 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:10:47] "GET / HTTP/1.1" 200 -
+2026-08-10 21:10:50 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:10:50] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-10 21:10:50 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-10 21:10:50 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-10 21:10:50 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-10 21:10:50 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-10 21:10:50 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-10 21:10:50 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-10 21:10:51 [ERROR] yfinance: $AAPL.JK: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-10 21:10:51 [ERROR] yfinance: 
+1 Failed download:
+2026-08-10 21:10:51 [ERROR] yfinance: ['AAPL.JK']: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-10 21:10:51 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:10:51] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-10 21:10:53 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:10:53] "GET /api/analyze?ticker=aapl HTTP/1.1" 200 -
+2026-08-10 21:12:25 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 21:12:25] "GET /api/analyze?ticker=MYOR HTTP/1.1" 200 -
+2026-08-10 22:14:03 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-10 22:14:06 [INFO] werkzeug:  * Restarting with stat
+2026-08-10 22:14:12 [INFO] scanner: Logging configured successfully.
+2026-08-10 22:14:12 [WARNING] werkzeug:  * Debugger is active!
+2026-08-10 22:14:12 [INFO] werkzeug:  * Debugger PIN: 104-719-424
+2026-08-10 22:14:22 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\modules\\fundamental.py', reloading
+2026-08-10 22:14:23 [INFO] werkzeug:  * Restarting with stat
+2026-08-10 22:14:28 [INFO] scanner: Logging configured successfully.
+2026-08-10 22:14:28 [WARNING] werkzeug:  * Debugger is active!
+2026-08-10 22:14:28 [INFO] werkzeug:  * Debugger PIN: 104-719-424
+2026-08-10 22:14:31 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\modules\\risk.py', reloading
+2026-08-10 22:14:31 [INFO] werkzeug:  * Restarting with stat
+2026-08-10 22:14:36 [INFO] scanner: Logging configured successfully.
+2026-08-10 22:14:36 [WARNING] werkzeug:  * Debugger is active!
+2026-08-10 22:14:36 [INFO] werkzeug:  * Debugger PIN: 104-719-424
+2026-08-10 22:14:57 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-10 22:14:57 [INFO] werkzeug:  * Restarting with stat
+2026-08-10 22:15:01 [INFO] scanner: Logging configured successfully.
+2026-08-10 22:15:01 [WARNING] werkzeug:  * Debugger is active!
+2026-08-10 22:15:01 [INFO] werkzeug:  * Debugger PIN: 104-719-424
+2026-08-10 22:15:07 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-10 22:15:07 [INFO] werkzeug:  * Restarting with stat
+2026-08-10 22:15:11 [INFO] scanner: Logging configured successfully.
+2026-08-10 22:15:12 [WARNING] werkzeug:  * Debugger is active!
+2026-08-10 22:15:12 [INFO] werkzeug:  * Debugger PIN: 104-719-424
+2026-08-10 22:15:16 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-10 22:15:16 [INFO] werkzeug:  * Restarting with stat
+2026-08-10 22:15:20 [INFO] scanner: Logging configured successfully.
+2026-08-10 22:15:20 [WARNING] werkzeug:  * Debugger is active!
+2026-08-10 22:15:20 [INFO] werkzeug:  * Debugger PIN: 104-719-424
+2026-08-10 22:16:51 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\tests\\test_formulas.py', reloading
+2026-08-10 22:16:52 [INFO] werkzeug:  * Restarting with stat
+2026-08-10 22:16:57 [INFO] scanner: Logging configured successfully.
+2026-08-10 22:16:57 [WARNING] werkzeug:  * Debugger is active!
+2026-08-10 22:16:57 [INFO] werkzeug:  * Debugger PIN: 104-719-424
+2026-08-10 22:18:20 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:18:20] "HEAD /api/analyze?ticker=PGAS.JK&cb=4 HTTP/1.1" 200 -
+2026-08-10 22:18:22 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:18:22] "GET /api/analyze?ticker=PGAS.JK&cb=4 HTTP/1.1" 200 -
+2026-08-10 22:19:25 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:19:25] "GET / HTTP/1.1" 200 -
+2026-08-10 22:19:29 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:19:29] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-10 22:19:36 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:19:36] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-10 22:19:36 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:19:36] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-10 22:19:41 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:19:41] "GET /api/analyze?ticker=AMMN HTTP/1.1" 200 -
+2026-08-10 22:21:03 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:21:03] "HEAD / HTTP/1.1" 200 -
+2026-08-10 22:21:03 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:21:03] "GET / HTTP/1.1" 200 -
+2026-08-10 22:21:06 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:21:06] "HEAD /portfolio HTTP/1.1" 200 -
+2026-08-10 22:21:06 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:21:06] "GET /portfolio HTTP/1.1" 200 -
+2026-08-10 22:21:08 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:21:08] "GET / HTTP/1.1" 200 -
+2026-08-10 22:21:09 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:21:09] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-10 22:21:14 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback"}}}
+2026-08-10 22:21:14 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:21:14] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-10 22:21:14 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:21:14] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-10 22:21:30 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:21:30] "GET / HTTP/1.1" 200 -
+2026-08-10 22:21:31 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:21:31] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-10 22:21:35 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:21:35] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-10 22:21:35 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:21:35] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-10 22:22:25 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:22:25] "GET /api/analyze?ticker=MDKA HTTP/1.1" 200 -
+2026-08-10 22:23:57 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:23:57] "GET / HTTP/1.1" 200 -
+2026-08-10 22:24:00 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:24:00] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-10 22:24:02 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:24:02] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-10 22:24:18 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:24:18] "GET /api/analyze?ticker=BIRD HTTP/1.1" 200 -
+2026-08-10 22:24:22 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:24:22] "HEAD / HTTP/1.1" 200 -
+2026-08-10 22:24:22 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:24:22] "GET / HTTP/1.1" 200 -
+2026-08-10 22:24:25 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:24:25] "HEAD /portfolio HTTP/1.1" 200 -
+2026-08-10 22:24:25 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:24:25] "GET /portfolio HTTP/1.1" 200 -
+2026-08-10 22:24:30 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:24:30] "HEAD /login HTTP/1.1" 200 -
+2026-08-10 22:24:30 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:24:30] "GET /login HTTP/1.1" 200 -
+2026-08-10 22:25:16 [INFO] werkzeug: 127.0.0.1 - - [10/Aug/2026 22:25:16] "GET /api/analyze?ticker=INCO HTTP/1.1" 200 -
+2026-08-11 10:35:50 [INFO] scanner: Logging configured successfully.
+2026-08-11 10:35:51 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-08-11 10:35:51 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-08-11 10:35:51 [INFO] werkzeug:  * Restarting with stat
+2026-08-11 10:35:54 [INFO] scanner: Logging configured successfully.
+2026-08-11 10:35:54 [WARNING] werkzeug:  * Debugger is active!
+2026-08-11 10:35:54 [INFO] werkzeug:  * Debugger PIN: 104-719-424
+2026-08-11 10:36:26 [INFO] scanner: Logging configured successfully.
+2026-08-11 10:36:26 [INFO] scanner.main: Using default watchlist.
+2026-08-11 10:36:26 [INFO] scanner.main: Starting scanner for 7 stocks...
+2026-08-11 10:36:26 [INFO] scanner.main: Caching IHSG Market Regime...
+2026-08-11 10:36:34 [INFO] scanner.providers: Initiating batch download for 14 tickers via Yahoo Finance...
+2026-08-11 10:36:34 [ERROR] yfinance: $GOTO: possibly delisted; no price data found  (period=1y)
+2026-08-11 10:36:35 [ERROR] yfinance: HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BBRI"}}}
+2026-08-11 10:36:35 [ERROR] yfinance: HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BMRI"}}}
+2026-08-11 10:36:35 [ERROR] yfinance: $TLKM: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-11 10:36:35 [ERROR] yfinance: $BBNI: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-11 10:36:35 [ERROR] yfinance: $BBRI: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-11 10:36:36 [ERROR] yfinance: $BMRI: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-11 10:36:36 [ERROR] yfinance: 
+5 Failed downloads:
+2026-08-11 10:36:36 [ERROR] yfinance: ['GOTO']: possibly delisted; no price data found  (period=1y)
+2026-08-11 10:36:36 [ERROR] yfinance: ['TLKM', 'BBNI', 'BBRI', 'BMRI']: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-11 10:36:36 [INFO] scanner.main: Using ThreadPoolExecutor with 7 dynamic workers...
+2026-08-11 10:36:36 [INFO] scanner.main: Starting analysis for BBRI.JK...
+2026-08-11 10:36:36 [INFO] scanner.main: Loaded batch data for BBRI.JK
+2026-08-11 10:36:36 [INFO] scanner.providers: Fetching fundamental info for BBRI.JK from Yahoo Finance...
+2026-08-11 10:36:36 [INFO] scanner.main: Starting analysis for BMRI.JK...
+2026-08-11 10:36:36 [INFO] scanner.main: Loaded batch data for BMRI.JK
+2026-08-11 10:36:36 [INFO] scanner.main: Starting analysis for BBCA.JK...
+2026-08-11 10:36:36 [INFO] scanner.main: Loaded batch data for BBCA.JK
+2026-08-11 10:36:36 [INFO] scanner.providers: Fetching fundamental info for BMRI.JK from Yahoo Finance...
+2026-08-11 10:36:36 [INFO] scanner.providers: Fetching fundamental info for BBCA.JK from Yahoo Finance...
+2026-08-11 10:36:36 [INFO] scanner.main: Starting analysis for BBNI.JK...
+2026-08-11 10:36:36 [INFO] scanner.main: Loaded batch data for BBNI.JK
+2026-08-11 10:36:36 [INFO] scanner.providers: Fetching fundamental info for BBNI.JK from Yahoo Finance...
+2026-08-11 10:36:37 [INFO] scanner.main: Starting analysis for ASII.JK...
+2026-08-11 10:36:37 [INFO] scanner.main: Loaded batch data for ASII.JK
+2026-08-11 10:36:37 [INFO] scanner.providers: Fetching fundamental info for ASII.JK from Yahoo Finance...
+2026-08-11 10:36:37 [INFO] scanner.main: Starting analysis for TLKM.JK...
+2026-08-11 10:36:37 [INFO] scanner.main: Loaded batch data for TLKM.JK
+2026-08-11 10:36:37 [INFO] scanner.providers: Fetching fundamental info for TLKM.JK from Yahoo Finance...
+2026-08-11 10:36:37 [INFO] scanner.main: Starting analysis for GOTO.JK...
+2026-08-11 10:36:37 [INFO] scanner.main: Loaded batch data for GOTO.JK
+2026-08-11 10:36:37 [INFO] scanner.providers: Fetching fundamental info for GOTO.JK from Yahoo Finance...
+2026-08-11 10:36:38 [INFO] scanner.main: Finished analysis for ASII.JK successfully.
+2026-08-11 10:36:38 [INFO] scanner.main: Finished analysis for TLKM.JK successfully.
+2026-08-11 10:36:39 [INFO] scanner.main: Finished analysis for BBCA.JK successfully.
+2026-08-11 10:36:39 [INFO] scanner.main: Finished analysis for BMRI.JK successfully.
+2026-08-11 10:36:39 [INFO] scanner.main: Finished analysis for BBRI.JK successfully.
+2026-08-11 10:36:39 [INFO] scanner.main: Finished analysis for BBNI.JK successfully.
+2026-08-11 10:36:39 [INFO] scanner.main: Finished analysis for GOTO.JK successfully.
+2026-08-11 10:36:39 [INFO] scanner.main: Scan completed in 13.37 seconds
+2026-08-11 10:36:39 [INFO] scanner.main: Exporting scan reports...
+2026-08-11 10:36:39 [INFO] scanner.export: Successfully exported JSON to C:\Users\BILLZ\Documents\MY PROJECT\AI-STOCK-ANALYST\outputs\scan_results_20260811_103639.json
+2026-08-11 10:36:39 [INFO] scanner.export: Successfully exported CSV to C:\Users\BILLZ\Documents\MY PROJECT\AI-STOCK-ANALYST\outputs\scan_results_20260811_103639.csv
+2026-08-11 10:36:40 [INFO] scanner.export: Successfully exported Excel to C:\Users\BILLZ\Documents\MY PROJECT\AI-STOCK-ANALYST\outputs\scan_results_20260811_103639.xlsx
+2026-08-11 10:36:40 [INFO] scanner.main: Reports saved: {'json': 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\outputs\\scan_results_20260811_103639.json', 'csv': 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\outputs\\scan_results_20260811_103639.csv', 'xlsx': 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\outputs\\scan_results_20260811_103639.xlsx'}
+2026-08-11 10:37:00 [INFO] scanner: Logging configured successfully.
+2026-08-11 10:37:00 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-11 10:37:17 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\modules\\scanner.py', reloading
+2026-08-11 10:37:18 [INFO] werkzeug:  * Restarting with stat
+2026-08-11 10:37:23 [INFO] scanner: Logging configured successfully.
+2026-08-11 10:37:23 [WARNING] werkzeug:  * Debugger is active!
+2026-08-11 10:37:23 [INFO] werkzeug:  * Debugger PIN: 104-719-424
+2026-08-11 10:37:57 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:37:57] "GET / HTTP/1.1" 200 -
+2026-08-11 10:37:58 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:37:58] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-11 10:38:00 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-11 10:38:00 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-11 10:38:00 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-11 10:38:00 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-11 10:38:00 [INFO] scanner.providers: Fetching fundamental info for ADRO.JK from Yahoo Finance...
+2026-08-11 10:38:00 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-11 10:38:00 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-11 10:38:00 [INFO] scanner.providers: Fetching fundamental info for AMMN.JK from Yahoo Finance...
+2026-08-11 10:38:01 [INFO] scanner.providers: Fetching fundamental info for BIRD.JK from Yahoo Finance...
+2026-08-11 10:38:01 [INFO] scanner.providers: Fetching fundamental info for INDF.JK from Yahoo Finance...
+2026-08-11 10:38:01 [INFO] scanner.providers: Fetching fundamental info for ICBP.JK from Yahoo Finance...
+2026-08-11 10:38:01 [INFO] scanner.providers: Fetching fundamental info for PGAS.JK from Yahoo Finance...
+2026-08-11 10:38:01 [INFO] scanner.providers: Fetching fundamental info for UNVR.JK from Yahoo Finance...
+2026-08-11 10:38:01 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:38:01] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-11 10:38:01 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-11 10:38:01 [ERROR] yfinance: HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+2026-08-11 10:38:01 [INFO] scanner.providers: Fetching fundamental info for MDKA.JK from Yahoo Finance...
+2026-08-11 10:38:02 [WARNING] scanner.providers: Detected potential Book Value currency mismatch for MDKA.JK (Book Value: 0.035 vs Price: 3010.0). Normalizing USD to IDR...
+2026-08-11 10:38:02 [WARNING] scanner.providers: Detected potential Book Value currency mismatch for PGAS.JK (Book Value: 0.117 vs Price: 1505.0). Normalizing USD to IDR...
+2026-08-11 10:38:02 [WARNING] scanner.providers: Detected potential Book Value currency mismatch for ADRO.JK (Book Value: 0.17 vs Price: 2540.0). Normalizing USD to IDR...
+2026-08-11 10:38:02 [INFO] scanner.providers: Book Value normalized for ADRO.JK: new BVPS = Rp 3028.55, new PBV = 0.84x
+2026-08-11 10:38:03 [INFO] scanner.providers: Book Value normalized for MDKA.JK: new BVPS = Rp 623.53, new PBV = 4.83x
+2026-08-11 10:38:03 [INFO] scanner.providers: Book Value normalized for PGAS.JK: new BVPS = Rp 2084.36, new PBV = 0.72x
+2026-08-11 10:38:03 [WARNING] scanner.providers: Detected potential Book Value currency mismatch for AMMN.JK (Book Value: 0.076 vs Price: 4390.0). Normalizing USD to IDR...
+2026-08-11 10:38:03 [INFO] scanner.providers: Book Value normalized for AMMN.JK: new BVPS = Rp 1353.94, new PBV = 3.24x
+2026-08-11 10:38:03 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:38:03] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-11 10:39:27 [INFO] scanner: Logging configured successfully.
+2026-08-11 10:39:27 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-11 10:40:34 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:40:34] "GET / HTTP/1.1" 200 -
+2026-08-11 10:40:35 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:40:35] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-11 10:40:36 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-11 10:40:36 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-11 10:40:37 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-11 10:40:37 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-11 10:40:37 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-11 10:40:37 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-11 10:40:37 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-11 10:40:37 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-11 10:40:37 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-11 10:40:37 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-11 10:40:38 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-11 10:40:38 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-11 10:40:38 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:40:38] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-11 10:40:38 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-11 10:40:38 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-11 10:40:38 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-11 10:40:38 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:40:38] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-11 10:41:13 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:41:13] "GET /portfolio HTTP/1.1" 200 -
+2026-08-11 10:41:15 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:41:15] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-11 10:41:15 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-11 10:41:15 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-11 10:41:15 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-11 10:41:15 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-11 10:41:16 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-11 10:41:16 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-11 10:41:16 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-11 10:41:16 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-11 10:41:16 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-11 10:41:16 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-11 10:41:16 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-11 10:41:17 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-11 10:41:17 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-11 10:41:17 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-11 10:41:17 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-11 10:41:17 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:41:17] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-11 10:41:17 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:41:17] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-11 10:41:33 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:41:33] "GET / HTTP/1.1" 200 -
+2026-08-11 10:41:35 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-11 10:41:35 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-11 10:41:37 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:41:37] "GET /api/profile HTTP/1.1" 200 -
+2026-08-11 10:41:38 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-11 10:41:38 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-11 10:41:38 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-11 10:41:38 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-11 10:41:38 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-11 10:41:38 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-11 10:41:38 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-11 10:41:38 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-11 10:41:38 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-11 10:41:39 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-11 10:41:39 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-11 10:41:39 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-11 10:41:39 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-11 10:41:39 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:41:39] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-11 10:41:39 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:41:39] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-11 10:41:48 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:41:48] "POST /api/profile/update HTTP/1.1" 200 -
+2026-08-11 10:42:48 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-11 10:42:51 [INFO] werkzeug:  * Restarting with stat
+2026-08-11 10:43:02 [INFO] scanner: Logging configured successfully.
+2026-08-11 10:43:03 [WARNING] werkzeug:  * Debugger is active!
+2026-08-11 10:43:03 [INFO] werkzeug:  * Debugger PIN: 104-719-424
+2026-08-11 10:43:08 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-11 10:43:10 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:43:10] "GET /api/analyze?ticker=AMMN HTTP/1.1" 200 -
+2026-08-11 10:48:46 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:48:46] "GET / HTTP/1.1" 200 -
+2026-08-11 10:48:47 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:48:47] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-11 10:48:50 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:48:50] "GET /portfolio HTTP/1.1" 200 -
+2026-08-11 10:48:52 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-11 10:48:52 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-11 10:48:52 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-11 10:48:52 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-11 10:48:52 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-11 10:48:52 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-11 10:48:52 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-11 10:48:52 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-11 10:48:52 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-11 10:48:53 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-11 10:48:53 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-11 10:48:53 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-11 10:48:53 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-11 10:48:53 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:48:53] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-11 10:48:53 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-11 10:48:53 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-11 10:48:53 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:48:53] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-11 10:48:53 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:48:53] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-11 10:48:54 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:48:54] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-11 10:48:54 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-11 10:48:54 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-11 10:48:54 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-11 10:48:54 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-11 10:48:54 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-11 10:48:54 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-11 10:48:55 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-11 10:48:55 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-11 10:48:55 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-11 10:48:55 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-11 10:48:55 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-11 10:48:55 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-11 10:48:55 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-11 10:48:55 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-11 10:48:55 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-11 10:48:55 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:48:55] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-11 10:49:00 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:49:00] "GET /?tab=market-intelligence HTTP/1.1" 200 -
+2026-08-11 10:49:02 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-11 10:49:04 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-11 10:49:04 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-11 10:49:04 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-11 10:49:04 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-11 10:49:04 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-11 10:49:04 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-11 10:49:04 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-11 10:49:04 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-11 10:49:04 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-11 10:49:04 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-11 10:49:04 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-11 10:49:05 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-11 10:49:05 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:49:05] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-11 10:49:05 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-11 10:49:05 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-11 10:49:05 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:49:05] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-11 10:49:07 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 10:49:07] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-11 10:55:50 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-11 10:55:55 [INFO] werkzeug:  * Restarting with stat
+2026-08-11 10:56:02 [INFO] scanner: Logging configured successfully.
+2026-08-11 10:56:03 [WARNING] werkzeug:  * Debugger is active!
+2026-08-11 10:56:03 [INFO] werkzeug:  * Debugger PIN: 104-719-424
+2026-08-11 12:12:33 [INFO] scanner: Logging configured successfully.
+2026-08-11 12:12:34 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-08-11 12:12:34 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-08-11 12:12:34 [INFO] werkzeug:  * Restarting with stat
+2026-08-11 12:12:40 [INFO] scanner: Logging configured successfully.
+2026-08-11 12:12:40 [WARNING] werkzeug:  * Debugger is active!
+2026-08-11 12:12:40 [INFO] werkzeug:  * Debugger PIN: 108-726-802
+2026-08-11 12:12:41 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:12:41] "[32mGET / HTTP/1.1[0m" 302 -
+2026-08-11 12:12:41 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:12:41] "GET /login HTTP/1.1" 200 -
+2026-08-11 12:12:42 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:12:42] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-11 12:16:53 [INFO] auth: Google OAuth user created: alex.quant@gmail.com (ID: 1)
+2026-08-11 12:16:53 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:16:53] "[32mGET /auth/google?email=alex.quant@gmail.com&name=Alex%20Quant HTTP/1.1[0m" 302 -
+2026-08-11 12:16:54 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:16:54] "GET / HTTP/1.1" 200 -
+2026-08-11 12:17:47 [ERROR] yfinance: $BSDE.JK: possibly delisted; no price data found  (period=1y)
+2026-08-11 12:17:59 [ERROR] yfinance: $^JKSE: possibly delisted; no price data found  (period=1y)
+2026-08-11 12:17:59 [ERROR] yfinance: 
+1 Failed download:
+2026-08-11 12:17:59 [ERROR] yfinance: ['^JKSE']: possibly delisted; no price data found  (period=1y)
+2026-08-11 12:18:14 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-11 12:18:14 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-11 12:18:14 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-11 12:18:14 [ERROR] yfinance: 
+1 Failed download:
+2026-08-11 12:18:14 [ERROR] yfinance: ['BSDE.JK']: possibly delisted; no price data found  (period=1y)
+2026-08-11 12:18:14 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-11 12:18:14 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-11 12:18:15 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-11 12:18:15 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-11 12:18:15 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-11 12:18:15 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-11 12:18:15 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-11 12:18:16 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-11 12:18:16 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-11 12:18:17 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-11 12:18:17 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-11 12:18:17 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-11 12:18:17 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:18:17] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-11 12:18:17 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:18:17] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-11 12:18:29 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:18:29] "GET /api/profile HTTP/1.1" 200 -
+2026-08-11 12:18:34 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:18:34] "GET / HTTP/1.1" 200 -
+2026-08-11 12:18:36 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:18:36] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-11 12:18:40 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-11 12:18:41 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-11 12:18:45 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-11 12:18:45 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-11 12:18:45 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-11 12:18:45 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-11 12:18:45 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-11 12:18:45 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-11 12:18:46 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-11 12:18:46 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-11 12:18:47 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-11 12:18:47 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-11 12:18:47 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-11 12:18:47 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-11 12:18:47 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-11 12:18:47 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:18:47] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-11 12:18:47 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:18:47] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-11 12:18:54 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:18:54] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-11 12:19:20 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:19:20] "[32mGET /logout HTTP/1.1[0m" 302 -
+2026-08-11 12:19:20 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:19:20] "GET /login HTTP/1.1" 200 -
+2026-08-11 12:19:46 [INFO] auth: User successfully registered: billysabil@gmail.com (ID: 2)
+2026-08-11 12:19:46 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:19:46] "POST /api/auth/register HTTP/1.1" 200 -
+2026-08-11 12:20:08 [INFO] auth: Email verified for user: billysabil@gmail.com
+2026-08-11 12:20:08 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:20:08] "POST /api/auth/verify-email HTTP/1.1" 200 -
+2026-08-11 12:20:25 [INFO] auth: User successfully logged in: billysabil@gmail.com
+2026-08-11 12:20:25 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:20:25] "POST /api/auth/login HTTP/1.1" 200 -
+2026-08-11 12:20:26 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:20:26] "GET / HTTP/1.1" 200 -
+2026-08-11 12:20:29 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-11 12:20:29 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:20:29] "GET /api/profile HTTP/1.1" 200 -
+2026-08-11 12:20:30 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-11 12:20:31 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-11 12:20:31 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-11 12:20:31 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-11 12:20:31 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-11 12:20:32 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-11 12:20:32 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-11 12:20:32 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-11 12:20:32 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-11 12:20:33 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-11 12:20:33 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-11 12:20:33 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-11 12:20:33 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-11 12:20:33 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-11 12:20:33 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:20:33] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-11 12:20:34 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:20:34] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-11 12:23:31 [INFO] scanner.providers: Fetching fundamental info for CTRA.JK from Yahoo Finance...
+2026-08-11 12:23:33 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:23:33] "GET /api/analyze?ticker=CTRA HTTP/1.1" 200 -
+2026-08-11 12:40:26 [INFO] scanner: Logging configured successfully.
+2026-08-11 12:40:26 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-08-11 12:40:26 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-08-11 12:40:26 [INFO] werkzeug:  * Restarting with stat
+2026-08-11 12:40:35 [INFO] scanner: Logging configured successfully.
+2026-08-11 12:40:35 [WARNING] werkzeug:  * Debugger is active!
+2026-08-11 12:40:35 [INFO] werkzeug:  * Debugger PIN: 108-726-802
+2026-08-11 12:50:26 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:50:26] "GET /login HTTP/1.1" 200 -
+2026-08-11 12:50:28 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:50:28] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-11 12:52:00 [INFO] auth: User successfully registered: testuser@example.com (ID: 3)
+2026-08-11 12:52:00 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:52:00] "POST /api/auth/register HTTP/1.1" 200 -
+2026-08-11 12:52:25 [INFO] auth: Email verified for user: testuser@example.com
+2026-08-11 12:52:25 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:52:25] "POST /api/auth/verify-email HTTP/1.1" 200 -
+2026-08-11 12:54:29 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:54:29] "[32mGET / HTTP/1.1[0m" 302 -
+2026-08-11 12:54:30 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 12:54:30] "GET /login HTTP/1.1" 200 -
+2026-08-11 20:41:51 [INFO] scanner: Logging configured successfully.
+2026-08-11 20:41:51 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-08-11 20:41:51 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-08-11 20:41:51 [INFO] werkzeug:  * Restarting with stat
+2026-08-11 20:41:54 [INFO] scanner: Logging configured successfully.
+2026-08-11 20:41:54 [WARNING] werkzeug:  * Debugger is active!
+2026-08-11 20:41:54 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-11 20:41:55 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 20:41:55] "GET / HTTP/1.1" 200 -
+2026-08-11 20:41:55 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 20:41:55] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-11 20:42:03 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-11 20:42:03 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-11 20:42:03 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-11 20:42:03 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-11 20:42:03 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-11 20:42:03 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-11 20:42:03 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-11 20:42:03 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 20:42:03] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-11 20:42:03 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-11 20:42:03 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-11 20:42:03 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-11 20:42:03 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-11 20:42:03 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-11 20:42:03 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-11 20:42:04 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-11 20:42:04 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-11 20:42:04 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 20:42:04] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-11 20:42:12 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 20:42:12] "GET /portfolio HTTP/1.1" 200 -
+2026-08-11 20:42:12 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 20:42:12] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-11 20:42:13 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-11 20:42:13 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-11 20:42:13 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-11 20:42:13 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-11 20:42:13 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 20:42:13] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-11 20:42:13 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-11 20:42:13 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-11 20:42:13 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-11 20:42:13 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-11 20:42:13 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-11 20:42:13 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-11 20:42:13 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-11 20:42:13 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-11 20:42:13 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-11 20:42:13 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-11 20:42:13 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-11 20:42:13 [INFO] werkzeug: 127.0.0.1 - - [11/Aug/2026 20:42:13] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 05:42:58 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\modules\\scoring.py', reloading
+2026-08-12 05:43:02 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 05:43:28 [INFO] scanner: Logging configured successfully.
+2026-08-12 05:43:28 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 05:43:28 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 05:43:50 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\tests\\test_formulas.py', reloading
+2026-08-12 05:43:51 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 05:43:56 [INFO] scanner: Logging configured successfully.
+2026-08-12 05:43:56 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 05:43:56 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 05:44:33 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\config.py', reloading
+2026-08-12 05:44:33 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 05:44:39 [INFO] scanner: Logging configured successfully.
+2026-08-12 05:44:39 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 05:44:39 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 05:44:47 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\Scripts\\watchlist_scanner.py', reloading
+2026-08-12 05:44:48 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 05:44:54 [INFO] scanner: Logging configured successfully.
+2026-08-12 05:44:55 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 05:44:55 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 05:44:58 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\Scripts\\watchlist_scanner.py', reloading
+2026-08-12 05:44:58 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 05:45:06 [INFO] scanner: Logging configured successfully.
+2026-08-12 05:45:06 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 05:45:06 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 05:45:07 [INFO] scanner: Logging configured successfully.
+2026-08-12 05:45:07 [INFO] scanner.main: Loading watchlist from SSOT: C:\Users\BILLZ\Documents\MY PROJECT\AI-STOCK-ANALYST\Watchlist\watchlist.txt
+2026-08-12 05:45:07 [INFO] scanner.main: Starting scanner for 10 stocks...
+2026-08-12 05:45:07 [INFO] scanner.main: Caching IHSG Market Regime...
+2026-08-12 05:45:22 [INFO] scanner.providers: Initiating batch download for 20 tickers via Yahoo Finance...
+2026-08-12 05:45:26 [ERROR] yfinance: HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ICBP"}}}
+2026-08-12 05:45:26 [ERROR] yfinance: HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BBNI"}}}
+2026-08-12 05:45:27 [ERROR] yfinance: $UNVR: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 05:45:27 [ERROR] yfinance: $AMRT: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 05:45:28 [ERROR] yfinance: $ADRO: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 05:45:28 [ERROR] yfinance: $ICBP: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 05:45:28 [ERROR] yfinance: $BBNI: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 05:45:28 [ERROR] yfinance: $TLKM: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 05:45:28 [ERROR] yfinance: $BMRI: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 05:45:28 [ERROR] yfinance: $BBRI: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 05:45:29 [ERROR] yfinance: 
+8 Failed downloads:
+2026-08-12 05:45:29 [ERROR] yfinance: ['UNVR', 'AMRT', 'ADRO', 'ICBP', 'BBNI', 'TLKM', 'BMRI', 'BBRI']: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 05:45:29 [INFO] scanner.main: Using ThreadPoolExecutor with 10 dynamic workers...
+2026-08-12 05:45:29 [INFO] scanner.main: Starting analysis for BBRI.JK...
+2026-08-12 05:45:29 [INFO] scanner.main: Loaded batch data for BBRI.JK
+2026-08-12 05:45:29 [INFO] scanner.main: Starting analysis for BBCA.JK...
+2026-08-12 05:45:29 [INFO] scanner.main: Starting analysis for BMRI.JK...
+2026-08-12 05:45:29 [INFO] scanner.main: Loaded batch data for BBCA.JK
+2026-08-12 05:45:29 [INFO] scanner.main: Starting analysis for BBNI.JK...
+2026-08-12 05:45:29 [INFO] scanner.main: Loaded batch data for BMRI.JK
+2026-08-12 05:45:29 [INFO] scanner.main: Loaded batch data for BBNI.JK
+2026-08-12 05:45:29 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 05:45:29 [INFO] scanner.main: Starting analysis for TLKM.JK...
+2026-08-12 05:45:29 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 05:45:29 [INFO] scanner.main: Loaded batch data for TLKM.JK
+2026-08-12 05:45:29 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 05:45:29 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 05:45:29 [INFO] scanner.main: Starting analysis for ASII.JK...
+2026-08-12 05:45:29 [INFO] scanner.main: Loaded batch data for ASII.JK
+2026-08-12 05:45:29 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 05:45:29 [INFO] scanner.main: Starting analysis for UNVR.JK...
+2026-08-12 05:45:29 [INFO] scanner.main: Loaded batch data for UNVR.JK
+2026-08-12 05:45:29 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 05:45:29 [INFO] scanner.main: Starting analysis for ICBP.JK...
+2026-08-12 05:45:29 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 05:45:29 [INFO] scanner.main: Loaded batch data for ICBP.JK
+2026-08-12 05:45:29 [INFO] scanner.main: Finished analysis for BBRI.JK successfully.
+2026-08-12 05:45:29 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 05:45:29 [INFO] scanner.main: Starting analysis for AMRT.JK...
+2026-08-12 05:45:29 [INFO] scanner.main: Loaded batch data for AMRT.JK
+2026-08-12 05:45:29 [INFO] scanner.providers: Fetching fundamental info for AMRT.JK from Yahoo Finance...
+2026-08-12 05:45:29 [INFO] scanner.main: Finished analysis for BBCA.JK successfully.
+2026-08-12 05:45:29 [INFO] scanner.main: Starting analysis for ADRO.JK...
+2026-08-12 05:45:29 [INFO] scanner.main: Loaded batch data for ADRO.JK
+2026-08-12 05:45:29 [INFO] scanner.main: Finished analysis for BBNI.JK successfully.
+2026-08-12 05:45:29 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 05:45:29 [INFO] scanner.main: Finished analysis for TLKM.JK successfully.
+2026-08-12 05:45:29 [INFO] scanner.main: Finished analysis for ASII.JK successfully.
+2026-08-12 05:45:29 [INFO] scanner.main: Finished analysis for UNVR.JK successfully.
+2026-08-12 05:45:29 [INFO] scanner.main: Finished analysis for ICBP.JK successfully.
+2026-08-12 05:45:29 [INFO] scanner.main: Finished analysis for ADRO.JK successfully.
+2026-08-12 05:45:29 [INFO] scanner.main: Finished analysis for BMRI.JK successfully.
+2026-08-12 05:45:30 [INFO] scanner.main: Finished analysis for AMRT.JK successfully.
+2026-08-12 05:45:30 [INFO] scanner.main: Scan completed in 23.41 seconds
+2026-08-12 05:45:30 [INFO] scanner.main: Exporting scan reports...
+2026-08-12 05:45:30 [INFO] scanner.export: Successfully exported JSON to C:\Users\BILLZ\Documents\MY PROJECT\AI-STOCK-ANALYST\outputs\scan_results_20260812_054530.json
+2026-08-12 05:45:30 [INFO] scanner.export: Successfully exported CSV to C:\Users\BILLZ\Documents\MY PROJECT\AI-STOCK-ANALYST\outputs\scan_results_20260812_054530.csv
+2026-08-12 05:45:34 [INFO] scanner.export: Successfully exported Excel to C:\Users\BILLZ\Documents\MY PROJECT\AI-STOCK-ANALYST\outputs\scan_results_20260812_054530.xlsx
+2026-08-12 05:45:34 [INFO] scanner.main: Reports saved: {'json': 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\outputs\\scan_results_20260812_054530.json', 'csv': 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\outputs\\scan_results_20260812_054530.csv', 'xlsx': 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\outputs\\scan_results_20260812_054530.xlsx'}
+2026-08-12 05:46:04 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\providers.py', reloading
+2026-08-12 05:46:06 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 05:46:13 [INFO] scanner: Logging configured successfully.
+2026-08-12 05:46:13 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 05:46:13 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 05:46:36 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\Scripts\\watchlist_scanner.py', reloading
+2026-08-12 05:46:37 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 05:46:44 [INFO] scanner: Logging configured successfully.
+2026-08-12 05:46:44 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 05:46:44 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 05:46:46 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\Scripts\\watchlist_scanner.py', reloading
+2026-08-12 05:46:46 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 05:46:52 [INFO] scanner: Logging configured successfully.
+2026-08-12 05:46:52 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 05:46:52 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 05:47:00 [INFO] scanner: Logging configured successfully.
+2026-08-12 05:47:00 [INFO] scanner.main: Loading watchlist from SSOT: C:\Users\BILLZ\Documents\MY PROJECT\AI-STOCK-ANALYST\Watchlist\watchlist.txt
+2026-08-12 05:47:00 [INFO] scanner.main: Starting scanner for 10 stocks...
+2026-08-12 05:47:00 [INFO] scanner.main: Caching IHSG Market Regime...
+2026-08-12 05:47:01 [INFO] scanner.providers: Initiating batch download for 20 tickers via Yahoo Finance...
+2026-08-12 05:47:02 [ERROR] yfinance: $ICBP: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 05:47:02 [ERROR] yfinance: HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: TLKM"}}}
+2026-08-12 05:47:02 [ERROR] yfinance: $BMRI: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 05:47:02 [ERROR] yfinance: $BBNI: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 05:47:02 [ERROR] yfinance: $UNVR: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 05:47:02 [ERROR] yfinance: $AMRT: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 05:47:03 [ERROR] yfinance: $ADRO: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 05:47:03 [ERROR] yfinance: $TLKM: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 05:47:03 [ERROR] yfinance: $BBRI: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 05:47:03 [ERROR] yfinance: 
+8 Failed downloads:
+2026-08-12 05:47:03 [ERROR] yfinance: ['ICBP', 'BMRI', 'BBNI', 'UNVR', 'AMRT', 'ADRO', 'TLKM', 'BBRI']: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 05:47:03 [INFO] scanner.main: Using ThreadPoolExecutor with 10 dynamic workers...
+2026-08-12 05:47:03 [INFO] scanner.main: Starting analysis for BBRI.JK...
+2026-08-12 05:47:03 [INFO] scanner.main: Loaded batch data for BBRI.JK
+2026-08-12 05:47:03 [INFO] scanner.main: Starting analysis for BBCA.JK...
+2026-08-12 05:47:03 [INFO] scanner.main: Loaded batch data for BBCA.JK
+2026-08-12 05:47:03 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 05:47:03 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 05:47:03 [INFO] scanner.main: Starting analysis for BMRI.JK...
+2026-08-12 05:47:03 [INFO] scanner.main: Loaded batch data for BMRI.JK
+2026-08-12 05:47:03 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 05:47:03 [INFO] scanner.main: Starting analysis for BBNI.JK...
+2026-08-12 05:47:03 [INFO] scanner.main: Loaded batch data for BBNI.JK
+2026-08-12 05:47:03 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 05:47:03 [INFO] scanner.main: Starting analysis for TLKM.JK...
+2026-08-12 05:47:03 [INFO] scanner.main: Loaded batch data for TLKM.JK
+2026-08-12 05:47:03 [INFO] scanner.main: Starting analysis for ASII.JK...
+2026-08-12 05:47:03 [INFO] scanner.main: Loaded batch data for ASII.JK
+2026-08-12 05:47:03 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 05:47:03 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 05:47:03 [INFO] scanner.main: Starting analysis for UNVR.JK...
+2026-08-12 05:47:03 [INFO] scanner.main: Loaded batch data for UNVR.JK
+2026-08-12 05:47:03 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 05:47:03 [INFO] scanner.main: Starting analysis for ICBP.JK...
+2026-08-12 05:47:03 [INFO] scanner.main: Loaded batch data for ICBP.JK
+2026-08-12 05:47:03 [INFO] scanner.main: Starting analysis for AMRT.JK...
+2026-08-12 05:47:03 [INFO] scanner.main: Loaded batch data for AMRT.JK
+2026-08-12 05:47:03 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 05:47:03 [INFO] scanner.providers: Loaded cached fundamental info for AMRT.JK
+2026-08-12 05:47:03 [INFO] scanner.main: Starting analysis for ADRO.JK...
+2026-08-12 05:47:03 [INFO] scanner.main: Loaded batch data for ADRO.JK
+2026-08-12 05:47:03 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 05:47:03 [INFO] scanner.main: Finished analysis for BBCA.JK successfully.
+2026-08-12 05:47:04 [INFO] scanner.main: Finished analysis for BMRI.JK successfully.
+2026-08-12 05:47:04 [INFO] scanner.main: Finished analysis for BBRI.JK successfully.
+2026-08-12 05:47:04 [INFO] scanner.main: Finished analysis for BBNI.JK successfully.
+2026-08-12 05:47:04 [INFO] scanner.main: Finished analysis for TLKM.JK successfully.
+2026-08-12 05:47:04 [INFO] scanner.main: Finished analysis for ADRO.JK successfully.
+2026-08-12 05:47:04 [INFO] scanner.main: Finished analysis for UNVR.JK successfully.
+2026-08-12 05:47:04 [INFO] scanner.main: Finished analysis for AMRT.JK successfully.
+2026-08-12 05:47:04 [INFO] scanner.main: Finished analysis for ICBP.JK successfully.
+2026-08-12 05:47:04 [INFO] scanner.main: Finished analysis for ASII.JK successfully.
+2026-08-12 05:47:04 [INFO] scanner.main: Scan completed in 4.50 seconds
+2026-08-12 05:47:04 [INFO] scanner.main: Exporting scan reports...
+2026-08-12 05:47:04 [INFO] scanner.export: Successfully exported JSON to C:\Users\BILLZ\Documents\MY PROJECT\AI-STOCK-ANALYST\outputs\scan_results_20260812_054704.json
+2026-08-12 05:47:04 [INFO] scanner.export: Successfully exported CSV to C:\Users\BILLZ\Documents\MY PROJECT\AI-STOCK-ANALYST\outputs\scan_results_20260812_054704.csv
+2026-08-12 05:47:05 [INFO] scanner.export: Successfully exported Excel to C:\Users\BILLZ\Documents\MY PROJECT\AI-STOCK-ANALYST\outputs\scan_results_20260812_054704.xlsx
+2026-08-12 05:47:05 [INFO] scanner.main: Reports saved: {'json': 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\outputs\\scan_results_20260812_054704.json', 'csv': 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\outputs\\scan_results_20260812_054704.csv', 'xlsx': 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\outputs\\scan_results_20260812_054704.xlsx'}
+2026-08-12 05:53:58 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 05:53:58] "GET /portfolio HTTP/1.1" 200 -
+2026-08-12 05:54:00 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 05:54:00] "GET /portfolio HTTP/1.1" 200 -
+2026-08-12 05:54:00 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 05:54:00 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 05:54:00 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 05:54:00] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-12 05:54:00 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 05:54:00] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-12 05:54:00 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 05:54:00 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 05:54:00] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-12 05:54:00 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 05:54:00 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 05:54:00 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 05:54:01 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 05:54:01 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 05:54:01 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 05:54:01 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 05:54:01 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 05:54:01 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 05:54:01 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 05:54:01 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 05:54:01 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 05:54:01 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 05:54:01] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 05:54:01 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 05:54:01] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-12 05:54:01 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 05:54:02 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 05:54:02] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-12 05:54:02 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 05:54:02 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 05:54:02 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 05:54:02 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 05:54:02 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 05:54:02 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 05:54:02 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 05:54:02 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 05:54:02 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 05:54:02 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 05:54:02 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 05:54:02 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 05:54:03 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 05:54:03 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 05:54:03 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 05:54:03] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 05:54:04 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 05:54:04] "GET /?tab=market-intelligence HTTP/1.1" 200 -
+2026-08-12 05:54:06 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 05:54:06 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 05:54:06 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 05:54:06 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 05:54:07 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 05:54:07 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 05:54:07 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 05:54:07 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 05:54:07 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 05:54:07] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-12 05:54:07 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 05:54:07 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 05:54:07 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 05:54:07 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 05:54:07 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 05:54:07 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 05:54:07 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 05:54:07 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 05:54:07] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 05:54:09 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 05:54:09] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-12 05:54:26 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 05:54:27 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 05:54:27] "GET /api/analyze?ticker=BMRI HTTP/1.1" 200 -
+2026-08-12 06:24:44 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 06:24:44] "GET /portfolio HTTP/1.1" 200 -
+2026-08-12 06:24:45 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 06:24:45] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-12 06:24:45 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 06:24:45 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 06:24:45 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 06:24:45 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 06:24:45 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 06:24:45 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 06:24:45] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-12 06:24:45 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 06:24:45 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 06:24:45 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 06:24:46 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 06:24:46 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 06:24:46 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 06:24:46 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 06:24:46 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 06:24:46 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 06:24:46 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 06:24:46 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 06:24:46] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 06:35:43 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 06:35:43] "GET / HTTP/1.1" 200 -
+2026-08-12 06:35:46 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 06:35:46 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 06:35:46 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 06:35:46 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 06:35:46 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 06:35:46 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 06:35:46 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 06:35:46 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 06:35:46 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 06:35:46 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 06:35:46 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 06:35:46 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 06:35:46 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 06:35:46 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 06:35:46 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 06:35:46] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-12 06:35:46 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 06:35:46 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 06:35:46] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 06:35:57 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 06:35:57] "GET /portfolio HTTP/1.1" 200 -
+2026-08-12 06:35:58 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 06:35:58] "GET /api/portfolio/stats HTTP/1.1" 200 -
+2026-08-12 06:35:58 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 06:35:58] "GET /api/portfolio/chart?period=1M HTTP/1.1" 200 -
+2026-08-12 06:35:59 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 06:35:59 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 06:35:59 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 06:35:59 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 06:35:59 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 06:35:59 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 06:35:59 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 06:35:59 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 06:35:59 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 06:35:59 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 06:35:59 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 06:35:59 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 06:35:59 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 06:35:59 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 06:35:59 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 06:35:59 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 06:35:59] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 06:44:44 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 06:44:44] "GET / HTTP/1.1" 200 -
+2026-08-12 06:44:49 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 06:44:49 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 06:44:49 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 06:44:49 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 06:44:49 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 06:44:49 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 06:44:49 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 06:44:49 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 06:44:49 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 06:44:50 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 06:44:50 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 06:44:50 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 06:44:50 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 06:44:50 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 06:44:50 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 06:44:50] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-12 06:44:50 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 06:44:50 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 06:44:50] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 06:44:53 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 06:44:54 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 06:44:54] "GET /api/analyze?ticker=bbni HTTP/1.1" 200 -
+2026-08-12 07:36:39 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 07:36:45 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:36:45] "GET /api/analyze?ticker=ADRO HTTP/1.1" 200 -
+2026-08-12 07:37:44 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 07:37:51 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:37:51] "POST /api/ai-assistant HTTP/1.1" 200 -
+2026-08-12 07:38:49 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 07:38:51 [ERROR] yfinance: HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: DARI.JK"}}}
+2026-08-12 07:38:51 [ERROR] yfinance: $DARI.JK: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 07:38:51 [ERROR] yfinance: 
+1 Failed download:
+2026-08-12 07:38:51 [ERROR] yfinance: ['DARI.JK']: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 07:38:53 [ERROR] yfinance: HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: DARI"}}}
+2026-08-12 07:38:53 [ERROR] yfinance: $DARI: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 07:38:53 [ERROR] yfinance: 
+1 Failed download:
+2026-08-12 07:38:53 [ERROR] yfinance: ['DARI']: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-08-12 07:39:01 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:39:01] "POST /api/ai-assistant HTTP/1.1" 200 -
+2026-08-12 07:41:38 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\providers.py', reloading
+2026-08-12 07:41:39 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 07:41:44 [INFO] scanner: Logging configured successfully.
+2026-08-12 07:41:44 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 07:41:44 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 07:41:56 [INFO] scanner: Logging configured successfully.
+2026-08-12 07:41:56 [INFO] scanner.providers: Fetching fundamental info for ADRO.JK from Yahoo Finance...
+2026-08-12 07:41:58 [WARNING] scanner.providers: Detected potential Book Value currency mismatch for ADRO.JK (Book Value: 0.17 vs Price: 2530.0). Normalizing USD to IDR...
+2026-08-12 07:41:58 [INFO] scanner.providers: Book Value normalized for ADRO.JK: new BVPS = Rp 3029.23, new PBV = 0.84x
+2026-08-12 07:42:15 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\tests\\test_formulas.py', reloading
+2026-08-12 07:42:16 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 07:42:22 [INFO] scanner: Logging configured successfully.
+2026-08-12 07:42:22 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 07:42:22 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 07:43:56 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:43:56] "GET / HTTP/1.1" 200 -
+2026-08-12 07:44:00 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:44:00] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-12 07:44:05 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 07:44:05 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 07:44:05 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 07:44:06 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 07:44:06 [INFO] scanner.providers: Loaded cached fundamental info for ASII.JK
+2026-08-12 07:44:06 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 07:44:06 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 07:44:06 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 07:44:06 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 07:44:06 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 07:44:07 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 07:44:07 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 07:44:07 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 07:44:07 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 07:44:07 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 07:44:07 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:44:07] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-12 07:44:07 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 07:44:07 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:44:07] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 07:44:08 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:44:08] "GET /api/analyze?ticker=adro HTTP/1.1" 200 -
+2026-08-12 07:47:06 [INFO] werkzeug:  * Detected change in 'C:\\Users\\BILLZ\\Documents\\MY PROJECT\\AI-STOCK-ANALYST\\web_app.py', reloading
+2026-08-12 07:47:11 [INFO] werkzeug:  * Restarting with stat
+2026-08-12 07:47:21 [INFO] scanner: Logging configured successfully.
+2026-08-12 07:47:21 [WARNING] werkzeug:  * Debugger is active!
+2026-08-12 07:47:21 [INFO] werkzeug:  * Debugger PIN: 685-648-656
+2026-08-12 07:47:23 [INFO] scanner.providers: Fetching fundamental info for BUKA.JK from Yahoo Finance...
+2026-08-12 07:47:26 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:47:26] "GET /api/analyze?ticker=BUKA HTTP/1.1" 200 -
+2026-08-12 07:48:23 [INFO] scanner: Logging configured successfully.
+2026-08-12 07:51:42 [INFO] scanner.web_app: Returning cached analysis for BUKA.JK
+2026-08-12 07:51:42 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:51:42] "GET /api/analyze?ticker=BUKA HTTP/1.1" 200 -
+2026-08-12 07:51:48 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:51:48] "GET / HTTP/1.1" 200 -
+2026-08-12 07:51:50 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:51:50] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-12 07:51:51 [INFO] scanner.providers: Loaded cached fundamental info for BBRI.JK
+2026-08-12 07:51:51 [INFO] scanner.providers: Loaded cached fundamental info for BBNI.JK
+2026-08-12 07:51:53 [INFO] scanner.providers: Loaded cached fundamental info for BMRI.JK
+2026-08-12 07:51:55 [INFO] scanner.providers: Loaded cached fundamental info for BBCA.JK
+2026-08-12 07:51:56 [INFO] scanner.web_app: Returning cached analysis for BUKA.JK
+2026-08-12 07:51:56 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:51:56] "GET /api/analyze?ticker=buka HTTP/1.1" 200 -
+2026-08-12 07:51:57 [INFO] scanner.providers: Loaded cached fundamental info for TLKM.JK
+2026-08-12 07:51:57 [INFO] scanner.providers: Loaded cached fundamental info for BIRD.JK
+2026-08-12 07:51:58 [INFO] scanner.providers: Loaded cached fundamental info for UNVR.JK
+2026-08-12 07:51:58 [INFO] scanner.providers: Loaded cached fundamental info for PGAS.JK
+2026-08-12 07:52:03 [ERROR] yfinance: $HEAL.JK: possibly delisted; no price data found  (period=1y)
+2026-08-12 07:52:03 [ERROR] yfinance: 
+1 Failed download:
+2026-08-12 07:52:03 [ERROR] yfinance: ['HEAL.JK']: possibly delisted; no price data found  (period=1y)
+2026-08-12 07:52:03 [ERROR] yfinance: $ASII.JK: possibly delisted; no price data found  (period=1y)
+2026-08-12 07:52:04 [INFO] scanner.providers: Loaded cached fundamental info for ADRO.JK
+2026-08-12 07:52:04 [ERROR] yfinance: 
+1 Failed download:
+2026-08-12 07:52:04 [ERROR] yfinance: ['ASII.JK']: possibly delisted; no price data found  (period=1y)
+2026-08-12 07:52:04 [INFO] scanner.providers: Loaded cached fundamental info for ICBP.JK
+2026-08-12 07:52:04 [INFO] scanner.providers: Loaded cached fundamental info for MDKA.JK
+2026-08-12 07:52:04 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:52:04] "GET /api/market-intelligence HTTP/1.1" 200 -
+2026-08-12 07:52:04 [INFO] scanner.providers: Fetching fundamental info for ASII from Yahoo Finance...
+2026-08-12 07:52:04 [INFO] scanner.providers: Loaded cached fundamental info for GOTO.JK
+2026-08-12 07:52:04 [INFO] scanner.providers: Loaded cached fundamental info for AMMN.JK
+2026-08-12 07:52:05 [INFO] scanner.providers: Loaded cached fundamental info for INDF.JK
+2026-08-12 07:52:06 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:52:06] "GET /api/dashboard HTTP/1.1" 200 -
+2026-08-12 07:57:23 [INFO] scanner.providers: Fetching fundamental info for INCO.JK from Yahoo Finance...
+2026-08-12 07:57:25 [WARNING] scanner.providers: Detected potential Book Value currency mismatch for INCO.JK (Book Value: 0.269 vs Price: 5250.0). Normalizing USD to IDR...
+2026-08-12 07:57:25 [INFO] scanner.providers: Book Value normalized for INCO.JK: new BVPS = Rp 4793.31, new PBV = 1.1x
+2026-08-12 07:57:28 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:57:28] "GET /api/analyze?ticker=INCO HTTP/1.1" 200 -
+2026-08-12 07:57:51 [INFO] scanner: Logging configured successfully.
+2026-08-12 07:58:12 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:58:12] "GET / HTTP/1.1" 200 -
+2026-08-12 07:58:45 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:58:45] "GET / HTTP/1.1" 200 -
+2026-08-12 07:58:55 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:58:55] "GET / HTTP/1.1" 200 -
+2026-08-12 07:59:07 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:59:07] "GET / HTTP/1.1" 200 -
+2026-08-12 07:59:08 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:59:08] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-12 07:59:25 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 07:59:25] "GET / HTTP/1.1" 200 -
+2026-08-12 08:02:57 [INFO] scanner: Logging configured successfully.
+2026-08-12 08:07:24 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 08:07:24] "GET / HTTP/1.1" 200 -
+2026-08-12 08:07:33 [INFO] werkzeug: 127.0.0.1 - - [12/Aug/2026 08:07:33] "GET / HTTP/1.1" 200 -

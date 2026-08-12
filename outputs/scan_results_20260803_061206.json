@@ -1,0 +1,32 @@
+[
+    {
+        "Rank": 1,
+        "Ticker": "BBRI.JK",
+        "Price": 3040.0,
+        "Score": 70,
+        "Trend": "BULLISH",
+        "MOS (%)": 33.22,
+        "Rec": "AVOID",
+        "Risk/Reward": "1:0.16"
+    },
+    {
+        "Rank": 2,
+        "Ticker": "BMRI.JK",
+        "Price": 4190.0,
+        "Score": 70,
+        "Trend": "BEARISH",
+        "MOS (%)": 43.29,
+        "Rec": "HOLD",
+        "Risk/Reward": "1:1.59"
+    },
+    {
+        "Rank": 3,
+        "Ticker": "BBCA.JK",
+        "Price": 6325.0,
+        "Score": 42,
+        "Trend": "BULLISH",
+        "MOS (%)": -21.71,
+        "Rec": "AVOID",
+        "Risk/Reward": "1:0.8"
+    }
+]

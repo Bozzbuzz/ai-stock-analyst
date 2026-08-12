@@ -1,0 +1,72 @@
+[
+    {
+        "Rank": 1,
+        "Ticker": "BMRI.JK",
+        "Price": 4130.0,
+        "Score": 90,
+        "Trend": "BEARISH",
+        "MOS (%)": 42.3,
+        "Rec": "ACCUMULATE",
+        "Risk/Reward": "1:1.91"
+    },
+    {
+        "Rank": 2,
+        "Ticker": "ASII.JK",
+        "Price": 4980.0,
+        "Score": 86,
+        "Trend": "RECOVERY",
+        "MOS (%)": 49.05,
+        "Rec": "ACCUMULATE",
+        "Risk/Reward": "1:1.15"
+    },
+    {
+        "Rank": 3,
+        "Ticker": "BBRI.JK",
+        "Price": 2960.0,
+        "Score": 70,
+        "Trend": "BULLISH",
+        "MOS (%)": 34.95,
+        "Rec": "AVOID",
+        "Risk/Reward": "1:0.61"
+    },
+    {
+        "Rank": 4,
+        "Ticker": "BBNI.JK",
+        "Price": 3520.0,
+        "Score": 70,
+        "Trend": "RECOVERY",
+        "MOS (%)": 49.07,
+        "Rec": "AVOID",
+        "Risk/Reward": "1:0.67"
+    },
+    {
+        "Rank": 5,
+        "Ticker": "BBCA.JK",
+        "Price": 6275.0,
+        "Score": 55,
+        "Trend": "BULLISH",
+        "MOS (%)": -20.86,
+        "Rec": "AVOID",
+        "Risk/Reward": "1:0.97"
+    },
+    {
+        "Rank": 6,
+        "Ticker": "TLKM.JK",
+        "Price": 2630.0,
+        "Score": 55,
+        "Trend": "BULLISH",
+        "MOS (%)": -24.77,
+        "Rec": "AVOID",
+        "Risk/Reward": "1:0.85"
+    },
+    {
+        "Rank": 7,
+        "Ticker": "GOTO.JK",
+        "Price": 50.0,
+        "Score": 44,
+        "Trend": "BEARISH",
+        "MOS (%)": 0,
+        "Rec": "AVOID",
+        "Risk/Reward": "N/A"
+    }
+]

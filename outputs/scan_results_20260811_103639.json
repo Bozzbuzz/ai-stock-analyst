@@ -1,0 +1,72 @@
+[
+    {
+        "Rank": 1,
+        "Ticker": "BBRI.JK",
+        "Price": 3080.0,
+        "Score": 55,
+        "Trend": "BULLISH",
+        "MOS (%)": 26.95,
+        "Rec": "AVOID",
+        "Risk/Reward": "1:0.07"
+    },
+    {
+        "Rank": 2,
+        "Ticker": "BMRI.JK",
+        "Price": 4160.0,
+        "Score": 55,
+        "Trend": "SIDEWAYS",
+        "MOS (%)": 38.17,
+        "Rec": "AVOID",
+        "Risk/Reward": "1:0.9"
+    },
+    {
+        "Rank": 3,
+        "Ticker": "BBNI.JK",
+        "Price": 3610.0,
+        "Score": 55,
+        "Trend": "SIDEWAYS",
+        "MOS (%)": 45.67,
+        "Rec": "AVOID",
+        "Risk/Reward": "1:0.03"
+    },
+    {
+        "Rank": 4,
+        "Ticker": "TLKM.JK",
+        "Price": 2610.0,
+        "Score": 55,
+        "Trend": "SIDEWAYS",
+        "MOS (%)": -16.57,
+        "Rec": "AVOID",
+        "Risk/Reward": "1:0.63"
+    },
+    {
+        "Rank": 5,
+        "Ticker": "GOTO.JK",
+        "Price": 50.0,
+        "Score": 55,
+        "Trend": "SIDEWAYS",
+        "MOS (%)": 0,
+        "Rec": "AVOID",
+        "Risk/Reward": "1:0.25"
+    },
+    {
+        "Rank": 6,
+        "Ticker": "ASII.JK",
+        "Price": 4950.0,
+        "Score": 51,
+        "Trend": "SIDEWAYS",
+        "MOS (%)": 46.99,
+        "Rec": "AVOID",
+        "Risk/Reward": "1:0.76"
+    },
+    {
+        "Rank": 7,
+        "Ticker": "BBCA.JK",
+        "Price": 6275.0,
+        "Score": 46,
+        "Trend": "SIDEWAYS",
+        "MOS (%)": -31.07,
+        "Rec": "AVOID",
+        "Risk/Reward": "1:0.54"
+    }
+]

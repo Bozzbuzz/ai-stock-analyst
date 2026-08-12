@@ -1,0 +1,1844 @@
+{
+    "success": true,
+    "ticker": "BUKA",
+    "full_ticker": "BUKA.JK",
+    "company_name": "PT Bukalapak.com Tbk.",
+    "sector": "Consumer Cyclical",
+    "industry": "Internet Retail",
+    "currency": "IDR",
+    "data_quality_warning": null,
+    "fundamental": {
+        "per": 6.4305177,
+        "pbv": 0.4459831,
+        "roe": 7.8200005,
+        "debt": 0.436,
+        "dividend_pct": null,
+        "value_score": 50
+    },
+    "technical": {
+        "price": 118.0,
+        "ema20": 115.0,
+        "ema50": 115.0,
+        "ema200": 137.0,
+        "rsi": 57.91,
+        "macd": 2.89,
+        "macd_signal": 2.72,
+        "macd_hist": 0.17,
+        "volume": 109452900,
+        "volume_ma20": 142059205,
+        "technical_score": 70,
+        "trend": "BULLISH"
+    },
+    "market": {
+        "market_regime": "SIDEWAYS / RECOVERY",
+        "market_strength": "MODERATE",
+        "market_score": 50,
+        "ihsg_price": 6267.88,
+        "ihsg_ema50": 6264.33,
+        "ihsg_ema200": 7073.55,
+        "ihsg_rsi": 53.66
+    },
+    "fair_value": {
+        "eps": 18.35,
+        "book_value": 264.584,
+        "graham_value": 330.51,
+        "pe_fair_value": 220.2,
+        "intrinsic_value": 275.36,
+        "margin_of_safety": 57.15,
+        "valuation_status": "STRONG UNDERVALUED",
+        "valuation_bonus": 15
+    },
+    "trading_plan": {
+        "support_1": 115.0,
+        "support_2": 100.0,
+        "resistance_1": 125.0,
+        "resistance_2": 184.0,
+        "buy_low": 113,
+        "buy_high": 117,
+        "stop_loss": 110,
+        "tp1": 122,
+        "tp2": 184.0,
+        "risk": 8,
+        "reward": 4,
+        "rr_ratio": 0.5,
+        "risk_score": 40
+    },
+    "scoring": {
+        "base_score": 53,
+        "valuation_bonus": 15,
+        "final_score": 55,
+        "confidence": "53%",
+        "value_score": 50,
+        "growth_score": 25.0,
+        "technical_score": 70,
+        "risk_score": 40,
+        "sentiment_score": 50.0,
+        "capped_by_circuit_breaker": true
+    },
+    "recommendation": "AVOID",
+    "chart_data": [
+        {
+            "date": "2026-02-10",
+            "open": 139.0,
+            "high": 153.0,
+            "low": 139.0,
+            "close": 150.0,
+            "volume": 296513300,
+            "ema20": 148.56,
+            "ema50": 155.71,
+            "ema200": 165.9
+        },
+        {
+            "date": "2026-02-11",
+            "open": 152.0,
+            "high": 155.0,
+            "low": 147.0,
+            "close": 150.0,
+            "volume": 216903300,
+            "ema20": 148.7,
+            "ema50": 155.48,
+            "ema200": 165.74
+        },
+        {
+            "date": "2026-02-12",
+            "open": 151.0,
+            "high": 151.0,
+            "low": 148.0,
+            "close": 148.0,
+            "volume": 86673500,
+            "ema20": 148.63,
+            "ema50": 155.19,
+            "ema200": 165.57
+        },
+        {
+            "date": "2026-02-13",
+            "open": 148.0,
+            "high": 150.0,
+            "low": 147.0,
+            "close": 149.0,
+            "volume": 43425300,
+            "ema20": 148.67,
+            "ema50": 154.95,
+            "ema200": 165.4
+        },
+        {
+            "date": "2026-02-18",
+            "open": 150.0,
+            "high": 151.0,
+            "low": 147.0,
+            "close": 150.0,
+            "volume": 123908300,
+            "ema20": 148.79,
+            "ema50": 154.75,
+            "ema200": 165.25
+        },
+        {
+            "date": "2026-02-19",
+            "open": 150.0,
+            "high": 153.0,
+            "low": 148.0,
+            "close": 150.0,
+            "volume": 198380600,
+            "ema20": 148.91,
+            "ema50": 154.57,
+            "ema200": 165.1
+        },
+        {
+            "date": "2026-02-20",
+            "open": 151.0,
+            "high": 151.0,
+            "low": 148.0,
+            "close": 148.0,
+            "volume": 43203600,
+            "ema20": 148.82,
+            "ema50": 154.31,
+            "ema200": 164.93
+        },
+        {
+            "date": "2026-02-23",
+            "open": 148.0,
+            "high": 151.0,
+            "low": 146.0,
+            "close": 150.0,
+            "volume": 218254200,
+            "ema20": 148.93,
+            "ema50": 154.14,
+            "ema200": 164.78
+        },
+        {
+            "date": "2026-02-24",
+            "open": 150.0,
+            "high": 151.0,
+            "low": 147.0,
+            "close": 148.0,
+            "volume": 95917300,
+            "ema20": 148.85,
+            "ema50": 153.9,
+            "ema200": 164.61
+        },
+        {
+            "date": "2026-02-25",
+            "open": 149.0,
+            "high": 150.0,
+            "low": 147.0,
+            "close": 150.0,
+            "volume": 43533400,
+            "ema20": 148.96,
+            "ema50": 153.75,
+            "ema200": 164.47
+        },
+        {
+            "date": "2026-02-26",
+            "open": 150.0,
+            "high": 151.0,
+            "low": 145.0,
+            "close": 146.0,
+            "volume": 90026200,
+            "ema20": 148.67,
+            "ema50": 153.44,
+            "ema200": 164.28
+        },
+        {
+            "date": "2026-02-27",
+            "open": 145.0,
+            "high": 148.0,
+            "low": 144.0,
+            "close": 146.0,
+            "volume": 85823000,
+            "ema20": 148.42,
+            "ema50": 153.15,
+            "ema200": 164.1
+        },
+        {
+            "date": "2026-03-02",
+            "open": 144.0,
+            "high": 145.0,
+            "low": 138.0,
+            "close": 138.0,
+            "volume": 127140600,
+            "ema20": 147.43,
+            "ema50": 152.56,
+            "ema200": 163.84
+        },
+        {
+            "date": "2026-03-03",
+            "open": 140.0,
+            "high": 142.0,
+            "low": 138.0,
+            "close": 138.0,
+            "volume": 52429700,
+            "ema20": 146.53,
+            "ema50": 151.99,
+            "ema200": 163.58
+        },
+        {
+            "date": "2026-03-04",
+            "open": 138.0,
+            "high": 138.0,
+            "low": 132.0,
+            "close": 133.0,
+            "volume": 159895900,
+            "ema20": 145.24,
+            "ema50": 151.24,
+            "ema200": 163.28
+        },
+        {
+            "date": "2026-03-05",
+            "open": 135.0,
+            "high": 140.0,
+            "low": 134.0,
+            "close": 134.0,
+            "volume": 74156100,
+            "ema20": 144.17,
+            "ema50": 150.57,
+            "ema200": 162.99
+        },
+        {
+            "date": "2026-03-06",
+            "open": 134.0,
+            "high": 136.0,
+            "low": 131.0,
+            "close": 133.0,
+            "volume": 81194300,
+            "ema20": 143.11,
+            "ema50": 149.88,
+            "ema200": 162.69
+        },
+        {
+            "date": "2026-03-09",
+            "open": 130.0,
+            "high": 131.0,
+            "low": 125.0,
+            "close": 129.0,
+            "volume": 119193500,
+            "ema20": 141.76,
+            "ema50": 149.06,
+            "ema200": 162.36
+        },
+        {
+            "date": "2026-03-10",
+            "open": 131.0,
+            "high": 138.0,
+            "low": 131.0,
+            "close": 136.0,
+            "volume": 67855000,
+            "ema20": 141.21,
+            "ema50": 148.55,
+            "ema200": 162.09
+        },
+        {
+            "date": "2026-03-11",
+            "open": 136.0,
+            "high": 139.0,
+            "low": 130.0,
+            "close": 130.0,
+            "volume": 77979900,
+            "ema20": 140.15,
+            "ema50": 147.82,
+            "ema200": 161.77
+        },
+        {
+            "date": "2026-03-12",
+            "open": 130.0,
+            "high": 132.0,
+            "low": 129.0,
+            "close": 130.0,
+            "volume": 179256300,
+            "ema20": 139.18,
+            "ema50": 147.12,
+            "ema200": 161.46
+        },
+        {
+            "date": "2026-03-13",
+            "open": 131.0,
+            "high": 141.0,
+            "low": 130.0,
+            "close": 136.0,
+            "volume": 220481400,
+            "ema20": 138.88,
+            "ema50": 146.68,
+            "ema200": 161.2
+        },
+        {
+            "date": "2026-03-16",
+            "open": 136.0,
+            "high": 142.0,
+            "low": 131.0,
+            "close": 139.0,
+            "volume": 181083700,
+            "ema20": 138.89,
+            "ema50": 146.38,
+            "ema200": 160.98
+        },
+        {
+            "date": "2026-03-17",
+            "open": 141.0,
+            "high": 141.0,
+            "low": 135.0,
+            "close": 140.0,
+            "volume": 58595100,
+            "ema20": 138.99,
+            "ema50": 146.13,
+            "ema200": 160.77
+        },
+        {
+            "date": "2026-03-25",
+            "open": 137.0,
+            "high": 142.0,
+            "low": 135.0,
+            "close": 139.0,
+            "volume": 133153300,
+            "ema20": 139.0,
+            "ema50": 145.85,
+            "ema200": 160.56
+        },
+        {
+            "date": "2026-03-26",
+            "open": 139.0,
+            "high": 152.0,
+            "low": 139.0,
+            "close": 143.0,
+            "volume": 222880300,
+            "ema20": 139.38,
+            "ema50": 145.74,
+            "ema200": 160.38
+        },
+        {
+            "date": "2026-03-27",
+            "open": 143.0,
+            "high": 144.0,
+            "low": 141.0,
+            "close": 141.0,
+            "volume": 42329800,
+            "ema20": 139.53,
+            "ema50": 145.55,
+            "ema200": 160.19
+        },
+        {
+            "date": "2026-03-30",
+            "open": 140.0,
+            "high": 144.0,
+            "low": 137.0,
+            "close": 141.0,
+            "volume": 75094400,
+            "ema20": 139.67,
+            "ema50": 145.38,
+            "ema200": 160.0
+        },
+        {
+            "date": "2026-03-31",
+            "open": 141.0,
+            "high": 144.0,
+            "low": 139.0,
+            "close": 139.0,
+            "volume": 79701000,
+            "ema20": 139.61,
+            "ema50": 145.13,
+            "ema200": 159.79
+        },
+        {
+            "date": "2026-04-01",
+            "open": 140.0,
+            "high": 145.0,
+            "low": 140.0,
+            "close": 144.0,
+            "volume": 80359500,
+            "ema20": 140.03,
+            "ema50": 145.08,
+            "ema200": 159.63
+        },
+        {
+            "date": "2026-04-02",
+            "open": 142.0,
+            "high": 145.0,
+            "low": 142.0,
+            "close": 144.0,
+            "volume": 43726600,
+            "ema20": 140.4,
+            "ema50": 145.04,
+            "ema200": 159.48
+        },
+        {
+            "date": "2026-04-06",
+            "open": 143.0,
+            "high": 144.0,
+            "low": 141.0,
+            "close": 143.0,
+            "volume": 23947200,
+            "ema20": 140.65,
+            "ema50": 144.96,
+            "ema200": 159.31
+        },
+        {
+            "date": "2026-04-07",
+            "open": 143.0,
+            "high": 143.0,
+            "low": 140.0,
+            "close": 140.0,
+            "volume": 39179300,
+            "ema20": 140.59,
+            "ema50": 144.76,
+            "ema200": 159.12
+        },
+        {
+            "date": "2026-04-08",
+            "open": 142.0,
+            "high": 145.0,
+            "low": 141.0,
+            "close": 143.0,
+            "volume": 81340700,
+            "ema20": 140.82,
+            "ema50": 144.7,
+            "ema200": 158.96
+        },
+        {
+            "date": "2026-04-09",
+            "open": 143.0,
+            "high": 147.0,
+            "low": 143.0,
+            "close": 145.0,
+            "volume": 72313100,
+            "ema20": 141.22,
+            "ema50": 144.71,
+            "ema200": 158.82
+        },
+        {
+            "date": "2026-04-10",
+            "open": 146.0,
+            "high": 150.0,
+            "low": 144.0,
+            "close": 147.0,
+            "volume": 156860700,
+            "ema20": 141.77,
+            "ema50": 144.8,
+            "ema200": 158.7
+        },
+        {
+            "date": "2026-04-13",
+            "open": 147.0,
+            "high": 150.0,
+            "low": 144.0,
+            "close": 150.0,
+            "volume": 252513600,
+            "ema20": 142.55,
+            "ema50": 145.0,
+            "ema200": 158.62
+        },
+        {
+            "date": "2026-04-14",
+            "open": 151.0,
+            "high": 154.0,
+            "low": 150.0,
+            "close": 154.0,
+            "volume": 142401800,
+            "ema20": 143.64,
+            "ema50": 145.35,
+            "ema200": 158.57
+        },
+        {
+            "date": "2026-04-15",
+            "open": 155.0,
+            "high": 158.0,
+            "low": 152.0,
+            "close": 158.0,
+            "volume": 171344000,
+            "ema20": 145.01,
+            "ema50": 145.85,
+            "ema200": 158.57
+        },
+        {
+            "date": "2026-04-16",
+            "open": 158.0,
+            "high": 173.0,
+            "low": 155.0,
+            "close": 171.0,
+            "volume": 478078200,
+            "ema20": 147.48,
+            "ema50": 146.84,
+            "ema200": 158.69
+        },
+        {
+            "date": "2026-04-17",
+            "open": 173.0,
+            "high": 184.0,
+            "low": 171.0,
+            "close": 175.0,
+            "volume": 674375200,
+            "ema20": 150.11,
+            "ema50": 147.94,
+            "ema200": 158.85
+        },
+        {
+            "date": "2026-04-20",
+            "open": 174.0,
+            "high": 179.0,
+            "low": 169.0,
+            "close": 174.0,
+            "volume": 203838000,
+            "ema20": 152.38,
+            "ema50": 148.96,
+            "ema200": 159.0
+        },
+        {
+            "date": "2026-04-21",
+            "open": 175.0,
+            "high": 177.0,
+            "low": 170.0,
+            "close": 172.0,
+            "volume": 112865100,
+            "ema20": 154.25,
+            "ema50": 149.87,
+            "ema200": 159.13
+        },
+        {
+            "date": "2026-04-22",
+            "open": 172.0,
+            "high": 176.0,
+            "low": 170.0,
+            "close": 170.0,
+            "volume": 135200700,
+            "ema20": 155.75,
+            "ema50": 150.66,
+            "ema200": 159.24
+        },
+        {
+            "date": "2026-04-23",
+            "open": 172.0,
+            "high": 173.0,
+            "low": 163.0,
+            "close": 164.0,
+            "volume": 217499200,
+            "ema20": 156.54,
+            "ema50": 151.18,
+            "ema200": 159.29
+        },
+        {
+            "date": "2026-04-24",
+            "open": 164.0,
+            "high": 165.0,
+            "low": 156.0,
+            "close": 159.0,
+            "volume": 189931300,
+            "ema20": 156.77,
+            "ema50": 151.49,
+            "ema200": 159.28
+        },
+        {
+            "date": "2026-04-27",
+            "open": 159.0,
+            "high": 166.0,
+            "low": 158.0,
+            "close": 162.0,
+            "volume": 127540100,
+            "ema20": 157.27,
+            "ema50": 151.9,
+            "ema200": 159.31
+        },
+        {
+            "date": "2026-04-28",
+            "open": 162.0,
+            "high": 163.0,
+            "low": 157.0,
+            "close": 157.0,
+            "volume": 121852100,
+            "ema20": 157.24,
+            "ema50": 152.1,
+            "ema200": 159.29
+        },
+        {
+            "date": "2026-04-29",
+            "open": 155.0,
+            "high": 160.0,
+            "low": 151.0,
+            "close": 155.0,
+            "volume": 216555700,
+            "ema20": 157.03,
+            "ema50": 152.21,
+            "ema200": 159.25
+        },
+        {
+            "date": "2026-04-30",
+            "open": 154.0,
+            "high": 155.0,
+            "low": 148.0,
+            "close": 149.0,
+            "volume": 171056800,
+            "ema20": 156.26,
+            "ema50": 152.09,
+            "ema200": 159.14
+        },
+        {
+            "date": "2026-05-04",
+            "open": 150.0,
+            "high": 151.0,
+            "low": 149.0,
+            "close": 149.0,
+            "volume": 58795200,
+            "ema20": 155.57,
+            "ema50": 151.97,
+            "ema200": 159.04
+        },
+        {
+            "date": "2026-05-05",
+            "open": 150.0,
+            "high": 150.0,
+            "low": 147.0,
+            "close": 148.0,
+            "volume": 60073800,
+            "ema20": 154.85,
+            "ema50": 151.81,
+            "ema200": 158.93
+        },
+        {
+            "date": "2026-05-06",
+            "open": 151.0,
+            "high": 151.0,
+            "low": 146.0,
+            "close": 148.0,
+            "volume": 129762800,
+            "ema20": 154.2,
+            "ema50": 151.66,
+            "ema200": 158.82
+        },
+        {
+            "date": "2026-05-07",
+            "open": 149.0,
+            "high": 152.0,
+            "low": 147.0,
+            "close": 149.0,
+            "volume": 59113800,
+            "ema20": 153.7,
+            "ema50": 151.56,
+            "ema200": 158.73
+        },
+        {
+            "date": "2026-05-08",
+            "open": 150.0,
+            "high": 151.0,
+            "low": 146.0,
+            "close": 147.0,
+            "volume": 82002000,
+            "ema20": 153.07,
+            "ema50": 151.38,
+            "ema200": 158.61
+        },
+        {
+            "date": "2026-05-11",
+            "open": 147.0,
+            "high": 147.0,
+            "low": 142.0,
+            "close": 143.0,
+            "volume": 78346800,
+            "ema20": 152.11,
+            "ema50": 151.05,
+            "ema200": 158.45
+        },
+        {
+            "date": "2026-05-12",
+            "open": 143.0,
+            "high": 146.0,
+            "low": 139.0,
+            "close": 142.0,
+            "volume": 53603400,
+            "ema20": 151.14,
+            "ema50": 150.69,
+            "ema200": 158.29
+        },
+        {
+            "date": "2026-05-13",
+            "open": 140.0,
+            "high": 142.0,
+            "low": 139.0,
+            "close": 141.0,
+            "volume": 47084100,
+            "ema20": 150.18,
+            "ema50": 150.31,
+            "ema200": 158.12
+        },
+        {
+            "date": "2026-05-14",
+            "open": 141.0,
+            "high": 141.0,
+            "low": 141.0,
+            "close": 141.0,
+            "volume": 0,
+            "ema20": 149.3,
+            "ema50": 149.95,
+            "ema200": 157.95
+        },
+        {
+            "date": "2026-05-15",
+            "open": 141.0,
+            "high": 141.0,
+            "low": 141.0,
+            "close": 141.0,
+            "volume": 0,
+            "ema20": 148.51,
+            "ema50": 149.6,
+            "ema200": 157.78
+        },
+        {
+            "date": "2026-05-18",
+            "open": 138.0,
+            "high": 139.0,
+            "low": 132.0,
+            "close": 132.0,
+            "volume": 138435400,
+            "ema20": 146.94,
+            "ema50": 148.91,
+            "ema200": 157.52
+        },
+        {
+            "date": "2026-05-19",
+            "open": 134.0,
+            "high": 137.0,
+            "low": 132.0,
+            "close": 132.0,
+            "volume": 91583600,
+            "ema20": 145.52,
+            "ema50": 148.24,
+            "ema200": 157.27
+        },
+        {
+            "date": "2026-05-20",
+            "open": 132.0,
+            "high": 134.0,
+            "low": 127.0,
+            "close": 129.0,
+            "volume": 118257500,
+            "ema20": 143.94,
+            "ema50": 147.49,
+            "ema200": 156.99
+        },
+        {
+            "date": "2026-05-21",
+            "open": 131.0,
+            "high": 131.0,
+            "low": 124.0,
+            "close": 125.0,
+            "volume": 84046500,
+            "ema20": 142.14,
+            "ema50": 146.61,
+            "ema200": 156.67
+        },
+        {
+            "date": "2026-05-22",
+            "open": 125.0,
+            "high": 131.0,
+            "low": 121.0,
+            "close": 129.0,
+            "volume": 55114500,
+            "ema20": 140.89,
+            "ema50": 145.92,
+            "ema200": 156.39
+        },
+        {
+            "date": "2026-05-25",
+            "open": 129.0,
+            "high": 131.0,
+            "low": 126.0,
+            "close": 127.0,
+            "volume": 48194500,
+            "ema20": 139.57,
+            "ema50": 145.18,
+            "ema200": 156.1
+        },
+        {
+            "date": "2026-05-26",
+            "open": 129.0,
+            "high": 130.0,
+            "low": 126.0,
+            "close": 127.0,
+            "volume": 41890800,
+            "ema20": 138.37,
+            "ema50": 144.46,
+            "ema200": 155.81
+        },
+        {
+            "date": "2026-05-27",
+            "open": 127.0,
+            "high": 127.0,
+            "low": 127.0,
+            "close": 127.0,
+            "volume": 0,
+            "ema20": 137.29,
+            "ema50": 143.78,
+            "ema200": 155.53
+        },
+        {
+            "date": "2026-05-28",
+            "open": 127.0,
+            "high": 127.0,
+            "low": 127.0,
+            "close": 127.0,
+            "volume": 0,
+            "ema20": 136.31,
+            "ema50": 143.12,
+            "ema200": 155.24
+        },
+        {
+            "date": "2026-05-29",
+            "open": 126.0,
+            "high": 128.0,
+            "low": 122.0,
+            "close": 122.0,
+            "volume": 251840500,
+            "ema20": 134.94,
+            "ema50": 142.29,
+            "ema200": 154.91
+        },
+        {
+            "date": "2026-06-02",
+            "open": 124.0,
+            "high": 127.0,
+            "low": 120.0,
+            "close": 125.0,
+            "volume": 83165900,
+            "ema20": 134.0,
+            "ema50": 141.61,
+            "ema200": 154.61
+        },
+        {
+            "date": "2026-06-03",
+            "open": 126.0,
+            "high": 126.0,
+            "low": 116.0,
+            "close": 118.0,
+            "volume": 237499100,
+            "ema20": 132.47,
+            "ema50": 140.69,
+            "ema200": 154.25
+        },
+        {
+            "date": "2026-06-04",
+            "open": 119.0,
+            "high": 120.0,
+            "low": 112.0,
+            "close": 117.0,
+            "volume": 142920300,
+            "ema20": 131.0,
+            "ema50": 139.76,
+            "ema200": 153.88
+        },
+        {
+            "date": "2026-06-05",
+            "open": 119.0,
+            "high": 119.0,
+            "low": 110.0,
+            "close": 110.0,
+            "volume": 77604200,
+            "ema20": 129.0,
+            "ema50": 138.59,
+            "ema200": 153.44
+        },
+        {
+            "date": "2026-06-08",
+            "open": 111.0,
+            "high": 112.0,
+            "low": 101.0,
+            "close": 101.0,
+            "volume": 160999300,
+            "ema20": 126.33,
+            "ema50": 137.12,
+            "ema200": 152.92
+        },
+        {
+            "date": "2026-06-09",
+            "open": 101.0,
+            "high": 109.0,
+            "low": 101.0,
+            "close": 109.0,
+            "volume": 117536100,
+            "ema20": 124.68,
+            "ema50": 136.01,
+            "ema200": 152.48
+        },
+        {
+            "date": "2026-06-10",
+            "open": 108.0,
+            "high": 117.0,
+            "low": 107.0,
+            "close": 115.0,
+            "volume": 165441500,
+            "ema20": 123.76,
+            "ema50": 135.19,
+            "ema200": 152.11
+        },
+        {
+            "date": "2026-06-11",
+            "open": 114.0,
+            "high": 118.0,
+            "low": 112.0,
+            "close": 114.0,
+            "volume": 109090000,
+            "ema20": 122.83,
+            "ema50": 134.36,
+            "ema200": 151.73
+        },
+        {
+            "date": "2026-06-12",
+            "open": 114.0,
+            "high": 116.0,
+            "low": 112.0,
+            "close": 113.0,
+            "volume": 50129300,
+            "ema20": 121.89,
+            "ema50": 133.52,
+            "ema200": 151.35
+        },
+        {
+            "date": "2026-06-15",
+            "open": 115.0,
+            "high": 117.0,
+            "low": 107.0,
+            "close": 108.0,
+            "volume": 308953300,
+            "ema20": 120.57,
+            "ema50": 132.52,
+            "ema200": 150.91
+        },
+        {
+            "date": "2026-06-17",
+            "open": 109.0,
+            "high": 109.0,
+            "low": 101.0,
+            "close": 104.0,
+            "volume": 572011700,
+            "ema20": 118.99,
+            "ema50": 131.4,
+            "ema200": 150.45
+        },
+        {
+            "date": "2026-06-18",
+            "open": 105.0,
+            "high": 105.0,
+            "low": 101.0,
+            "close": 104.0,
+            "volume": 396986500,
+            "ema20": 117.57,
+            "ema50": 130.33,
+            "ema200": 149.99
+        },
+        {
+            "date": "2026-06-19",
+            "open": 103.0,
+            "high": 108.0,
+            "low": 101.0,
+            "close": 107.0,
+            "volume": 1421912300,
+            "ema20": 116.56,
+            "ema50": 129.41,
+            "ema200": 149.56
+        },
+        {
+            "date": "2026-06-22",
+            "open": 107.0,
+            "high": 108.0,
+            "low": 101.0,
+            "close": 102.0,
+            "volume": 517919300,
+            "ema20": 115.17,
+            "ema50": 128.34,
+            "ema200": 149.08
+        },
+        {
+            "date": "2026-06-23",
+            "open": 102.0,
+            "high": 102.0,
+            "low": 94.0,
+            "close": 97.0,
+            "volume": 981420900,
+            "ema20": 113.44,
+            "ema50": 127.11,
+            "ema200": 148.57
+        },
+        {
+            "date": "2026-06-24",
+            "open": 97.0,
+            "high": 107.0,
+            "low": 97.0,
+            "close": 99.0,
+            "volume": 766721400,
+            "ema20": 112.07,
+            "ema50": 126.01,
+            "ema200": 148.07
+        },
+        {
+            "date": "2026-06-25",
+            "open": 100.0,
+            "high": 107.0,
+            "low": 99.0,
+            "close": 104.0,
+            "volume": 364310100,
+            "ema20": 111.3,
+            "ema50": 125.14,
+            "ema200": 147.63
+        },
+        {
+            "date": "2026-06-26",
+            "open": 104.0,
+            "high": 105.0,
+            "low": 97.0,
+            "close": 98.0,
+            "volume": 282244200,
+            "ema20": 110.03,
+            "ema50": 124.08,
+            "ema200": 147.14
+        },
+        {
+            "date": "2026-06-29",
+            "open": 98.0,
+            "high": 101.0,
+            "low": 95.0,
+            "close": 99.0,
+            "volume": 170085100,
+            "ema20": 108.98,
+            "ema50": 123.1,
+            "ema200": 146.66
+        },
+        {
+            "date": "2026-06-30",
+            "open": 99.0,
+            "high": 100.0,
+            "low": 95.0,
+            "close": 97.0,
+            "volume": 139749500,
+            "ema20": 107.84,
+            "ema50": 122.07,
+            "ema200": 146.17
+        },
+        {
+            "date": "2026-07-01",
+            "open": 98.0,
+            "high": 102.0,
+            "low": 97.0,
+            "close": 100.0,
+            "volume": 86753200,
+            "ema20": 107.09,
+            "ema50": 121.21,
+            "ema200": 145.71
+        },
+        {
+            "date": "2026-07-02",
+            "open": 100.0,
+            "high": 101.0,
+            "low": 97.0,
+            "close": 98.0,
+            "volume": 93005400,
+            "ema20": 106.23,
+            "ema50": 120.3,
+            "ema200": 145.23
+        },
+        {
+            "date": "2026-07-03",
+            "open": 98.0,
+            "high": 101.0,
+            "low": 98.0,
+            "close": 100.0,
+            "volume": 100493400,
+            "ema20": 105.63,
+            "ema50": 119.5,
+            "ema200": 144.78
+        },
+        {
+            "date": "2026-07-06",
+            "open": 100.0,
+            "high": 100.0,
+            "low": 98.0,
+            "close": 98.0,
+            "volume": 42293800,
+            "ema20": 104.91,
+            "ema50": 118.66,
+            "ema200": 144.32
+        },
+        {
+            "date": "2026-07-07",
+            "open": 99.0,
+            "high": 99.0,
+            "low": 97.0,
+            "close": 98.0,
+            "volume": 104748400,
+            "ema20": 104.25,
+            "ema50": 117.85,
+            "ema200": 143.86
+        },
+        {
+            "date": "2026-07-08",
+            "open": 98.0,
+            "high": 99.0,
+            "low": 95.0,
+            "close": 95.0,
+            "volume": 106651100,
+            "ema20": 103.37,
+            "ema50": 116.95,
+            "ema200": 143.37
+        },
+        {
+            "date": "2026-07-09",
+            "open": 96.0,
+            "high": 97.0,
+            "low": 93.0,
+            "close": 97.0,
+            "volume": 646528500,
+            "ema20": 102.76,
+            "ema50": 116.17,
+            "ema200": 142.91
+        },
+        {
+            "date": "2026-07-10",
+            "open": 97.0,
+            "high": 99.0,
+            "low": 96.0,
+            "close": 97.0,
+            "volume": 62381500,
+            "ema20": 102.21,
+            "ema50": 115.42,
+            "ema200": 142.45
+        },
+        {
+            "date": "2026-07-13",
+            "open": 97.0,
+            "high": 98.0,
+            "low": 95.0,
+            "close": 98.0,
+            "volume": 74268000,
+            "ema20": 101.81,
+            "ema50": 114.73,
+            "ema200": 142.01
+        },
+        {
+            "date": "2026-07-14",
+            "open": 98.0,
+            "high": 102.0,
+            "low": 97.0,
+            "close": 100.0,
+            "volume": 131453100,
+            "ema20": 101.64,
+            "ema50": 114.16,
+            "ema200": 141.59
+        },
+        {
+            "date": "2026-07-15",
+            "open": 101.0,
+            "high": 107.0,
+            "low": 100.0,
+            "close": 106.0,
+            "volume": 276012400,
+            "ema20": 102.05,
+            "ema50": 113.84,
+            "ema200": 141.24
+        },
+        {
+            "date": "2026-07-16",
+            "open": 108.0,
+            "high": 115.0,
+            "low": 107.0,
+            "close": 109.0,
+            "volume": 351337800,
+            "ema20": 102.72,
+            "ema50": 113.65,
+            "ema200": 140.92
+        },
+        {
+            "date": "2026-07-17",
+            "open": 109.0,
+            "high": 112.0,
+            "low": 107.0,
+            "close": 108.0,
+            "volume": 78780700,
+            "ema20": 103.22,
+            "ema50": 113.43,
+            "ema200": 140.59
+        },
+        {
+            "date": "2026-07-20",
+            "open": 108.0,
+            "high": 111.0,
+            "low": 105.0,
+            "close": 108.0,
+            "volume": 104672700,
+            "ema20": 103.67,
+            "ema50": 113.21,
+            "ema200": 140.27
+        },
+        {
+            "date": "2026-07-21",
+            "open": 108.0,
+            "high": 112.0,
+            "low": 108.0,
+            "close": 111.0,
+            "volume": 112778000,
+            "ema20": 104.37,
+            "ema50": 113.13,
+            "ema200": 139.97
+        },
+        {
+            "date": "2026-07-22",
+            "open": 111.0,
+            "high": 113.0,
+            "low": 109.0,
+            "close": 112.0,
+            "volume": 124656100,
+            "ema20": 105.1,
+            "ema50": 113.08,
+            "ema200": 139.7
+        },
+        {
+            "date": "2026-07-23",
+            "open": 112.0,
+            "high": 122.0,
+            "low": 111.0,
+            "close": 119.0,
+            "volume": 259879900,
+            "ema20": 106.42,
+            "ema50": 113.31,
+            "ema200": 139.49
+        },
+        {
+            "date": "2026-07-24",
+            "open": 119.0,
+            "high": 120.0,
+            "low": 114.0,
+            "close": 115.0,
+            "volume": 168353800,
+            "ema20": 107.24,
+            "ema50": 113.38,
+            "ema200": 139.25
+        },
+        {
+            "date": "2026-07-27",
+            "open": 115.0,
+            "high": 121.0,
+            "low": 112.0,
+            "close": 121.0,
+            "volume": 185647000,
+            "ema20": 108.55,
+            "ema50": 113.68,
+            "ema200": 139.06
+        },
+        {
+            "date": "2026-07-28",
+            "open": 122.0,
+            "high": 124.0,
+            "low": 117.0,
+            "close": 117.0,
+            "volume": 194163200,
+            "ema20": 109.35,
+            "ema50": 113.81,
+            "ema200": 138.85
+        },
+        {
+            "date": "2026-07-29",
+            "open": 116.0,
+            "high": 118.0,
+            "low": 113.0,
+            "close": 115.0,
+            "volume": 114974500,
+            "ema20": 109.89,
+            "ema50": 113.86,
+            "ema200": 138.61
+        },
+        {
+            "date": "2026-07-30",
+            "open": 115.0,
+            "high": 118.0,
+            "low": 114.0,
+            "close": 117.0,
+            "volume": 62416900,
+            "ema20": 110.57,
+            "ema50": 113.98,
+            "ema200": 138.39
+        },
+        {
+            "date": "2026-07-31",
+            "open": 118.0,
+            "high": 121.0,
+            "low": 117.0,
+            "close": 118.0,
+            "volume": 83830500,
+            "ema20": 111.28,
+            "ema50": 114.14,
+            "ema200": 138.19
+        },
+        {
+            "date": "2026-08-03",
+            "open": 118.0,
+            "high": 120.0,
+            "low": 117.0,
+            "close": 118.0,
+            "volume": 95160900,
+            "ema20": 111.92,
+            "ema50": 114.29,
+            "ema200": 137.99
+        },
+        {
+            "date": "2026-08-04",
+            "open": 120.0,
+            "high": 121.0,
+            "low": 118.0,
+            "close": 120.0,
+            "volume": 49917400,
+            "ema20": 112.69,
+            "ema50": 114.51,
+            "ema200": 137.81
+        },
+        {
+            "date": "2026-08-05",
+            "open": 122.0,
+            "high": 125.0,
+            "low": 120.0,
+            "close": 120.0,
+            "volume": 219226100,
+            "ema20": 113.38,
+            "ema50": 114.73,
+            "ema200": 137.63
+        },
+        {
+            "date": "2026-08-06",
+            "open": 120.0,
+            "high": 122.0,
+            "low": 116.0,
+            "close": 118.0,
+            "volume": 147682500,
+            "ema20": 113.82,
+            "ema50": 114.86,
+            "ema200": 137.44
+        },
+        {
+            "date": "2026-08-07",
+            "open": 118.0,
+            "high": 119.0,
+            "low": 116.0,
+            "close": 118.0,
+            "volume": 57365400,
+            "ema20": 114.22,
+            "ema50": 114.98,
+            "ema200": 137.24
+        },
+        {
+            "date": "2026-08-10",
+            "open": 119.0,
+            "high": 119.0,
+            "low": 116.0,
+            "close": 117.0,
+            "volume": 44875400,
+            "ema20": 114.49,
+            "ema50": 115.06,
+            "ema200": 137.04
+        },
+        {
+            "date": "2026-08-11",
+            "open": 117.0,
+            "high": 120.0,
+            "low": 115.0,
+            "close": 118.0,
+            "volume": 109452900,
+            "ema20": 114.82,
+            "ema50": 115.17,
+            "ema200": 136.85
+        }
+    ],
+    "news": [
+        {
+            "title": "MagangHub 2026 Buka 28.455 Lowongan di 3.672 Instansi",
+            "summary": "Klik tautan untuk membaca berita lengkap di portal berita.",
+            "pub_date": "Wed, 12 Aug 2026 00:12:00 GMT",
+            "provider": "Emitennews.com",
+            "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOakhxTmQ3cWtGbm1WUHVzYVVnbWo3LUt2Y1BLd0FoVUhoUVBhekRwMVc4WjAybmpfSmUwVUtuNWMxckhTUVZuQkZKRVpNOUt1NDZjZGdYNzdIQ3FsMDh1TXZ3Zkx6Z0RoaHhJT1Y1Yjc4eXNTMGZhdXVyQzJKS2RLOFI4ZnBlajI0VTlV?oc=5",
+            "sentiment": "NEUTRAL",
+            "sentiment_score": 0,
+            "thumbnail": null
+        },
+        {
+            "title": "China Buka Sekolah untuk Robot Humanoid, Dilatih Pekerjaan Manusia",
+            "summary": "Klik tautan untuk membaca berita lengkap di portal berita.",
+            "pub_date": "Wed, 12 Aug 2026 00:01:00 GMT",
+            "provider": "Kompas.com",
+            "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOSUZyRm9UWWRNWVF2YU9lM1NMYWc5cU1sbERsd2xfSnBnUk1vRUt4MnVaanQ1Ry05YTR2MmhLZTdNbDk4NDdKbFFuT2VuNEVnYnhFdnRpLVhBaFNsRFBvdU5YX0U2T2ItWTNnNWVZbFk2N2dKckdxbmVJcFR5dExrOFFsOEl2ZU9mX2wtLWJIMTlhZXRHOXBiZDNnbWdWeGowb3pMZmJNdHRKRkE2UnZsUzVFc1o2Zw?oc=5",
+            "sentiment": "NEUTRAL",
+            "sentiment_score": 0,
+            "thumbnail": null
+        },
+        {
+            "title": "Bulan Sabit Merah Palestina Buka RS Lapangan di Gaza Utara untuk Layani 500.000 Jiwa",
+            "summary": "Klik tautan untuk membaca berita lengkap di portal berita.",
+            "pub_date": "Tue, 11 Aug 2026 23:47:18 GMT",
+            "provider": "Minanews.net",
+            "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPZmlsM2RWY1ByUGYyMngtelZwTTR1blJyWmFqSGZDZXBxeHdwNDBSUzhVQ196am9oS2JtZU85Wkc2VjF1djNRVWtDMUE5UC1wOUdxOE83cXlOMEQtb25pbER6ZmgxYi01dkJRQlRNdnlpeWtmU3N3R25oVG1nZ2daN3VQQlZQMERDd2xHNkNYVFNIZW81ZllZR2RoTWN5N0ZIZmVfWk1XcE1jUQ?oc=5",
+            "sentiment": "NEUTRAL",
+            "sentiment_score": 0,
+            "thumbnail": null
+        },
+        {
+            "title": "Rutan Palembang Buka Program Pemagangan Nasional Batch I Angkatan 2 Tahun 2",
+            "summary": "Klik tautan untuk membaca berita lengkap di portal berita.",
+            "pub_date": "Tue, 11 Aug 2026 23:11:01 GMT",
+            "provider": "Kompasiana.com",
+            "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPbWpNY2JfaGQxc0lwNU9DRmpHUEo5U1NfNHVvOUFmbFdJdlVHNjJOSFo4eVdSZjZma1lvYmJSdW1CM3hmTGNEUmRwUTU1MWp1aHVvSU5jU2hDazhmOHIwUFNSek9DU1ZUOElqeE5PVmpOaVpmQjRTVms3NU5mMDBhTzlhXzhBSHEyeTVmV00wSDZZak9jTkFJcHhtWTFISElUNFd2d252QWR0R2FZWW1zUURmdi1aWm1kaWRuNm95VWxzWk5oaEIxb25Ddm1mZnVSenpr?oc=5",
+            "sentiment": "NEUTRAL",
+            "sentiment_score": 0,
+            "thumbnail": null
+        },
+        {
+            "title": "ParagonCorp Buka Pendaftaran Beasiswa 2026 Bagi Mahasiswa D3 Hingga S1",
+            "summary": "Klik tautan untuk membaca berita lengkap di portal berita.",
+            "pub_date": "Tue, 11 Aug 2026 23:09:00 GMT",
+            "provider": "achmadnurhidayat.id",
+            "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOYXhRRUVfM2c5NVpnRFY3UmltelQ1RUk3ZkNWbzJHcG9qd3VLSUxpMmluSE1sdXpwX3hldWExc0p2a0NDcW82NHdhSWJBUUZkeFJhcUQ5TExZSzdrUkFxdmk4YlRNdmNFUndjbmw5WlV6TW9nd1VWa005VUktSC1DOV9ZaUZ0Ylk?oc=5",
+            "sentiment": "NEUTRAL",
+            "sentiment_score": 0,
+            "thumbnail": null
+        },
+        {
+            "title": "OCC AS buka izin bank nasional untuk perusahaan Bitcoin dan kripto, tingkatkan akses institusional.",
+            "summary": "Klik tautan untuk membaca berita lengkap di portal berita.",
+            "pub_date": "Tue, 11 Aug 2026 23:08:57 GMT",
+            "provider": "Pluang",
+            "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQZnJWRXB4dHFlZFhfaWFOSU84N3dRbk9jMHVJTkE1cWNWUHU3YV9WUFNxZlhVOFFSbzJsaW11ZU5ma01oR0RiTVFaUUVUeDhqWkxod0lTTkVJZjhTSFlRT2xURzc5RDZHRGFJeXVmRUpJUUJrNXFsenE2OF9weU84MmRhc1RYWUZianZHM1FGeXAxZVFodWtHSk9n?oc=5",
+            "sentiment": "NEUTRAL",
+            "sentiment_score": 0,
+            "thumbnail": null
+        },
+        {
+            "title": "Video: Chelsea Buka Opsi Lepas Mudryk dengan Status Pinjaman",
+            "summary": "Klik tautan untuk membaca berita lengkap di portal berita.",
+            "pub_date": "Tue, 11 Aug 2026 23:08:45 GMT",
+            "provider": "20detik",
+            "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObjdrbjFOWktaUnNqZ0YxSVBfTmRidDJTalJoUk1hUzhCRmVWaS1ZZkZJYTdYcTdLLXZLdmFETDI4ZDcwbHBIZjVzMmtnVmNUdGZFODVjNnN2eDRtYVd6UFhpR3FwNkZiNXZQUHZqdW8wcWl4Ty1mVWY3T2N5Wk5JMFBWeGdXUjdVTGJvZ3lCY2pHMWJQNmNoWkpyN0U2YVlDUU5CdmM5RFBwUE9GLXBWTg?oc=5",
+            "sentiment": "NEUTRAL",
+            "sentiment_score": 0,
+            "thumbnail": null
+        },
+        {
+            "title": "Kemnaker Buka Pendaftaran Magang Nasional Batch 2 Pertengahan September",
+            "summary": "Klik tautan untuk membaca berita lengkap di portal berita.",
+            "pub_date": "Tue, 11 Aug 2026 23:01:00 GMT",
+            "provider": "achmadnurhidayat.id",
+            "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBWeXMzb0hNbEg2XzdYbXgyMlRzMHdmRnNQN3BKbUhNLTRHVjM1VTlOWEJEWkg4LU9HRHVHNGJHZEJhR1E3RGd3MHJYNlJxX01CUVdFUV80MlFoYUVoRWhJVnktUkJybEZtQlNOVUtEcnRLM3U5bnc?oc=5",
+            "sentiment": "NEUTRAL",
+            "sentiment_score": 0,
+            "thumbnail": null
+        },
+        {
+            "title": "Satu WNI Dikabarkan Tewas Kena Serangan Houthi, Kemlu RI Buka Suara",
+            "summary": "Klik tautan untuk membaca berita lengkap di portal berita.",
+            "pub_date": "Tue, 11 Aug 2026 23:00:42 GMT",
+            "provider": "CNN Indonesia",
+            "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNSUdldWZCeUNNQXZKTEl1aGh0eXdQc2Ffb0VsaWdKMHFXVDhEdVZqSTVyZm1SMjIzejE5UWRvc2FPV3UybnoyVUNoR2Q4TzZDLUVCc2Fqd2NyU1JmZlNSQUxPQjFIcGYzTzhXUkl1WVFlM213S1RZWDJ5bUlPbVZXd3dxcmJwTjh2azlYSmxHVEJ4ZXpLODlMekxmOUZHVFZfblEtZm1XVFlGQzlJQVpiUDdfRVhzdU1IdDhpMEJxeHFoVVhJOV91TDdoMUMxVUszWEHSAdcBQVVfeXFMT0gyQ2VIOHItVl9WaUpaZlVwRzVsM3hJU3M3dUZPYzMzNnRvM2EtNENHejVqUEcwQm5hYUdmT1ZuYkNScTVzTmlMZjBQWE1QLWVDTWxCdV84VDdEemtuSW5qYlZRdDZrMDZpakdpa0stbi01RVlvNWxvS0JEZWwtWEl1S3pRbnozaFlhOHJITVRlZ1g1eXV5SjFiTkVZdHhnZG9HRzJ1dllLX0wyOVl1SjJGaGVac3FJcjJURlZ3cW9qRk1XRVI4MTNaekp1YUp3bkw4NTk3MXM?oc=5",
+            "sentiment": "NEUTRAL",
+            "sentiment_score": 0,
+            "thumbnail": null
+        },
+        {
+            "title": "Chelsea Buka Peluang Pinjamkan Mykhailo Mudryk ke Klub Liga Inggris",
+            "summary": "Klik tautan untuk membaca berita lengkap di portal berita.",
+            "pub_date": "Tue, 11 Aug 2026 22:42:00 GMT",
+            "provider": "achmadnurhidayat.id",
+            "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNN1o0M3Z1Q05YTXpWX1VEZ2tZeldjanBnZ1lja2JYbDFOM1BFOGRyc1ExS3hYZEtXTC1iRG5Jc2NoRWNuWkxTZUxmMHNBVmtnNW1vdlk0RTNvZ0hxVlBZdFRkZnFFZlBLNFp2NXNBZGIydkJ4V3BFTHkyZXFpMkZqdkVLWG5oS2d5Q3VlMl94Rl9JQmwxenNKaFY5TQ?oc=5",
+            "sentiment": "NEUTRAL",
+            "sentiment_score": 0,
+            "thumbnail": null
+        },
+        {
+            "title": "Video: Sepakat Dibeli PSG 35 Juta Euro, Zion Suzuki Buka Opsi Dipinjam Juventus",
+            "summary": "Klik tautan untuk membaca berita lengkap di portal berita.",
+            "pub_date": "Tue, 11 Aug 2026 21:38:26 GMT",
+            "provider": "20detik",
+            "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPSlN4VUo3cWR1TmJsTGFfTVBTbUNpYS0tRmV0U0d3eHItMEs1dlRNclh2N3JvMWtDYXBPQjB4dkxWSmc0bFluVWdmSWpNRFN3UmRrNl9qWW9TTngxSFhTUUFRR0N6cWZNQlRVV3prU1l6TnFZRFZfR243SlRNbGJNVC1KYW1DaXgtcHRaRFBjdUhYNElpZHpiNHVXeWlGQjlWYkpjT3dQaE9hWUU5ZF92LTBJcFNtU3h2a2hzXzBuTUd3UjhCZGJvRw?oc=5",
+            "sentiment": "POSITIVE",
+            "sentiment_score": 1,
+            "thumbnail": null
+        },
+        {
+            "title": "KP2MI Buka Pendaftaran Pelatihan Asta Mandala SMK Go Global Tahap Pertama - kumparan.com",
+            "summary": "Klik tautan untuk membaca berita lengkap di portal berita.",
+            "pub_date": "Tue, 11 Aug 2026 20:30:00 GMT",
+            "provider": "Kumparan.com",
+            "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPa2MzYUt1eE54M1RtRHlwdkJoNEY4Qzc4bWFJeHZUWVVHVjI1VHJRNDFad1N5ODVRTUg3dEZFZklsTjFvMFBIQm44Rktod2tRMmMxMzhhdGxjWk5UUjZPZXNkMEtaOVJiVGp1ZDZuM2JBZmk3c040bmR6QWFkd1U3V21xYjJZaHJXYUtlNUdqZEQ1WWZvbEZlN1J0bkpwLTl1blN3NHdGcmQtVkVqSUhhck03N2pfX3dHYklF0gHDAUFVX3lxTFA0QU5SNWcweEZ0QkRjb3ZFU1R1d0NYblRzWUl2eXBSdGVueFJnQV9EckVBMEN1MVAza3JXalVnR1h2bFhsMjhFQmpZaXBnajEzaEJuNk1UTDM2cGl6Q1FsVUhhTkNLZmN3eFdnNjdiSEZ2WkdoUHJNSXB1Z2dLdmY5ZjljLTJyUE4ta3hrMUxsci1kSVBqVGNWbnVyYWNVdkJvUFRnLUh0WjRONnJqXzJtSjZMLVRJWWRDUk52d3FZdzY0VQ?oc=5",
+            "sentiment": "NEUTRAL",
+            "sentiment_score": 0,
+            "thumbnail": null
+        },
+        {
+            "title": "Video: USU Buka Suara soal Dugaan Pengosongan Paksa Gereja Chapel",
+            "summary": "Klik tautan untuk membaca berita lengkap di portal berita.",
+            "pub_date": "Tue, 11 Aug 2026 20:19:58 GMT",
+            "provider": "20detik",
+            "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOc1FlUWVXaUJnOC13SVVmS3pzOHR2aWZxN2pSM0RlNm9zNEVQMnJTbnNpMkt2Y2ljWDZMbnUza25kX1A1RTRVMS0yNFlfeGxiMHo4d0s4RGlET3Z4aXZUQ2c3T3FMX3ZoR2lNME5YRmZERW95WWdwbmlnQW1vSEJNSGtjd1lvd0xqdXlUY1Nad1Q0TGJPaG5weTNjZ3hqNXlJeFEtQW12cjZDaExYUVA4THBBamJmZWs?oc=5",
+            "sentiment": "NEUTRAL",
+            "sentiment_score": 0,
+            "thumbnail": null
+        },
+        {
+            "title": "H. Impun Siregar Kakan Kemenag Medan Buka POR HUT ke-81 RI, Perkuat Silaturahmi dan Semangat Kebersamaan -",
+            "summary": "Klik tautan untuk membaca berita lengkap di portal berita.",
+            "pub_date": "Tue, 11 Aug 2026 19:09:59 GMT",
+            "provider": "- Kementerian Agama Kota Medan",
+            "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQM2s0Vi1FMWk1aXVveWFCZllubG91ZFY5c2p1eTFzTWY1Nk9lUXFlMGdkUV91bzM0UGVyRmhRUUo3TzdNbWhzR3RvQjN6S29QeFBoNWNDaG8wTWw5OHJkT1hsaFUzUTU3clNKTjZVa0JvNTZYcjB0c2JuRjVNZ0I3azI1M2RZWEc0bFBBeUJlVHBOamo4TjB4TDhxanNfSldocFJ6RzdRZlJwdWxId1E3VnRJU09LV2p2OHcwdFh5Z0ZyQ3pTREFiQTc2Tm8?oc=5",
+            "sentiment": "NEUTRAL",
+            "sentiment_score": 0,
+            "thumbnail": null
+        },
+        {
+            "title": "Perkuat Sinergi dengan Media, Pemkot Cilegon Gelar Buka Puasa Bersama",
+            "summary": "Klik tautan untuk membaca berita lengkap di portal berita.",
+            "pub_date": "Tue, 11 Aug 2026 19:04:08 GMT",
+            "provider": "Berita Cilegon",
+            "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOM3ZyWkF0Q0owdm5xNjJia0F5eFhxSmV3T3dmRmZfdng5WGEyN1hyU0tUWEk2OWVtQWZoME1qdTYxRmd2dG1qbUQ5VkdCWThfOU92NXVFckkyX3NSa1ppYkhkb2RtYW5adnpCZGhsdEh4cUhXVGhzRmdyY09YMnZNMFlkZGVYNXFrY1lWSnFDaGFjMWtnSTFYVGI4TllaVENhTEpKb215azN1RFlQTHNBVENGTGdMUUtHb0F4dDNR?oc=5",
+            "sentiment": "NEUTRAL",
+            "sentiment_score": 0,
+            "thumbnail": null
+        }
+    ],
+    "news_sentiment_summary": {
+        "positive_count": 1,
+        "negative_count": 0,
+        "neutral_count": 14,
+        "positive_pct": 7,
+        "negative_pct": 0,
+        "neutral_pct": 93,
+        "total_news": 15,
+        "sentiment_label": "CENDERUNG POSITIF"
+    },
+    "historical_trend": [
+        {
+            "date": "2026-07-01",
+            "value_score": 50,
+            "technical_score": 30,
+            "final_score": 43.0
+        },
+        {
+            "date": "2026-07-02",
+            "value_score": 50,
+            "technical_score": 30,
+            "final_score": 43.0
+        },
+        {
+            "date": "2026-07-03",
+            "value_score": 50,
+            "technical_score": 30,
+            "final_score": 43.0
+        },
+        {
+            "date": "2026-07-06",
+            "value_score": 50,
+            "technical_score": 30,
+            "final_score": 43.0
+        },
+        {
+            "date": "2026-07-07",
+            "value_score": 50,
+            "technical_score": 30,
+            "final_score": 43.0
+        },
+        {
+            "date": "2026-07-08",
+            "value_score": 50,
+            "technical_score": 30,
+            "final_score": 43.0
+        },
+        {
+            "date": "2026-07-09",
+            "value_score": 50,
+            "technical_score": 55,
+            "final_score": 49.0
+        },
+        {
+            "date": "2026-07-10",
+            "value_score": 50,
+            "technical_score": 30,
+            "final_score": 43.0
+        },
+        {
+            "date": "2026-07-13",
+            "value_score": 50,
+            "technical_score": 30,
+            "final_score": 43.0
+        },
+        {
+            "date": "2026-07-14",
+            "value_score": 50,
+            "technical_score": 35,
+            "final_score": 44.0
+        },
+        {
+            "date": "2026-07-15",
+            "value_score": 50,
+            "technical_score": 50,
+            "final_score": 48.0
+        },
+        {
+            "date": "2026-07-16",
+            "value_score": 50,
+            "technical_score": 75,
+            "final_score": 54.0
+        },
+        {
+            "date": "2026-07-17",
+            "value_score": 50,
+            "technical_score": 50,
+            "final_score": 48.0
+        },
+        {
+            "date": "2026-07-20",
+            "value_score": 50,
+            "technical_score": 50,
+            "final_score": 48.0
+        },
+        {
+            "date": "2026-07-21",
+            "value_score": 50,
+            "technical_score": 50,
+            "final_score": 48.0
+        },
+        {
+            "date": "2026-07-22",
+            "value_score": 50,
+            "technical_score": 50,
+            "final_score": 48.0
+        },
+        {
+            "date": "2026-07-23",
+            "value_score": 50,
+            "technical_score": 90,
+            "final_score": 55.0
+        },
+        {
+            "date": "2026-07-24",
+            "value_score": 50,
+            "technical_score": 65,
+            "final_score": 52.0
+        },
+        {
+            "date": "2026-07-27",
+            "value_score": 50,
+            "technical_score": 90,
+            "final_score": 55.0
+        },
+        {
+            "date": "2026-07-28",
+            "value_score": 50,
+            "technical_score": 65,
+            "final_score": 52.0
+        },
+        {
+            "date": "2026-07-29",
+            "value_score": 50,
+            "technical_score": 60,
+            "final_score": 50.0
+        },
+        {
+            "date": "2026-07-30",
+            "value_score": 50,
+            "technical_score": 60,
+            "final_score": 50.0
+        },
+        {
+            "date": "2026-07-31",
+            "value_score": 50,
+            "technical_score": 60,
+            "final_score": 50.0
+        },
+        {
+            "date": "2026-08-03",
+            "value_score": 50,
+            "technical_score": 60,
+            "final_score": 50.0
+        },
+        {
+            "date": "2026-08-04",
+            "value_score": 50,
+            "technical_score": 65,
+            "final_score": 52.0
+        },
+        {
+            "date": "2026-08-05",
+            "value_score": 50,
+            "technical_score": 90,
+            "final_score": 55.0
+        },
+        {
+            "date": "2026-08-06",
+            "value_score": 50,
+            "technical_score": 65,
+            "final_score": 52.0
+        },
+        {
+            "date": "2026-08-07",
+            "value_score": 50,
+            "technical_score": 60,
+            "final_score": 50.0
+        },
+        {
+            "date": "2026-08-10",
+            "value_score": 50,
+            "technical_score": 60,
+            "final_score": 50.0
+        },
+        {
+            "date": "2026-08-11",
+            "value_score": 50,
+            "technical_score": 60,
+            "final_score": 50.0
+        }
+    ],
+    "ai_explanation": {
+        "scalping": {
+            "signal": "BUY / MOMENTUM",
+            "signal_type": "bullish",
+            "metrics": [
+                {
+                    "label": "Momentum",
+                    "value": "BULLISH / IMPULSIF",
+                    "color": "text-emerald-400"
+                },
+                {
+                    "label": "Area Entry",
+                    "value": "Rp 113 - 117",
+                    "color": "text-slate-200"
+                },
+                {
+                    "label": "Stop Loss",
+                    "value": "Rp 116 (-1.5%)",
+                    "color": "text-red-400"
+                },
+                {
+                    "label": "Target Profit",
+                    "value": "Rp 120 (+2.0%)",
+                    "color": "text-emerald-400"
+                }
+            ],
+            "bullets": [
+                "Momentum intraday **POSITIF** didorong indikator RSI di level **57.9** dan tren bullish.",
+                "Volume transaksi terpantau **STABIL**, mendukung kelanjutan impulsif.",
+                "Area ideal **ENTRY** cepat pada kisaran **Rp 113 - Rp 117**.",
+                "Target **TAKE PROFIT** cepat di **Rp 120 (+2.0%)** dan **STOP LOSS** di **Rp 116 (-1.5%)**."
+            ]
+        },
+        "swing": {
+            "signal": "AVOID / WAIT",
+            "signal_type": "bearish",
+            "metrics": [
+                {
+                    "label": "Trend Harian",
+                    "value": "BULLISH",
+                    "color": "text-emerald-400"
+                },
+                {
+                    "label": "Key Support",
+                    "value": "Rp 115",
+                    "color": "text-emerald-400"
+                },
+                {
+                    "label": "Key Resistance",
+                    "value": "Rp 125",
+                    "color": "text-red-400"
+                },
+                {
+                    "label": "Risk/Reward",
+                    "value": "1:0.5 (Kurang Ideal)",
+                    "color": "text-red-400"
+                }
+            ],
+            "bullets": [
+                "Tren teknikal harian berada dalam status **BULLISH** dengan RSI **57.9**.",
+                "Harga tertahan tren **BULLISH** atau rasio Risk/Reward (**1:0.5**) tergolong kurang proporsional.",
+                "Kondisi pasar IHSG saat ini **SIDEWAYS / RECOVERY**, meningkatkan risiko tekanan jual dari resisten.",
+                "Tunggu konfirmasi sinyal reversal atau *buy on pullback* mendekati Support **Rp 115**.",
+                "Batas proteksi kerugian (Stop Loss) dapat ditempatkan di level **Rp 110**."
+            ]
+        },
+        "value_investing": {
+            "signal": "BUY / UNDERVALUED",
+            "signal_type": "bullish",
+            "metrics": [
+                {
+                    "label": "Status Valuasi",
+                    "value": "STRONG UNDERVALUED",
+                    "color": "text-emerald-400"
+                },
+                {
+                    "label": "Nilai Fair Value",
+                    "value": "Rp 275",
+                    "color": "text-cyan-400"
+                },
+                {
+                    "label": "Margin of Safety",
+                    "value": "+57.1%",
+                    "color": "text-emerald-400"
+                },
+                {
+                    "label": "Katalis",
+                    "value": "ROE 7.8%, PER 6.4x",
+                    "color": "text-slate-200"
+                }
+            ],
+            "bullets": [
+                "Saham **PT Bukalapak.com Tbk.** diperdagangkan di bawah nilai wajarnya dengan **Margin of Safety (MOS) positif (+57.1%)**.",
+                "Estimasi Nilai Fair Value (Harga Wajar Intrinsik) berada pada level **Rp 275**.",
+                "Katalis fundamental didukung oleh rasio profitabilitas perusahaan (ROE 7.8%, PER 6.4x).",
+                "Sangat menarik untuk **INVESTASI JANGKA PANJANG** dengan strategi DCA (Dollar Cost Averaging)."
+            ]
+        }
+    }
+}

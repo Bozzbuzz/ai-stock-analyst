@@ -1,0 +1,65 @@
+{
+    "rdn_balance": 10000000.0,
+    "rdn_accounts": [
+        {
+            "name": "BCA RDN Cash",
+            "balance": 10000000.0,
+            "apy": 4.2,
+            "buy_date": "2025-01-10"
+        }
+    ],
+    "forex_usd": 12000.0,
+    "forex_buy_date": "2025-02-15",
+    "deposits": [
+        {
+            "bank": "Bank Central Asia",
+            "apy": 4.2,
+            "value": 50000000.0,
+            "currency": "IDR",
+            "buy_date": "2025-03-01"
+        }
+    ],
+    "bonds": [
+        {
+            "name": "SBN012",
+            "coupon_rate": 6.35,
+            "expiry": "2026-10-15",
+            "value": 150000000.0,
+            "currency": "IDR",
+            "buy_date": "2024-10-15"
+        }
+    ],
+    "stocks": [
+        {
+            "ticker": "BBCA",
+            "shares": 10000.0,
+            "avg_price": 8500.0,
+            "buy_date": "2025-05-10"
+        },
+        {
+            "ticker": "BBRI",
+            "shares": 15000.0,
+            "avg_price": 4300.0,
+            "buy_date": "2025-06-20"
+        },
+        {
+            "ticker": "TLKM",
+            "shares": 20000.0,
+            "avg_price": 3200.0,
+            "buy_date": "2025-07-15"
+        },
+        {
+            "ticker": "DEWA",
+            "shares": 100.0,
+            "avg_price": 448.0,
+            "buy_date": "2025-08-01"
+        },
+        {
+            "ticker": "FIRE",
+            "shares": 500.0,
+            "avg_price": 150.0,
+            "buy_date": "2026-07-26"
+        }
+    ],
+    "crypto": []
+}

@@ -1,9 +1,16 @@
 import yfinance as yf
 import pandas as pd
 import numpy as np
+from modules.utils import calculate_rsi_wilder
+import time
 
+_cache_data = None
+_cache_time = 0
 
-def calculate_market_regime():
+def calculate_market_regime(force_refresh=False):
+    global _cache_data, _cache_time
+    if not force_refresh and _cache_data is not None and (time.time() - _cache_time) < 3600:
+        return _cache_data
 
     try:
 
@@ -59,31 +66,7 @@ def calculate_market_regime():
         # RSI (WILDER)
         # =====================================
 
-        delta = close.diff()
-
-        gain = delta.clip(lower=0)
-
-        loss = -delta.clip(upper=0)
-
-        avg_gain = gain.ewm(
-            com=13,
-            adjust=False
-        ).mean()
-
-        avg_loss = loss.ewm(
-            com=13,
-            adjust=False
-        ).mean()
-
-        rs = avg_gain / np.where(
-            avg_loss == 0,
-            0.00001,
-            avg_loss
-        )
-
-        df["RSI"] = 100 - (
-            100 / (1 + rs)
-        )
+        df["RSI"] = calculate_rsi_wilder(close)
 
         # =====================================
         # LATEST DATA
@@ -117,15 +100,18 @@ def calculate_market_regime():
         if ema50 > ema200:
             market_score += 20
 
-        # RSI Strength
+        # RSI Strength (disesuaikan agar Bull Market bisa tercapai saat RSI 50-60)
         if rsi > 60:
             market_score += 30
 
         elif rsi > 50:
-            market_score += 20
+            market_score += 25  # Dinaikkan dari 20 agar total bisa >= 80
 
         elif rsi > 40:
-            market_score += 10
+            market_score += 15  # Dinaikkan dari 10
+
+        elif rsi > 30:
+            market_score += 5
 
         # =====================================
         # MARKET REGIME
@@ -167,22 +153,20 @@ def calculate_market_regime():
         # RETURN
         # =====================================
 
-        return {
-
+        result = {
             "market_regime": market_regime,
-
             "market_strength": market_strength,
-
             "market_score": market_score,
-
             "ihsg_price": round(price, 2),
-
             "ihsg_ema50": round(ema50, 2),
-
             "ihsg_ema200": round(ema200, 2),
-
             "ihsg_rsi": round(rsi, 2)
         }
+        
+        _cache_data = result
+        _cache_time = time.time()
+        
+        return result
 
     except Exception as e:
 
