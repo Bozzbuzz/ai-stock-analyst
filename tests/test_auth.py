@@ -4,6 +4,8 @@ Tests registration, validation, brute force lockout, email verification, and pas
 """
 
 import os
+import sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import pytest
 from modules import auth
 

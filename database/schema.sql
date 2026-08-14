@@ -1,0 +1,86 @@
+-- Schema SQLite untuk Portfolio Core (Wealth Platform W-V10)
+
+CREATE TABLE IF NOT EXISTS accounts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    account_type TEXT NOT NULL, -- EQUITY_BROKER, CRYPTO_EXCHANGE, BANK_DEPOSIT, PHYSICAL_ASSET
+    institution_name TEXT NOT NULL,
+    account_number TEXT,
+    currency TEXT DEFAULT 'IDR',
+    is_active INTEGER DEFAULT 1,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS assets (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    symbol TEXT UNIQUE NOT NULL, -- Misal: BBRI.JK, BTC-USD, GOLD
+    asset_class TEXT NOT NULL, -- EQUITY, CRYPTO, FOREX, DEPOSIT, COMMODITY
+    name TEXT NOT NULL,
+    currency TEXT DEFAULT 'IDR',
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS asset_prices (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    asset_id INTEGER NOT NULL,
+    price REAL NOT NULL,
+    timestamp TEXT DEFAULT CURRENT_TIMESTAMP,
+    source TEXT DEFAULT 'yfinance',
+    FOREIGN KEY (asset_id) REFERENCES assets(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS transactions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    account_id INTEGER NOT NULL,
+    asset_id INTEGER, -- Nullable untuk cash-only transactions (DEPOSIT/WITHDRAWAL)
+    transaction_type TEXT NOT NULL, -- BUY, SELL, DIVIDEND, INTEREST, DEPOSIT, WITHDRAWAL, FEE, TAX, TRANSFER, SPLIT, BONUS, CORPORATE_ACTION
+    quantity REAL DEFAULT 0,
+    price REAL DEFAULT 0,
+    amount REAL DEFAULT 0,
+    fee REAL DEFAULT 0,
+    tax REAL DEFAULT 0,
+    currency TEXT DEFAULT 'IDR',
+    transaction_date TEXT DEFAULT CURRENT_TIMESTAMP,
+    notes TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE,
+    FOREIGN KEY (asset_id) REFERENCES assets(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS holdings (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    account_id INTEGER NOT NULL,
+    asset_id INTEGER NOT NULL,
+    quantity REAL DEFAULT 0,
+    average_cost REAL DEFAULT 0,
+    current_value REAL DEFAULT 0,
+    unrealized_pnl REAL DEFAULT 0,
+    realized_pnl REAL DEFAULT 0,
+    updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE,
+    FOREIGN KEY (asset_id) REFERENCES assets(id) ON DELETE CASCADE,
+    UNIQUE(account_id, asset_id)
+);
+
+CREATE TABLE IF NOT EXISTS cash_balances (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    account_id INTEGER NOT NULL UNIQUE,
+    balance REAL DEFAULT 0,
+    currency TEXT DEFAULT 'IDR',
+    updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS portfolio_snapshots (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    account_id INTEGER, -- Nullable untuk snapshot agregat total user
+    total_value REAL DEFAULT 0,
+    total_cash REAL DEFAULT 0,
+    total_cost_basis REAL DEFAULT 0,
+    total_unrealized_pnl REAL DEFAULT 0,
+    total_realized_pnl REAL DEFAULT 0,
+    snapshot_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);

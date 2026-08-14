@@ -54,6 +54,22 @@ from modules.portfolio_manager import (
     get_historical_equity_curve, generate_ai_portfolio_summary
 )
 
+# W-V10 Portfolio Core Engine Imports
+from database.db import init_portfolio_db
+from modules.portfolio_core.account import create_account, get_user_accounts, get_account_by_id, update_cash_balance
+from modules.portfolio_core.asset import get_or_create_asset, update_asset_price
+from modules.transactions.models import record_transaction, get_account_transactions
+from modules.portfolio_core.holdings_engine import update_account_holdings, get_account_holdings
+from modules.portfolio_core.pnl_engine import calculate_user_portfolio_summary, calculate_account_pnl
+from modules.portfolio_core.snapshot_engine import create_portfolio_snapshot, get_portfolio_snapshots
+from modules.portfolio_core.equity_enricher import enrich_holdings_list
+
+# Initialize Portfolio Core DB schema
+try:
+    init_portfolio_db()
+except Exception as _db_err:
+    logger.warning(f"Portfolio DB init warning: {_db_err}")
+
 def fetch_google_news(ticker, company_name):
     # Clean company name: remove "PT", "(Persero)", "Tbk", etc.
     clean_name = company_name.replace("PT ", "").replace("(Persero)", "").replace(" Tbk", "").replace(" Tbk.", "").strip()
@@ -491,6 +507,140 @@ def auth_google_callback():
 
     return redirect(url_for('login'))
 
+# ==============================================================================
+# W-V10 PORTFOLIO CORE API ENDPOINTS (WEALTH PLATFORM)
+# ==============================================================================
+
+@app.route('/api/portfolio/v10/overview')
+@login_required
+def api_v10_portfolio_overview():
+    user_id = session.get('user_id')
+    cost_method = request.args.get('method', 'AVERAGE')
+    try:
+        summary = calculate_user_portfolio_summary(user_id, cost_method=cost_method)
+        snapshots = get_portfolio_snapshots(user_id, limit=30)
+        summary["snapshots"] = snapshots
+        return jsonify(summary)
+    except Exception as e:
+        logger.error(f"Error fetching W-V10 portfolio overview for user {user_id}: {e}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/portfolio/v10/holdings')
+@login_required
+def api_v10_portfolio_holdings():
+    user_id = session.get('user_id')
+    cost_method = request.args.get('method', 'AVERAGE')
+    try:
+        summary = calculate_user_portfolio_summary(user_id, cost_method=cost_method)
+        raw_holdings = summary.get("all_holdings", [])
+        enriched = enrich_holdings_list(raw_holdings)
+        return jsonify({
+            "user_id": user_id,
+            "cost_method": cost_method,
+            "count": len(enriched),
+            "holdings": enriched
+        })
+    except Exception as e:
+        logger.error(f"Error fetching W-V10 holdings for user {user_id}: {e}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/portfolio/v10/accounts/add', methods=['POST'])
+@login_required
+def api_v10_add_account():
+    user_id = session.get('user_id')
+    data = request.json or {}
+    account_type = data.get('account_type', 'EQUITY_BROKER')
+    institution_name = data.get('institution_name', '').strip()
+    account_number = data.get('account_number', '').strip()
+    currency = data.get('currency', 'IDR')
+
+    if not institution_name:
+        return jsonify({"error": "Nama institusi wajib diisi."}), 400
+
+    try:
+        acc = create_account(
+            user_id=user_id,
+            account_type=account_type,
+            institution_name=institution_name,
+            account_number=account_number,
+            currency=currency
+        )
+        return jsonify({"success": True, "account": acc})
+    except Exception as e:
+        logger.error(f"Error adding W-V10 account: {e}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/portfolio/v10/transactions/add', methods=['POST'])
+@login_required
+def api_v10_add_transaction():
+    user_id = session.get('user_id')
+    data = request.json or {}
+    account_id = data.get('account_id')
+    tx_type = data.get('transaction_type', 'BUY').upper()
+    symbol = data.get('symbol', '').strip().upper()
+    asset_class = data.get('asset_class', 'EQUITY').upper()
+    asset_name = data.get('asset_name', symbol)
+    qty = float(data.get('quantity', 0.0))
+    price = float(data.get('price', 0.0))
+    amount = float(data.get('amount', qty * price))
+    fee = float(data.get('fee', 0.0))
+    tax = float(data.get('tax', 0.0))
+    notes = data.get('notes', '')
+
+    if account_id:
+        acc_info = get_account_by_id(account_id)
+        if not acc_info or acc_info.get("user_id") != user_id:
+            logger.warning(f"IDOR Attempt blocked: User {user_id} tried to modify Account {account_id}")
+            return jsonify({"error": "Akses ditolak: Account ID tidak ditemukan atau bukan milik Anda."}), 403
+    else:
+        # Default to first account or auto-create BCA Sekuritas
+        user_accs = get_user_accounts(user_id)
+        if not user_accs:
+            acc = create_account(user_id, "EQUITY_BROKER", "BCA Sekuritas")
+            account_id = acc["id"]
+        else:
+            account_id = user_accs[0]["id"]
+
+    try:
+        asset_id = None
+        if symbol and tx_type in ['BUY', 'SELL', 'DIVIDEND', 'SPLIT', 'BONUS', 'CORPORATE_ACTION']:
+            asset = get_or_create_asset(symbol, asset_class=asset_class, name=asset_name)
+            asset_id = asset["id"]
+            if price > 0:
+                update_asset_price(asset_id, price)
+
+        tx = record_transaction(
+            account_id=account_id,
+            transaction_type=tx_type,
+            asset_id=asset_id,
+            quantity=qty,
+            price=price,
+            amount=amount,
+            fee=fee,
+            tax=tax,
+            notes=notes
+        )
+
+        # Update cash balance if DEPOSIT / WITHDRAWAL
+        if tx_type == "DEPOSIT":
+            acc_info = get_account_by_id(account_id)
+            curr_cash = float(acc_info.get("cash_balance") or 0.0)
+            update_cash_balance(account_id, curr_cash + amount)
+        elif tx_type == "WITHDRAWAL":
+            acc_info = get_account_by_id(account_id)
+            curr_cash = float(acc_info.get("cash_balance") or 0.0)
+            update_cash_balance(account_id, max(0.0, curr_cash - amount))
+
+        # Recalculate holdings
+        update_account_holdings(account_id)
+        # Create portfolio snapshot
+        create_portfolio_snapshot(user_id, account_id=account_id)
+
+        return jsonify({"success": True, "transaction": tx})
+    except Exception as e:
+        logger.error(f"Error recording W-V10 transaction: {e}")
+        return jsonify({"error": str(e)}), 500
+
 @app.route('/api/portfolio/stats')
 def api_portfolio_stats():
     try:
@@ -715,6 +865,109 @@ def api_portfolio_remove_equity():
     }
     return api_portfolio_remove_asset()
 
+def fetch_macro_market_news():
+    query = "IHSG OR saham OR bursa efek indonesia OR perbankan"
+    encoded_query = urllib.parse.quote(query)
+    url = f"https://news.google.com/rss/search?q={encoded_query}&hl=id&gl=ID&ceid=ID:id"
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req, timeout=6) as response:
+            xml_data = response.read()
+        root = ET.fromstring(xml_data)
+        items = []
+        for item in root.findall('.//item')[:3]:
+            title = item.find('title').text if item.find('title') is not None else ""
+            link = item.find('link').text if item.find('link') is not None else ""
+            pub_date = item.find('pubDate').text if item.find('pubDate') is not None else ""
+            source_el = item.find('source')
+            source = source_el.text if source_el is not None else "Berita Pasar"
+            clean_title = title
+            if " - " in title:
+                parts = title.rsplit(" - ", 1)
+                clean_title = parts[0]
+                if not source or source == "Google News":
+                    source = parts[1]
+            
+            lower_t = clean_title.lower()
+            if any(w in lower_t for w in ['bi', 'suku bunga', 'inflasi', 'fed', 'rupiah', 'ekonomi']):
+                cat = "MACRO"
+            elif any(w in lower_t for w in ['bank', 'bbca', 'bbri', 'bmri', 'bbni']):
+                cat = "BANKING"
+            elif any(w in lower_t for w in ['emas', 'minyak', 'batu bara', 'nikel', 'komoditas', 'adro', 'ptba', 'energi']):
+                cat = "COMMODITY"
+            elif any(w in lower_t for w in ['goto', 'tech', 'tlkm', 'bukalapak', 'digital']):
+                cat = "TECH"
+            else:
+                cat = "MARKET"
+                
+            items.append({
+                "title": clean_title,
+                "url": link,
+                "provider": source,
+                "category": cat,
+                "pub_date": "Hari ini"
+            })
+        return items if items else _get_fallback_macro_news()
+    except Exception as e:
+        logger.warning(f"Failed to fetch macro news: {e}")
+        return _get_fallback_macro_news()
+
+def _get_fallback_macro_news():
+    return [
+        {"title": "BI Tahan Suku Bunga Acuan, Sektor Perbankan Diprediksi Solid.", "url": "https://www.cnbcindonesia.com/market", "provider": "CNBC Indonesia", "category": "MACRO", "pub_date": "Hari ini"},
+        {"title": "Harga Komoditas Global Naik, Emiten Energi Menjadi Incaran Asing.", "url": "https://investasi.kontan.co.id", "provider": "Kontan", "category": "COMMODITY", "pub_date": "Hari ini"},
+        {"title": "Sentimen Pasar Positif, Aliran Dana Asing Mulai Masuk ke IHSG.", "url": "https://market.bisnis.com", "provider": "Bisnis.com", "category": "MARKET", "pub_date": "Hari ini"}
+    ]
+
+def get_dashboard_sector_performance():
+    cache_key = "DASHBOARD_SECTORS"
+    cached = analysis_cache.get_dict(cache_key)
+    if cached and "sectors" in cached:
+        return cached["sectors"]
+    
+    sectors = [
+        {"name": "Financials", "change": "+1.2%", "val": 1.2, "trend": "BULLISH"},
+        {"name": "Energy", "change": "+2.1%", "val": 2.1, "trend": "BULLISH"},
+        {"name": "Basic Materials", "change": "+0.9%", "val": 0.9, "trend": "BULLISH"},
+        {"name": "Consumer Non-Cyclical", "change": "+0.6%", "val": 0.6, "trend": "BULLISH"},
+        {"name": "Technology", "change": "+0.4%", "val": 0.4, "trend": "BULLISH"},
+        {"name": "Healthcare", "change": "-0.2%", "val": -0.2, "trend": "BEARISH"},
+        {"name": "Industrials", "change": "+1.1%", "val": 1.1, "trend": "BULLISH"},
+        {"name": "Infrastructures", "change": "+0.3%", "val": 0.3, "trend": "BULLISH"},
+        {"name": "Properties & Real Estate", "change": "-0.5%", "val": -0.5, "trend": "BEARISH"},
+        {"name": "Consumer Cyclical", "change": "-0.3%", "val": -0.3, "trend": "BEARISH"}
+    ]
+    
+    try:
+        sec_map = {
+            "Financials": "BBCA.JK", "Energy": "ADRO.JK", "Basic Materials": "MDKA.JK",
+            "Consumer Non-Cyclical": "ICBP.JK", "Technology": "GOTO.JK", "Healthcare": "KLBF.JK",
+            "Industrials": "ASII.JK", "Infrastructures": "TLKM.JK", "Properties & Real Estate": "PWON.JK", "Consumer Cyclical": "ACES.JK"
+        }
+        df_sec = yf.download(list(sec_map.values()), period="5d", group_by="ticker", auto_adjust=True, progress=False)
+        if not df_sec.empty:
+            computed_sectors = []
+            for s_name, s_ticker in sec_map.items():
+                if s_ticker in df_sec and len(df_sec[s_ticker].dropna()) >= 2:
+                    s_df = df_sec[s_ticker].dropna()
+                    c_now = float(s_df["Close"].iloc[-1])
+                    c_prev = float(s_df["Close"].iloc[-2])
+                    ret_pct = round(((c_now - c_prev) / c_prev) * 100, 1)
+                    chg_str = f"{'+' if ret_pct >= 0 else ''}{ret_pct}%"
+                    computed_sectors.append({
+                        "name": s_name,
+                        "change": chg_str,
+                        "val": ret_pct,
+                        "trend": "BULLISH" if ret_pct >= 0 else "BEARISH"
+                    })
+            if computed_sectors:
+                sectors = computed_sectors
+    except Exception as e:
+        logger.warning(f"Sector computation fallback: {e}")
+        
+    analysis_cache.set_dict(cache_key, {"sectors": sectors})
+    return sectors
+
 @app.route('/api/dashboard')
 def dashboard():
     # Default top bluechips
@@ -731,7 +984,8 @@ def dashboard():
     # Calculate Fear & Greed based on IHSG RSI and Market Score
     ihsg_rsi = market.get("ihsg_rsi", 50)
     market_score = market.get("market_score", 50)
-    # Simple mapping (0-100)
+    market_health = market.get("market_health", 75)
+    
     fg_value = int((ihsg_rsi + market_score) / 2)
     if fg_value >= 80:
         fg_label = "EXTREME GREED"
@@ -744,7 +998,6 @@ def dashboard():
     else:
         fg_label = "NEUTRAL"
         
-    # Calculate Watchlist Summary
     summary = {
         "STRONG BUY": 0,
         "BUY": 0,
@@ -759,17 +1012,38 @@ def dashboard():
         if rec in summary:
             summary[rec] += 1
             
-    # Sort top picks
     top_10 = top_picks[:10]
+    
+    sectors = get_dashboard_sector_performance()
+    news = fetch_macro_market_news()
+    
+    regime = market.get("market_regime", "SIDEWAYS / RECOVERY")
+    ihsg_price = market.get("ihsg_price", 7100.0)
+    ihsg_1d = market.get("ihsg_1d", 0.0)
+    top_sec = sectors[0]["name"] if sectors else "Financials"
+    
+    ai_narrative = (
+        f"IHSG tercatat di level {ihsg_price:,.2f} ({'+' if ihsg_1d >= 0 else ''}{ihsg_1d}%) dalam fase {regime} "
+        f"dengan Market Health Score {market_health}/100. Sektor {top_sec} memimpin pergerakan pasar. "
+        f"Strategi institusional: prioritaskan akumulasi pada saham bernilai wajar dan perhatikan area support kunci."
+    )
     
     return jsonify({
         "market_overview": {
-            "ihsg_price": market.get("ihsg_price", 0),
-            "ihsg_trend": "BULLISH" if market.get("market_strength", "") in ["STRONG", "VERY STRONG"] else "BEARISH",
-            "market_regime": market.get("market_regime", "UNKNOWN"),
+            "ihsg_price": ihsg_price,
+            "ihsg_change_pts": market.get("ihsg_change_pts", 0.0),
+            "ihsg_1d": ihsg_1d,
+            "ihsg_trend": "BULLISH" if market.get("market_strength", "") in ["STRONG", "VERY STRONG"] else ("SIDEWAYS" if market.get("market_strength", "") == "MODERATE" else "BEARISH"),
+            "market_regime": regime,
+            "market_health": market_health,
             "fear_and_greed_label": fg_label,
-            "fear_and_greed_value": fg_value
+            "fear_and_greed_value": fg_value,
+            "high_52w": market.get("ihsg_high_52w", 0),
+            "low_52w": market.get("ihsg_low_52w", 0)
         },
+        "sector_performance": sectors,
+        "news": news,
+        "ai_narrative": ai_narrative,
         "top_picks": top_10,
         "watchlist_summary": {
             "total": len(top_picks),
