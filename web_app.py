@@ -70,6 +70,14 @@ from modules.advisor.recommendation_engine import generate_portfolio_recommendat
 from modules.advisor.report_generator import generate_portfolio_report_json, export_portfolio_report_pdf
 from modules.agents.portfolio_advisor_agent import PortfolioAdvisorAgent
 
+# W-V12 Risk Management Engine Imports
+from modules.risk_management.var_engine import calculate_portfolio_var
+from modules.risk_management.stress_scenarios import run_macro_stress_tests, run_historical_stress_tests
+from modules.risk_management.drawdown_analysis import analyze_portfolio_drawdown
+from modules.risk_management.correlation_risk import calculate_correlation_risk_metrics
+from modules.risk_management.risk_attribution import calculate_risk_factor_attribution
+from modules.risk_management.alerts import check_risk_alerts
+
 advisor_agent = PortfolioAdvisorAgent()
 
 # Initialize Portfolio Core DB schema
@@ -1916,6 +1924,82 @@ def api_advisor_report():
     else:
         report_data = generate_portfolio_report_json(user_id)
         return jsonify(report_data)
+
+
+# -------------------------------------------------------------
+# W-V12 Risk Management & Stress Testing Endpoints
+# -------------------------------------------------------------
+
+@app.route('/risk')
+def risk_dashboard_view():
+    """Renders the Risk Management & Portfolio Stress Testing dashboard."""
+    user = session.get('user', {'id': 1, 'email': 'demo@example.com'})
+    return render_template('risk_dashboard.html', user=user)
+
+
+@app.route('/api/risk/var', methods=['GET'])
+def api_risk_var():
+    user = session.get('user', {'id': 1})
+    user_id = user.get('id', 1)
+    account_id = request.args.get('account_id', type=int)
+    horizon = request.args.get('horizon_days', default=1, type=int)
+    res = calculate_portfolio_var(user_id, account_id=account_id, time_horizon_days=horizon)
+    return jsonify(res)
+
+
+@app.route('/api/risk/stress-test', methods=['GET'])
+def api_risk_stress_test():
+    user = session.get('user', {'id': 1})
+    user_id = user.get('id', 1)
+    account_id = request.args.get('account_id', type=int)
+    macro_res = run_macro_stress_tests(user_id, account_id=account_id)
+    hist_res = run_historical_stress_tests(user_id, account_id=account_id)
+    return jsonify({
+        "status": "SUCCESS",
+        "macro_scenarios": macro_res.get("scenarios", []),
+        "historical_scenarios": hist_res.get("scenarios", []),
+        "worst_case_scenario": macro_res.get("worst_case_scenario"),
+        "worst_case_loss_pct": macro_res.get("worst_case_loss_pct"),
+        "worst_case_loss_amount": macro_res.get("worst_case_loss_amount")
+    })
+
+
+@app.route('/api/risk/drawdown', methods=['GET'])
+def api_risk_drawdown():
+    user = session.get('user', {'id': 1})
+    user_id = user.get('id', 1)
+    account_id = request.args.get('account_id', type=int)
+    res = analyze_portfolio_drawdown(user_id, account_id=account_id)
+    return jsonify(res)
+
+
+@app.route('/api/risk/correlation', methods=['GET'])
+def api_risk_correlation():
+    user = session.get('user', {'id': 1})
+    user_id = user.get('id', 1)
+    account_id = request.args.get('account_id', type=int)
+    res = calculate_correlation_risk_metrics(user_id, account_id=account_id)
+    return jsonify(res)
+
+
+@app.route('/api/risk/attribution', methods=['GET'])
+def api_risk_attribution():
+    user = session.get('user', {'id': 1})
+    user_id = user.get('id', 1)
+    account_id = request.args.get('account_id', type=int)
+    res = calculate_risk_factor_attribution(user_id, account_id=account_id)
+    return jsonify(res)
+
+
+@app.route('/api/risk/alerts', methods=['GET'])
+def api_risk_alerts():
+    user = session.get('user', {'id': 1})
+    user_id = user.get('id', 1)
+    account_id = request.args.get('account_id', type=int)
+    var_th = request.args.get('var_threshold', default=3.0, type=float)
+    dd_th = request.args.get('drawdown_threshold', default=15.0, type=float)
+    res = check_risk_alerts(user_id, account_id=account_id, var_threshold_pct=var_th, drawdown_threshold_pct=dd_th)
+    return jsonify(res)
 
 
 if __name__ == '__main__':
