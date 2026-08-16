@@ -44,7 +44,11 @@ def update_account_holdings(
             latest_price = get_latest_asset_price(asset_id, db_path=db_path)
             
             if latest_price == 0.0 and asset_txs:
-                latest_price = float(asset_txs[-1].get("price", 0.0))
+                for t in reversed(asset_txs):
+                    p = float(t.get("price", 0.0))
+                    if p > 0:
+                        latest_price = p
+                        break
 
             avg_unit_cost = cost_basis / qty if qty > 0 else 0.0
             current_val = round(qty * latest_price, 2)

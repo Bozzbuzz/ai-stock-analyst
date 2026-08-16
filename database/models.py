@@ -35,6 +35,7 @@ class TransactionType(str, Enum):
     TRANSFER = "TRANSFER"
     SPLIT = "SPLIT"
     BONUS = "BONUS"
+    COUPON = "COUPON"
     CORPORATE_ACTION = "CORPORATE_ACTION"
 
 
