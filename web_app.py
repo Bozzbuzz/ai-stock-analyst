@@ -596,6 +596,7 @@ def api_v10_add_transaction():
     symbol = data.get('symbol', '').strip().upper()
     asset_class = data.get('asset_class', 'EQUITY').upper()
     asset_name = data.get('asset_name', symbol)
+    asset_id = data.get('asset_id')
     qty = float(data.get('quantity', 0.0))
     price = float(data.get('price', 0.0))
     amount = float(data.get('amount', qty * price))
@@ -609,21 +610,43 @@ def api_v10_add_transaction():
             logger.warning(f"IDOR Attempt blocked: User {user_id} tried to modify Account {account_id}")
             return jsonify({"error": "Akses ditolak: Account ID tidak ditemukan atau bukan milik Anda."}), 403
     else:
-        # Default to first account or auto-create BCA Sekuritas
+        # Match user account by asset class or auto-create appropriate account type
+        target_account_type = "EQUITY_BROKER"
+        inst_name = "BCA Sekuritas"
+        if asset_class == "CRYPTO":
+            target_account_type = "CRYPTO_EXCHANGE"
+            inst_name = "Indodax Exchange"
+        elif asset_class in ["DEPOSIT", "FOREX"]:
+            target_account_type = "BANK_DEPOSIT"
+            inst_name = "BCA Wealth Management"
+
         user_accs = get_user_accounts(user_id)
-        if not user_accs:
-            acc = create_account(user_id, "EQUITY_BROKER", "BCA Sekuritas")
-            account_id = acc["id"]
-        else:
+        matching = [a for a in user_accs if a.get("account_type") == target_account_type]
+        if matching:
+            account_id = matching[0]["id"]
+        elif user_accs:
             account_id = user_accs[0]["id"]
+        else:
+            acc = create_account(user_id, target_account_type, inst_name)
+            account_id = acc["id"]
 
     try:
-        asset_id = None
-        if symbol and tx_type in ['BUY', 'SELL', 'DIVIDEND', 'SPLIT', 'BONUS', 'CORPORATE_ACTION']:
+        if not asset_id and symbol and tx_type in ['BUY', 'SELL', 'DIVIDEND', 'SPLIT', 'BONUS', 'CORPORATE_ACTION']:
             asset = get_or_create_asset(symbol, asset_class=asset_class, name=asset_name)
             asset_id = asset["id"]
-            if price > 0:
-                update_asset_price(asset_id, price)
+
+        if asset_id and price > 0:
+            update_asset_price(asset_id, price)
+
+        # Validation for SELL: ensure user owns sufficient quantity
+        if tx_type == "SELL" and asset_id and account_id:
+            current_holdings = get_account_holdings(account_id)
+            matching_h = [h for h in current_holdings if h.get("asset_id") == asset_id]
+            current_qty = matching_h[0]["quantity"] if matching_h else 0.0
+            if qty > (current_qty + 1e-6):
+                return jsonify({
+                    "error": f"Jumlah penjualan ({qty}) melebihi kepemilikan aset saat ini ({current_qty})."
+                }), 400
 
         tx = record_transaction(
             account_id=account_id,
@@ -657,8 +680,14 @@ def api_v10_add_transaction():
         logger.error(f"Error recording W-V10 transaction: {e}")
         return jsonify({"error": str(e)}), 500
 
+# ==============================================================================
+# LEGACY PORTFOLIO API ENDPOINTS (DEPRECATED — Replaced by /api/portfolio/v10/*)
+# Retained for backwards compatibility; do not delete until next phase review.
+# ==============================================================================
+
 @app.route('/api/portfolio/stats')
 def api_portfolio_stats():
+    # DEPRECATED: Use /api/portfolio/v10/overview instead
     try:
         stats = calculate_portfolio_stats()
         return jsonify(stats)

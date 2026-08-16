@@ -1,3 +1,9 @@
+"""
+LEGACY PORTFOLIO MANAGER (DEPRECATED)
+Replaced by Wealth Platform W-V10 (modules/portfolio_core/* and modules/transactions/*).
+Retained for backwards compatibility until full platform deprecation cycle.
+"""
+
 import json
 import os
 import yfinance as yf

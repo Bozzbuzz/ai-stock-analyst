@@ -6,8 +6,11 @@
 <!-- 1. Top Section: Header & Value Summary -->
 <section class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
     <div>
-        <h2 class="text-2xl font-extrabold text-white font-outfit">Portfolio Management</h2>
-        <p class="text-slate-400 text-xs mt-1">Analytics tingkat institusi terintegrasi dengan kecerdasan AI untuk optimalisasi aset Anda.</p>
+        <div class="flex items-center gap-2">
+            <h2 class="text-2xl font-extrabold text-white font-outfit">Portfolio Management</h2>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 font-bold">W-V10 Core</span>
+        </div>
+        <p class="text-slate-400 text-xs mt-1">Multi-asset portfolio management dengan kalkulasi real-time modal, nilai pasar, dan PnL terunifikasi.</p>
     </div>
     <div class="flex flex-wrap items-center gap-4">
         <div class="glass-card px-4 py-3 rounded-2xl flex flex-wrap items-center gap-4">
@@ -26,10 +29,10 @@
                     <i class="fa-solid fa-circle-arrow-up mr-1 text-xs"></i>
                     +Rp 0 (+0.0%)
                 </span>
-                <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider mt-0.5">3. Total PnL (Nominal)</span>
+                <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider mt-0.5">3. Total PnL (Unrealized)</span>
             </div>
         </div>
-        <button onclick="openAddEquityModal()" class="px-4 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:scale-103 active:scale-97 text-slate-950 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all shadow-lg shadow-cyan-500/10">
+        <button onclick="openAddEquityModal()" class="px-4 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:scale-103 active:scale-97 text-slate-950 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all shadow-lg shadow-cyan-500/10 cursor-pointer">
             <i class="fa-solid fa-plus text-xs"></i>
             <span>Add Asset</span>
         </button>
@@ -54,7 +57,7 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span id="card-rdn-name">Kas RDN Aktif</span>
             </span>
-            <span class="text-emerald-400 font-bold" id="card-rdn-yield">+4.2% APY</span>
+            <span class="text-emerald-400 font-bold" id="card-rdn-yield">Liquid Buffer</span>
         </div>
     </div>
 
@@ -64,13 +67,11 @@
             <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-dollar-sign text-cyan-400"></i> Valas (USD Cash)
             </span>
-            <button onclick="openEditCashModal('forex_usd_value')" class="text-[10px] text-cyan-400 hover:underline font-bold flex items-center gap-1">
-                <i class="fa-solid fa-pen-to-square text-[9px]"></i> Edit USD
-            </button>
+            <span class="text-[10px] text-slate-500 font-bold">FX Reserve</span>
         </div>
         <div id="card-forex-usd" class="text-xl font-extrabold text-cyan-400">Rp 0</div>
         <div id="card-forex-idr-val" class="text-[10px] text-slate-400 mt-4 border-t border-slate-800/80 pt-2 font-medium">
-            Rate: 15,640 IDR • Nilai: $0 USD
+            Rate: 16,200 IDR • Multi-Currency
         </div>
     </div>
 
@@ -80,11 +81,11 @@
             <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-file-contract text-cyan-400"></i> Fixed Income (Sukuk & Deposito)
             </span>
-            <span class="text-[10px] text-slate-500 uppercase font-bold">Portofolio</span>
+            <span class="text-[10px] text-slate-500 uppercase font-bold">Yield Generator</span>
         </div>
         <div id="card-bonds-usd" class="text-xl font-extrabold text-cyan-400">Rp 0</div>
         <div class="text-[10px] text-slate-400 mt-4 border-t border-slate-800/80 pt-2 font-medium">
-            Kupon & Bunga Terakumulasi
+            Kupon & Bunga Berjangka Terakumulasi
         </div>
     </div>
 </section>
@@ -101,13 +102,11 @@
     </div>
 
     <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-800 pb-4 text-[10px]">
-        <button onclick="filterAssetInventory('ALL', this)" class="px-3.5 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-400 font-extrabold border border-cyan-500/20">ALL</button>
-        <button onclick="filterAssetInventory('Equity', this)" class="px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all">Equity</button>
-        <button onclick="filterAssetInventory('Valas', this)" class="px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all">Valas</button>
-        <button onclick="filterAssetInventory('Crypto', this)" class="px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all">Crypto</button>
-        <button onclick="filterAssetInventory('RDN', this)" class="px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all">RDN</button>
-        <button onclick="filterAssetInventory('Sukuk', this)" class="px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all">Sukuk</button>
-        <button onclick="filterAssetInventory('Deposito', this)" class="px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all">Deposito</button>
+        <button onclick="filterAssetInventory('ALL', this)" class="px-3.5 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-400 font-extrabold border border-cyan-500/20 cursor-pointer">ALL</button>
+        <button onclick="filterAssetInventory('EQUITY', this)" class="px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all cursor-pointer">Saham (Equity)</button>
+        <button onclick="filterAssetInventory('FOREX', this)" class="px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all cursor-pointer">Valas (USD)</button>
+        <button onclick="filterAssetInventory('CRYPTO', this)" class="px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all cursor-pointer">Kripto (Crypto)</button>
+        <button onclick="filterAssetInventory('DEPOSIT', this)" class="px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all cursor-pointer">Sukuk & Deposito</button>
     </div>
     
     <div class="overflow-x-auto">
@@ -115,14 +114,14 @@
             <thead>
                 <tr class="border-b border-slate-800 text-slate-400">
                     <th class="pb-3 font-bold uppercase tracking-wider">Aset / Kategori</th>
-                    <th class="pb-3 font-bold uppercase tracking-wider">Tanggal Beli</th>
                     <th class="pb-3 font-bold uppercase tracking-wider">Jumlah / Nominal</th>
-                    <th class="pb-3 font-bold uppercase tracking-wider">Harga Beli / APY</th>
+                    <th class="pb-3 font-bold uppercase tracking-wider">Harga Beli / Rata-rata</th>
                     <th class="pb-3 font-bold uppercase tracking-wider">Harga Pasar Saat Ini</th>
                     <th class="pb-3 font-bold uppercase tracking-wider text-slate-300">1. Modal Investasi (Rp)</th>
                     <th class="pb-3 font-bold uppercase tracking-wider text-cyan-400">2. Total Value Existing (Rp)</th>
                     <th class="pb-3 font-bold uppercase tracking-wider text-right text-emerald-400">3. PnL Gain/Loss (Rp)</th>
                     <th class="pb-3 font-bold uppercase tracking-wider text-right">PnL (%)</th>
+                    <th class="pb-3 font-bold uppercase tracking-wider text-center">Aksi</th>
                 </tr>
             </thead>
             <tbody id="holdings-table-body" class="divide-y divide-slate-800/60">
@@ -143,17 +142,22 @@
             </div>
             <div>
                 <span class="block text-[11px] font-bold text-white uppercase tracking-wider">AI Perspective</span>
-                <span id="ai-risk-label" class="text-[9px] font-extrabold text-emerald-400">MODERATE RISK</span>
+                <span id="ai-risk-label" class="text-[9px] font-extrabold text-emerald-400">ACTIVE INTELLIGENCE</span>
             </div>
         </div>
         <div class="flex-grow">
             <p id="ai-portfolio-summary-text" class="text-slate-300 text-xs italic leading-relaxed text-center md:text-left font-medium">
-                "Menganalisis kondisi PNL portofolio serta menyusun saran penyeimbangan..."
+                "Menganalisis kondisi portofolio W-V10 terintegrasi serta menyusun strategi penyeimbangan..."
             </p>
         </div>
-        <button onclick="fetchAiSummary()" class="px-3.5 py-1.5 border border-cyan-500/30 text-cyan-400 text-[10px] font-bold rounded-lg hover:bg-cyan-500/10 active:scale-95 transition-all shrink-0">
-            <i class="fa-solid fa-rotate mr-1"></i> Analisa Ulang
-        </button>
+        <div class="flex gap-2">
+            <a href="/advisor" class="px-3.5 py-1.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 text-[10px] font-bold rounded-lg hover:scale-103 transition-all shrink-0 flex items-center gap-1">
+                <i class="fa-solid fa-robot"></i> AI Advisor
+            </a>
+            <a href="/risk" class="px-3.5 py-1.5 border border-rose-500/40 text-rose-400 text-[10px] font-bold rounded-lg hover:bg-rose-500/10 transition-all shrink-0 flex items-center gap-1">
+                <i class="fa-solid fa-shield-halved"></i> Stress Test
+            </a>
+        </div>
     </div>
 </section>
 
@@ -165,10 +169,10 @@
             <h3 class="text-sm font-extrabold uppercase tracking-wider text-white">Equity Growth Curve</h3>
         </div>
         <div class="flex bg-slate-900 border border-slate-800 rounded-lg p-0.5 text-[10px]">
-            <button onclick="loadChartData('1W', this)" class="px-3 py-1 rounded-md transition-all text-slate-400 hover:text-white">1W</button>
-            <button onclick="loadChartData('1M', this)" class="px-3 py-1 rounded-md transition-all bg-cyan-500/20 text-cyan-400 font-bold border border-cyan-500/20">1M</button>
-            <button onclick="loadChartData('1Y', this)" class="px-3 py-1 rounded-md transition-all text-slate-400 hover:text-white">1Y</button>
-            <button onclick="loadChartData('ALL', this)" class="px-3 py-1 rounded-md transition-all text-slate-400 hover:text-white">ALL</button>
+            <button onclick="loadChartData('1W', this)" class="px-3 py-1 rounded-md transition-all text-slate-400 hover:text-white cursor-pointer">1W</button>
+            <button onclick="loadChartData('1M', this)" class="px-3 py-1 rounded-md transition-all bg-cyan-500/20 text-cyan-400 font-bold border border-cyan-500/20 cursor-pointer">1M</button>
+            <button onclick="loadChartData('1Y', this)" class="px-3 py-1 rounded-md transition-all text-slate-400 hover:text-white cursor-pointer">1Y</button>
+            <button onclick="loadChartData('ALL', this)" class="px-3 py-1 rounded-md transition-all text-slate-400 hover:text-white cursor-pointer">ALL</button>
         </div>
     </div>
     <div class="flex-grow relative min-h-0">
@@ -212,9 +216,9 @@
                 <div class="flex flex-col space-y-1.5">
                     <label class="text-[9px] text-slate-500 uppercase font-bold tracking-wider">Target Yield Aset</label>
                     <div class="grid grid-cols-3 gap-2">
-                        <button id="btn-asset-rdn" onclick="selectSimAsset('RDN', 3.0, this)" class="py-2 border border-slate-800 rounded-xl text-[10px] font-bold bg-slate-900/20 text-slate-400 hover:border-cyan-500/40 transition-all">RDN (3.0%)</button>
-                        <button id="btn-asset-bonds" onclick="selectSimAsset('Bonds', 6.35, this)" class="py-2 border border-slate-800 rounded-xl text-[10px] font-bold bg-slate-900/20 text-slate-400 hover:border-cyan-500/40 transition-all">Bonds (6.3%)</button>
-                        <button id="btn-asset-equity" onclick="selectSimAsset('Equity', 12.5, this)" class="py-2 border border-cyan-500/30 text-cyan-400 bg-cyan-500/10 rounded-xl text-[10px] font-bold transition-all">Stocks (12.5%)</button>
+                        <button id="btn-asset-rdn" onclick="selectSimAsset('RDN', 3.0, this)" class="py-2 border border-slate-800 rounded-xl text-[10px] font-bold bg-slate-900/20 text-slate-400 hover:border-cyan-500/40 transition-all cursor-pointer">RDN (3.0%)</button>
+                        <button id="btn-asset-bonds" onclick="selectSimAsset('Bonds', 6.35, this)" class="py-2 border border-slate-800 rounded-xl text-[10px] font-bold bg-slate-900/20 text-slate-400 hover:border-cyan-500/40 transition-all cursor-pointer">Bonds (6.3%)</button>
+                        <button id="btn-asset-equity" onclick="selectSimAsset('Equity', 12.5, this)" class="py-2 border border-cyan-500/30 text-cyan-400 bg-cyan-500/10 rounded-xl text-[10px] font-bold transition-all cursor-pointer">Stocks (12.5%)</button>
                     </div>
                 </div>
             </div>
@@ -239,47 +243,114 @@
     </section>
 </div>
 
-<!-- Modals -->
+<!-- Modal 1: Add Asset Modal -->
 <div id="add-equity-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
     <div class="absolute inset-0 bg-[#050811]/80 backdrop-blur-sm" onclick="closeAddEquityModal()"></div>
     <div class="relative w-full max-w-md glass-card rounded-2xl border border-slate-800 shadow-2xl p-6 z-10">
         <div class="flex justify-between items-center pb-4 border-b border-slate-800">
-            <h3 class="text-sm font-bold text-white uppercase tracking-wider">Tambah Aset Portofolio</h3>
-            <button onclick="closeAddEquityModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-plus text-cyan-400"></i> Tambah Aset Portofolio (BUY)
+            </h3>
+            <button onclick="closeAddEquityModal()" class="text-slate-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <form id="add-equity-form" onsubmit="submitAddAsset(event)" class="mt-4 space-y-4">
             <div class="flex flex-col space-y-1">
-                <label class="text-[9px] text-slate-500 uppercase font-bold tracking-wider">Kategori Aset</label>
+                <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Kategori Aset</label>
                 <select id="add-category" onchange="onAddAssetCategoryChange()" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
-                    <option value="Equity">Saham (Equity)</option>
-                    <option value="Valas">Valas (USD Cash)</option>
-                    <option value="Crypto">Kripto (Crypto)</option>
-                    <option value="RDN">Kas RDN</option>
-                    <option value="Sukuk">Sukuk / Obligasi</option>
-                    <option value="Deposito">Deposito Bank</option>
+                    <option value="EQUITY">Saham (Equity)</option>
+                    <option value="FOREX">Valas (USD Cash)</option>
+                    <option value="CRYPTO">Kripto (Crypto)</option>
+                    <option value="DEPOSIT">Sukuk & Deposito Bank</option>
                 </select>
             </div>
             <div id="div-add-name" class="flex flex-col space-y-1">
-                <label id="lbl-add-name" class="text-[9px] text-slate-500 uppercase font-bold tracking-wider">Ticker Saham</label>
-                <input id="add-ticker" required class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" placeholder="BBRI" type="text">
+                <label id="lbl-add-name" class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Ticker / Simbol Saham</label>
+                <input id="add-ticker" required class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" placeholder="BBCA.JK atau BBCA" type="text">
             </div>
             <div class="flex flex-col space-y-1">
-                <label id="lbl-add-qty" class="text-[9px] text-slate-500 uppercase font-bold tracking-wider">Jumlah Lembar (Shares)</label>
+                <label id="lbl-add-qty" class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Jumlah Lembar / Unit</label>
                 <input id="add-shares" required min="0.00001" step="any" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" placeholder="100" type="number">
             </div>
             <div id="div-add-price" class="flex flex-col space-y-1">
-                <label id="lbl-add-price" class="text-[9px] text-slate-500 uppercase font-bold tracking-wider">Harga Beli Rata-Rata</label>
-                <input id="add-price" required min="0.00001" step="any" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" placeholder="4300" type="number">
-            </div>
-            <div id="div-add-expiry" class="flex flex-col space-y-1 hidden">
-                <label class="text-[9px] text-slate-500 uppercase font-bold tracking-wider">Tanggal Jatuh Tempo</label>
-                <input id="add-expiry" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" type="date">
+                <label id="lbl-add-price" class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Harga Beli Per Unit (Rp / Kurs)</label>
+                <input id="add-price" required min="0.00001" step="any" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" placeholder="8500" type="number">
             </div>
             <div id="div-add-buy-date" class="flex flex-col space-y-1">
                 <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Tanggal Pembelian</label>
                 <input id="add-buy-date" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" type="date">
             </div>
-            <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-xs rounded-xl">Simpan Aset</button>
+            <button type="submit" id="btn-submit-add-asset" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-xs rounded-xl hover:opacity-90 transition-all cursor-pointer">
+                Catat Pembelian Aset
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal 2: Sell / Close Position Modal -->
+<div id="sell-asset-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-[#050811]/80 backdrop-blur-sm" onclick="closeSellModal()"></div>
+    <div class="relative w-full max-w-md glass-card rounded-2xl border border-rose-500/30 shadow-2xl p-6 z-10">
+        <div class="flex justify-between items-center pb-4 border-b border-slate-800">
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-hand-holding-dollar text-rose-400"></i> Jual Aset / Realisasi Posisi (SELL)
+            </h3>
+            <button onclick="closeSellModal()" class="text-slate-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="sell-asset-form" onsubmit="submitSellAsset(event)" class="mt-4 space-y-4">
+            <input type="hidden" id="sell-account-id">
+            <input type="hidden" id="sell-asset-id">
+            <input type="hidden" id="sell-symbol">
+            <input type="hidden" id="sell-max-qty">
+            <input type="hidden" id="sell-avg-cost">
+
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                <div class="flex justify-between items-center text-xs">
+                    <span class="text-slate-400">Aset:</span>
+                    <span id="sell-asset-display" class="text-white font-bold">BBCA.JK</span>
+                </div>
+                <div class="flex justify-between items-center text-xs mt-1.5">
+                    <span class="text-slate-400">Kepemilikan Tersedia:</span>
+                    <span id="sell-avail-qty-display" class="text-cyan-400 font-mono font-bold">0 Unit</span>
+                </div>
+                <div class="flex justify-between items-center text-xs mt-1.5">
+                    <span class="text-slate-400">Harga Beli Rata-rata:</span>
+                    <span id="sell-avg-cost-display" class="text-slate-300 font-mono">Rp 0</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col space-y-1">
+                <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Harga Jual Per Unit (Rp)</label>
+                <input id="sell-price" oninput="calculateSellPreview()" required min="0.00001" step="any" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" type="number">
+            </div>
+
+            <div class="flex flex-col space-y-1">
+                <div class="flex justify-between items-center">
+                    <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Jumlah Unit yang Dijual</label>
+                    <span class="text-[9px] text-slate-500 font-medium">Bisa sebagian atau 100%</span>
+                </div>
+                <input id="sell-qty" oninput="calculateSellPreview()" required min="0.00001" step="any" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" type="number">
+                <div class="grid grid-cols-4 gap-2 pt-1">
+                    <button type="button" onclick="setSellPercentage(0.25)" class="py-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-[10px] text-slate-300 font-bold cursor-pointer">25%</button>
+                    <button type="button" onclick="setSellPercentage(0.50)" class="py-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-[10px] text-slate-300 font-bold cursor-pointer">50%</button>
+                    <button type="button" onclick="setSellPercentage(0.75)" class="py-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-[10px] text-slate-300 font-bold cursor-pointer">75%</button>
+                    <button type="button" onclick="setSellPercentage(1.00)" class="py-1 bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/30 rounded-lg text-[10px] text-rose-400 font-bold cursor-pointer">100% (Semua)</button>
+                </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1.5 text-xs">
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Estimasi Hasil Penjualan:</span>
+                    <span id="sell-proceeds-display" class="text-white font-mono font-bold">Rp 0</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Estimasi Realized PnL:</span>
+                    <span id="sell-realized-pnl-display" class="text-emerald-400 font-mono font-bold">+Rp 0</span>
+                </div>
+            </div>
+
+            <button type="submit" id="btn-submit-sell-asset" class="w-full py-2.5 bg-gradient-to-r from-rose-500 to-amber-600 text-white font-bold text-xs rounded-xl hover:opacity-90 transition-all cursor-pointer">
+                Konfirmasi Penjualan Posisi
+            </button>
         </form>
     </div>
 </div>
@@ -287,7 +358,9 @@
 
 {% block page_scripts %}
 <script>
-    let currentPortfolioData = null;
+    let currentOverviewData = null;
+    let currentHoldingsList = [];
+    let activeFilter = 'ALL';
     let equityChartInstance = null;
     let pieChartInstance = null;
     let currentSimAsset = 'Equity';
@@ -295,77 +368,179 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         fetchPortfolioStats();
-        loadChartData('1M');
         runSimulation();
     });
 
-    function fetchPortfolioStats() {
-        fetch('/api/portfolio/stats')
-            .then(res => res.json())
-            .then(data => {
-                currentPortfolioData = data;
-                renderPortfolioData(data);
-            })
-            .catch(err => console.error("Error fetching portfolio stats:", err));
+    async function fetchPortfolioStats() {
+        try {
+            const [overviewRes, holdingsRes] = await Promise.all([
+                fetch('/api/portfolio/v10/overview'),
+                fetch('/api/portfolio/v10/holdings')
+            ]);
+
+            if (overviewRes.ok && holdingsRes.ok) {
+                const overview = await overviewRes.json();
+                const holdingsData = await holdingsRes.json();
+                currentOverviewData = overview;
+                currentHoldingsList = holdingsData.holdings || [];
+                
+                renderPortfolioData(overview, currentHoldingsList);
+                renderEquityChartFromSnapshots(overview.snapshots || []);
+                renderAllocationPie(overview, currentHoldingsList);
+                generateAiSummaryText(overview, currentHoldingsList);
+            } else {
+                console.error("Failed to load W-V10 portfolio data");
+            }
+        } catch (err) {
+            console.error("Error fetching W-V10 portfolio:", err);
+        }
     }
 
-    function renderPortfolioData(data) {
-        if (!data) return;
+    function renderPortfolioData(overview, holdings) {
+        if (!overview) return;
 
-        if (document.getElementById('portfolio-total-cost')) document.getElementById('portfolio-total-cost').innerText = 'Rp ' + Math.round(data.total_cost || 0).toLocaleString('id-ID');
-        if (document.getElementById('portfolio-total-value')) document.getElementById('portfolio-total-value').innerText = 'Rp ' + Math.round(data.total_value || 0).toLocaleString('id-ID');
+        // Top Summary Cards
+        const totalCost = Number(overview.total_cost_basis || 0);
+        const totalVal = Number(overview.total_portfolio_value || 0);
+        const totalPnl = Number(overview.total_unrealized_pnl || 0);
+        const totalPnlPct = Number(overview.total_unrealized_pnl_pct || 0);
+
+        if (document.getElementById('portfolio-total-cost')) {
+            document.getElementById('portfolio-total-cost').innerText = 'Rp ' + Math.round(totalCost).toLocaleString('id-ID');
+        }
+        if (document.getElementById('portfolio-total-value')) {
+            document.getElementById('portfolio-total-value').innerText = 'Rp ' + Math.round(totalVal).toLocaleString('id-ID');
+        }
         
-        const pnl = data.total_pnl || 0;
-        const pnlPct = data.total_pnl_pct || 0;
         const pnlElem = document.getElementById('portfolio-pnl-summary');
         if (pnlElem) {
-            pnlElem.className = pnl >= 0 ? "text-emerald-400 text-sm flex items-center font-bold font-mono" : "text-red-400 text-sm flex items-center font-bold font-mono";
-            pnlElem.innerHTML = `<i class="fa-solid ${pnl >= 0 ? 'fa-circle-arrow-up' : 'fa-circle-arrow-down'} mr-1 text-xs"></i> ${pnl >= 0 ? '+' : ''}Rp ${Math.round(pnl).toLocaleString('id-ID')} (${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(1)}%)`;
+            const isPos = totalPnl >= 0;
+            pnlElem.className = isPos ? "text-emerald-400 text-sm flex items-center font-bold font-mono" : "text-rose-400 text-sm flex items-center font-bold font-mono";
+            pnlElem.innerHTML = `<i class="fa-solid ${isPos ? 'fa-circle-arrow-up' : 'fa-circle-arrow-down'} mr-1 text-xs"></i> ${isPos ? '+' : ''}Rp ${Math.round(totalPnl).toLocaleString('id-ID')} (${isPos ? '+' : ''}${totalPnlPct.toFixed(2)}%)`;
         }
 
-        if (data.cash_balances) {
-            if (document.getElementById('card-rdn-balance')) document.getElementById('card-rdn-balance').innerText = 'Rp ' + Math.round(data.cash_balances.rdn_balance || 0).toLocaleString('id-ID');
-            if (document.getElementById('card-forex-usd')) document.getElementById('card-forex-usd').innerText = 'Rp ' + Math.round(data.cash_balances.forex_usd_idr || 0).toLocaleString('id-ID');
-            if (document.getElementById('card-bonds-usd')) document.getElementById('card-bonds-usd').innerText = 'Rp ' + Math.round((data.cash_balances.sukuk_bonds_value || 0) + (data.cash_balances.deposito_value || 0)).toLocaleString('id-ID');
-        }
+        // Cash & Sub-Asset Breakdown
+        let rdnCash = Number(overview.total_cash || 0);
+        let forexVal = 0;
+        let fixedIncomeVal = 0;
 
-        // Render Table Body
-        const tbody = document.getElementById('holdings-table-body');
-        if (tbody && data.all_assets) {
-            if (data.all_assets.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-500 italic">Belum ada aset dalam portofolio. Klik "+ Add Asset" untuk menambah.</td></tr>`;
-            } else {
-                tbody.innerHTML = data.all_assets.map(a => `
-                    <tr class="hover:bg-slate-800/40 transition-colors">
-                        <td class="py-3 font-bold text-white">${a.name} <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700 ml-1">${a.category}</span></td>
-                        <td class="py-3 text-slate-400">${a.buy_date || '--'}</td>
-                        <td class="py-3 text-slate-300 font-mono">${(a.qty || 0).toLocaleString('id-ID')}</td>
-                        <td class="py-3 text-slate-300 font-mono">Rp ${(a.cost_price || 0).toLocaleString('id-ID')}</td>
-                        <td class="py-3 text-white font-mono font-bold">Rp ${(a.current_price || a.cost_price || 0).toLocaleString('id-ID')}</td>
-                        <td class="py-3 text-slate-300 font-mono">Rp ${(a.total_cost || 0).toLocaleString('id-ID')}</td>
-                        <td class="py-3 text-cyan-400 font-mono font-bold">Rp ${(a.total_value || 0).toLocaleString('id-ID')}</td>
-                        <td class="py-3 text-right font-mono font-bold ${a.pnl >= 0 ? 'text-emerald-400' : 'text-red-400'}">${a.pnl >= 0 ? '+' : ''}Rp ${(a.pnl || 0).toLocaleString('id-ID')}</td>
-                        <td class="py-3 text-right font-mono font-bold ${a.pnl_pct >= 0 ? 'text-emerald-400' : 'text-red-400'}">${a.pnl_pct >= 0 ? '+' : ''}${(a.pnl_pct || 0).toFixed(1)}%</td>
-                    </tr>
-                `).join('');
+        holdings.forEach(h => {
+            const aClass = (h.asset_class || '').toUpperCase();
+            if (aClass === 'FOREX') {
+                forexVal += Number(h.current_value || 0);
+            } else if (aClass === 'DEPOSIT') {
+                fixedIncomeVal += Number(h.current_value || 0);
             }
+        });
+
+        if (document.getElementById('card-rdn-balance')) {
+            document.getElementById('card-rdn-balance').innerText = 'Rp ' + Math.round(rdnCash).toLocaleString('id-ID');
+        }
+        if (document.getElementById('card-forex-usd')) {
+            document.getElementById('card-forex-usd').innerText = 'Rp ' + Math.round(forexVal).toLocaleString('id-ID');
+        }
+        if (document.getElementById('card-bonds-usd')) {
+            document.getElementById('card-bonds-usd').innerText = 'Rp ' + Math.round(fixedIncomeVal).toLocaleString('id-ID');
         }
 
-        renderAllocationPie(data);
+        renderHoldingsTable(holdings);
     }
 
-    function renderAllocationPie(data) {
+    function renderHoldingsTable(holdings) {
+        const tbody = document.getElementById('holdings-table-body');
+        if (!tbody) return;
+
+        let filtered = holdings;
+        if (activeFilter !== 'ALL') {
+            filtered = holdings.filter(h => (h.asset_class || '').toUpperCase() === activeFilter);
+        }
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-500 italic">Tidak ada aset pada kategori ini. Klik "+ Add Asset" untuk menambah.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = filtered.map(h => {
+            const qty = Number(h.quantity || 0);
+            const avgCost = Number(h.average_cost || 0);
+            const currPrice = Number(h.current_price || avgCost);
+            const totalCost = Number(h.total_cost_basis || (qty * avgCost));
+            const currVal = Number(h.current_value || (qty * currPrice));
+            const pnl = Number(h.unrealized_pnl || (currVal - totalCost));
+            const pnlPct = Number(h.unrealized_pnl_pct || (totalCost > 0 ? (pnl / totalCost) * 100 : 0));
+            const isPos = pnl >= 0;
+
+            const safeHoldingJson = JSON.stringify(h).replace(/"/g, '&quot;');
+
+            return `
+                <tr class="hover:bg-slate-800/40 transition-colors">
+                    <td class="py-3.5 font-bold text-white">
+                        <div class="flex items-center gap-2">
+                            <span>${h.name || h.symbol}</span>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-cyan-400 border border-slate-700 font-mono font-normal">${h.symbol || h.asset_class}</span>
+                        </div>
+                    </td>
+                    <td class="py-3.5 text-slate-300 font-mono">${qty.toLocaleString('id-ID', { maximumFractionDigits: 4 })}</td>
+                    <td class="py-3.5 text-slate-300 font-mono">Rp ${Math.round(avgCost).toLocaleString('id-ID')}</td>
+                    <td class="py-3.5 text-white font-mono font-bold">Rp ${Math.round(currPrice).toLocaleString('id-ID')}</td>
+                    <td class="py-3.5 text-slate-300 font-mono">Rp ${Math.round(totalCost).toLocaleString('id-ID')}</td>
+                    <td class="py-3.5 text-cyan-400 font-mono font-bold">Rp ${Math.round(currVal).toLocaleString('id-ID')}</td>
+                    <td class="py-3.5 text-right font-mono font-bold ${isPos ? 'text-emerald-400' : 'text-rose-400'}">
+                        ${isPos ? '+' : ''}Rp ${Math.round(pnl).toLocaleString('id-ID')}
+                    </td>
+                    <td class="py-3.5 text-right font-mono font-bold ${isPos ? 'text-emerald-400' : 'text-rose-400'}">
+                        ${isPos ? '+' : ''}${pnlPct.toFixed(2)}%
+                    </td>
+                    <td class="py-3.5 text-center">
+                        <button onclick="openSellModal(${safeHoldingJson})" class="px-2.5 py-1 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded-lg text-[10px] font-bold transition-all cursor-pointer">
+                            <i class="fa-solid fa-hand-holding-dollar mr-1"></i> Jual
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function filterAssetInventory(cat, btn) {
+        activeFilter = cat;
+        if (btn && btn.parentElement) {
+            btn.parentElement.querySelectorAll('button').forEach(b => {
+                b.className = "px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all cursor-pointer";
+            });
+            btn.className = "px-3.5 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-400 font-extrabold border border-cyan-500/20 cursor-pointer";
+        }
+        renderHoldingsTable(currentHoldingsList);
+    }
+
+    function renderAllocationPie(overview, holdings) {
         if (pieChartInstance) pieChartInstance.destroy();
-        const alloc = data.asset_allocation || { equity: 100 };
-        const series = [alloc.equity || 0, alloc.rdn || 0, alloc.forex || 0, alloc.bonds || 0, alloc.crypto || 0];
+
+        let equityVal = 0, forexVal = 0, cryptoVal = 0, depositVal = 0;
+        const cashVal = Number(overview.total_cash || 0);
+
+        holdings.forEach(h => {
+            const val = Number(h.current_value || 0);
+            const aClass = (h.asset_class || '').toUpperCase();
+            if (aClass === 'EQUITY') equityVal += val;
+            else if (aClass === 'FOREX') forexVal += val;
+            else if (aClass === 'CRYPTO') cryptoVal += val;
+            else if (aClass === 'DEPOSIT') depositVal += val;
+            else equityVal += val;
+        });
+
+        const total = equityVal + forexVal + cryptoVal + depositVal + cashVal;
+        const series = total > 0 ? [equityVal, cashVal, forexVal, depositVal, cryptoVal] : [100, 0, 0, 0, 0];
 
         const options = {
             series: series,
             chart: { type: 'donut', height: 220, background: 'transparent' },
-            labels: ['Equity', 'RDN', 'Forex', 'Bonds', 'Crypto'],
+            labels: ['Saham (Equity)', 'Kas RDN', 'Valas (USD)', 'Sukuk & Deposito', 'Kripto'],
             colors: ['#0ea5e9', '#10b981', '#a855f7', '#f59e0b', '#ef4444'],
             legend: { show: false },
-            dataLabels: { enabled: false }
+            dataLabels: { enabled: false },
+            tooltip: {
+                y: { formatter: (v) => 'Rp ' + Math.round(v).toLocaleString('id-ID') }
+            }
         };
 
         const container = document.querySelector('#allocation-pie-chart');
@@ -373,34 +548,48 @@
             pieChartInstance = new ApexCharts(container, options);
             pieChartInstance.render();
         }
-    }
 
-    function loadChartData(period, btn) {
-        if (btn) {
-            btn.parentElement.querySelectorAll('button').forEach(b => b.className = "px-3 py-1 rounded-md transition-all text-slate-400 hover:text-white");
-            btn.className = "px-3 py-1 rounded-md transition-all bg-cyan-500/20 text-cyan-400 font-bold border border-cyan-500/20";
+        const legendEl = document.getElementById('allocation-legend');
+        if (legendEl && total > 0) {
+            const labels = ['Saham', 'Kas RDN', 'Valas USD', 'Sukuk/Depo', 'Kripto'];
+            const colors = ['bg-cyan-500', 'bg-emerald-500', 'bg-purple-500', 'bg-amber-500', 'bg-rose-500'];
+            legendEl.innerHTML = labels.map((lbl, idx) => {
+                const pct = ((series[idx] / total) * 100).toFixed(1);
+                return `
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full ${colors[idx]}"></span>
+                        <span class="text-slate-300 font-medium">${lbl}:</span>
+                        <span class="text-white font-bold ml-auto">${pct}%</span>
+                    </div>
+                `;
+            }).join('');
         }
-
-        fetch(`/api/portfolio/chart?period=${period}`)
-            .then(res => res.json())
-            .then(data => renderEquityChart(data))
-            .catch(err => console.error("Error loading chart:", err));
     }
 
-    function renderEquityChart(data) {
+    function renderEquityChartFromSnapshots(snapshots) {
         if (equityChartInstance) equityChartInstance.destroy();
 
-        const dates = data.dates || ['Day 1', 'Day 2', 'Day 3'];
-        const values = data.values || [10000000, 10200000, 10500000];
+        let dates = [];
+        let values = [];
+
+        if (snapshots && snapshots.length > 0) {
+            dates = snapshots.map(s => s.snapshot_date ? s.snapshot_date.substring(5, 10) : 'Date');
+            values = snapshots.map(s => Number(s.total_value || 0));
+        } else {
+            const curVal = currentOverviewData ? Number(currentOverviewData.total_portfolio_value || 0) : 0;
+            dates = ['Start', 'Current'];
+            values = [curVal * 0.98, curVal];
+        }
 
         const options = {
-            series: [{ name: 'Portfolio Value', data: values }],
+            series: [{ name: 'Total Portfolio Value', data: values }],
             chart: { type: 'area', height: 320, background: 'transparent', toolbar: { show: false } },
             stroke: { curve: 'smooth', width: 2 },
-            colors: ['#0ea5e9'],
+            colors: ['#06b6d4'],
             fill: { type: 'gradient', gradient: { opacityFrom: 0.4, opacityTo: 0.05 } },
             xaxis: { categories: dates, labels: { style: { colors: '#94a3b8' } } },
-            yaxis: { labels: { style: { colors: '#94a3b8' }, formatter: (v) => 'Rp ' + Math.round(v/1000) + 'k' } }
+            yaxis: { labels: { style: { colors: '#94a3b8' }, formatter: (v) => 'Rp ' + Math.round(v/1000).toLocaleString('id-ID') + 'k' } },
+            tooltip: { y: { formatter: (v) => 'Rp ' + Math.round(v).toLocaleString('id-ID') } }
         };
 
         const container = document.querySelector('#equity-chart');
@@ -410,6 +599,234 @@
         }
     }
 
+    function loadChartData(period, btn) {
+        if (btn && btn.parentElement) {
+            btn.parentElement.querySelectorAll('button').forEach(b => {
+                b.className = "px-3 py-1 rounded-md transition-all text-slate-400 hover:text-white cursor-pointer";
+            });
+            btn.className = "px-3 py-1 rounded-md transition-all bg-cyan-500/20 text-cyan-400 font-bold border border-cyan-500/20 cursor-pointer";
+        }
+        if (currentOverviewData) {
+            renderEquityChartFromSnapshots(currentOverviewData.snapshots || []);
+        }
+    }
+
+    function generateAiSummaryText(overview, holdings) {
+        const textEl = document.getElementById('ai-portfolio-summary-text');
+        if (!textEl) return;
+
+        const count = holdings.length;
+        const pnl = Number(overview.total_unrealized_pnl || 0);
+        const pnlPct = Number(overview.total_unrealized_pnl_pct || 0);
+        const isPos = pnl >= 0;
+
+        let msg = `Portofolio mengelola ${count} instrumen multi-aset dengan total nilai Rp ${Math.round(overview.total_portfolio_value || 0).toLocaleString('id-ID')}. `;
+        if (isPos) {
+            msg += `Kondisi saat ini menghasilkan unrealized gain sebesar +Rp ${Math.round(pnl).toLocaleString('id-ID')} (+${pnlPct.toFixed(1)}%). Rekomendasi: Pertahankan alokasi dan manfaatkan AI Advisor untuk rebalancing berkala.`;
+        } else {
+            msg += `Saat ini terdapat unrealized drawdown sebesar -Rp ${Math.round(Math.abs(pnl)).toLocaleString('id-ID')} (${pnlPct.toFixed(1)}%). Rekomendasi: Tinjau risiko di Stress Testing Engine untuk menguji ketahanan portofolio terhadap skenario makro.`;
+        }
+        textEl.innerText = `"${msg}"`;
+    }
+
+    // Modal Handlers: Add Asset (BUY)
+    function openAddEquityModal() {
+        document.getElementById('add-equity-modal').classList.remove('hidden');
+        const buyDateInput = document.getElementById('add-buy-date');
+        if (buyDateInput && !buyDateInput.value) {
+            buyDateInput.value = new Date().toISOString().split('T')[0];
+        }
+    }
+
+    function closeAddEquityModal() {
+        document.getElementById('add-equity-modal').classList.add('hidden');
+    }
+
+    function onAddAssetCategoryChange() {
+        const cat = document.getElementById('add-category').value;
+        const lblName = document.getElementById('lbl-add-name');
+        const inputTicker = document.getElementById('add-ticker');
+        const lblPrice = document.getElementById('lbl-add-price');
+
+        if (cat === 'EQUITY') {
+            lblName.innerText = "Ticker Saham (Contoh: BBCA.JK)";
+            inputTicker.placeholder = "BBCA.JK";
+            lblPrice.innerText = "Harga Beli Per Lembar (Rp)";
+        } else if (cat === 'FOREX') {
+            lblName.innerText = "Simbol Valas";
+            inputTicker.placeholder = "USD/IDR";
+            lblPrice.innerText = "Kurs Pembelian (IDR)";
+        } else if (cat === 'CRYPTO') {
+            lblName.innerText = "Simbol Kripto (Contoh: BTC, ETH)";
+            inputTicker.placeholder = "BTC";
+            lblPrice.innerText = "Harga Beli Per Coin (IDR)";
+        } else {
+            lblName.innerText = "Nama Produk Deposito / Sukuk";
+            inputTicker.placeholder = "SBN012 atau Deposito BCA";
+            lblPrice.innerText = "Nilai Nominal Pokok (IDR)";
+        }
+    }
+
+    async function submitAddAsset(e) {
+        e.preventDefault();
+        const cat = document.getElementById('add-category').value;
+        const ticker = document.getElementById('add-ticker').value.trim().toUpperCase();
+        const shares = parseFloat(document.getElementById('add-shares').value) || 0;
+        const price = parseFloat(document.getElementById('add-price').value) || 0;
+        const buyDate = document.getElementById('add-buy-date').value;
+
+        if (!ticker || shares <= 0 || price <= 0) {
+            alert("Harap lengkapi semua field dengan benar.");
+            return;
+        }
+
+        const btn = document.getElementById('btn-submit-add-asset');
+        btn.disabled = true;
+        btn.innerText = "Menyimpan Transaksi...";
+
+        try {
+            const res = await fetch('/api/portfolio/v10/transactions/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    transaction_type: "BUY",
+                    symbol: ticker,
+                    asset_class: cat,
+                    quantity: shares,
+                    price: price,
+                    amount: shares * price,
+                    transaction_date: buyDate,
+                    notes: `Added from Portfolio Management UI: ${ticker}`
+                })
+            });
+
+            const result = await res.json();
+            if (res.ok && result.success) {
+                closeAddEquityModal();
+                await fetchPortfolioStats();
+                if (typeof showToast === 'function') showToast("Pembelian aset berhasil dicatat!", "success");
+            } else {
+                alert(result.error || "Gagal mencatat transaksi pembelian.");
+            }
+        } catch (err) {
+            console.error("Error adding asset:", err);
+            alert("Terjadi kesalahan sistem saat mencatat aset.");
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Catat Pembelian Aset";
+        }
+    }
+
+    // Modal Handlers: Sell Asset (SELL)
+    function openSellModal(holding) {
+        if (!holding) return;
+
+        document.getElementById('sell-account-id').value = holding.account_id || '';
+        document.getElementById('sell-asset-id').value = holding.asset_id || '';
+        document.getElementById('sell-symbol').value = holding.symbol || '';
+        document.getElementById('sell-max-qty').value = holding.quantity || 0;
+        document.getElementById('sell-avg-cost').value = holding.average_cost || 0;
+
+        document.getElementById('sell-asset-display').innerText = `${holding.name || holding.symbol} (${holding.symbol || holding.asset_class})`;
+        document.getElementById('sell-avail-qty-display').innerText = `${Number(holding.quantity || 0).toLocaleString('id-ID', { maximumFractionDigits: 4 })} Unit`;
+        document.getElementById('sell-avg-cost-display').innerText = `Rp ${Math.round(holding.average_cost || 0).toLocaleString('id-ID')}`;
+
+        const currPrice = Number(holding.current_price || holding.average_cost || 0);
+        document.getElementById('sell-price').value = currPrice;
+        document.getElementById('sell-qty').value = holding.quantity || 0;
+
+        calculateSellPreview();
+        document.getElementById('sell-asset-modal').classList.remove('hidden');
+    }
+
+    function closeSellModal() {
+        document.getElementById('sell-asset-modal').classList.add('hidden');
+    }
+
+    function setSellPercentage(pct) {
+        const maxQty = parseFloat(document.getElementById('sell-max-qty').value) || 0;
+        const targetQty = Number((maxQty * pct).toFixed(4));
+        document.getElementById('sell-qty').value = targetQty;
+        calculateSellPreview();
+    }
+
+    function calculateSellPreview() {
+        const qty = parseFloat(document.getElementById('sell-qty').value) || 0;
+        const sellPrice = parseFloat(document.getElementById('sell-price').value) || 0;
+        const avgCost = parseFloat(document.getElementById('sell-avg-cost').value) || 0;
+
+        const proceeds = qty * sellPrice;
+        const cost = qty * avgCost;
+        const realizedPnl = proceeds - cost;
+
+        const proceedsEl = document.getElementById('sell-proceeds-display');
+        const pnlEl = document.getElementById('sell-realized-pnl-display');
+
+        if (proceedsEl) proceedsEl.innerText = 'Rp ' + Math.round(proceeds).toLocaleString('id-ID');
+        if (pnlEl) {
+            const isPos = realizedPnl >= 0;
+            pnlEl.className = isPos ? "text-emerald-400 font-mono font-bold" : "text-rose-400 font-mono font-bold";
+            pnlEl.innerText = `${isPos ? '+' : ''}Rp ${Math.round(realizedPnl).toLocaleString('id-ID')}`;
+        }
+    }
+
+    async function submitSellAsset(e) {
+        e.preventDefault();
+        const accountId = parseInt(document.getElementById('sell-account-id').value);
+        const assetId = parseInt(document.getElementById('sell-asset-id').value);
+        const symbol = document.getElementById('sell-symbol').value;
+        const maxQty = parseFloat(document.getElementById('sell-max-qty').value) || 0;
+        const qty = parseFloat(document.getElementById('sell-qty').value) || 0;
+        const price = parseFloat(document.getElementById('sell-price').value) || 0;
+
+        if (qty <= 0 || price <= 0) {
+            alert("Jumlah unit dan harga jual harus lebih besar dari 0.");
+            return;
+        }
+
+        if (qty > (maxQty + 1e-6)) {
+            alert(`Jumlah yang dijual (${qty}) melebihi unit yang dimiliki (${maxQty}).`);
+            return;
+        }
+
+        const btn = document.getElementById('btn-submit-sell-asset');
+        btn.disabled = true;
+        btn.innerText = "Memproses Penjualan...";
+
+        try {
+            const res = await fetch('/api/portfolio/v10/transactions/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    account_id: accountId,
+                    asset_id: assetId,
+                    symbol: symbol,
+                    transaction_type: "SELL",
+                    quantity: qty,
+                    price: price,
+                    amount: qty * price,
+                    notes: `Sold via Portfolio Management UI: ${symbol} (${qty} units)`
+                })
+            });
+
+            const result = await res.json();
+            if (res.ok && result.success) {
+                closeSellModal();
+                await fetchPortfolioStats();
+                if (typeof showToast === 'function') showToast("Penjualan aset berhasil diproses!", "success");
+            } else {
+                alert(result.error || "Gagal memproses transaksi penjualan.");
+            }
+        } catch (err) {
+            console.error("Error selling asset:", err);
+            alert("Terjadi kesalahan sistem saat memproses penjualan.");
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Konfirmasi Penjualan Posisi";
+        }
+    }
+
+    // Simulator logic
     function runSimulation() {
         const init = parseFloat(document.getElementById('sim-initial').value) || 0;
         const monthly = parseFloat(document.getElementById('sim-monthly').value) || 0;
@@ -434,53 +851,14 @@
     function selectSimAsset(asset, cagr, btn) {
         currentSimAsset = asset;
         currentSimCagr = cagr;
-        btn.parentElement.querySelectorAll('button').forEach(b => b.className = "py-2 border border-slate-800 rounded-xl text-[10px] font-bold bg-slate-900/20 text-slate-400 hover:border-cyan-500/40 transition-all");
-        btn.className = "py-2 border border-cyan-500/30 text-cyan-400 bg-cyan-500/10 rounded-xl text-[10px] font-bold transition-all";
+        if (btn && btn.parentElement) {
+            btn.parentElement.querySelectorAll('button').forEach(b => {
+                b.className = "py-2 border border-slate-800 rounded-xl text-[10px] font-bold bg-slate-900/20 text-slate-400 hover:border-cyan-500/40 transition-all cursor-pointer";
+            });
+            btn.className = "py-2 border border-cyan-500/30 text-cyan-400 bg-cyan-500/10 rounded-xl text-[10px] font-bold transition-all cursor-pointer";
+        }
         if (document.getElementById('sim-cagr-text')) document.getElementById('sim-cagr-text').innerText = cagr + '%';
         runSimulation();
-    }
-
-    function fetchAiSummary() {
-        const textEl = document.getElementById('ai-portfolio-summary-text');
-        if (textEl) textEl.innerText = "Menganalisis kondisi PNL portofolio...";
-        fetch('/api/portfolio/ai-summary')
-            .then(res => res.json())
-            .then(data => {
-                if (textEl) textEl.innerText = `"${data.summary}"`;
-            })
-            .catch(() => {
-                if (textEl) textEl.innerText = "Portofolio dalam kondisi teralokasi dengan baik.";
-            });
-    }
-
-    function openAddEquityModal() {
-        document.getElementById('add-equity-modal').classList.remove('hidden');
-    }
-    function closeAddEquityModal() {
-        document.getElementById('add-equity-modal').classList.add('hidden');
-    }
-    function onAddAssetCategoryChange() {
-        // Simple change handler
-    }
-    function submitAddAsset(e) {
-        e.preventDefault();
-        const cat = document.getElementById('add-category').value;
-        const ticker = document.getElementById('add-ticker').value.trim();
-        const shares = parseFloat(document.getElementById('add-shares').value) || 0;
-        const price = parseFloat(document.getElementById('add-price').value) || 0;
-        const buyDate = document.getElementById('add-buy-date').value;
-
-        fetch('/api/portfolio/add-asset', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ category: cat, name: ticker, qty: shares, price: price, buy_date: buyDate })
-        })
-        .then(res => res.json())
-        .then(() => {
-            closeAddEquityModal();
-            fetchPortfolioStats();
-            showToast("Aset berhasil ditambahkan", "success");
-        });
     }
 </script>
 {% endblock %}
