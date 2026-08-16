@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+
+{% block title %}AI Portfolio Advisor — Antigravity Intelligence{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold text-white mb-1">
+        <i class="bi bi-robot text-primary me-2"></i>AI Portfolio Advisor
+      </h2>
+      <p class="text-secondary mb-0">Multi-Asset Intelligence & Strategic Portfolio Guidance</p>
+    </div>
+    <div class="d-flex gap-2">
+      <button class="btn btn-outline-info" id="btn-refresh-advisor" onclick="loadAdvisorData()">
+        <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+      </button>
+      <button class="btn btn-primary" id="btn-export-report" onclick="downloadReport()">
+        <i class="bi bi-file-earmark-arrow-down me-1"></i>Export Report
+      </button>
+    </div>
+  </div>
+
+  <!-- Row 1: Analytics & Risk Highlights -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-3">
+      <div class="card bg-dark border-secondary h-100 p-3">
+        <div class="text-secondary small">Total Portfolio Value</div>
+        <h3 class="text-white fw-bold my-2" id="stat-total-val">Rp 0</h3>
+        <div class="small text-muted" id="stat-cash-buffer">Cash Buffer: 0%</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card bg-dark border-secondary h-100 p-3">
+        <div class="text-secondary small">Fair Value Upside (Weighted)</div>
+        <h3 class="text-success fw-bold my-2" id="stat-fv-upside">+0.0%</h3>
+        <div class="small text-muted">Track A Valuation</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card bg-dark border-secondary h-100 p-3">
+        <div class="text-secondary small">Concentration Risk (HHI)</div>
+        <h3 class="text-info fw-bold my-2" id="stat-concentration">Low</h3>
+        <div class="small text-muted" id="stat-max-weight">Max asset: 0%</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card bg-dark border-secondary h-100 p-3">
+        <div class="text-secondary small">Technical Health</div>
+        <h3 class="text-warning fw-bold my-2" id="stat-tech-health">0 / 100</h3>
+        <div class="small text-muted">Multi-Factor Trend</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: Recommendation Board & Interactive Chat -->
+  <div class="row g-4">
+    <!-- Left: AI Recommendations -->
+    <div class="col-lg-7">
+      <div class="card bg-dark border-secondary mb-4">
+        <div class="card-header border-secondary d-flex justify-content-between align-items-center">
+          <span class="fw-bold text-white"><i class="bi bi-lightbulb text-warning me-2"></i>Strategic AI Recommendations</span>
+          <span class="badge bg-primary" id="badge-rec-count">0 Signals</span>
+        </div>
+        <div class="card-body" id="recommendations-container">
+          <div class="text-center text-muted py-4">Loading strategic recommendations...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Agent Interactive Chat -->
+    <div class="col-lg-5">
+      <div class="card bg-dark border-secondary d-flex flex-column" style="height: 600px;">
+        <div class="card-header border-secondary d-flex justify-content-between align-items-center">
+          <span class="fw-bold text-white"><i class="bi bi-chat-dots-fill text-info me-2"></i>Advisor Chat Agent</span>
+          <span class="badge bg-secondary" id="chat-rate-limit">10 queries/hr</span>
+        </div>
+        <div class="card-body overflow-auto flex-grow-1 p-3" id="chat-messages" style="background-color: #121418;">
+          <div class="p-3 mb-3 rounded bg-secondary bg-opacity-25 text-white">
+            <div class="fw-bold text-info mb-1"><i class="bi bi-robot me-1"></i>Antigravity Advisor</div>
+            Halo! Saya adalah AI Portfolio Advisor Anda. Tanyakan apa saja mengenai alokasi portofolio, analisis Fair Value saham Anda, atau strategi rebalancing.
+          </div>
+        </div>
+        <div class="card-footer border-secondary p-3">
+          <form id="chat-form" onsubmit="sendChatMessage(event)">
+            <div class="input-group">
+              <input type="text" id="chat-input" class="form-control bg-dark text-white border-secondary" placeholder="Tanyakan saran portofolio..." autocomplete="off">
+              <button class="btn btn-primary" type="submit" id="btn-send-chat">
+                <i class="bi bi-send-fill"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+async function loadAdvisorData() {
+  try {
+    const res = await fetch('/api/advisor/analyze', { method: 'POST' });
+    const data = await res.json();
+    if (data.status === 'SUCCESS') {
+      document.getElementById('stat-total-val').innerText = 'Rp ' + Number(data.total_portfolio_value || 0).toLocaleString();
+      document.getElementById('stat-cash-buffer').innerText = `Cash Buffer: ${data.cash_ratio_pct || 0}%`;
+      document.getElementById('stat-fv-upside').innerText = `+${data.track_a_metrics?.weighted_fair_value_upside_pct || 0}%`;
+      document.getElementById('stat-tech-health').innerText = `${data.track_a_metrics?.weighted_technical_score || 0} / 100`;
+      
+      const isConc = data.concentration_risk?.is_overconcentrated;
+      document.getElementById('stat-concentration').innerText = isConc ? 'High' : 'Healthy';
+      document.getElementById('stat-concentration').className = isConc ? 'text-danger fw-bold my-2' : 'text-success fw-bold my-2';
+      document.getElementById('stat-max-weight').innerText = `Max asset: ${data.concentration_risk?.max_holding_weight_pct || 0}%`;
+    }
+
+    const recRes = await fetch('/api/advisor/recommendations', { method: 'POST' });
+    const recData = await recRes.json();
+    if (recData.status === 'SUCCESS') {
+      renderRecommendations(recData);
+    }
+  } catch (err) {
+    console.error("Error loading advisor data:", err);
+  }
+}
+
+function renderRecommendations(recData) {
+  const container = document.getElementById('recommendations-container');
+  const countBadge = document.getElementById('badge-rec-count');
+  countBadge.innerText = `${recData.total_recommendations || 0} Signals`;
+  
+  let html = '';
+  const buys = recData.buy_recommendations || [];
+  const holds = recData.hold_recommendations || [];
+  const sells = recData.sell_recommendations || [];
+
+  if (buys.length === 0 && holds.length === 0 && sells.length === 0) {
+    container.innerHTML = '<div class="text-center text-muted py-4">No holdings to recommend currently.</div>';
+    return;
+  }
+
+  buys.forEach(b => {
+    html += `
+      <div class="card bg-success bg-opacity-10 border-success mb-3 p-3">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <span class="badge bg-success">BUY ACCUMULATE</span>
+          <span class="text-success small fw-bold">Confidence ${b.confidence_score}%</span>
+        </div>
+        <h5 class="text-white fw-bold mb-1">${b.symbol}</h5>
+        <div class="text-secondary small">${b.rationale}</div>
+      </div>
+    `;
+  });
+
+  holds.forEach(h => {
+    html += `
+      <div class="card bg-info bg-opacity-10 border-info mb-3 p-3">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <span class="badge bg-info text-dark">HOLD</span>
+          <span class="text-info small fw-bold">Confidence ${h.confidence_score}%</span>
+        </div>
+        <h5 class="text-white fw-bold mb-1">${h.symbol}</h5>
+        <div class="text-secondary small">${h.rationale}</div>
+      </div>
+    `;
+  });
+
+  sells.forEach(s => {
+    html += `
+      <div class="card bg-danger bg-opacity-10 border-danger mb-3 p-3">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <span class="badge bg-danger">${s.action || 'SELL'}</span>
+          <span class="text-danger small fw-bold">Confidence ${s.confidence_score}%</span>
+        </div>
+        <h5 class="text-white fw-bold mb-1">${s.symbol}</h5>
+        <div class="text-secondary small">${s.rationale}</div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+async function sendChatMessage(e) {
+  e.preventDefault();
+  const input = document.getElementById('chat-input');
+  const query = input.value.trim();
+  if (!query) return;
+
+  const msgBox = document.getElementById('chat-messages');
+  msgBox.innerHTML += `
+    <div class="p-3 mb-3 rounded bg-primary bg-opacity-25 text-white ms-auto" style="max-width: 85%;">
+      <div class="fw-bold text-primary mb-1">You</div>
+      ${query}
+    </div>
+  `;
+  input.value = '';
+  msgBox.scrollTop = msgBox.scrollHeight;
+
+  try {
+    const res = await fetch('/api/advisor/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query: query })
+    });
+    const data = await res.json();
+    const reply = data.answer || data.error || "Tidak ada respon dari advisor.";
+    msgBox.innerHTML += `
+      <div class="p-3 mb-3 rounded bg-secondary bg-opacity-25 text-white" style="max-width: 85%;">
+        <div class="fw-bold text-info mb-1"><i class="bi bi-robot me-1"></i>Antigravity Advisor</div>
+        ${reply}
+      </div>
+    `;
+    msgBox.scrollTop = msgBox.scrollHeight;
+  } catch (err) {
+    msgBox.innerHTML += `<div class="text-danger small mb-2">Error connecting to Advisor API.</div>`;
+  }
+}
+
+function downloadReport() {
+  window.open('/api/advisor/report', '_blank');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadAdvisorData();
+});
+</script>
+{% endblock %}

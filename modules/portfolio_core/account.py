@@ -90,6 +90,12 @@ def get_account_by_id(account_id: int, db_path: Optional[str] = None) -> Optiona
         conn.close()
 
 
+def get_cash_balance(account_id: int, db_path: Optional[str] = None) -> float:
+    """Retrieves cash balance for an account."""
+    acc = get_account_by_id(account_id, db_path=db_path)
+    return float(acc.get("cash_balance", 0.0)) if acc else 0.0
+
+
 def update_cash_balance(account_id: int, new_balance: float, db_path: Optional[str] = None) -> bool:
     """Updates the cash balance for an account."""
     conn = get_db_connection(db_path)

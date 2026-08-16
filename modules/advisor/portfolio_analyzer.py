@@ -1,0 +1,205 @@
+"""
+Portfolio Analysis & Multi-Asset Intelligence Engine (Task W11.5-2)
+Combines Track B user holdings & transactions with Track A enriched data
+(Fair Value, Technical Score, Market Regime, Risk Score) to compute 10+ verified metrics.
+File: modules/advisor/portfolio_analyzer.py
+"""
+
+import logging
+from typing import Dict, Any, List, Optional
+from database.db import get_db_connection
+from modules.portfolio_core.account import get_user_accounts, get_cash_balance
+from modules.portfolio_core.holdings_engine import get_account_holdings
+from modules.portfolio_core.equity_enricher import enrich_equity_holding
+
+logger = logging.getLogger("modules.advisor.portfolio_analyzer")
+
+
+def analyze_user_portfolio(
+    user_id: int,
+    account_id: Optional[int] = None,
+    db_path: Optional[str] = None
+) -> Dict[str, Any]:
+    """
+    Performs comprehensive multi-asset portfolio analytics and risk screening.
+    Generates 10+ metrics including asset allocation, sector weights, concentration risk (HHI),
+    and Track A convergence (Fair Value deviation, weighted scores, regime distribution).
+    """
+    accounts = get_user_accounts(user_id, active_only=True, db_path=db_path)
+    if account_id:
+        accounts = [acc for acc in accounts if acc["id"] == account_id]
+
+    if not accounts:
+        return {
+            "status": "EMPTY",
+            "message": "No active accounts found for user",
+            "total_portfolio_value": 0.0,
+            "total_cash": 0.0,
+            "metrics": {}
+        }
+
+    all_holdings: List[Dict[str, Any]] = []
+    total_cash = 0.0
+    asset_class_values: Dict[str, float] = {}
+
+    for acc in accounts:
+        acc_id = acc["id"]
+        acc_type = acc.get("account_type", "EQUITY_BROKER")
+        
+        # Cash
+        cash = get_cash_balance(acc_id, db_path=db_path)
+        total_cash += cash
+        asset_class_values["CASH"] = asset_class_values.get("CASH", 0.0) + cash
+
+        # Holdings
+        h_list = get_account_holdings(acc_id, db_path=db_path)
+        for h in h_list:
+            # Map asset class from account type
+            h_class = "EQUITY"
+            if acc_type == "CRYPTO_EXCHANGE":
+                h_class = "CRYPTO"
+            elif acc_type == "BANK_DEPOSIT":
+                h_class = "DEPOSIT"
+            elif acc_type == "PHYSICAL_ASSET":
+                h_class = "PHYSICAL_ASSET"
+            
+            h["asset_class"] = h_class
+            h["account_name"] = acc.get("institution_name", "Account")
+
+            # Enrich Equities with Track A intelligence
+            if h_class == "EQUITY":
+                enrich_equity_holding(h)
+                intel = h.get("intelligence") or {}
+                h["fair_value"] = intel.get("intrinsic_value")
+                h["technical_score"] = intel.get("smart_score")
+                h["market_regime"] = intel.get("market_regime")
+
+            val = float(h.get("current_value", 0.0))
+            asset_class_values[h_class] = asset_class_values.get(h_class, 0.0) + val
+            all_holdings.append(h)
+
+    total_holdings_value = sum(float(h.get("current_value", 0.0)) for h in all_holdings)
+    total_portfolio_value = total_holdings_value + total_cash
+
+    # 1. Asset Class Allocation (%)
+    asset_allocation: Dict[str, float] = {}
+    if total_portfolio_value > 0:
+        for acls, aval in asset_class_values.items():
+            asset_allocation[acls] = round((aval / total_portfolio_value) * 100, 2)
+
+    # 2. Sector Allocation for Equities (%)
+    sector_values: Dict[str, float] = {}
+    for h in all_holdings:
+        if h.get("asset_class") == "EQUITY":
+            sec = h.get("sector") or "Unclassified"
+            val = float(h.get("current_value", 0.0))
+            sector_values[sec] = sector_values.get(sec, 0.0) + val
+
+    sector_allocation: Dict[str, float] = {}
+    if total_holdings_value > 0:
+        for sec, sval in sector_values.items():
+            sector_allocation[sec] = round((sval / total_holdings_value) * 100, 2)
+
+    # 3. Holding Weights & Concentration Risk (HHI)
+    holding_weights: List[Dict[str, Any]] = []
+    hhi_index = 0.0
+    max_weight = 0.0
+    max_weight_symbol = None
+
+    for h in all_holdings:
+        val = float(h.get("current_value", 0.0))
+        weight_pct = round((val / total_portfolio_value) * 100, 2) if total_portfolio_value > 0 else 0.0
+        hhi_index += (weight_pct ** 2)
+        if weight_pct > max_weight:
+            max_weight = weight_pct
+            max_weight_symbol = h.get("symbol")
+
+        holding_weights.append({
+            "symbol": h.get("symbol"),
+            "name": h.get("name") or h.get("symbol"),
+            "asset_class": h.get("asset_class"),
+            "current_value": val,
+            "weight_pct": weight_pct,
+            "unrealized_pnl": float(h.get("unrealized_pnl", 0.0)),
+            "fair_value": h.get("fair_value"),
+            "technical_score": h.get("technical_score"),
+            "market_regime": h.get("market_regime")
+        })
+
+    holding_weights.sort(key=lambda x: x["weight_pct"], reverse=True)
+
+    # 4. Weighted Track A Convergence Metrics
+    weighted_fv_upside_sum = 0.0
+    weighted_tech_score_sum = 0.0
+    weighted_fund_score_sum = 0.0
+    equity_total_val = sum(h["current_value"] for h in holding_weights if h["asset_class"] == "EQUITY")
+
+    regime_dist: Dict[str, int] = {"BULLISH": 0, "SIDEWAYS": 0, "BEARISH": 0, "RECOVERY": 0, "UNKNOWN": 0}
+
+    for hw in holding_weights:
+        if hw["asset_class"] == "EQUITY":
+            w = hw["current_value"] / equity_total_val if equity_total_val > 0 else 0.0
+            
+            # Fair Value upside
+            fv = hw.get("fair_value")
+            cur_price = hw.get("current_value") / (float(hw.get("quantity", 1.0)) or 1.0)
+            if fv and fv > 0 and cur_price > 0:
+                upside = ((fv - cur_price) / cur_price) * 100.0
+                weighted_fv_upside_sum += w * upside
+
+            # Scores
+            ts = hw.get("technical_score")
+            if ts is not None:
+                weighted_tech_score_sum += w * float(ts)
+
+            # Regime
+            reg = hw.get("market_regime") or "UNKNOWN"
+            regime_dist[reg] = regime_dist.get(reg, 0) + 1
+
+    # 5. Risk Alerts Screening
+    risk_alerts: List[Dict[str, str]] = []
+    if max_weight > 25.0:
+        risk_alerts.append({
+            "type": "CONCENTRATION_RISK",
+            "severity": "HIGH",
+            "message": f"High concentration in {max_weight_symbol} ({max_weight}% of portfolio). Consider trimming to under 20%."
+        })
+    elif max_weight > 15.0:
+        risk_alerts.append({
+            "type": "CONCENTRATION_RISK",
+            "severity": "MEDIUM",
+            "message": f"Moderate concentration in {max_weight_symbol} ({max_weight}% of portfolio)."
+        })
+
+    cash_ratio = round((total_cash / total_portfolio_value) * 100, 2) if total_portfolio_value > 0 else 0.0
+    if cash_ratio < 5.0 and total_portfolio_value > 0:
+        risk_alerts.append({
+            "type": "LIQUIDITY_RISK",
+            "severity": "MEDIUM",
+            "message": f"Low cash reserve ({cash_ratio}%). Recommended minimum buffer is 5-10%."
+        })
+
+    return {
+        "status": "SUCCESS",
+        "user_id": user_id,
+        "total_portfolio_value": round(total_portfolio_value, 2),
+        "total_holdings_value": round(total_holdings_value, 2),
+        "total_cash_balance": round(total_cash, 2),
+        "cash_ratio_pct": cash_ratio,
+        "holdings_count": len(all_holdings),
+        "asset_allocation": asset_allocation,
+        "sector_allocation": sector_allocation,
+        "concentration_risk": {
+            "max_holding_symbol": max_weight_symbol,
+            "max_holding_weight_pct": max_weight,
+            "is_overconcentrated": max_weight > 20.0,
+            "hhi_index": round(hhi_index, 2)
+        },
+        "track_a_metrics": {
+            "weighted_fair_value_upside_pct": round(weighted_fv_upside_sum, 2),
+            "weighted_technical_score": round(weighted_tech_score_sum, 2),
+            "market_regime_distribution": regime_dist
+        },
+        "top_holdings": holding_weights,
+        "risk_alerts": risk_alerts
+    }

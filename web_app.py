@@ -64,6 +64,14 @@ from modules.portfolio_core.pnl_engine import calculate_user_portfolio_summary, 
 from modules.portfolio_core.snapshot_engine import create_portfolio_snapshot, get_portfolio_snapshots
 from modules.portfolio_core.equity_enricher import enrich_holdings_list
 
+# W-V11.5 AI Portfolio Advisor Engine Imports
+from modules.advisor.portfolio_analyzer import analyze_user_portfolio
+from modules.advisor.recommendation_engine import generate_portfolio_recommendations
+from modules.advisor.report_generator import generate_portfolio_report_json, export_portfolio_report_pdf
+from modules.agents.portfolio_advisor_agent import PortfolioAdvisorAgent
+
+advisor_agent = PortfolioAdvisorAgent()
+
 # Initialize Portfolio Core DB schema
 try:
     init_portfolio_db()
@@ -1855,6 +1863,60 @@ Jawablah pertanyaan baru pengguna di atas dengan merujuk data konteks halaman ji
         import traceback
         traceback.print_exc()
         return jsonify({"error": f"Gagal memproses AI Assistant: {str(e)}"}), 500
+
+
+# ============================================================================
+# W-V11.5 AI Portfolio Advisor Web Routes & Endpoints
+# ============================================================================
+
+@app.route('/advisor')
+def advisor_page():
+    user = session.get('user')
+    return render_template('advisor_dashboard.html', user=user, active_page='advisor')
+
+
+@app.route('/api/advisor/analyze', methods=['POST'])
+def api_advisor_analyze():
+    user = session.get('user', {})
+    user_id = user.get('id', 1)
+    data = analyze_user_portfolio(user_id)
+    return jsonify(data)
+
+
+@app.route('/api/advisor/recommendations', methods=['POST'])
+def api_advisor_recommendations():
+    user = session.get('user', {})
+    user_id = user.get('id', 1)
+    force = (request.json or {}).get('force_refresh', False)
+    data = generate_portfolio_recommendations(user_id, force_refresh=force)
+    return jsonify(data)
+
+
+@app.route('/api/advisor/chat', methods=['POST'])
+def api_advisor_chat():
+    user = session.get('user', {})
+    user_id = user.get('id', 1)
+    payload = request.json or {}
+    query = payload.get('query', '').strip()
+    if not query:
+        return jsonify({"status": "ERROR", "error": "Query cannot be empty"}), 400
+    res = advisor_agent.answer_user_query(user_id, query)
+    return jsonify(res)
+
+
+@app.route('/api/advisor/report', methods=['GET'])
+def api_advisor_report():
+    user = session.get('user', {})
+    user_id = user.get('id', 1)
+    format_type = request.args.get('format', 'json').lower()
+    if format_type == 'pdf':
+        pdf_path = export_portfolio_report_pdf(user_id)
+        from flask import send_file
+        return send_file(pdf_path, as_attachment=True, download_name=f"portfolio_report_user_{user_id}.pdf")
+    else:
+        report_data = generate_portfolio_report_json(user_id)
+        return jsonify(report_data)
+
 
 if __name__ == '__main__':
     # Jalankan di localhost port 5000
