@@ -113,6 +113,33 @@ def update_cash_balance(account_id: int, new_balance: float, db_path: Optional[s
         conn.close()
 
 
+def update_account_sync(
+    account_id: int,
+    last_synced_at: Optional[str] = None,
+    db_path: Optional[str] = None
+) -> bool:
+    """Updates the last_synced_at timestamp for an account."""
+    conn = get_db_connection(db_path)
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            """
+            UPDATE accounts
+            SET last_synced_at = COALESCE(?, CURRENT_TIMESTAMP)
+            WHERE id = ?
+            """,
+            (last_synced_at, account_id)
+        )
+        conn.commit()
+        return cursor.rowcount > 0
+    except Exception as e:
+        conn.rollback()
+        logger.error(f"Error updating account sync for {account_id}: {e}")
+        return False
+    finally:
+        conn.close()
+
+
 def delete_account(account_id: int, user_id: int, db_path: Optional[str] = None) -> bool:
     """Deactivates/deletes an account owned by user_id."""
     conn = get_db_connection(db_path)

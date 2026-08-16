@@ -11,4 +11,5 @@ tqdm==4.70.0
 python-dotenv==1.2.2
 google-generativeai==0.8.6
 scipy
+pypdf==6.16.1
 

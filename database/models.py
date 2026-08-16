@@ -48,6 +48,7 @@ class AccountRecord:
     account_number: Optional[str] = None
     currency: str = "IDR"
     is_active: bool = True
+    last_synced_at: Optional[str] = None
     created_at: Optional[str] = None
 
 

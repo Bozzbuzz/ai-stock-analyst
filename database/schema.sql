@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS accounts (
     account_number TEXT,
     currency TEXT DEFAULT 'IDR',
     is_active INTEGER DEFAULT 1,
+    last_synced_at TEXT,
     created_at TEXT DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
