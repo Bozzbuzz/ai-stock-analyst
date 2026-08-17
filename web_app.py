@@ -64,6 +64,7 @@ from modules.portfolio_core.pnl_engine import calculate_user_portfolio_summary, 
 from modules.portfolio_core.snapshot_engine import create_portfolio_snapshot, get_portfolio_snapshots
 from modules.portfolio_core.equity_enricher import enrich_holdings_list
 from modules.portfolio_core.price_refresh import refresh_portfolio_prices
+from modules.performance.benchmark import compare_portfolio_vs_benchmark, compare_holdings_vs_benchmark
 
 # W-V11.5 AI Portfolio Advisor Engine Imports
 from modules.advisor.portfolio_analyzer import analyze_user_portfolio
@@ -537,11 +538,30 @@ def api_v10_portfolio_overview():
     try:
         refresh_portfolio_prices(user_id, force=force_refresh)
         summary = calculate_user_portfolio_summary(user_id, cost_method=cost_method)
-        snapshots = get_portfolio_snapshots(user_id, limit=30)
-        summary["snapshots"] = snapshots
+        snapshots = get_portfolio_snapshots(user_id, limit=365)
+        # Ensure chronological ordering (oldest -> newest) for accurate chart rendering
+        summary["snapshots"] = list(reversed(snapshots))
         return jsonify(summary)
     except Exception as e:
         logger.error(f"Error fetching W-V10 portfolio overview for user {user_id}: {e}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/portfolio/v10/benchmark', methods=['GET'])
+@login_required
+def api_v10_get_benchmark():
+    user_id = session.get('user_id')
+    try:
+        summary = calculate_user_portfolio_summary(user_id)
+        holdings = summary.get("all_holdings", [])
+        equity_holdings = [h for h in holdings if h.get("asset_class") == "EQUITY"]
+        if equity_holdings:
+            comparison = compare_holdings_vs_benchmark(equity_holdings)
+        else:
+            port_ret = float(summary.get("total_unrealized_pnl_pct", 0.0))
+            comparison = compare_portfolio_vs_benchmark(port_ret)
+        return jsonify({"success": True, "benchmark": comparison})
+    except Exception as e:
+        logger.error(f"Error computing portfolio benchmark comparison for user {user_id}: {e}")
         return jsonify({"error": str(e)}), 500
 
 @app.route('/api/portfolio/v10/holdings')
@@ -723,8 +743,8 @@ def api_v10_add_transaction():
             notes=notes
         )
 
-        # Update cash balance if DEPOSIT / WITHDRAWAL
-        if tx_type == "DEPOSIT":
+        # Update cash balance for cash inflows (DEPOSIT, DIVIDEND, INTEREST, COUPON) & outflows (WITHDRAWAL)
+        if tx_type in ["DEPOSIT", "DIVIDEND", "INTEREST", "COUPON"]:
             acc_info = get_account_by_id(account_id)
             curr_cash = float(acc_info.get("cash_balance") or 0.0)
             update_cash_balance(account_id, curr_cash + amount)
@@ -737,8 +757,9 @@ def api_v10_add_transaction():
 
         # Recalculate holdings
         update_account_holdings(account_id)
-        # Create portfolio snapshot
+        # Create portfolio snapshots: both account-specific and total portfolio (account_id=None)
         create_portfolio_snapshot(user_id, account_id=account_id)
+        create_portfolio_snapshot(user_id, account_id=None)
 
         return jsonify({"success": True, "transaction": tx})
     except Exception as e:

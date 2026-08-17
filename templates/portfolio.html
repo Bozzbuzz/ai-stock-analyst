@@ -31,6 +31,15 @@
                 </span>
                 <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider mt-0.5">3. Total PnL (Unrealized)</span>
             </div>
+            <div class="h-8 w-px bg-slate-800"></div>
+            <div class="flex flex-col items-end">
+                <span id="portfolio-realized-pnl-summary" class="text-emerald-400 text-sm flex items-center font-bold font-mono">
+                    <i class="fa-solid fa-circle-check mr-1 text-xs"></i>
+                    +Rp 0
+                </span>
+                <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider mt-0.5">4. Realized P&L (Selesai)</span>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -96,10 +105,16 @@
             </h3>
             <p class="text-slate-400 text-xs mt-0.5">Daftar lengkap kepemilikan aset dengan rincian modal awal, total value market, dan PnL nominal.</p>
         </div>
-        <button onclick="openAddEquityModal()" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:scale-103 active:scale-97 text-slate-950 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all shadow-lg shadow-cyan-500/10 cursor-pointer self-start sm:self-center">
-            <i class="fa-solid fa-plus text-xs"></i>
-            <span>Add Asset</span>
-        </button>
+        <div class="flex items-center gap-2 self-start sm:self-center">
+            <button onclick="openIncomeModal()" class="px-3.5 py-2 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-coins text-xs"></i>
+                <span>Catat Dividen/Bunga</span>
+            </button>
+            <button onclick="openAddEquityModal()" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:scale-103 active:scale-97 text-slate-950 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all shadow-lg shadow-cyan-500/10 cursor-pointer">
+                <i class="fa-solid fa-plus text-xs"></i>
+                <span>Add Asset</span>
+            </button>
+        </div>
     </div>
 
     <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-800 pb-4 text-[10px]">
@@ -157,6 +172,47 @@
             <a href="/risk" class="px-3.5 py-1.5 border border-rose-500/40 text-rose-400 text-[10px] font-bold rounded-lg hover:bg-rose-500/10 transition-all shrink-0 flex items-center gap-1">
                 <i class="fa-solid fa-shield-halved"></i> Stress Test
             </a>
+        </div>
+    </div>
+</section>
+
+<!-- 4.5 Benchmark Performance vs IHSG (W-V12.9) -->
+<section id="benchmark-card-section" class="glass-card rounded-2xl p-5 border border-cyan-500/20">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2.5">
+            <span class="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-xs">
+                <i class="fa-solid fa-scale-balanced"></i>
+            </span>
+            <div>
+                <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
+                    Performance vs IHSG Benchmark
+                    <span id="benchmark-regime-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 font-bold">Memuat...</span>
+                </h3>
+                <p id="benchmark-summary-text" class="text-[11px] text-slate-400 mt-0.5">Memuat perbandingan performa portofolio terhadap IHSG (^JKSE)...</p>
+            </div>
+        </div>
+        <div id="benchmark-alpha-badge" class="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono font-extrabold text-xs flex items-center gap-1.5 self-start sm:self-center">
+            <i class="fa-solid fa-trophy text-xs"></i>
+            <span>Alpha: +0.0%</span>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-800/80 text-xs">
+        <div class="p-2.5 rounded-xl bg-slate-950/40 border border-slate-800/60">
+            <span class="text-[10px] text-slate-500 uppercase font-bold block mb-1">Return Portfolio</span>
+            <span id="benchmark-port-return" class="text-white font-mono font-bold text-sm">+0.0%</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-950/40 border border-slate-800/60">
+            <span class="text-[10px] text-slate-500 uppercase font-bold block mb-1">Return IHSG (^JKSE)</span>
+            <span id="benchmark-ihsg-return" class="text-slate-300 font-mono font-bold text-sm">0.0%</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-950/40 border border-slate-800/60">
+            <span class="text-[10px] text-slate-500 uppercase font-bold block mb-1">Level IHSG</span>
+            <span id="benchmark-ihsg-price" class="text-cyan-400 font-mono font-bold text-sm">0</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-950/40 border border-slate-800/60">
+            <span class="text-[10px] text-slate-500 uppercase font-bold block mb-1">Status Performa</span>
+            <span id="benchmark-status-text" class="text-emerald-400 font-bold text-xs uppercase">Outperform</span>
         </div>
     </div>
 </section>
@@ -576,6 +632,71 @@
         </form>
     </div>
 </div>
+
+<!-- Modal 6: Catat Dividen / Bunga / Kupon Modal (W-V12.9) -->
+<div id="income-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-[#050811]/80 backdrop-blur-sm" onclick="closeIncomeModal()"></div>
+    <div class="relative w-full max-w-md glass-card rounded-2xl border border-emerald-500/30 shadow-2xl p-6 z-10 space-y-4">
+        <div class="flex justify-between items-center pb-3 border-b border-slate-800">
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-coins text-emerald-400"></i>
+                <span id="income-modal-title">Catat Dividen / Bunga / Kupon</span>
+            </h3>
+            <button onclick="closeIncomeModal()" class="text-slate-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <form id="income-tx-form" onsubmit="submitIncomeTransaction(event)" class="space-y-4">
+            <!-- Tipe Pendapatan -->
+            <div class="flex flex-col space-y-1">
+                <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Jenis Pendapatan</label>
+                <select id="income-type" onchange="onIncomeTypeChange()" required class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
+                    <option value="DIVIDEND">Dividen Saham (DIVIDEND)</option>
+                    <option value="INTEREST">Bunga Deposito / Tabungan (INTEREST)</option>
+                    <option value="COUPON">Kupon Obligasi / Sukuk (COUPON)</option>
+                </select>
+            </div>
+
+            <!-- Akun Penerima -->
+            <div class="flex flex-col space-y-1">
+                <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Akun Kas Penerima</label>
+                <select id="income-account-select" required class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
+                    <option value="">Memuat akun...</option>
+                </select>
+            </div>
+
+            <!-- Aset Sumber (Opsional) -->
+            <div class="flex flex-col space-y-1">
+                <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Aset Sumber (Opsional)</label>
+                <select id="income-asset-select" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
+                    <option value="">-- Tanpa Aset Khusus --</option>
+                </select>
+            </div>
+
+            <!-- Input Nominal -->
+            <div class="flex flex-col space-y-1">
+                <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Nominal Bersih Masuk Kas (Rp)</label>
+                <input id="income-amount" required min="1" step="any" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white font-mono" placeholder="Contoh: 500000" type="number">
+            </div>
+
+            <!-- Tanggal Penerimaan -->
+            <div class="flex flex-col space-y-1">
+                <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Tanggal Penerimaan</label>
+                <input id="income-date" required class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" type="date">
+            </div>
+
+            <!-- Catatan -->
+            <div class="flex flex-col space-y-1">
+                <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Catatan (Opsional)</label>
+                <input id="income-notes" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" placeholder="Contoh: Dividen Interim 2026" type="text">
+            </div>
+
+            <!-- Tombol Submit -->
+            <button type="submit" id="btn-submit-income-tx" class="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 font-bold text-xs rounded-xl hover:opacity-90 transition-all cursor-pointer">
+                Konfirmasi Catat Pendapatan
+            </button>
+        </form>
+    </div>
+</div>
 {% endblock %}
 
 {% block page_scripts %}
@@ -590,6 +711,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         fetchPortfolioStats();
+        fetchPortfolioBenchmark();
         runSimulation();
     });
 
@@ -607,9 +729,10 @@
                 currentHoldingsList = holdingsData.holdings || [];
                 
                 renderPortfolioData(overview, currentHoldingsList);
-                renderEquityChartFromSnapshots(overview.snapshots || []);
+                renderEquityChartFromSnapshots(overview.snapshots || [], activeChartPeriod);
                 renderAllocationPie(overview, currentHoldingsList);
                 generateAiSummaryText(overview, currentHoldingsList);
+                fetchPortfolioBenchmark();
             } else {
                 console.error("Failed to load W-V10 portfolio data");
             }
@@ -626,6 +749,7 @@
         const totalVal = Number(overview.total_portfolio_value || 0);
         const totalPnl = Number(overview.total_unrealized_pnl || 0);
         const totalPnlPct = Number(overview.total_unrealized_pnl_pct || 0);
+        const totalRealized = Number(overview.total_realized_pnl || 0);
 
         if (document.getElementById('portfolio-total-cost')) {
             document.getElementById('portfolio-total-cost').innerText = 'Rp ' + Math.round(totalCost).toLocaleString('id-ID');
@@ -639,6 +763,13 @@
             const isPos = totalPnl >= 0;
             pnlElem.className = isPos ? "text-emerald-400 text-sm flex items-center font-bold font-mono" : "text-rose-400 text-sm flex items-center font-bold font-mono";
             pnlElem.innerHTML = `<i class="fa-solid ${isPos ? 'fa-circle-arrow-up' : 'fa-circle-arrow-down'} mr-1 text-xs"></i> ${isPos ? '+' : ''}Rp ${Math.round(totalPnl).toLocaleString('id-ID')} (${isPos ? '+' : ''}${totalPnlPct.toFixed(2)}%)`;
+        }
+
+        const realizedElem = document.getElementById('portfolio-realized-pnl-summary');
+        if (realizedElem) {
+            const isRealizedPos = totalRealized >= 0;
+            realizedElem.className = isRealizedPos ? "text-emerald-400 text-sm flex items-center font-bold font-mono" : "text-rose-400 text-sm flex items-center font-bold font-mono";
+            realizedElem.innerHTML = `<i class="fa-solid ${isRealizedPos ? 'fa-circle-check' : 'fa-circle-xmark'} mr-1 text-xs"></i> ${isRealizedPos ? '+' : ''}Rp ${Math.round(totalRealized).toLocaleString('id-ID')}`;
         }
 
         // Cash & Sub-Asset Breakdown
@@ -895,19 +1026,48 @@
         }
     }
 
-    function renderEquityChartFromSnapshots(snapshots) {
+    let activeChartPeriod = '1M';
+
+    function renderEquityChartFromSnapshots(snapshots, period = activeChartPeriod) {
         if (equityChartInstance) equityChartInstance.destroy();
+
+        let filtered = (snapshots || []).slice();
+
+        if (period !== 'ALL' && filtered.length > 0) {
+            const now = new Date().getTime();
+            let days = 30;
+            if (period === '1W') days = 7;
+            else if (period === '1M') days = 30;
+            else if (period === '1Y') days = 365;
+
+            const cutoff = now - (days * 24 * 60 * 60 * 1000);
+            filtered = filtered.filter(s => {
+                const sDate = s.snapshot_at ? new Date(s.snapshot_at.replace(' ', 'T')).getTime() : (s.snapshot_date ? new Date(s.snapshot_date).getTime() : 0);
+                return sDate >= cutoff;
+            });
+        }
 
         let dates = [];
         let values = [];
 
-        if (snapshots && snapshots.length > 0) {
-            dates = snapshots.map(s => s.snapshot_date ? s.snapshot_date.substring(5, 10) : 'Date');
-            values = snapshots.map(s => Number(s.total_value || 0));
+        if (filtered.length > 1) {
+            dates = filtered.map(s => {
+                const raw = s.snapshot_at || s.snapshot_date || '';
+                return raw.length >= 10 ? raw.substring(5, 10) : raw;
+            });
+            values = filtered.map(s => Number(s.total_value || 0));
+        } else if (filtered.length === 1) {
+            const s = filtered[0];
+            const raw = s.snapshot_at || s.snapshot_date || '';
+            const dt = raw.length >= 10 ? raw.substring(5, 10) : 'Start';
+            const curVal = currentOverviewData ? Number(currentOverviewData.total_portfolio_value || s.total_value) : Number(s.total_value);
+            dates = [dt, 'Now'];
+            values = [Number(s.total_value || curVal), curVal];
         } else {
             const curVal = currentOverviewData ? Number(currentOverviewData.total_portfolio_value || 0) : 0;
-            dates = ['Start', 'Current'];
-            values = [curVal * 0.98, curVal];
+            const costVal = currentOverviewData ? Number(currentOverviewData.total_cost_basis || curVal) : curVal;
+            dates = ['Modal', 'Sekarang'];
+            values = [costVal, curVal];
         }
 
         const options = {
@@ -929,6 +1089,7 @@
     }
 
     function loadChartData(period, btn) {
+        activeChartPeriod = period;
         if (btn && btn.parentElement) {
             btn.parentElement.querySelectorAll('button').forEach(b => {
                 b.className = "px-3 py-1 rounded-md transition-all text-slate-400 hover:text-white cursor-pointer";
@@ -936,7 +1097,7 @@
             btn.className = "px-3 py-1 rounded-md transition-all bg-cyan-500/20 text-cyan-400 font-bold border border-cyan-500/20 cursor-pointer";
         }
         if (currentOverviewData) {
-            renderEquityChartFromSnapshots(currentOverviewData.snapshots || []);
+            renderEquityChartFromSnapshots(currentOverviewData.snapshots || [], period);
         }
     }
 
@@ -1598,6 +1759,197 @@
         } finally {
             btn.disabled = false;
             onCashTypeChange(activeCashType);
+        }
+    }
+
+    // Modal Handlers: Catat Dividen / Bunga / Kupon (W-V12.9)
+    async function openIncomeModal() {
+        const modal = document.getElementById('income-modal');
+        if (!modal) return;
+
+        document.getElementById('income-amount').value = '';
+        document.getElementById('income-notes').value = '';
+        document.getElementById('income-date').value = new Date().toISOString().split('T')[0];
+
+        modal.classList.remove('hidden');
+
+        // Populate accounts
+        const accSelect = document.getElementById('income-account-select');
+        accSelect.innerHTML = '<option value="">Memuat akun...</option>';
+
+        try {
+            const res = await fetch('/api/portfolio/v10/accounts');
+            if (res.ok) {
+                const data = await res.json();
+                const accs = data.accounts || [];
+                if (accs.length === 0) {
+                    accSelect.innerHTML = '<option value="">Tidak ada akun kas aktif</option>';
+                } else {
+                    accSelect.innerHTML = accs.map(a => `
+                        <option value="${a.id}">
+                            ${a.institution_name} (${a.account_type}) - Kas: Rp ${Math.round(Number(a.cash_balance || 0)).toLocaleString('id-ID')}
+                        </option>
+                    `).join('');
+                }
+            }
+        } catch (e) {
+            console.error("Error loading accounts for income modal:", e);
+        }
+
+        // Populate asset source options from currentHoldingsList
+        const assetSelect = document.getElementById('income-asset-select');
+        assetSelect.innerHTML = '<option value="">-- Tanpa Aset Khusus --</option>';
+        if (currentHoldingsList && currentHoldingsList.length > 0) {
+            currentHoldingsList.forEach(h => {
+                const clean = (h.name || h.symbol || '').replace(/^Saham\s+/i, '');
+                assetSelect.innerHTML += `<option value="${h.asset_id}" data-symbol="${h.symbol || clean}">${clean} (${h.symbol || h.asset_class})</option>`;
+            });
+        }
+    }
+
+    function closeIncomeModal() {
+        const modal = document.getElementById('income-modal');
+        if (modal) modal.classList.add('hidden');
+    }
+
+    function onIncomeTypeChange() {
+        const type = document.getElementById('income-type').value;
+        const titleEl = document.getElementById('income-modal-title');
+        const notesInput = document.getElementById('income-notes');
+
+        if (type === 'DIVIDEND') {
+            titleEl.innerText = "Catat Dividen Saham";
+            notesInput.placeholder = "Contoh: Dividen Final 2025";
+        } else if (type === 'INTEREST') {
+            titleEl.innerText = "Catat Bunga Deposito / Tabungan";
+            notesInput.placeholder = "Contoh: Bunga Deposito Bulanan";
+        } else if (type === 'COUPON') {
+            titleEl.innerText = "Catat Kupon Sukuk / Obligasi";
+            notesInput.placeholder = "Contoh: Kupon Bulanan SBN012";
+        }
+    }
+
+    async function submitIncomeTransaction(event) {
+        event.preventDefault();
+        const type = document.getElementById('income-type').value;
+        const accSelect = document.getElementById('income-account-select');
+        const accountId = parseInt(accSelect.value, 10);
+        const assetSelect = document.getElementById('income-asset-select');
+        const assetId = assetSelect.value ? parseInt(assetSelect.value, 10) : null;
+        const selectedAssetOpt = assetSelect.options[assetSelect.selectedIndex];
+        const symbol = selectedAssetOpt && selectedAssetOpt.dataset.symbol ? selectedAssetOpt.dataset.symbol : '';
+        const amount = parseFloat(document.getElementById('income-amount').value);
+        const date = document.getElementById('income-date').value;
+        const notes = document.getElementById('income-notes').value.trim();
+
+        if (!accountId) {
+            alert("Pilih akun kas penerima.");
+            return;
+        }
+
+        if (isNaN(amount) || amount <= 0) {
+            alert("Nominal pendapatan harus lebih besar dari 0.");
+            return;
+        }
+
+        const btn = document.getElementById('btn-submit-income-tx');
+        btn.disabled = true;
+        btn.innerText = "Menyimpan Transaksi...";
+
+        try {
+            const payload = {
+                account_id: accountId,
+                transaction_type: type,
+                asset_id: assetId,
+                symbol: symbol,
+                amount: amount,
+                quantity: 1.0,
+                price: amount,
+                transaction_date: date,
+                notes: notes
+            };
+
+            const res = await fetch('/api/portfolio/v10/transactions/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await res.json();
+            if (res.ok && result.success) {
+                closeIncomeModal();
+                await fetchPortfolioStats();
+                if (typeof showToast === 'function') {
+                    showToast(`Pendapatan ${type} sebesar Rp ${Math.round(amount).toLocaleString('id-ID')} berhasil dicatat & masuk kas!`, "success");
+                }
+            } else {
+                alert(result.error || "Gagal mencatat pendapatan.");
+            }
+        } catch (err) {
+            console.error("Error submitting income transaction:", err);
+            alert("Terjadi kesalahan sistem saat mencatat pendapatan.");
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Konfirmasi Catat Pendapatan";
+        }
+    }
+
+    // Benchmark vs IHSG Fetcher (W-V12.9)
+    async function fetchPortfolioBenchmark() {
+        try {
+            const res = await fetch('/api/portfolio/v10/benchmark');
+            if (res.ok) {
+                const data = await res.json();
+                const b = data.benchmark || {};
+                
+                const portRet = Number(b.portfolio_return_pct || 0);
+                const ihsgRet = Number(b.benchmark_return_pct || 0);
+                const alpha = Number(b.alpha || 0);
+                const isOut = Boolean(b.outperforming);
+
+                const portEl = document.getElementById('benchmark-port-return');
+                if (portEl) {
+                    portEl.className = portRet >= 0 ? "text-emerald-400 font-mono font-bold text-sm" : "text-rose-400 font-mono font-bold text-sm";
+                    portEl.innerText = `${portRet >= 0 ? '+' : ''}${portRet.toFixed(2)}%`;
+                }
+
+                const ihsgEl = document.getElementById('benchmark-ihsg-return');
+                if (ihsgEl) {
+                    ihsgEl.className = ihsgRet >= 0 ? "text-emerald-400 font-mono font-bold text-sm" : "text-rose-400 font-mono font-bold text-sm";
+                    ihsgEl.innerText = `${ihsgRet >= 0 ? '+' : ''}${ihsgRet.toFixed(2)}%`;
+                }
+
+                const priceEl = document.getElementById('benchmark-ihsg-price');
+                if (priceEl && b.benchmark_price) {
+                    priceEl.innerText = Number(b.benchmark_price).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+                }
+
+                const statusEl = document.getElementById('benchmark-status-text');
+                if (statusEl) {
+                    statusEl.className = isOut ? "text-emerald-400 font-bold text-xs uppercase" : "text-rose-400 font-bold text-xs uppercase";
+                    statusEl.innerText = isOut ? "Outperforming" : "Underperforming";
+                }
+
+                const alphaBadge = document.getElementById('benchmark-alpha-badge');
+                if (alphaBadge) {
+                    alphaBadge.className = isOut 
+                        ? "px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono font-extrabold text-xs flex items-center gap-1.5 self-start sm:self-center"
+                        : "px-3 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 font-mono font-extrabold text-xs flex items-center gap-1.5 self-start sm:self-center";
+                    alphaBadge.innerHTML = `<i class="fa-solid ${isOut ? 'fa-trophy' : 'fa-chart-line-down'} text-xs"></i> <span>Alpha: ${alpha >= 0 ? '+' : ''}${alpha.toFixed(2)}%</span>`;
+                }
+
+                const regimeBadge = document.getElementById('benchmark-regime-badge');
+                if (regimeBadge && b.market_regime) {
+                    regimeBadge.innerText = b.market_regime;
+                }
+
+                const summaryEl = document.getElementById('benchmark-summary-text');
+                if (summaryEl && b.summary) {
+                    summaryEl.innerText = b.summary;
+                }
+            }
+        } catch (e) {
+            console.warn("Failed to fetch portfolio benchmark:", e);
         }
     }
 
