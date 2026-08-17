@@ -624,9 +624,9 @@
 
         currentHoldingsList.sort((a, b) => {
             let valA, valB;
-            if (col === 'name') {
-                valA = (a.name || a.symbol || '').replace(/^Saham\s+/i, '').toLowerCase();
-                valB = (b.name || b.symbol || '').replace(/^Saham\s+/i, '').toLowerCase();
+            if (col === 'name' || col === 'symbol') {
+                valA = (a.symbol || a.name || '').replace(/^Saham\s+/i, '').toLowerCase();
+                valB = (b.symbol || b.name || '').replace(/^Saham\s+/i, '').toLowerCase();
                 return currentSortDir === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
             } else {
                 valA = Number(a[col] || 0);
@@ -663,15 +663,15 @@
             const pnl = Number(h.unrealized_pnl || (currVal - totalCost));
             const pnlPct = Number(h.unrealized_pnl_pct || (totalCost > 0 ? (pnl / totalCost) * 100 : 0));
             const isPos = pnl >= 0;
-
             const safeHoldingJson = JSON.stringify(h).replace(/"/g, '&quot;');
+            const assetLabel = h.symbol || h.asset_class || cleanName;
 
             return `
                 <tr class="hover:bg-slate-800/40 transition-colors">
-                    <td class="py-3.5 font-bold text-white">
-                        <button type="button" onclick="openAssetDetailModal(${safeHoldingJson})" class="hover:text-cyan-400 font-bold text-white text-left transition-colors flex items-center gap-2 cursor-pointer group">
-                            <span class="group-hover:underline">${cleanName}</span>
-                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-cyan-400 border border-slate-700 font-mono font-normal">${h.symbol || h.asset_class}</span>
+                    <td class="py-3.5 font-bold">
+                        <button type="button" onclick="openAssetDetailModal(${safeHoldingJson})" class="px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-cyan-500/10 text-cyan-400 hover:text-cyan-300 border border-slate-700/80 hover:border-cyan-500/30 font-mono text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 shadow-sm" title="Klik untuk rincian: ${cleanName}">
+                            <i class="fa-solid fa-layer-group text-[10px] text-cyan-500/70"></i>
+                            <span>${assetLabel}</span>
                         </button>
                     </td>
                     <td class="py-3.5 text-slate-300 font-mono">${qty.toLocaleString('id-ID', { maximumFractionDigits: 4 })}</td>
