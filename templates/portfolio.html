@@ -117,12 +117,21 @@
         </div>
     </div>
 
-    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-800 pb-4 text-[10px]">
-        <button onclick="filterAssetInventory('ALL', this)" class="px-3.5 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-400 font-extrabold border border-cyan-500/20 cursor-pointer">ALL</button>
-        <button onclick="filterAssetInventory('EQUITY', this)" class="px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all cursor-pointer">Saham (Equity)</button>
-        <button onclick="filterAssetInventory('FOREX', this)" class="px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all cursor-pointer">Valas (USD)</button>
-        <button onclick="filterAssetInventory('CRYPTO', this)" class="px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all cursor-pointer">Kripto (Crypto)</button>
-        <button onclick="filterAssetInventory('DEPOSIT', this)" class="px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all cursor-pointer">Sukuk & Deposito</button>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 border-b border-slate-800 pb-4">
+        <div class="flex flex-wrap gap-2 text-[10px]">
+            <button onclick="filterAssetInventory('ALL', this)" class="px-3.5 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-400 font-extrabold border border-cyan-500/20 cursor-pointer">ALL</button>
+            <button onclick="filterAssetInventory('EQUITY', this)" class="px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all cursor-pointer">Saham (Equity)</button>
+            <button onclick="filterAssetInventory('FOREX', this)" class="px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all cursor-pointer">Valas (USD)</button>
+            <button onclick="filterAssetInventory('CRYPTO', this)" class="px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all cursor-pointer">Kripto (Crypto)</button>
+            <button onclick="filterAssetInventory('DEPOSIT', this)" class="px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all cursor-pointer">Sukuk & Deposito</button>
+            <button onclick="filterAssetInventory('LOSS_MAKING', this)" class="px-3.5 py-1.5 rounded-lg text-rose-400 font-bold hover:bg-rose-500/10 border border-rose-500/30 transition-all cursor-pointer flex items-center gap-1">
+                <i class="fa-solid fa-arrow-trend-down text-[10px]"></i> Loss-Making
+            </button>
+        </div>
+        <div class="relative min-w-[220px]">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs pointer-events-none"></i>
+            <input type="text" id="holding-search-input" oninput="onHoldingSearch(this.value)" placeholder="Cari ticker / nama aset..." class="w-full pl-8 pr-3 py-1.5 bg-slate-900/80 border border-slate-800 focus:border-cyan-500 rounded-xl text-xs text-white placeholder-slate-500 transition-colors focus:outline-none">
+        </div>
     </div>
     
     <div class="overflow-x-auto">
@@ -197,7 +206,21 @@
         </div>
     </div>
 
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-800/80 text-xs">
+    <div class="grid grid-cols-2 sm:grid-cols-6 gap-3 pt-3 border-t border-slate-800/80 text-xs">
+        <div class="p-2.5 rounded-xl bg-slate-950/40 border border-slate-800/60" title="Time-Weighted Return: mengukur kinerja murni strategi & pemilihan aset tanpa bias waktu penambahan/penarikan modal.">
+            <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] text-slate-400 uppercase font-bold">TWR (Murni)</span>
+                <i class="fa-solid fa-circle-question text-[10px] text-slate-500 hover:text-cyan-400 cursor-help" title="Mengukur kinerja strategi murni terisolasi dari timing setor/tarik kas."></i>
+            </div>
+            <span id="metrics-twr-value" class="text-cyan-400 font-mono font-bold text-sm">+0.0%</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-950/40 border border-slate-800/60" title="Money-Weighted Return / XIRR: mengukur laju pengembalian tahunan riil (annualized) atas kas yang Anda investasikan.">
+            <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] text-slate-400 uppercase font-bold">XIRR (Tahunan)</span>
+                <i class="fa-solid fa-circle-question text-[10px] text-slate-500 hover:text-cyan-400 cursor-help" title="Laju pengembalian tahunan riil (annualized) memperhitungkan timing aliran dana."></i>
+            </div>
+            <span id="metrics-xirr-value" class="text-emerald-400 font-mono font-bold text-sm">+0.0%</span>
+        </div>
         <div class="p-2.5 rounded-xl bg-slate-950/40 border border-slate-800/60">
             <span class="text-[10px] text-slate-500 uppercase font-bold block mb-1">Return Portfolio</span>
             <span id="benchmark-port-return" class="text-white font-mono font-bold text-sm">+0.0%</span>
@@ -230,12 +253,22 @@
             </button>
         </div>
         
-        <!-- Timeframe Filters for Chart -->
-        <div id="chart-timeframe-controls" class="flex bg-slate-900 border border-slate-800 rounded-lg p-0.5 text-[10px]">
-            <button onclick="loadChartData('1W', this)" class="px-3 py-1 rounded-md transition-all text-slate-400 hover:text-white cursor-pointer">1W</button>
-            <button onclick="loadChartData('1M', this)" class="px-3 py-1 rounded-md transition-all bg-cyan-500/20 text-cyan-400 font-bold border border-cyan-500/20 cursor-pointer">1M</button>
-            <button onclick="loadChartData('1Y', this)" class="px-3 py-1 rounded-md transition-all text-slate-400 hover:text-white cursor-pointer">1Y</button>
-            <button onclick="loadChartData('ALL', this)" class="px-3 py-1 rounded-md transition-all text-slate-400 hover:text-white cursor-pointer">ALL</button>
+        <div class="flex items-center gap-3">
+            <!-- Timeframe Filters for Chart -->
+            <div id="chart-timeframe-controls" class="flex bg-slate-900 border border-slate-800 rounded-lg p-0.5 text-[10px]">
+                <button onclick="loadChartData('1W', this)" class="px-3 py-1 rounded-md transition-all text-slate-400 hover:text-white cursor-pointer">1W</button>
+                <button onclick="loadChartData('1M', this)" class="px-3 py-1 rounded-md transition-all bg-cyan-500/20 text-cyan-400 font-bold border border-cyan-500/20 cursor-pointer">1M</button>
+                <button onclick="loadChartData('1Y', this)" class="px-3 py-1 rounded-md transition-all text-slate-400 hover:text-white cursor-pointer">1Y</button>
+                <button onclick="loadChartData('ALL', this)" class="px-3 py-1 rounded-md transition-all text-slate-400 hover:text-white cursor-pointer">ALL</button>
+            </div>
+
+            <!-- Action Controls for History -->
+            <div id="history-action-controls" class="hidden">
+                <button onclick="exportTransactionsCSV()" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-cyan-400 border border-cyan-500/30 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-sm" title="Download riwayat transaksi format CSV">
+                    <i class="fa-solid fa-file-csv text-emerald-400"></i>
+                    <span>Export CSV</span>
+                </button>
+            </div>
         </div>
     </div>
     
@@ -712,6 +745,7 @@
     document.addEventListener('DOMContentLoaded', () => {
         fetchPortfolioStats();
         fetchPortfolioBenchmark();
+        fetchPortfolioReturns();
         runSimulation();
     });
 
@@ -733,6 +767,7 @@
                 renderAllocationPie(overview, currentHoldingsList);
                 generateAiSummaryText(overview, currentHoldingsList);
                 fetchPortfolioBenchmark();
+                fetchPortfolioReturns();
             } else {
                 console.error("Failed to load W-V10 portfolio data");
             }
@@ -841,17 +876,43 @@
         renderHoldingsTable(currentHoldingsList);
     }
 
+    let holdingSearchQuery = '';
+
+    function onHoldingSearch(val) {
+        holdingSearchQuery = (val || '').trim().toLowerCase();
+        renderHoldingsTable(currentHoldingsList);
+    }
+
     function renderHoldingsTable(holdings) {
         const tbody = document.getElementById('holdings-table-body');
         if (!tbody) return;
 
-        let filtered = holdings;
-        if (activeFilter !== 'ALL') {
-            filtered = holdings.filter(h => (h.asset_class || '').toUpperCase() === activeFilter);
+        let filtered = (holdings || []).slice();
+        if (activeFilter === 'LOSS_MAKING') {
+            filtered = filtered.filter(h => {
+                const qty = Number(h.quantity || 0);
+                const avgCost = Number(h.average_cost || 0);
+                const currPrice = Number(h.current_price || avgCost);
+                const totalCost = Number(h.total_cost_basis || (qty * avgCost));
+                const currVal = Number(h.current_value || (qty * currPrice));
+                const pnl = Number(h.unrealized_pnl !== undefined && h.unrealized_pnl !== null ? h.unrealized_pnl : (currVal - totalCost));
+                return pnl < -1e-4;
+            });
+        } else if (activeFilter !== 'ALL') {
+            filtered = filtered.filter(h => (h.asset_class || '').toUpperCase() === activeFilter);
+        }
+
+        if (holdingSearchQuery) {
+            filtered = filtered.filter(h => {
+                const sym = (h.symbol || '').toLowerCase();
+                const nm = (h.name || '').toLowerCase();
+                const cls = (h.asset_class || '').toLowerCase();
+                return sym.includes(holdingSearchQuery) || nm.includes(holdingSearchQuery) || cls.includes(holdingSearchQuery);
+            });
         }
 
         if (filtered.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-500 italic">Tidak ada aset pada kategori ini. Klik "+ Add Asset" untuk menambah.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-500 italic">${holdingSearchQuery ? 'Tidak ada aset yang cocok dengan pencarian "' + holdingSearchQuery + '".' : 'Tidak ada aset pada kategori ini. Klik "+ Add Asset" untuk menambah.'}</td></tr>`;
             return;
         }
 
@@ -960,7 +1021,11 @@
             btn.parentElement.querySelectorAll('button').forEach(b => {
                 b.className = "px-3.5 py-1.5 rounded-lg text-slate-400 font-semibold hover:text-white border border-transparent transition-all cursor-pointer";
             });
-            btn.className = "px-3.5 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-400 font-extrabold border border-cyan-500/20 cursor-pointer";
+            if (cat === 'LOSS_MAKING') {
+                btn.className = "px-3.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-400 font-extrabold border border-rose-500/40 cursor-pointer flex items-center gap-1";
+            } else {
+                btn.className = "px-3.5 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-400 font-extrabold border border-cyan-500/20 cursor-pointer";
+            }
         }
         renderHoldingsTable(currentHoldingsList);
     }
@@ -1427,13 +1492,16 @@
         document.getElementById('asset-detail-modal').classList.add('hidden');
     }
 
-    // Tab Switcher: Growth Chart vs History (C6)
+    let cachedFullTransactionsList = [];
+
+    // Tab Switcher: Growth Chart vs History (C6 & W-V13)
     async function switchCurveTab(tab) {
         const btnChart = document.getElementById('tab-btn-growth-chart');
         const btnHistory = document.getElementById('tab-btn-growth-history');
         const panelChart = document.getElementById('growth-chart-panel');
         const panelHistory = document.getElementById('growth-history-panel');
         const timeframeControls = document.getElementById('chart-timeframe-controls');
+        const historyActionControls = document.getElementById('history-action-controls');
 
         if (tab === 'CHART') {
             btnChart.className = "px-3.5 py-1.5 rounded-xl bg-cyan-500/20 text-cyan-400 font-extrabold border border-cyan-500/30 text-xs flex items-center gap-1.5 cursor-pointer shadow-sm";
@@ -1441,12 +1509,14 @@
             panelChart.classList.remove('hidden');
             panelHistory.classList.add('hidden');
             if (timeframeControls) timeframeControls.classList.remove('hidden');
+            if (historyActionControls) historyActionControls.classList.add('hidden');
         } else {
             btnHistory.className = "px-3.5 py-1.5 rounded-xl bg-cyan-500/20 text-cyan-400 font-extrabold border border-cyan-500/30 text-xs flex items-center gap-1.5 cursor-pointer shadow-sm";
             btnChart.className = "px-3.5 py-1.5 rounded-xl text-slate-400 hover:text-white font-semibold text-xs flex items-center gap-1.5 border border-transparent transition-all cursor-pointer";
             panelChart.classList.add('hidden');
             panelHistory.classList.remove('hidden');
             if (timeframeControls) timeframeControls.classList.add('hidden');
+            if (historyActionControls) historyActionControls.classList.remove('hidden');
             await fetchUserTransactionsHistory();
         }
     }
@@ -1461,6 +1531,7 @@
             if (!res.ok) throw new Error("Gagal mengambil data transaksi");
             const data = await res.json();
             const txs = data.transactions || [];
+            cachedFullTransactionsList = txs;
 
             if (txs.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-slate-500 italic">Belum ada transaksi historis yang tercatat.</td></tr>';
@@ -1498,6 +1569,112 @@
         } catch (err) {
             console.error("Error loading transactions history:", err);
             tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-rose-400 italic">Terjadi kesalahan saat memuat riwayat transaksi.</td></tr>';
+        }
+    }
+
+    // W13-2: Export CSV Riwayat Transaksi
+    async function exportTransactionsCSV() {
+        try {
+            let txs = cachedFullTransactionsList;
+            if (!txs || txs.length === 0) {
+                const res = await fetch('/api/portfolio/v10/transactions');
+                if (res.ok) {
+                    const data = await res.json();
+                    txs = data.transactions || [];
+                    cachedFullTransactionsList = txs;
+                }
+            }
+
+            if (!txs || txs.length === 0) {
+                alert("Tidak ada data riwayat transaksi untuk diekspor.");
+                return;
+            }
+
+            const headers = [
+                "Tanggal",
+                "Akun",
+                "Tipe Transaksi",
+                "Simbol / Aset",
+                "Jumlah (Qty)",
+                "Harga Unit (Rp)",
+                "Total Nilai (Rp)",
+                "Fee (Rp)",
+                "Pajak (Rp)",
+                "Catatan"
+            ];
+
+            const rows = txs.map(t => {
+                const dt = (t.transaction_date || t.created_at || '').substring(0, 10);
+                const acc = t.institution_name || 'Akun Portofolio';
+                const type = t.transaction_type || '';
+                const sym = t.asset_symbol || t.symbol || (t.notes ? t.notes.replace(/^.*:\s*/, '') : 'ASSET');
+                const qty = Number(t.quantity || 0);
+                const price = Number(t.price || 0);
+                const amount = Number(t.amount || 0);
+                const fee = Number(t.fee || 0);
+                const tax = Number(t.tax || 0);
+                const notes = (t.notes || '').replace(/"/g, '""');
+
+                return [
+                    `"${dt}"`,
+                    `"${acc}"`,
+                    `"${type}"`,
+                    `"${sym}"`,
+                    qty,
+                    price,
+                    amount,
+                    fee,
+                    tax,
+                    `"${notes}"`
+                ].join(',');
+            });
+
+            const csvContent = "\uFEFF" + [headers.join(','), ...rows].join('\r\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            const dateStr = new Date().toISOString().split('T')[0];
+            link.setAttribute("download", `riwayat_transaksi_portfolio_${dateStr}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            if (typeof showToast === 'function') {
+                showToast("File CSV riwayat transaksi berhasil di-download!", "success");
+            }
+        } catch (e) {
+            console.error("Error exporting CSV:", e);
+            alert("Gagal mengekspor riwayat transaksi ke CSV.");
+        }
+    }
+
+    // W13-3: Return Metrics Fetcher (TWR & XIRR)
+    async function fetchPortfolioReturns() {
+        try {
+            const res = await fetch('/api/portfolio/v10/returns');
+            if (res.ok) {
+                const data = await res.json();
+                const m = data.metrics || {};
+                
+                const twr = Number(m.twr_pct || 0);
+                const xirr = Number(m.xirr_pct || 0);
+
+                const twrEl = document.getElementById('metrics-twr-value');
+                if (twrEl) {
+                    twrEl.className = twr >= 0 ? "text-cyan-400 font-mono font-bold text-sm" : "text-rose-400 font-mono font-bold text-sm";
+                    twrEl.innerText = `${twr >= 0 ? '+' : ''}${twr.toFixed(2)}%`;
+                }
+
+                const xirrEl = document.getElementById('metrics-xirr-value');
+                if (xirrEl) {
+                    xirrEl.className = xirr >= 0 ? "text-emerald-400 font-mono font-bold text-sm" : "text-rose-400 font-mono font-bold text-sm";
+                    xirrEl.innerText = `${xirr >= 0 ? '+' : ''}${xirr.toFixed(2)}%`;
+                }
+            }
+        } catch (e) {
+            console.warn("Failed to fetch return metrics:", e);
         }
     }
 

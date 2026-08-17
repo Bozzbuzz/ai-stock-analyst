@@ -65,6 +65,7 @@ from modules.portfolio_core.snapshot_engine import create_portfolio_snapshot, ge
 from modules.portfolio_core.equity_enricher import enrich_holdings_list
 from modules.portfolio_core.price_refresh import refresh_portfolio_prices
 from modules.performance.benchmark import compare_portfolio_vs_benchmark, compare_holdings_vs_benchmark
+from modules.performance.return_metrics import calculate_user_return_metrics
 
 # W-V11.5 AI Portfolio Advisor Engine Imports
 from modules.advisor.portfolio_analyzer import analyze_user_portfolio
@@ -562,6 +563,17 @@ def api_v10_get_benchmark():
         return jsonify({"success": True, "benchmark": comparison})
     except Exception as e:
         logger.error(f"Error computing portfolio benchmark comparison for user {user_id}: {e}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/portfolio/v10/returns', methods=['GET'])
+@login_required
+def api_v10_get_returns():
+    user_id = session.get('user_id')
+    try:
+        metrics = calculate_user_return_metrics(user_id)
+        return jsonify({"success": True, "metrics": metrics})
+    except Exception as e:
+        logger.error(f"Error computing TWR/XIRR returns for user {user_id}: {e}")
         return jsonify({"error": str(e)}), 500
 
 @app.route('/api/portfolio/v10/holdings')
