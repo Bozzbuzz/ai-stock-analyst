@@ -59,10 +59,11 @@ from database.db import init_portfolio_db
 from modules.portfolio_core.account import create_account, get_user_accounts, get_account_by_id, update_cash_balance
 from modules.portfolio_core.asset import get_or_create_asset, update_asset_price
 from modules.transactions.models import record_transaction, get_account_transactions
-from modules.portfolio_core.holdings_engine import update_account_holdings, get_account_holdings
+from modules.portfolio_core.holdings_engine import update_account_holdings, get_account_holdings, edit_holding_position
 from modules.portfolio_core.pnl_engine import calculate_user_portfolio_summary, calculate_account_pnl
 from modules.portfolio_core.snapshot_engine import create_portfolio_snapshot, get_portfolio_snapshots
 from modules.portfolio_core.equity_enricher import enrich_holdings_list
+from modules.portfolio_core.price_refresh import refresh_portfolio_prices
 
 # W-V11.5 AI Portfolio Advisor Engine Imports
 from modules.advisor.portfolio_analyzer import analyze_user_portfolio
@@ -532,7 +533,9 @@ def auth_google_callback():
 def api_v10_portfolio_overview():
     user_id = session.get('user_id')
     cost_method = request.args.get('method', 'AVERAGE')
+    force_refresh = request.args.get('refresh', '').lower() in ['true', '1']
     try:
+        refresh_portfolio_prices(user_id, force=force_refresh)
         summary = calculate_user_portfolio_summary(user_id, cost_method=cost_method)
         snapshots = get_portfolio_snapshots(user_id, limit=30)
         summary["snapshots"] = snapshots
@@ -546,7 +549,9 @@ def api_v10_portfolio_overview():
 def api_v10_portfolio_holdings():
     user_id = session.get('user_id')
     cost_method = request.args.get('method', 'AVERAGE')
+    force_refresh = request.args.get('refresh', '').lower() in ['true', '1']
     try:
+        refresh_portfolio_prices(user_id, force=force_refresh)
         summary = calculate_user_portfolio_summary(user_id, cost_method=cost_method)
         raw_holdings = summary.get("all_holdings", [])
         enriched = enrich_holdings_list(raw_holdings)
@@ -558,6 +563,33 @@ def api_v10_portfolio_holdings():
         })
     except Exception as e:
         logger.error(f"Error fetching W-V10 holdings for user {user_id}: {e}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/portfolio/v10/holdings/edit', methods=['POST'])
+@login_required
+def api_v10_edit_holding():
+    user_id = session.get('user_id')
+    data = request.json or {}
+    account_id = data.get('account_id')
+    asset_id = data.get('asset_id')
+    try:
+        new_qty = float(data.get('quantity', 0.0))
+        new_cost = float(data.get('average_cost', 0.0))
+    except (ValueError, TypeError):
+        return jsonify({"error": "Quantity dan Average Cost harus berupa angka valid."}), 400
+
+    if not account_id or not asset_id or new_qty <= 0 or new_cost <= 0:
+        return jsonify({"error": "Data edit tidak valid. Account ID, Asset ID, Quantity, dan Average Cost wajib diisi."}), 400
+
+    acc_info = get_account_by_id(account_id)
+    if not acc_info or acc_info.get("user_id") != user_id:
+        return jsonify({"error": "Akses ditolak: Account ID tidak ditemukan atau bukan milik Anda."}), 403
+
+    try:
+        result = edit_holding_position(account_id, asset_id, new_qty, new_cost)
+        return jsonify(result)
+    except Exception as e:
+        logger.error(f"Error editing W-V10 holding for user {user_id}: {e}")
         return jsonify({"error": str(e)}), 500
 
 @app.route('/api/portfolio/v10/accounts/add', methods=['POST'])

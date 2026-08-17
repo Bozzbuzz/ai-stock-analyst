@@ -31,11 +31,6 @@
                 </span>
                 <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider mt-0.5">3. Total PnL (Unrealized)</span>
             </div>
-        </div>
-        <button onclick="openAddEquityModal()" class="px-4 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:scale-103 active:scale-97 text-slate-950 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all shadow-lg shadow-cyan-500/10 cursor-pointer">
-            <i class="fa-solid fa-plus text-xs"></i>
-            <span>Add Asset</span>
-        </button>
     </div>
 </section>
 
@@ -99,6 +94,10 @@
             </h3>
             <p class="text-slate-400 text-xs mt-0.5">Daftar lengkap kepemilikan aset dengan rincian modal awal, total value market, dan PnL nominal.</p>
         </div>
+        <button onclick="openAddEquityModal()" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:scale-103 active:scale-97 text-slate-950 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all shadow-lg shadow-cyan-500/10 cursor-pointer self-start sm:self-center">
+            <i class="fa-solid fa-plus text-xs"></i>
+            <span>Add Asset</span>
+        </button>
     </div>
 
     <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-800 pb-4 text-[10px]">
@@ -268,8 +267,8 @@
                 <input id="add-ticker" required class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" placeholder="BBCA.JK atau BBCA" type="text">
             </div>
             <div class="flex flex-col space-y-1">
-                <label id="lbl-add-qty" class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Jumlah Lembar / Unit</label>
-                <input id="add-shares" required min="0.00001" step="any" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" placeholder="100" type="number">
+                <label id="lbl-add-qty" class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Jumlah Lot (1 Lot = 100 Lembar)</label>
+                <input id="add-shares" required min="0.00001" step="any" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" placeholder="Contoh: 10 (1.000 lembar)" type="number">
             </div>
             <div id="div-add-price" class="flex flex-col space-y-1">
                 <label id="lbl-add-price" class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Harga Beli Per Unit (Rp / Kurs)</label>
@@ -350,6 +349,44 @@
 
             <button type="submit" id="btn-submit-sell-asset" class="w-full py-2.5 bg-gradient-to-r from-rose-500 to-amber-600 text-white font-bold text-xs rounded-xl hover:opacity-90 transition-all cursor-pointer">
                 Konfirmasi Penjualan Posisi
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal 3: Edit Holding Position Modal -->
+<div id="edit-asset-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-[#050811]/80 backdrop-blur-sm" onclick="closeEditModal()"></div>
+    <div class="relative w-full max-w-md glass-card rounded-2xl border border-cyan-500/30 shadow-2xl p-6 z-10">
+        <div class="flex justify-between items-center pb-4 border-b border-slate-800">
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-pen-to-square text-cyan-400"></i> Edit Posisi Aset (Koreksi Lot / Avg Cost)
+            </h3>
+            <button onclick="closeEditModal()" class="text-slate-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="edit-asset-form" onsubmit="submitEditAsset(event)" class="mt-4 space-y-4">
+            <input type="hidden" id="edit-account-id">
+            <input type="hidden" id="edit-asset-id">
+
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                <div class="flex justify-between items-center text-xs">
+                    <span class="text-slate-400">Aset:</span>
+                    <span id="edit-asset-display" class="text-white font-bold">BBCA.JK</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col space-y-1">
+                <label id="lbl-edit-qty" class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Jumlah Total Lembar / Unit</label>
+                <input id="edit-qty" required min="0.00001" step="any" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" type="number">
+            </div>
+
+            <div class="flex flex-col space-y-1">
+                <label id="lbl-edit-cost" class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Harga Beli Rata-rata / Cost Basis (Rp)</label>
+                <input id="edit-cost" required min="0.00001" step="any" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" type="number">
+            </div>
+
+            <button type="submit" id="btn-submit-edit-asset" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-xs rounded-xl hover:opacity-90 transition-all cursor-pointer">
+                Simpan Perubahan Posisi
             </button>
         </form>
     </div>
@@ -492,9 +529,14 @@
                         ${isPos ? '+' : ''}${pnlPct.toFixed(2)}%
                     </td>
                     <td class="py-3.5 text-center">
-                        <button onclick="openSellModal(${safeHoldingJson})" class="px-2.5 py-1 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded-lg text-[10px] font-bold transition-all cursor-pointer">
-                            <i class="fa-solid fa-hand-holding-dollar mr-1"></i> Jual
-                        </button>
+                        <div class="flex items-center justify-center gap-1.5">
+                            <button onclick="openEditModal(${safeHoldingJson})" class="px-2.5 py-1 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 rounded-lg text-[10px] font-bold transition-all cursor-pointer">
+                                <i class="fa-solid fa-pen-to-square mr-1"></i> Edit
+                            </button>
+                            <button onclick="openSellModal(${safeHoldingJson})" class="px-2.5 py-1 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded-lg text-[10px] font-bold transition-all cursor-pointer">
+                                <i class="fa-solid fa-hand-holding-dollar mr-1"></i> Jual
+                            </button>
+                        </div>
                     </td>
                 </tr>
             `;
@@ -646,23 +688,33 @@
         const cat = document.getElementById('add-category').value;
         const lblName = document.getElementById('lbl-add-name');
         const inputTicker = document.getElementById('add-ticker');
+        const lblQty = document.getElementById('lbl-add-qty');
+        const inputShares = document.getElementById('add-shares');
         const lblPrice = document.getElementById('lbl-add-price');
 
         if (cat === 'EQUITY') {
             lblName.innerText = "Ticker Saham (Contoh: BBCA.JK)";
             inputTicker.placeholder = "BBCA.JK";
+            lblQty.innerText = "Jumlah Lot (1 Lot = 100 Lembar)";
+            inputShares.placeholder = "Contoh: 10 (1.000 lembar)";
             lblPrice.innerText = "Harga Beli Per Lembar (Rp)";
         } else if (cat === 'FOREX') {
             lblName.innerText = "Simbol Valas";
             inputTicker.placeholder = "USD/IDR";
+            lblQty.innerText = "Jumlah Nominal Valas (USD)";
+            inputShares.placeholder = "1000";
             lblPrice.innerText = "Kurs Pembelian (IDR)";
         } else if (cat === 'CRYPTO') {
             lblName.innerText = "Simbol Kripto (Contoh: BTC, ETH)";
             inputTicker.placeholder = "BTC";
+            lblQty.innerText = "Jumlah Unit Coin";
+            inputShares.placeholder = "0.5";
             lblPrice.innerText = "Harga Beli Per Coin (IDR)";
         } else {
             lblName.innerText = "Nama Produk Deposito / Sukuk";
             inputTicker.placeholder = "SBN012 atau Deposito BCA";
+            lblQty.innerText = "Jumlah Unit (Default 1)";
+            inputShares.placeholder = "1";
             lblPrice.innerText = "Nilai Nominal Pokok (IDR)";
         }
     }
@@ -671,13 +723,19 @@
         e.preventDefault();
         const cat = document.getElementById('add-category').value;
         const ticker = document.getElementById('add-ticker').value.trim().toUpperCase();
-        const shares = parseFloat(document.getElementById('add-shares').value) || 0;
+        const inputQty = parseFloat(document.getElementById('add-shares').value) || 0;
         const price = parseFloat(document.getElementById('add-price').value) || 0;
         const buyDate = document.getElementById('add-buy-date').value;
 
-        if (!ticker || shares <= 0 || price <= 0) {
+        if (!ticker || inputQty <= 0 || price <= 0) {
             alert("Harap lengkapi semua field dengan benar.");
             return;
+        }
+
+        // W12.3-4: Auto-convert Lot to Lembar for Equity (1 Lot = 100 Lembar)
+        let finalShares = inputQty;
+        if (cat === 'EQUITY') {
+            finalShares = inputQty * 100;
         }
 
         const btn = document.getElementById('btn-submit-add-asset');
@@ -692,11 +750,11 @@
                     transaction_type: "BUY",
                     symbol: ticker,
                     asset_class: cat,
-                    quantity: shares,
+                    quantity: finalShares,
                     price: price,
-                    amount: shares * price,
+                    amount: finalShares * price,
                     transaction_date: buyDate,
-                    notes: `Added from Portfolio Management UI: ${ticker}`
+                    notes: `Added from Portfolio Management UI: ${ticker} (${inputQty} ${cat === 'EQUITY' ? 'lot' : 'unit'})`
                 })
             });
 
@@ -714,6 +772,80 @@
         } finally {
             btn.disabled = false;
             btn.innerText = "Catat Pembelian Aset";
+        }
+    }
+
+    // Modal Handlers: Edit Position (EDIT)
+    function openEditModal(holding) {
+        if (!holding) return;
+        document.getElementById('edit-account-id').value = holding.account_id || '';
+        document.getElementById('edit-asset-id').value = holding.asset_id || '';
+        document.getElementById('edit-asset-display').innerText = `${holding.name || holding.symbol} (${holding.symbol || holding.asset_class})`;
+
+        const aClass = (holding.asset_class || '').toUpperCase();
+        const lblQty = document.getElementById('lbl-edit-qty');
+        const lblCost = document.getElementById('lbl-edit-cost');
+
+        if (aClass === 'EQUITY') {
+            lblQty.innerText = "Jumlah Total Lembar (1 Lot = 100 Lembar)";
+            lblCost.innerText = "Harga Beli Rata-rata Per Lembar (Rp)";
+        } else {
+            lblQty.innerText = "Jumlah Unit / Nominal";
+            lblCost.innerText = "Harga Beli / Nominal Pokok (Rp)";
+        }
+
+        document.getElementById('edit-qty').value = holding.quantity || 0;
+        document.getElementById('edit-cost').value = holding.average_cost || 0;
+
+        document.getElementById('edit-asset-modal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+        document.getElementById('edit-asset-modal').classList.add('hidden');
+    }
+
+    async function submitEditAsset(e) {
+        e.preventDefault();
+        const accountId = parseInt(document.getElementById('edit-account-id').value);
+        const assetId = parseInt(document.getElementById('edit-asset-id').value);
+        const qty = parseFloat(document.getElementById('edit-qty').value) || 0;
+        const cost = parseFloat(document.getElementById('edit-cost').value) || 0;
+
+        if (qty <= 0 || cost <= 0) {
+            alert("Jumlah unit dan harga beli rata-rata harus lebih besar dari 0.");
+            return;
+        }
+
+        const btn = document.getElementById('btn-submit-edit-asset');
+        btn.disabled = true;
+        btn.innerText = "Menyimpan Perubahan...";
+
+        try {
+            const res = await fetch('/api/portfolio/v10/holdings/edit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    account_id: accountId,
+                    asset_id: assetId,
+                    quantity: qty,
+                    average_cost: cost
+                })
+            });
+
+            const result = await res.json();
+            if (res.ok && result.success) {
+                closeEditModal();
+                await fetchPortfolioStats();
+                if (typeof showToast === 'function') showToast("Posisi aset berhasil diperbarui!", "success");
+            } else {
+                alert(result.error || "Gagal memperbarui posisi aset.");
+            }
+        } catch (err) {
+            console.error("Error editing asset position:", err);
+            alert("Terjadi kesalahan sistem saat menyimpan perubahan.");
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Simpan Perubahan Posisi";
         }
     }
 

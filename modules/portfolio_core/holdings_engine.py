@@ -107,3 +107,71 @@ def get_account_holdings(
     db_path: Optional[str] = None
 ) -> List[Dict[str, Any]]:
     return update_account_holdings(account_id, cost_method=cost_method, db_path=db_path)
+
+
+def edit_holding_position(
+    account_id: int,
+    asset_id: int,
+    new_quantity: float,
+    new_average_cost: float,
+    db_path: Optional[str] = None
+) -> Dict[str, Any]:
+    """
+    Safely adjusts quantity and average buy cost for a holding in an account.
+    Updates BUY transaction(s) directly to maintain ledger consistency.
+    """
+    if new_quantity <= 0 or new_average_cost <= 0:
+        raise ValueError("Quantity dan Average Cost harus lebih besar dari 0.")
+
+    txs = get_account_transactions(account_id, limit=5000, db_path=db_path)
+    asset_txs = [t for t in txs if t.get("asset_id") == asset_id]
+
+    conn = get_db_connection(db_path)
+    cursor = conn.cursor()
+    try:
+        buy_txs = [t for t in asset_txs if t.get("transaction_type", "").upper() == "BUY"]
+        
+        if not buy_txs:
+            cursor.execute(
+                """
+                INSERT INTO transactions (account_id, asset_id, transaction_type, quantity, price, amount, transaction_date, notes)
+                VALUES (?, ?, 'BUY', ?, ?, ?, CURRENT_TIMESTAMP, 'Added via Holding Edit')
+                """,
+                (account_id, asset_id, float(new_quantity), float(new_average_cost), float(new_quantity * new_average_cost))
+            )
+        elif len(buy_txs) == 1:
+            tx_id = buy_txs[0]["id"]
+            cursor.execute(
+                """
+                UPDATE transactions
+                SET quantity = ?, price = ?, amount = ?
+                WHERE id = ?
+                """,
+                (float(new_quantity), float(new_average_cost), float(new_quantity * new_average_cost), tx_id)
+            )
+        else:
+            first_tx_id = buy_txs[0]["id"]
+            other_buy_ids = [t["id"] for t in buy_txs[1:]]
+            placeholders = ",".join(["?"] * len(other_buy_ids))
+            cursor.execute(f"DELETE FROM transactions WHERE id IN ({placeholders})", other_buy_ids)
+            cursor.execute(
+                """
+                UPDATE transactions
+                SET quantity = ?, price = ?, amount = ?
+                WHERE id = ?
+                """,
+                (float(new_quantity), float(new_average_cost), float(new_quantity * new_average_cost), first_tx_id)
+            )
+
+        conn.commit()
+    except Exception as e:
+        conn.rollback()
+        logger.error(f"Error editing holding position for account {account_id}, asset {asset_id}: {e}")
+        raise e
+    finally:
+        conn.close()
+
+    updated = update_account_holdings(account_id, db_path=db_path)
+    target_holding = next((h for h in updated if h["asset_id"] == asset_id), None)
+    return {"success": True, "holding": target_holding}
+
