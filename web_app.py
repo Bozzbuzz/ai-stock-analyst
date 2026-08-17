@@ -618,6 +618,26 @@ def api_v10_add_account():
         logger.error(f"Error adding W-V10 account: {e}")
         return jsonify({"error": str(e)}), 500
 
+@app.route('/api/portfolio/v10/transactions', methods=['GET'])
+@login_required
+def api_v10_get_transactions():
+    user_id = session.get('user_id')
+    try:
+        accounts = get_user_accounts(user_id, active_only=True)
+        all_txs = []
+        for acc in accounts:
+            txs = get_account_transactions(acc["id"], limit=5000)
+            for t in txs:
+                t["institution_name"] = acc.get("institution_name", "")
+                t["account_type"] = acc.get("account_type", "")
+                all_txs.append(t)
+
+        all_txs.sort(key=lambda x: str(x.get("transaction_date", "") or x.get("created_at", "")), reverse=True)
+        return jsonify({"success": True, "count": len(all_txs), "transactions": all_txs})
+    except Exception as e:
+        logger.error(f"Error fetching W-V10 transactions for user {user_id}: {e}")
+        return jsonify({"error": str(e)}), 500
+
 @app.route('/api/portfolio/v10/transactions/add', methods=['POST'])
 @login_required
 def api_v10_add_transaction():

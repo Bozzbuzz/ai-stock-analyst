@@ -111,16 +111,16 @@
     <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
             <thead>
-                <tr class="border-b border-slate-800 text-slate-400">
-                    <th class="pb-3 font-bold uppercase tracking-wider">Aset / Kategori</th>
-                    <th class="pb-3 font-bold uppercase tracking-wider">Jumlah / Nominal</th>
-                    <th class="pb-3 font-bold uppercase tracking-wider">Harga Beli / Rata-rata</th>
-                    <th class="pb-3 font-bold uppercase tracking-wider">Harga Pasar Saat Ini</th>
-                    <th class="pb-3 font-bold uppercase tracking-wider text-slate-300">1. Modal Investasi (Rp)</th>
-                    <th class="pb-3 font-bold uppercase tracking-wider text-cyan-400">2. Total Value Existing (Rp)</th>
-                    <th class="pb-3 font-bold uppercase tracking-wider text-right text-emerald-400">3. PnL Gain/Loss (Rp)</th>
-                    <th class="pb-3 font-bold uppercase tracking-wider text-right">PnL (%)</th>
-                    <th class="pb-3 font-bold uppercase tracking-wider text-center">Aksi</th>
+                <tr class="border-b border-slate-800 text-slate-400 select-none">
+                    <th onclick="sortHoldingsTable('name')" class="pb-3 font-bold uppercase tracking-wider cursor-pointer hover:text-white transition-colors">Asset <span id="sort-icon-name" class="ml-1 text-[10px] text-slate-600">↕</span></th>
+                    <th onclick="sortHoldingsTable('quantity')" class="pb-3 font-bold uppercase tracking-wider cursor-pointer hover:text-white transition-colors">Qty <span id="sort-icon-quantity" class="ml-1 text-[10px] text-slate-600">↕</span></th>
+                    <th onclick="sortHoldingsTable('average_cost')" class="pb-3 font-bold uppercase tracking-wider cursor-pointer hover:text-white transition-colors">Buy Price <span id="sort-icon-average_cost" class="ml-1 text-[10px] text-slate-600">↕</span></th>
+                    <th onclick="sortHoldingsTable('current_price')" class="pb-3 font-bold uppercase tracking-wider cursor-pointer hover:text-white transition-colors">Price <span id="sort-icon-current_price" class="ml-1 text-[10px] text-slate-600">↕</span></th>
+                    <th onclick="sortHoldingsTable('total_cost_basis')" class="pb-3 font-bold uppercase tracking-wider text-slate-300 cursor-pointer hover:text-white transition-colors">Modal <span id="sort-icon-total_cost_basis" class="ml-1 text-[10px] text-slate-600">↕</span></th>
+                    <th onclick="sortHoldingsTable('current_value')" class="pb-3 font-bold uppercase tracking-wider text-cyan-400 cursor-pointer hover:text-white transition-colors">Value <span id="sort-icon-current_value" class="ml-1 text-[10px] text-slate-600">↕</span></th>
+                    <th onclick="sortHoldingsTable('unrealized_pnl')" class="pb-3 font-bold uppercase tracking-wider text-right text-emerald-400 cursor-pointer hover:text-white transition-colors">PnL <span id="sort-icon-unrealized_pnl" class="ml-1 text-[10px] text-slate-600">↕</span></th>
+                    <th onclick="sortHoldingsTable('unrealized_pnl_pct')" class="pb-3 font-bold uppercase tracking-wider text-right cursor-pointer hover:text-white transition-colors">% <span id="sort-icon-unrealized_pnl_pct" class="ml-1 text-[10px] text-slate-600">↕</span></th>
+                    <th class="pb-3 font-bold uppercase tracking-wider text-center">Action</th>
                 </tr>
             </thead>
             <tbody id="holdings-table-body" class="divide-y divide-slate-800/60">
@@ -160,22 +160,54 @@
     </div>
 </section>
 
-<!-- 5. Equity Curve Section -->
-<section class="glass-card rounded-2xl p-6 flex flex-col h-[400px]">
-    <div class="flex items-center justify-between mb-6">
+<!-- 5. Equity Curve & History Section (Merged C6) -->
+<section class="glass-card rounded-2xl p-6 flex flex-col min-h-[420px]">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-slate-800/80 pb-4">
+        <!-- Tab Switcher: Growth Chart vs History -->
         <div class="flex items-center gap-2">
-            <i class="fa-solid fa-chart-line text-cyan-400"></i>
-            <h3 class="text-sm font-extrabold uppercase tracking-wider text-white">Equity Growth Curve</h3>
+            <button id="tab-btn-growth-chart" onclick="switchCurveTab('CHART')" class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 text-cyan-400 font-extrabold border border-cyan-500/30 text-xs flex items-center gap-1.5 cursor-pointer shadow-sm">
+                <i class="fa-solid fa-chart-line text-xs"></i> Growth Chart
+            </button>
+            <button id="tab-btn-growth-history" onclick="switchCurveTab('HISTORY')" class="px-3.5 py-1.5 rounded-xl text-slate-400 hover:text-white font-semibold text-xs flex items-center gap-1.5 border border-transparent transition-all cursor-pointer">
+                <i class="fa-solid fa-clock-rotate-left text-xs"></i> History
+            </button>
         </div>
-        <div class="flex bg-slate-900 border border-slate-800 rounded-lg p-0.5 text-[10px]">
+        
+        <!-- Timeframe Filters for Chart -->
+        <div id="chart-timeframe-controls" class="flex bg-slate-900 border border-slate-800 rounded-lg p-0.5 text-[10px]">
             <button onclick="loadChartData('1W', this)" class="px-3 py-1 rounded-md transition-all text-slate-400 hover:text-white cursor-pointer">1W</button>
             <button onclick="loadChartData('1M', this)" class="px-3 py-1 rounded-md transition-all bg-cyan-500/20 text-cyan-400 font-bold border border-cyan-500/20 cursor-pointer">1M</button>
             <button onclick="loadChartData('1Y', this)" class="px-3 py-1 rounded-md transition-all text-slate-400 hover:text-white cursor-pointer">1Y</button>
             <button onclick="loadChartData('ALL', this)" class="px-3 py-1 rounded-md transition-all text-slate-400 hover:text-white cursor-pointer">ALL</button>
         </div>
     </div>
-    <div class="flex-grow relative min-h-0">
+    
+    <!-- Chart Panel -->
+    <div id="growth-chart-panel" class="flex-grow relative min-h-[300px]">
         <div id="equity-chart" class="w-full h-full"></div>
+    </div>
+
+    <!-- History Panel -->
+    <div id="growth-history-panel" class="hidden flex-grow overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+            <thead>
+                <tr class="border-b border-slate-800 text-slate-400">
+                    <th class="pb-2.5 font-bold uppercase tracking-wider">Tanggal</th>
+                    <th class="pb-2.5 font-bold uppercase tracking-wider">Akun</th>
+                    <th class="pb-2.5 font-bold uppercase tracking-wider">Tipe</th>
+                    <th class="pb-2.5 font-bold uppercase tracking-wider">Aset</th>
+                    <th class="pb-2.5 font-bold uppercase tracking-wider">Qty</th>
+                    <th class="pb-2.5 font-bold uppercase tracking-wider">Harga</th>
+                    <th class="pb-2.5 font-bold uppercase tracking-wider">Total (Rp)</th>
+                    <th class="pb-2.5 font-bold uppercase tracking-wider">Catatan</th>
+                </tr>
+            </thead>
+            <tbody id="full-transactions-history-body" class="divide-y divide-slate-800/60 font-mono">
+                <tr>
+                    <td colspan="8" class="py-8 text-center text-slate-500 italic">Memuat riwayat transaksi...</td>
+                </tr>
+            </tbody>
+        </table>
     </div>
 </section>
 
@@ -385,10 +417,91 @@
                 <input id="edit-cost" required min="0.00001" step="any" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" type="number">
             </div>
 
-            <button type="submit" id="btn-submit-edit-asset" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-xs rounded-xl hover:opacity-90 transition-all cursor-pointer">
-                Simpan Perubahan Posisi
-            </button>
+            <div class="pt-2 flex flex-col gap-2">
+                <button type="submit" id="btn-submit-edit-asset" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-xs rounded-xl hover:opacity-90 transition-all cursor-pointer">
+                    Simpan Perubahan Posisi
+                </button>
+                <button type="button" onclick="deleteCurrentPosition()" class="w-full py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-trash-can text-xs"></i> Hapus Posisi
+                </button>
+            </div>
         </form>
+    </div>
+</div>
+
+<!-- Modal 4: Asset Detail Popup (Read-Only C3) -->
+<div id="asset-detail-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-[#050811]/80 backdrop-blur-sm" onclick="closeAssetDetailModal()"></div>
+    <div class="relative w-full max-w-lg glass-card rounded-2xl border border-cyan-500/30 shadow-2xl p-6 z-10 space-y-4">
+        <div class="flex justify-between items-center pb-3 border-b border-slate-800">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                    <i class="fa-solid fa-circle-info text-sm"></i>
+                </div>
+                <div>
+                    <h3 id="detail-asset-name" class="text-sm font-bold text-white font-outfit">BBCA</h3>
+                    <span id="detail-asset-badge" class="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-cyan-400 border border-slate-700 font-mono">BBCA.JK • EQUITY</span>
+                </div>
+            </div>
+            <button onclick="closeAssetDetailModal()" class="text-slate-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- 6-Metric Detail Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 bg-slate-900/60 border border-slate-800/80 rounded-xl">
+                <span class="text-[9px] text-slate-400 uppercase font-bold tracking-wider block">Quantity</span>
+                <span id="detail-qty" class="text-white font-mono font-bold text-sm">0</span>
+            </div>
+            <div class="p-3 bg-slate-900/60 border border-slate-800/80 rounded-xl">
+                <span class="text-[9px] text-slate-400 uppercase font-bold tracking-wider block">Buy Price</span>
+                <span id="detail-avg-cost" class="text-slate-300 font-mono font-bold text-sm">Rp 0</span>
+            </div>
+            <div class="p-3 bg-slate-900/60 border border-slate-800/80 rounded-xl">
+                <span class="text-[9px] text-slate-400 uppercase font-bold tracking-wider block">Market Price</span>
+                <span id="detail-curr-price" class="text-cyan-400 font-mono font-bold text-sm">Rp 0</span>
+            </div>
+            <div class="p-3 bg-slate-900/60 border border-slate-800/80 rounded-xl">
+                <span class="text-[9px] text-slate-400 uppercase font-bold tracking-wider block">Modal Investasi</span>
+                <span id="detail-modal" class="text-slate-300 font-mono font-bold text-sm">Rp 0</span>
+            </div>
+            <div class="p-3 bg-slate-900/60 border border-slate-800/80 rounded-xl">
+                <span class="text-[9px] text-slate-400 uppercase font-bold tracking-wider block">Total Value</span>
+                <span id="detail-value" class="text-cyan-400 font-mono font-bold text-sm">Rp 0</span>
+            </div>
+            <div class="p-3 bg-slate-900/60 border border-slate-800/80 rounded-xl">
+                <span class="text-[9px] text-slate-400 uppercase font-bold tracking-wider block">Unrealized PnL</span>
+                <span id="detail-pnl" class="text-emerald-400 font-mono font-bold text-sm">+Rp 0 (0%)</span>
+            </div>
+        </div>
+
+        <!-- Asset Transactions History Table -->
+        <div class="space-y-2 pt-2 border-t border-slate-800">
+            <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-clock-rotate-left text-cyan-400"></i> Riwayat Transaksi Aset Ini
+            </span>
+            <div class="max-h-40 overflow-y-auto border border-slate-800/80 rounded-xl bg-slate-950/40">
+                <table class="w-full text-left border-collapse text-[11px]">
+                    <thead class="bg-slate-900/80 text-slate-400 sticky top-0">
+                        <tr>
+                            <th class="p-2 font-bold">Tanggal</th>
+                            <th class="p-2 font-bold">Tipe</th>
+                            <th class="p-2 font-bold">Qty</th>
+                            <th class="p-2 font-bold">Harga</th>
+                            <th class="p-2 font-bold">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="detail-txs-body" class="divide-y divide-slate-800/50 font-mono text-slate-300">
+                        <tr>
+                            <td colspan="5" class="p-3 text-center text-slate-500 italic">Memuat riwayat transaksi...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <button type="button" onclick="closeAssetDetailModal()" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer">
+            Tutup
+        </button>
     </div>
 </div>
 {% endblock %}
@@ -483,6 +596,48 @@
         renderHoldingsTable(holdings);
     }
 
+    let currentSortCol = null;
+    let currentSortDir = 'asc';
+    let cachedTransactionsList = [];
+
+    function sortHoldingsTable(col) {
+        if (currentSortCol === col) {
+            currentSortDir = currentSortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+            currentSortCol = col;
+            currentSortDir = 'asc';
+        }
+
+        const cols = ['name', 'quantity', 'average_cost', 'current_price', 'total_cost_basis', 'current_value', 'unrealized_pnl', 'unrealized_pnl_pct'];
+        cols.forEach(c => {
+            const icon = document.getElementById(`sort-icon-${c}`);
+            if (icon) {
+                if (c === currentSortCol) {
+                    icon.className = "ml-1 text-[10px] text-cyan-400 font-bold";
+                    icon.innerText = currentSortDir === 'asc' ? '▲' : '▼';
+                } else {
+                    icon.className = "ml-1 text-[10px] text-slate-600 font-normal";
+                    icon.innerText = '↕';
+                }
+            }
+        });
+
+        currentHoldingsList.sort((a, b) => {
+            let valA, valB;
+            if (col === 'name') {
+                valA = (a.name || a.symbol || '').replace(/^Saham\s+/i, '').toLowerCase();
+                valB = (b.name || b.symbol || '').replace(/^Saham\s+/i, '').toLowerCase();
+                return currentSortDir === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
+            } else {
+                valA = Number(a[col] || 0);
+                valB = Number(b[col] || 0);
+                return currentSortDir === 'asc' ? valA - valB : valB - valA;
+            }
+        });
+
+        renderHoldingsTable(currentHoldingsList);
+    }
+
     function renderHoldingsTable(holdings) {
         const tbody = document.getElementById('holdings-table-body');
         if (!tbody) return;
@@ -498,6 +653,8 @@
         }
 
         tbody.innerHTML = filtered.map(h => {
+            const rawName = h.name || h.symbol || '';
+            const cleanName = rawName.replace(/^Saham\s+/i, '');
             const qty = Number(h.quantity || 0);
             const avgCost = Number(h.average_cost || 0);
             const currPrice = Number(h.current_price || avgCost);
@@ -512,10 +669,10 @@
             return `
                 <tr class="hover:bg-slate-800/40 transition-colors">
                     <td class="py-3.5 font-bold text-white">
-                        <div class="flex items-center gap-2">
-                            <span>${h.name || h.symbol}</span>
+                        <button type="button" onclick="openAssetDetailModal(${safeHoldingJson})" class="hover:text-cyan-400 font-bold text-white text-left transition-colors flex items-center gap-2 cursor-pointer group">
+                            <span class="group-hover:underline">${cleanName}</span>
                             <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-cyan-400 border border-slate-700 font-mono font-normal">${h.symbol || h.asset_class}</span>
-                        </div>
+                        </button>
                     </td>
                     <td class="py-3.5 text-slate-300 font-mono">${qty.toLocaleString('id-ID', { maximumFractionDigits: 4 })}</td>
                     <td class="py-3.5 text-slate-300 font-mono">Rp ${Math.round(avgCost).toLocaleString('id-ID')}</td>
@@ -846,6 +1003,193 @@
         } finally {
             btn.disabled = false;
             btn.innerText = "Simpan Perubahan Posisi";
+        }
+    }
+
+    async function deleteCurrentPosition() {
+        const accountId = parseInt(document.getElementById('edit-account-id').value);
+        const assetId = parseInt(document.getElementById('edit-asset-id').value);
+        const holding = currentHoldingsList.find(h => h.account_id === accountId && h.asset_id === assetId);
+
+        if (!holding) {
+            alert("Posisi aset tidak ditemukan.");
+            return;
+        }
+
+        const name = (holding.name || holding.symbol || '').replace(/^Saham\s+/i, '');
+        if (!confirm(`Apakah Anda yakin ingin menghapus / menutup seluruh posisi "${name}"? Seluruh ${holding.quantity} unit akan direalisasikan/dijual pada harga pasar saat ini.`)) {
+            return;
+        }
+
+        const currPrice = Number(holding.current_price || holding.average_cost || 0);
+
+        try {
+            const res = await fetch('/api/portfolio/v10/transactions/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    account_id: accountId,
+                    asset_id: assetId,
+                    symbol: holding.symbol,
+                    transaction_type: "SELL",
+                    quantity: holding.quantity,
+                    price: currPrice,
+                    amount: holding.quantity * currPrice,
+                    notes: `Closed/Deleted via Edit Modal: ${holding.symbol} (${holding.quantity} units)`
+                })
+            });
+
+            const result = await res.json();
+            if (res.ok && result.success) {
+                closeEditModal();
+                await fetchPortfolioStats();
+                if (typeof showToast === 'function') showToast(`Posisi ${name} berhasil dihapus/ditutup!`, "success");
+            } else {
+                alert(result.error || "Gagal menghapus posisi.");
+            }
+        } catch (err) {
+            console.error("Error deleting position:", err);
+            alert("Terjadi kesalahan sistem saat menghapus posisi.");
+        }
+    }
+
+    // Modal Handlers: Asset Detail Popup (C3)
+    async function openAssetDetailModal(holding) {
+        if (!holding) return;
+
+        const rawName = holding.name || holding.symbol || '';
+        const cleanName = rawName.replace(/^Saham\s+/i, '');
+        const qty = Number(holding.quantity || 0);
+        const avgCost = Number(holding.average_cost || 0);
+        const currPrice = Number(holding.current_price || avgCost);
+        const totalCost = Number(holding.total_cost_basis || (qty * avgCost));
+        const currVal = Number(holding.current_value || (qty * currPrice));
+        const pnl = Number(holding.unrealized_pnl || (currVal - totalCost));
+        const pnlPct = Number(holding.unrealized_pnl_pct || (totalCost > 0 ? (pnl / totalCost) * 100 : 0));
+        const isPos = pnl >= 0;
+
+        document.getElementById('detail-asset-name').innerText = cleanName;
+        document.getElementById('detail-asset-badge').innerText = `${holding.symbol || cleanName} • ${holding.asset_class || 'EQUITY'}`;
+
+        document.getElementById('detail-qty').innerText = `${qty.toLocaleString('id-ID', { maximumFractionDigits: 4 })} Unit`;
+        document.getElementById('detail-avg-cost').innerText = `Rp ${Math.round(avgCost).toLocaleString('id-ID')}`;
+        document.getElementById('detail-curr-price').innerText = `Rp ${Math.round(currPrice).toLocaleString('id-ID')}`;
+        document.getElementById('detail-modal').innerText = `Rp ${Math.round(totalCost).toLocaleString('id-ID')}`;
+        document.getElementById('detail-value').innerText = `Rp ${Math.round(currVal).toLocaleString('id-ID')}`;
+        
+        const pnlEl = document.getElementById('detail-pnl');
+        pnlEl.className = isPos ? "text-emerald-400 font-mono font-bold text-sm" : "text-rose-400 font-mono font-bold text-sm";
+        pnlEl.innerText = `${isPos ? '+' : ''}Rp ${Math.round(pnl).toLocaleString('id-ID')} (${isPos ? '+' : ''}${pnlPct.toFixed(2)}%)`;
+
+        document.getElementById('asset-detail-modal').classList.remove('hidden');
+
+        // Fetch transactions for this asset
+        const tbody = document.getElementById('detail-txs-body');
+        tbody.innerHTML = '<tr><td colspan="5" class="p-3 text-center text-slate-500 italic">Memuat riwayat transaksi...</td></tr>';
+
+        try {
+            const res = await fetch('/api/portfolio/v10/transactions');
+            if (res.ok) {
+                const data = await res.json();
+                const txs = (data.transactions || []).filter(t => t.asset_id === holding.asset_id);
+                if (txs.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="p-3 text-center text-slate-500 italic">Tidak ada transaksi tercatat untuk aset ini.</td></tr>';
+                } else {
+                    tbody.innerHTML = txs.map(t => {
+                        const isBuy = (t.transaction_type || '').toUpperCase() === 'BUY';
+                        return `
+                            <tr>
+                                <td class="p-2 text-slate-400">${(t.transaction_date || t.created_at || '-').substring(0, 10)}</td>
+                                <td class="p-2 font-bold ${isBuy ? 'text-cyan-400' : 'text-rose-400'}">${t.transaction_type}</td>
+                                <td class="p-2">${Number(t.quantity || 0).toLocaleString('id-ID')}</td>
+                                <td class="p-2">Rp ${Math.round(Number(t.price || 0)).toLocaleString('id-ID')}</td>
+                                <td class="p-2 font-bold text-white">Rp ${Math.round(Number(t.amount || 0)).toLocaleString('id-ID')}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            }
+        } catch (e) {
+            console.warn("Failed to load asset detail transactions:", e);
+            tbody.innerHTML = '<tr><td colspan="5" class="p-3 text-center text-rose-400 italic">Gagal memuat riwayat transaksi.</td></tr>';
+        }
+    }
+
+    function closeAssetDetailModal() {
+        document.getElementById('asset-detail-modal').classList.add('hidden');
+    }
+
+    // Tab Switcher: Growth Chart vs History (C6)
+    async function switchCurveTab(tab) {
+        const btnChart = document.getElementById('tab-btn-growth-chart');
+        const btnHistory = document.getElementById('tab-btn-growth-history');
+        const panelChart = document.getElementById('growth-chart-panel');
+        const panelHistory = document.getElementById('growth-history-panel');
+        const timeframeControls = document.getElementById('chart-timeframe-controls');
+
+        if (tab === 'CHART') {
+            btnChart.className = "px-3.5 py-1.5 rounded-xl bg-cyan-500/20 text-cyan-400 font-extrabold border border-cyan-500/30 text-xs flex items-center gap-1.5 cursor-pointer shadow-sm";
+            btnHistory.className = "px-3.5 py-1.5 rounded-xl text-slate-400 hover:text-white font-semibold text-xs flex items-center gap-1.5 border border-transparent transition-all cursor-pointer";
+            panelChart.classList.remove('hidden');
+            panelHistory.classList.add('hidden');
+            if (timeframeControls) timeframeControls.classList.remove('hidden');
+        } else {
+            btnHistory.className = "px-3.5 py-1.5 rounded-xl bg-cyan-500/20 text-cyan-400 font-extrabold border border-cyan-500/30 text-xs flex items-center gap-1.5 cursor-pointer shadow-sm";
+            btnChart.className = "px-3.5 py-1.5 rounded-xl text-slate-400 hover:text-white font-semibold text-xs flex items-center gap-1.5 border border-transparent transition-all cursor-pointer";
+            panelChart.classList.add('hidden');
+            panelHistory.classList.remove('hidden');
+            if (timeframeControls) timeframeControls.classList.add('hidden');
+            await fetchUserTransactionsHistory();
+        }
+    }
+
+    async function fetchUserTransactionsHistory() {
+        const tbody = document.getElementById('full-transactions-history-body');
+        if (!tbody) return;
+        tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-slate-500 italic">Memuat riwayat transaksi lengkap...</td></tr>';
+
+        try {
+            const res = await fetch('/api/portfolio/v10/transactions');
+            if (!res.ok) throw new Error("Gagal mengambil data transaksi");
+            const data = await res.json();
+            const txs = data.transactions || [];
+
+            if (txs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-slate-500 italic">Belum ada transaksi historis yang tercatat.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = txs.map(t => {
+                const txType = (t.transaction_type || '').toUpperCase();
+                const isBuy = txType === 'BUY';
+                const isSell = txType === 'SELL';
+                const typeBadge = isBuy 
+                    ? '<span class="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-bold text-[10px]">BUY</span>'
+                    : (isSell ? '<span class="px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20 font-bold text-[10px]">SELL</span>'
+                    : `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-bold text-[10px]">${txType}</span>`);
+
+                const sym = t.asset_symbol || t.symbol || (t.notes ? t.notes.replace(/^.*:\s*/, '') : 'ASSET');
+                const dt = (t.transaction_date || t.created_at || '-').substring(0, 10);
+                const qty = Number(t.quantity || 0);
+                const price = Number(t.price || 0);
+                const amount = Number(t.amount || 0);
+
+                return `
+                    <tr class="hover:bg-slate-800/40 transition-colors">
+                        <td class="py-2.5 text-slate-400">${dt}</td>
+                        <td class="py-2.5 text-slate-300">${t.institution_name || 'BCA Sekuritas'}</td>
+                        <td class="py-2.5">${typeBadge}</td>
+                        <td class="py-2.5 text-white font-bold">${sym}</td>
+                        <td class="py-2.5 text-slate-300">${qty.toLocaleString('id-ID', { maximumFractionDigits: 4 })}</td>
+                        <td class="py-2.5 text-slate-300">Rp ${Math.round(price).toLocaleString('id-ID')}</td>
+                        <td class="py-2.5 text-cyan-400 font-bold">Rp ${Math.round(amount).toLocaleString('id-ID')}</td>
+                        <td class="py-2.5 text-slate-500 text-[10px] truncate max-w-[200px]" title="${t.notes || ''}">${t.notes || '-'}</td>
+                    </tr>
+                `;
+            }).join('');
+        } catch (err) {
+            console.error("Error loading transactions history:", err);
+            tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-rose-400 italic">Terjadi kesalahan saat memuat riwayat transaksi.</td></tr>';
         }
     }
 

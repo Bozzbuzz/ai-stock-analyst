@@ -518,8 +518,56 @@
             }, 3000);
         }
 
-        // AI Assistant Sidebar Controller
+        // Global Centralized Header Market Stats Updater (Task W12.4 Bagian B)
+        async function fetchGlobalHeaderStats() {
+            try {
+                const res = await fetch('/api/market-intelligence');
+                if (!res.ok) return;
+                const data = await res.json();
+                const mo = data.market_overview || {};
+
+                // 1. Update IHSG Value & Change
+                const ihsgValEl = document.getElementById('hdr-ihsg-val');
+                const ihsgChgEl = document.getElementById('hdr-ihsg-change');
+                if (ihsgValEl && mo.ihsg_price) {
+                    ihsgValEl.innerText = Number(mo.ihsg_price).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                }
+                if (ihsgChgEl && mo.ihsg_1d !== undefined) {
+                    const chg = Number(mo.ihsg_1d);
+                    const isPos = chg >= 0;
+                    ihsgChgEl.className = isPos ? "font-bold text-emerald-400 flex items-center gap-1 text-[11px]" : "font-bold text-rose-400 flex items-center gap-1 text-[11px]";
+                    ihsgChgEl.innerHTML = `<i class="fa-solid ${isPos ? 'fa-caret-up' : 'fa-caret-down'}"></i> ${isPos ? '+' : ''}${chg.toFixed(2)}%`;
+                }
+
+                // 2. Update Market Regime
+                const regimeEl = document.getElementById('hdr-regime-val');
+                if (regimeEl && mo.market_regime) {
+                    regimeEl.innerText = mo.market_regime.toUpperCase();
+                    if (mo.market_regime.toUpperCase().includes('BULL')) {
+                        regimeEl.className = "font-black text-cyan-400";
+                    } else if (mo.market_regime.toUpperCase().includes('BEAR')) {
+                        regimeEl.className = "font-black text-rose-400";
+                    } else {
+                        regimeEl.className = "font-black text-amber-400";
+                    }
+                }
+
+                // 3. Update Market Health Score
+                const healthEl = document.getElementById('hdr-health-val');
+                if (healthEl && mo.market_health_score !== undefined) {
+                    healthEl.innerText = `${mo.market_health_score}/100`;
+                    const score = Number(mo.market_health_score);
+                    healthEl.className = score >= 70 ? "font-extrabold text-emerald-400" : (score >= 50 ? "font-extrabold text-amber-400" : "font-extrabold text-rose-400");
+                }
+            } catch (err) {
+                console.warn("Global header stats fetch failed:", err);
+            }
+        }
+
+        // AI Assistant Sidebar Controller & Global Init
         document.addEventListener('DOMContentLoaded', () => {
+            fetchGlobalHeaderStats();
+
             const aiTrigger = document.getElementById('ai-trigger');
             const aiSidebar = document.getElementById('ai-sidebar');
             const aiClose = document.getElementById('ai-close');
