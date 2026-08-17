@@ -3301,13 +3301,40 @@
             document.getElementById('plan-r2').innerText = formatCurr(data.trading_plan.resistance_2, currency);
 
             document.getElementById('plan-rr-ratio').innerText = data.trading_plan.rr_ratio;
-            document.getElementById('plan-risk-val').innerText = formatCurr(data.trading_plan.risk, currency);
-            document.getElementById('plan-reward-val').innerText = formatCurr(data.trading_plan.reward, currency);
+
+            const riskEl = document.getElementById('plan-risk-val');
+            if (data.trading_plan.risk !== null && data.trading_plan.risk !== undefined) {
+                if (data.trading_plan.risk <= 0) {
+                    riskEl.innerHTML = `<span class="text-slate-400 font-semibold text-[11px]" title="Harga saat ini sudah di bawah level stop loss">Rp 0 (Di Bawah Stop Loss)</span>`;
+                } else {
+                    riskEl.innerText = formatCurr(data.trading_plan.risk, currency);
+                }
+            } else {
+                riskEl.innerText = 'N/A';
+            }
+
+            const rewardEl = document.getElementById('plan-reward-val');
+            if (data.trading_plan.reward !== null && data.trading_plan.reward !== undefined) {
+                if (data.trading_plan.reward <= 0) {
+                    rewardEl.innerHTML = `<span class="text-amber-400 font-semibold text-[11px]" title="Harga saat ini sudah melewati Target Price 1 — tidak ada reward jangka pendek tersisa">Harga lewat TP1 (Reward: Rp 0)</span>`;
+                } else {
+                    rewardEl.innerText = formatCurr(data.trading_plan.reward, currency);
+                }
+            } else {
+                rewardEl.innerText = 'N/A';
+            }
 
             // 4. Fair Value Analysis
-            document.getElementById('fv-intrinsic').innerText = formatCurr(data.fair_value.intrinsic_value, currency);
+            const fv = data.fair_value || {};
+            const isLossMaking = (fv.eps !== null && fv.eps !== undefined && fv.eps <= 0);
+
+            if (isLossMaking) {
+                document.getElementById('fv-intrinsic').innerHTML = `<span class="text-base font-bold text-slate-400">TIDAK DAPAT DIHITUNG (RUGI)</span>`;
+            } else {
+                document.getElementById('fv-intrinsic').innerText = formatCurr(fv.intrinsic_value, currency);
+            }
             
-            const mos = data.fair_value.margin_of_safety;
+            const mos = fv.margin_of_safety;
             const fvMos = document.getElementById('fv-mos');
             
             // Update MOS Horizontal Gauge
@@ -3319,7 +3346,6 @@
                 fvMos.className = mos >= 0 ? "font-extrabold text-emerald-400 ml-1" : "font-extrabold text-red-400 ml-1";
                 
                 mosGaugeVal.innerText = (mos >= 0 ? '+' : '') + mos.toFixed(1) + '%';
-                // Scale so that 50% MoS is max visual fill (50% of bar width)
                 const absMosPercent = Math.min(Math.abs(mos), 50); 
                 const widthPercent = (absMosPercent / 50) * 50; 
                 
@@ -3333,13 +3359,14 @@
                     mosBar.style.width = widthPercent + "%";
                 }
             } else {
-                fvMos.innerText = 'N/A';
+                fvMos.innerText = isLossMaking ? 'N/A (Rugi)' : 'N/A';
+                fvMos.className = "font-extrabold text-slate-400 ml-1";
                 mosGaugeVal.innerText = 'N/A';
                 mosBar.style.width = '0%';
                 mosBar.style.left = '50%';
             }
 
-            const status = data.fair_value.valuation_status;
+            const status = isLossMaking ? "TIDAK DAPAT DIVALUASI (RUGI)" : (fv.valuation_status || 'UNKNOWN');
             const fvStatus = document.getElementById('fv-status');
             fvStatus.innerText = status;
             fvStatus.className = "font-extrabold ml-1 ";
@@ -3353,11 +3380,11 @@
                 fvStatus.classList.add("text-slate-400");
             }
 
-            document.getElementById('fv-graham').innerText = formatCurr(data.fair_value.graham_value, currency);
-            document.getElementById('fv-pe-fair').innerText = formatCurr(data.fair_value.pe_fair_value, currency);
-            document.getElementById('fv-eps').innerText = data.fair_value.eps !== null ? data.fair_value.eps.toFixed(2) : 'N/A';
-            document.getElementById('fv-bvps').innerText = data.fair_value.book_value !== null ? data.fair_value.book_value.toFixed(2) : 'N/A';
-            document.getElementById('fv-bonus').innerText = data.fair_value.valuation_bonus;
+            document.getElementById('fv-graham').innerText = isLossMaking ? 'N/A (EPS Negatif)' : formatCurr(fv.graham_value, currency);
+            document.getElementById('fv-pe-fair').innerText = isLossMaking ? 'N/A (EPS Negatif)' : formatCurr(fv.pe_fair_value, currency);
+            document.getElementById('fv-eps').innerText = fv.eps !== null && fv.eps !== undefined ? `${fv.eps.toFixed(2)}${isLossMaking ? ' (Rugi Bersih)' : ''}` : 'N/A';
+            document.getElementById('fv-bvps').innerText = fv.book_value !== null && fv.book_value !== undefined ? fv.book_value.toFixed(2) : 'N/A';
+            document.getElementById('fv-bonus').innerText = fv.valuation_bonus || 0;
 
             const fvBonusText = document.getElementById('fv-bonus-text');
             if (data.fair_value.eps !== null && data.fair_value.eps < 0) {

@@ -396,6 +396,11 @@
                     <span>Analisis Nilai Wajar (Fair Value)</span>
                 </h3>
 
+                <div id="fv-loss-warning-box" class="hidden bg-slate-900/80 border border-slate-700/60 rounded-xl p-3 text-xs text-slate-300 mb-4 flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-info text-cyan-400 mt-0.5 shrink-0"></i>
+                    <span>Perusahaan mencatat rugi bersih (EPS negatif), sehingga metode valuasi Graham & PE Fair Value tidak dapat diterapkan pada kondisi ini.</span>
+                </div>
+
                 <div class="bg-slate-900/40 p-5 rounded-2xl border border-slate-800/60 mb-6 text-center relative overflow-hidden">
                     <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider block mb-1">Nilai Intrinsik Rata-Rata</span>
                     <span class="text-3xl font-extrabold text-amber-400" id="fv-intrinsic">--</span>
@@ -830,14 +835,64 @@
             document.getElementById('plan-r1').innerText = formatCurr(tp.resistance_1, currency);
             document.getElementById('plan-r2').innerText = formatCurr(tp.resistance_2, currency);
             document.getElementById('plan-rr-ratio').innerText = tp.rr_ratio;
-            document.getElementById('plan-risk-val').innerText = formatCurr(tp.risk, currency);
-            document.getElementById('plan-reward-val').innerText = formatCurr(tp.reward, currency);
+
+            const riskEl = document.getElementById('plan-risk-val');
+            if (tp.risk !== null && tp.risk !== undefined) {
+                if (tp.risk <= 0) {
+                    riskEl.innerHTML = `<span class="text-slate-400 font-semibold text-[11px]" title="Harga saat ini sudah di bawah level stop loss">Rp 0 (Di Bawah Stop Loss)</span>`;
+                } else {
+                    riskEl.innerText = formatCurr(tp.risk, currency);
+                }
+            } else {
+                riskEl.innerText = 'N/A';
+            }
+
+            const rewardEl = document.getElementById('plan-reward-val');
+            if (tp.reward !== null && tp.reward !== undefined) {
+                if (tp.reward <= 0) {
+                    rewardEl.innerHTML = `<span class="text-amber-400 font-semibold text-[11px]" title="Harga saat ini sudah melewati Target Price 1 — tidak ada reward jangka pendek tersisa">Harga lewat TP1 (Reward: Rp 0)</span>`;
+                } else {
+                    rewardEl.innerText = formatCurr(tp.reward, currency);
+                }
+            } else {
+                rewardEl.innerText = 'N/A';
+            }
         }
 
         // 4. Fair Value Analysis
         if (data.fair_value) {
             const fv = data.fair_value;
-            document.getElementById('fv-intrinsic').innerText = formatCurr(fv.intrinsic_value, currency);
+            const isLossMaking = (fv.eps !== null && fv.eps !== undefined && fv.eps <= 0);
+
+            const fvIntrinsicEl = document.getElementById('fv-intrinsic');
+            const fvStatusEl = document.getElementById('fv-status');
+            const fvBonusTextEl = document.getElementById('fv-bonus-text');
+            const fvLossMsgEl = document.getElementById('fv-loss-warning-box');
+
+            if (isLossMaking) {
+                fvIntrinsicEl.innerHTML = `<span class="text-base sm:text-lg font-bold text-slate-400">TIDAK DAPAT DIHITUNG (RUGI)</span>`;
+                fvStatusEl.innerText = "TIDAK DAPAT DIVALUASI (RUGI)";
+                fvStatusEl.className = "font-extrabold text-slate-400 ml-1";
+                if (fvLossMsgEl) fvLossMsgEl.classList.remove('hidden');
+                if (fvBonusTextEl) {
+                    fvBonusTextEl.innerText = "Tidak ada bonus — model valuasi klasik (Graham / PE) tidak berlaku untuk emiten yang mencatat rugi bersih.";
+                }
+            } else {
+                fvIntrinsicEl.innerText = formatCurr(fv.intrinsic_value, currency);
+                fvStatusEl.innerText = fv.valuation_status || 'UNKNOWN';
+                if (fvStatusEl.innerText.includes('UNDERVALUED')) {
+                    fvStatusEl.className = "font-extrabold text-emerald-400 ml-1";
+                } else if (fvStatusEl.innerText.includes('OVERVALUED')) {
+                    fvStatusEl.className = "font-extrabold text-red-400 ml-1";
+                } else {
+                    fvStatusEl.className = "font-extrabold text-amber-400 ml-1";
+                }
+                if (fvLossMsgEl) fvLossMsgEl.classList.add('hidden');
+                if (fvBonusTextEl) {
+                    fvBonusTextEl.innerText = fv.valuation_bonus > 0 ? "Saham berada di zona undervalue dan berpotensi memberikan margin of safety yang memadai." : "Tidak ada bonus valuasi.";
+                }
+            }
+
             const mos = fv.margin_of_safety;
             const fvMos = document.getElementById('fv-mos');
             const mosBar = document.getElementById('fv-mos-bar');
@@ -861,15 +916,15 @@
                     }
                 }
             } else {
-                fvMos.innerText = 'N/A';
+                fvMos.innerText = isLossMaking ? 'N/A (Rugi)' : 'N/A';
+                fvMos.className = "font-extrabold text-slate-400 ml-1";
                 if (mosGaugeVal) mosGaugeVal.innerText = 'N/A';
                 if (mosBar) mosBar.style.width = '0%';
             }
 
-            document.getElementById('fv-status').innerText = fv.valuation_status;
-            document.getElementById('fv-graham').innerText = formatCurr(fv.graham_value, currency);
-            document.getElementById('fv-pe-fair').innerText = formatCurr(fv.pe_fair_value, currency);
-            document.getElementById('fv-eps').innerText = fv.eps !== null && fv.eps !== undefined ? fv.eps.toFixed(2) : 'N/A';
+            document.getElementById('fv-graham').innerText = isLossMaking ? 'N/A (EPS Negatif)' : formatCurr(fv.graham_value, currency);
+            document.getElementById('fv-pe-fair').innerText = isLossMaking ? 'N/A (EPS Negatif)' : formatCurr(fv.pe_fair_value, currency);
+            document.getElementById('fv-eps').innerText = fv.eps !== null && fv.eps !== undefined ? `${fv.eps.toFixed(2)}${isLossMaking ? ' (Rugi Bersih)' : ''}` : 'N/A';
             document.getElementById('fv-bvps').innerText = fv.book_value !== null && fv.book_value !== undefined ? fv.book_value.toFixed(2) : 'N/A';
             document.getElementById('fv-bonus').innerText = fv.valuation_bonus || 0;
         }

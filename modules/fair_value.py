@@ -77,7 +77,10 @@ def calculate_fair_value(info, current_price):
         )
 
     if mos is None:
-        status = "UNKNOWN"
+        if eps is not None and eps <= 0:
+            status = "TIDAK DAPAT DIVALUASI (RUGI)"
+        else:
+            status = "UNKNOWN"
 
     elif mos > 30:
         status = "STRONG UNDERVALUED"
