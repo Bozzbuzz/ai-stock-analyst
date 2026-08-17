@@ -240,6 +240,47 @@
     </div>
 </section>
 
+<!-- 4.6 Risk Snapshot Widget (W-V13.1) -->
+<section id="risk-snapshot-section" class="glass-card rounded-2xl p-5 border border-rose-500/20">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2.5">
+            <span class="p-2 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20 text-xs">
+                <i class="fa-solid fa-shield-halved"></i>
+            </span>
+            <div>
+                <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
+                    Risk Snapshot (Stress Test Engine)
+                    <span id="risk-widget-level-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 font-bold">Memuat...</span>
+                </h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">Analisis Value at Risk (VaR) dan deteksi risiko konsentrasi terintegrasi.</p>
+            </div>
+        </div>
+        <a href="/risk" class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-bold text-xs flex items-center gap-1.5 transition-all self-start sm:self-center">
+            <span>Lihat Detail Lengkap di Stress Test</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-800/80 text-xs">
+        <div class="p-2.5 rounded-xl bg-slate-950/40 border border-slate-800/60" title="Estimasi potensi kerugian maksimal harian pada tingkat keyakinan 95%">
+            <span class="text-[10px] text-slate-500 uppercase font-bold block mb-1">VaR 95% (1-Hari)</span>
+            <span id="risk-widget-var-95" class="text-rose-400 font-mono font-bold text-sm">Rp 0 (0.0%)</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-950/40 border border-slate-800/60" title="Estimasi potensi kerugian ekstrem harian pada tingkat keyakinan 99%">
+            <span class="text-[10px] text-slate-500 uppercase font-bold block mb-1">VaR 99% (1-Hari)</span>
+            <span id="risk-widget-var-99" class="text-rose-400 font-mono font-bold text-sm">Rp 0 (0.0%)</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-950/40 border border-slate-800/60">
+            <span class="text-[10px] text-slate-500 uppercase font-bold block mb-1">Status Profil Risiko</span>
+            <span id="risk-widget-status" class="text-emerald-400 font-bold text-xs uppercase">MODERATE</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-950/40 border border-slate-800/60">
+            <span class="text-[10px] text-slate-500 uppercase font-bold block mb-1">Peringatan Risiko Aktif</span>
+            <span id="risk-widget-alerts-count" class="text-slate-200 font-mono font-bold text-sm">0 Alert</span>
+        </div>
+    </div>
+</section>
+
 <!-- 5. Equity Curve & History Section (Merged C6) -->
 <section class="glass-card rounded-2xl p-6 flex flex-col min-h-[420px]">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-slate-800/80 pb-4">
@@ -363,6 +404,47 @@
         </div>
     </section>
 </div>
+
+<!-- 6.5 Target Allocation & Rebalancing Simulator Section (W-V13.1) -->
+<section class="glass-card rounded-2xl p-6 space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+            <span class="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-xs">
+                <i class="fa-solid fa-sliders"></i>
+            </span>
+            <div>
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
+                    Target Allocation & Rebalancing Simulator
+                </h3>
+                <p class="text-slate-400 text-xs mt-0.5">Pantau deviasi alokasi aset aktual terhadap target ideal dan dapatkan simulasi saran transaksi penyeimbangan.</p>
+            </div>
+        </div>
+        <button onclick="openTargetAllocationModal()" class="px-3.5 py-2 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-sm self-start sm:self-center">
+            <i class="fa-solid fa-gear text-xs"></i>
+            <span>Atur Target Alokasi</span>
+        </button>
+    </div>
+
+    <!-- Drift Breakdown Cards per category -->
+    <div id="rebalancing-drift-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3 pt-2">
+        <div class="p-3 rounded-xl bg-slate-950/40 border border-slate-800/60 text-center text-slate-500 italic text-xs col-span-full">
+            Memuat data simulasi rebalancing...
+        </div>
+    </div>
+
+    <!-- Recommended Rebalancing Actions -->
+    <div id="rebalancing-actions-card" class="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-2">
+        <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider flex items-center gap-1.5">
+            <i class="fa-solid fa-lightbulb text-amber-400"></i> Rekomendasi Langkah Simulasi Rebalancing
+        </span>
+        <div id="rebalancing-actions-list" class="space-y-1.5 text-xs">
+            <p class="text-slate-500 italic">Menganalisis alokasi aset...</p>
+        </div>
+        <p class="text-[10px] text-slate-500 italic border-t border-slate-800/60 pt-2 mt-2">
+            * Catatan: Simulasi ini bersifat indikatif dan tidak mengeksekusi order otomatis. Eksekusi manual dapat dilakukan via tombol Jual / Tambah Aset.
+        </p>
+    </div>
+</section>
 
 <!-- Modal 1: Add Asset Modal -->
 <div id="add-equity-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
@@ -730,6 +812,73 @@
         </form>
     </div>
 </div>
+
+<!-- Modal 7: Target Allocation Setting (W-V13.1) -->
+<div id="target-allocation-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-[#050811]/80 backdrop-blur-sm" onclick="closeTargetAllocationModal()"></div>
+    <div class="relative w-full max-w-md glass-card rounded-2xl border border-cyan-500/30 shadow-2xl p-6 z-10 space-y-4">
+        <div class="flex justify-between items-center pb-3 border-b border-slate-800">
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-sliders text-cyan-400"></i>
+                <span>Atur Target Alokasi Aset</span>
+            </h3>
+            <button onclick="closeTargetAllocationModal()" class="text-slate-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <form id="target-allocation-form" onsubmit="submitTargetAllocation(event)" class="space-y-3">
+            <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/60 border border-slate-800/80">
+                <span class="text-xs text-slate-200 font-bold">1. Saham (Equity)</span>
+                <div class="flex items-center gap-1.5">
+                    <input id="tgt-equity" type="number" min="0" max="100" step="1" oninput="calculateTargetTotalSum()" class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white font-mono text-right" required>
+                    <span class="text-xs text-slate-400 font-bold">%</span>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/60 border border-slate-800/80">
+                <span class="text-xs text-slate-200 font-bold">2. Sukuk & Deposito</span>
+                <div class="flex items-center gap-1.5">
+                    <input id="tgt-deposit" type="number" min="0" max="100" step="1" oninput="calculateTargetTotalSum()" class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white font-mono text-right" required>
+                    <span class="text-xs text-slate-400 font-bold">%</span>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/60 border border-slate-800/80">
+                <span class="text-xs text-slate-200 font-bold">3. Valas (USD)</span>
+                <div class="flex items-center gap-1.5">
+                    <input id="tgt-forex" type="number" min="0" max="100" step="1" oninput="calculateTargetTotalSum()" class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white font-mono text-right" required>
+                    <span class="text-xs text-slate-400 font-bold">%</span>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/60 border border-slate-800/80">
+                <span class="text-xs text-slate-200 font-bold">4. Kas RDN / Tunai</span>
+                <div class="flex items-center gap-1.5">
+                    <input id="tgt-cash" type="number" min="0" max="100" step="1" oninput="calculateTargetTotalSum()" class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white font-mono text-right" required>
+                    <span class="text-xs text-slate-400 font-bold">%</span>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/60 border border-slate-800/80">
+                <span class="text-xs text-slate-200 font-bold">5. Kripto (Crypto)</span>
+                <div class="flex items-center gap-1.5">
+                    <input id="tgt-crypto" type="number" min="0" max="100" step="1" oninput="calculateTargetTotalSum()" class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white font-mono text-right" required>
+                    <span class="text-xs text-slate-400 font-bold">%</span>
+                </div>
+            </div>
+
+            <!-- Total validation indicator -->
+            <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between text-xs">
+                <span class="text-slate-400">Total Alokasi:</span>
+                <span id="target-total-sum" class="font-mono font-bold text-emerald-400">100%</span>
+            </div>
+
+            <!-- Tombol Submit -->
+            <button type="submit" id="btn-submit-target-alloc" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-xs rounded-xl hover:opacity-90 transition-all cursor-pointer">
+                Simpan Target Alokasi
+            </button>
+        </form>
+    </div>
+</div>
 {% endblock %}
 
 {% block page_scripts %}
@@ -746,6 +895,8 @@
         fetchPortfolioStats();
         fetchPortfolioBenchmark();
         fetchPortfolioReturns();
+        fetchRiskSnapshot();
+        fetchTargetAllocationAndSimulation();
         runSimulation();
     });
 
@@ -768,6 +919,8 @@
                 generateAiSummaryText(overview, currentHoldingsList);
                 fetchPortfolioBenchmark();
                 fetchPortfolioReturns();
+                fetchRiskSnapshot();
+                fetchTargetAllocationAndSimulation();
             } else {
                 console.error("Failed to load W-V10 portfolio data");
             }
@@ -2163,6 +2316,233 @@
         }
         if (document.getElementById('sim-cagr-text')) document.getElementById('sim-cagr-text').innerText = cagr + '%';
         runSimulation();
+    }
+
+    // W13.1-1: Risk Snapshot Fetcher (Reuse /api/risk/var and /api/risk/alerts)
+    async function fetchRiskSnapshot() {
+        try {
+            const [varRes, alertsRes] = await Promise.all([
+                fetch('/api/risk/var'),
+                fetch('/api/risk/alerts')
+            ]);
+
+            if (varRes.ok) {
+                const varData = await varRes.json();
+                const m = varData.metrics || {};
+                const v95Amt = m.historical_var_95_amount ?? varData.var_95_daily?.amount ?? 0;
+                const v95Pct = m.historical_var_95_daily_pct ?? varData.var_95_daily?.percentage ?? 0;
+                const v99Amt = m.historical_var_99_amount ?? varData.var_99_daily?.amount ?? 0;
+                const v99Pct = m.historical_var_99_daily_pct ?? varData.var_99_daily?.percentage ?? 0;
+                const profile = varData.risk_profile || (v95Pct > 5.0 ? 'HIGH RISK' : (v95Pct > 2.0 ? 'MODERATE RISK' : 'LOW RISK'));
+
+                const var95El = document.getElementById('risk-widget-var-95');
+                if (var95El) {
+                    var95El.innerText = `Rp ${Math.round(v95Amt).toLocaleString('id-ID')} (${Number(v95Pct).toFixed(2)}%)`;
+                }
+
+                const var99El = document.getElementById('risk-widget-var-99');
+                if (var99El) {
+                    var99El.innerText = `Rp ${Math.round(v99Amt).toLocaleString('id-ID')} (${Number(v99Pct).toFixed(2)}%)`;
+                }
+
+                const badgeEl = document.getElementById('risk-widget-level-badge');
+                if (badgeEl) {
+                    const isHigh = profile.includes('HIGH') || profile.includes('AGGRESSIVE');
+                    badgeEl.className = isHigh 
+                        ? "text-[10px] px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/30 font-bold"
+                        : "text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-bold";
+                    badgeEl.innerText = profile;
+                }
+
+                const statusEl = document.getElementById('risk-widget-status');
+                if (statusEl) {
+                    statusEl.innerText = profile;
+                }
+            }
+
+            if (alertsRes.ok) {
+                const alertsData = await alertsRes.json();
+                const alertsCount = (alertsData.alerts || []).length;
+                const alertEl = document.getElementById('risk-widget-alerts-count');
+                if (alertEl) {
+                    alertEl.className = alertsCount > 0 ? "text-amber-400 font-mono font-bold text-sm" : "text-emerald-400 font-mono font-bold text-sm";
+                    alertEl.innerText = `${alertsCount} Alert${alertsCount !== 1 ? 's' : ''}`;
+                }
+            }
+        } catch (e) {
+            console.warn("Failed to fetch risk snapshot:", e);
+        }
+    }
+
+    // W13.1-2: Target Allocation & Rebalancing Simulator Handlers
+    let currentTargetAllocation = null;
+
+    async function fetchTargetAllocationAndSimulation() {
+        try {
+            const res = await fetch('/api/portfolio/v10/target-allocation');
+            if (res.ok) {
+                const data = await res.json();
+                currentTargetAllocation = data.target_allocation || {};
+                const sim = data.simulation || {};
+                renderRebalancingDrift(sim);
+            }
+        } catch (e) {
+            console.warn("Failed to fetch target allocation & simulation:", e);
+        }
+    }
+
+    function renderRebalancingDrift(sim) {
+        const container = document.getElementById('rebalancing-drift-container');
+        const actionsList = document.getElementById('rebalancing-actions-list');
+        if (!container || !actionsList) return;
+
+        const breakdown = sim.breakdown || [];
+        if (breakdown.length === 0) {
+            container.innerHTML = '<div class="p-3 rounded-xl bg-slate-950/40 border border-slate-800/60 text-center text-slate-500 italic text-xs col-span-full">Belum ada data alokasi aset.</div>';
+            return;
+        }
+
+        // Render Drift Cards
+        container.innerHTML = breakdown.map(item => {
+            const isOver = item.status === 'OVERWEIGHT';
+            const isUnder = item.status === 'UNDERWEIGHT';
+            const statusBadge = isOver
+                ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20 font-bold text-[9px]">OVER (${item.drift_pct > 0 ? '+' : ''}${item.drift_pct.toFixed(1)}%)</span>`
+                : (isUnder
+                    ? `<span class="px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-bold text-[9px]">UNDER (${item.drift_pct.toFixed(1)}%)</span>`
+                    : `<span class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold text-[9px]">ON TARGET</span>`);
+
+            return `
+                <div class="p-3 rounded-xl bg-slate-950/40 border border-slate-800/60 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-white truncate" title="${item.label}">${item.label}</span>
+                        ${statusBadge}
+                    </div>
+                    <div class="flex items-baseline justify-between text-[10px]">
+                        <span class="text-slate-400">Aktual: <strong class="text-white">${item.actual_pct.toFixed(1)}%</strong></span>
+                        <span class="text-slate-500">Target: <strong class="text-slate-300">${item.target_pct.toFixed(1)}%</strong></span>
+                    </div>
+                    <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden flex">
+                        <div class="${isOver ? 'bg-rose-400' : (isUnder ? 'bg-cyan-400' : 'bg-emerald-400')} h-1.5 rounded-full" style="width: ${Math.min(item.actual_pct, 100)}%"></div>
+                    </div>
+                    <div class="text-[10px] text-right font-mono text-slate-400">
+                        Rp ${Math.round(item.actual_value).toLocaleString('id-ID')}
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        // Render Recommended Actions
+        const actions = sim.recommended_actions || [];
+        if (actions.length === 0) {
+            actionsList.innerHTML = `
+                <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check text-sm"></i>
+                    <span><strong>Portofolio Seimbang!</strong> Alokasi seluruh kelas aset saat ini sudah selaras dengan target investasi Anda.</span>
+                </div>
+            `;
+        } else {
+            actionsList.innerHTML = actions.map(act => {
+                const isSell = act.action === 'SELL_REDUCE';
+                return `
+                    <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-between gap-3 text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded font-bold text-[10px] ${isSell ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20' : 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'}">
+                                ${isSell ? 'SIMULASI JUAL' : 'SIMULASI BELI'}
+                            </span>
+                            <span class="text-slate-200">${act.message}</span>
+                        </div>
+                        <span class="font-mono font-bold ${isSell ? 'text-rose-400' : 'text-cyan-400'} whitespace-nowrap">
+                            Rp ${Math.round(act.amount).toLocaleString('id-ID')}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+    }
+
+    function openTargetAllocationModal() {
+        if (currentTargetAllocation) {
+            document.getElementById('tgt-equity').value = currentTargetAllocation.equity_pct ?? 40;
+            document.getElementById('tgt-deposit').value = currentTargetAllocation.deposit_pct ?? 25;
+            document.getElementById('tgt-forex').value = currentTargetAllocation.forex_pct ?? 15;
+            document.getElementById('tgt-cash').value = currentTargetAllocation.cash_pct ?? 15;
+            document.getElementById('tgt-crypto').value = currentTargetAllocation.crypto_pct ?? 5;
+        }
+        calculateTargetTotalSum();
+        document.getElementById('target-allocation-modal').classList.remove('hidden');
+    }
+
+    function closeTargetAllocationModal() {
+        document.getElementById('target-allocation-modal').classList.add('hidden');
+    }
+
+    function calculateTargetTotalSum() {
+        const eq = parseFloat(document.getElementById('tgt-equity').value) || 0;
+        const dp = parseFloat(document.getElementById('tgt-deposit').value) || 0;
+        const fx = parseFloat(document.getElementById('tgt-forex').value) || 0;
+        const cs = parseFloat(document.getElementById('tgt-cash').value) || 0;
+        const cr = parseFloat(document.getElementById('tgt-crypto').value) || 0;
+
+        const total = eq + dp + fx + cs + cr;
+        const sumEl = document.getElementById('target-total-sum');
+        const submitBtn = document.getElementById('btn-submit-target-alloc');
+
+        if (sumEl) {
+            sumEl.innerText = `${total.toFixed(0)}%`;
+            if (Math.abs(total - 100.0) <= 0.5) {
+                sumEl.className = "font-mono font-bold text-emerald-400";
+                if (submitBtn) submitBtn.disabled = false;
+            } else {
+                sumEl.className = "font-mono font-bold text-rose-400";
+                if (submitBtn) submitBtn.disabled = true;
+            }
+        }
+    }
+
+    async function submitTargetAllocation(event) {
+        event.preventDefault();
+        const eq = parseFloat(document.getElementById('tgt-equity').value) || 0;
+        const dp = parseFloat(document.getElementById('tgt-deposit').value) || 0;
+        const fx = parseFloat(document.getElementById('tgt-forex').value) || 0;
+        const cs = parseFloat(document.getElementById('tgt-cash').value) || 0;
+        const cr = parseFloat(document.getElementById('tgt-crypto').value) || 0;
+
+        const total = eq + dp + fx + cs + cr;
+        if (Math.abs(total - 100.0) > 0.5) {
+            alert(`Total alokasi harus tepat 100% (saat ini ${total.toFixed(0)}%).`);
+            return;
+        }
+
+        try {
+            const res = await fetch('/api/portfolio/v10/target-allocation', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    equity_pct: eq,
+                    deposit_pct: dp,
+                    forex_pct: fx,
+                    cash_pct: cs,
+                    crypto_pct: cr
+                })
+            });
+
+            if (res.ok) {
+                const data = await res.json();
+                currentTargetAllocation = data.target_allocation;
+                renderRebalancingDrift(data.simulation || {});
+                closeTargetAllocationModal();
+                if (typeof showToast === 'function') {
+                    showToast("Target alokasi aset berhasil diperbarui!", "success");
+                }
+            } else {
+                const err = await res.json();
+                alert(err.error || "Gagal menyimpan target alokasi.");
+            }
+        } catch (e) {
+            console.error("Error submitting target allocation:", e);
+            alert("Terjadi kesalahan saat menyimpan target alokasi.");
+        }
     }
 </script>
 {% endblock %}

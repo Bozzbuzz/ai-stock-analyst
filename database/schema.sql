@@ -85,3 +85,15 @@ CREATE TABLE IF NOT EXISTS portfolio_snapshots (
     snapshot_at TEXT DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS target_allocations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER UNIQUE NOT NULL,
+    equity_pct REAL DEFAULT 40.0,
+    forex_pct REAL DEFAULT 15.0,
+    crypto_pct REAL DEFAULT 5.0,
+    deposit_pct REAL DEFAULT 25.0,
+    cash_pct REAL DEFAULT 15.0,
+    updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);

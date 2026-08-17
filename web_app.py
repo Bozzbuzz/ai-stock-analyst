@@ -66,6 +66,11 @@ from modules.portfolio_core.equity_enricher import enrich_holdings_list
 from modules.portfolio_core.price_refresh import refresh_portfolio_prices
 from modules.performance.benchmark import compare_portfolio_vs_benchmark, compare_holdings_vs_benchmark
 from modules.performance.return_metrics import calculate_user_return_metrics
+from modules.portfolio_core.rebalancer import (
+    get_user_target_allocation,
+    set_user_target_allocation,
+    calculate_rebalancing_simulation
+)
 
 # W-V11.5 AI Portfolio Advisor Engine Imports
 from modules.advisor.portfolio_analyzer import analyze_user_portfolio
@@ -575,6 +580,40 @@ def api_v10_get_returns():
     except Exception as e:
         logger.error(f"Error computing TWR/XIRR returns for user {user_id}: {e}")
         return jsonify({"error": str(e)}), 500
+
+@app.route('/api/portfolio/v10/target-allocation', methods=['GET', 'POST'])
+@login_required
+def api_v10_target_allocation():
+    user_id = session.get('user_id')
+    if request.method == 'POST':
+        data = request.json or {}
+        try:
+            eq = float(data.get('equity_pct', 40.0))
+            fx = float(data.get('forex_pct', 15.0))
+            cr = float(data.get('crypto_pct', 5.0))
+            dp = float(data.get('deposit_pct', 25.0))
+            cs = float(data.get('cash_pct', 15.0))
+            updated = set_user_target_allocation(
+                user_id=user_id,
+                equity_pct=eq,
+                forex_pct=fx,
+                crypto_pct=cr,
+                deposit_pct=dp,
+                cash_pct=cs
+            )
+            sim = calculate_rebalancing_simulation(user_id)
+            return jsonify({"success": True, "target_allocation": updated, "simulation": sim})
+        except Exception as e:
+            logger.error(f"Error updating target allocation for user {user_id}: {e}")
+            return jsonify({"error": str(e)}), 400
+    else:
+        try:
+            target = get_user_target_allocation(user_id)
+            sim = calculate_rebalancing_simulation(user_id)
+            return jsonify({"success": True, "target_allocation": target, "simulation": sim})
+        except Exception as e:
+            logger.error(f"Error fetching target allocation/simulation for user {user_id}: {e}")
+            return jsonify({"error": str(e)}), 500
 
 @app.route('/api/portfolio/v10/holdings')
 @login_required
