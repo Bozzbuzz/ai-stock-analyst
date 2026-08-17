@@ -592,6 +592,17 @@ def api_v10_edit_holding():
         logger.error(f"Error editing W-V10 holding for user {user_id}: {e}")
         return jsonify({"error": str(e)}), 500
 
+@app.route('/api/portfolio/v10/accounts', methods=['GET'])
+@login_required
+def api_v10_get_accounts():
+    user_id = session.get('user_id')
+    try:
+        accounts = get_user_accounts(user_id, active_only=True)
+        return jsonify({"success": True, "accounts": accounts})
+    except Exception as e:
+        logger.error(f"Error fetching W-V10 accounts for user {user_id}: {e}")
+        return jsonify({"error": str(e)}), 500
+
 @app.route('/api/portfolio/v10/accounts/add', methods=['POST'])
 @login_required
 def api_v10_add_account():
@@ -720,6 +731,8 @@ def api_v10_add_transaction():
         elif tx_type == "WITHDRAWAL":
             acc_info = get_account_by_id(account_id)
             curr_cash = float(acc_info.get("cash_balance") or 0.0)
+            if amount > (curr_cash + 1e-6):
+                return jsonify({"error": f"Jumlah penarikan (Rp {amount:,.0f}) melebihi saldo kas yang tersedia (Rp {curr_cash:,.0f})."}), 400
             update_cash_balance(account_id, max(0.0, curr_cash - amount))
 
         # Recalculate holdings

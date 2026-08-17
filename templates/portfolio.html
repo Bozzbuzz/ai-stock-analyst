@@ -37,17 +37,19 @@
 <!-- 2. Balance Summary Cards -->
 <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
     <!-- RDN Card -->
-    <div class="glass-card p-5 rounded-2xl flex flex-col justify-between hover:border-cyan-500/30 transition-all group relative">
-        <div class="flex justify-between items-start mb-3">
+    <div class="glass-card p-5 rounded-2xl flex flex-col justify-between hover:border-cyan-500/30 transition-all group relative" title="Kas siap pakai untuk transaksi saham — bertambah otomatis saat jual saham, berkurang saat beli saham atau ditarik.">
+        <div class="flex justify-between items-start mb-2">
             <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-vault text-cyan-400"></i> Saldo Kas RDN
+                <i class="fa-solid fa-circle-question text-[10px] text-slate-500 hover:text-cyan-400 cursor-help" title="Kas siap pakai transaksi saham (bertambah saat jual saham, berkurang saat beli/tarik)"></i>
             </span>
-            <span class="text-[10px] text-slate-500 font-bold flex items-center gap-1">
-                <i class="fa-solid fa-building-columns text-[10px]"></i> Total Kas
-            </span>
+            <button type="button" onclick="openCashModal('EQUITY_BROKER')" class="px-2.5 py-1 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 rounded-lg text-[10px] font-bold transition-all cursor-pointer flex items-center gap-1">
+                <i class="fa-solid fa-money-bill-transfer"></i> Setor / Tarik
+            </button>
         </div>
         <div id="card-rdn-balance" class="text-xl font-extrabold text-cyan-400">Rp 0</div>
-        <div id="card-rdn-details" class="text-[10px] text-slate-400 mt-4 flex items-center justify-between border-t border-slate-800/80 pt-2 font-medium">
+        <p class="text-[9px] text-slate-500 mt-1 leading-tight">Kas siap pakai transaksi saham (bertambah saat jual, berkurang saat beli/tarik)</p>
+        <div id="card-rdn-details" class="text-[10px] text-slate-400 mt-3 flex items-center justify-between border-t border-slate-800/80 pt-2 font-medium">
             <span class="flex items-center gap-1.5 text-slate-300">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span id="card-rdn-name">Kas RDN Aktif</span>
@@ -510,6 +512,68 @@
                 Tutup
             </button>
         </div>
+    </div>
+</div>
+
+<!-- Modal 5: Setor / Tarik Saldo Kas Modal (W-V12.8) -->
+<div id="cash-tx-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-[#050811]/80 backdrop-blur-sm" onclick="closeCashModal()"></div>
+    <div class="relative w-full max-w-md glass-card rounded-2xl border border-cyan-500/30 shadow-2xl p-6 z-10 space-y-4">
+        <div class="flex justify-between items-center pb-3 border-b border-slate-800">
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-money-bill-transfer text-cyan-400"></i>
+                <span id="cash-modal-title">Setor / Tarik Saldo Kas</span>
+            </h3>
+            <button onclick="closeCashModal()" class="text-slate-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <form id="cash-tx-form" onsubmit="submitCashTransaction(event)" class="space-y-4">
+            <!-- Jenis Transaksi -->
+            <div class="flex flex-col space-y-1">
+                <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Jenis Transaksi</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <label id="lbl-cash-deposit" class="flex items-center justify-center gap-2 p-2.5 rounded-xl border border-cyan-500/40 bg-cyan-500/10 text-cyan-400 text-xs font-bold cursor-pointer transition-all">
+                        <input type="radio" name="cash_type" value="DEPOSIT" checked onchange="onCashTypeChange('DEPOSIT')" class="hidden">
+                        <i class="fa-solid fa-circle-arrow-down text-emerald-400"></i> Setor Kas (Top Up)
+                    </label>
+                    <label id="lbl-cash-withdrawal" class="flex items-center justify-center gap-2 p-2.5 rounded-xl border border-slate-800 bg-slate-900/60 text-slate-400 text-xs font-bold cursor-pointer transition-all">
+                        <input type="radio" name="cash_type" value="WITHDRAWAL" onchange="onCashTypeChange('WITHDRAWAL')" class="hidden">
+                        <i class="fa-solid fa-circle-arrow-up text-rose-400"></i> Tarik Kas (Withdraw)
+                    </label>
+                </div>
+            </div>
+
+            <!-- Akun Tujuan -->
+            <div class="flex flex-col space-y-1">
+                <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Akun Kas / Sekuritas</label>
+                <select id="cash-account-select" onchange="onCashAccountChange()" required class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
+                    <option value="">Memuat akun...</option>
+                </select>
+            </div>
+
+            <!-- Info Saldo Kas Saat Ini -->
+            <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-center justify-between text-xs">
+                <span class="text-slate-400">Saldo Kas Tersedia:</span>
+                <span id="cash-current-avail" class="text-cyan-400 font-mono font-bold">Rp 0</span>
+            </div>
+
+            <!-- Input Nominal -->
+            <div class="flex flex-col space-y-1">
+                <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Nominal (Rp)</label>
+                <input id="cash-amount" required min="1" step="any" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white font-mono" placeholder="Contoh: 5000000" type="number">
+            </div>
+
+            <!-- Catatan -->
+            <div class="flex flex-col space-y-1">
+                <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Catatan (Opsional)</label>
+                <input id="cash-notes" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" placeholder="Misal: Top up modal dividen / penarikan dana" type="text">
+            </div>
+
+            <!-- Tombol Submit -->
+            <button type="submit" id="btn-submit-cash-tx" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-xs rounded-xl hover:opacity-90 transition-all cursor-pointer">
+                Konfirmasi Setor Kas
+            </button>
+        </form>
     </div>
 </div>
 {% endblock %}
@@ -1382,6 +1446,158 @@
         } finally {
             btn.disabled = false;
             btn.innerText = "Konfirmasi Penjualan Posisi";
+        }
+    }
+
+    // Modal Handlers: Setor / Tarik Saldo Kas (W-V12.8)
+    let userCashAccounts = [];
+    let activeCashType = 'DEPOSIT';
+
+    async function openCashModal(preferredType = 'EQUITY_BROKER') {
+        const modal = document.getElementById('cash-tx-modal');
+        if (!modal) return;
+
+        // Reset form
+        document.getElementById('cash-amount').value = '';
+        document.getElementById('cash-notes').value = '';
+        onCashTypeChange('DEPOSIT');
+
+        modal.classList.remove('hidden');
+
+        // Fetch accounts
+        const select = document.getElementById('cash-account-select');
+        select.innerHTML = '<option value="">Memuat akun...</option>';
+
+        try {
+            const res = await fetch('/api/portfolio/v10/accounts');
+            if (res.ok) {
+                const data = await res.json();
+                userCashAccounts = data.accounts || [];
+                if (userCashAccounts.length === 0) {
+                    select.innerHTML = '<option value="">Tidak ada akun aktif</option>';
+                    document.getElementById('cash-current-avail').innerText = 'Rp 0';
+                } else {
+                    select.innerHTML = userCashAccounts.map(a => `
+                        <option value="${a.id}" data-type="${a.account_type}" data-cash="${a.cash_balance || 0}">
+                            ${a.institution_name} (${a.account_type}) - Kas: Rp ${Math.round(Number(a.cash_balance || 0)).toLocaleString('id-ID')}
+                        </option>
+                    `).join('');
+
+                    // Auto-select preferred account if matches
+                    const match = userCashAccounts.find(a => a.account_type === preferredType);
+                    if (match) {
+                        select.value = match.id;
+                    }
+                    onCashAccountChange();
+                }
+            } else {
+                select.innerHTML = '<option value="">Gagal memuat akun</option>';
+            }
+        } catch (e) {
+            console.error("Error loading accounts:", e);
+            select.innerHTML = '<option value="">Gagal memuat akun</option>';
+        }
+    }
+
+    function closeCashModal() {
+        const modal = document.getElementById('cash-tx-modal');
+        if (modal) modal.classList.add('hidden');
+    }
+
+    function onCashTypeChange(type) {
+        activeCashType = type;
+        const lblDep = document.getElementById('lbl-cash-deposit');
+        const lblWith = document.getElementById('lbl-cash-withdrawal');
+        const btnSubmit = document.getElementById('btn-submit-cash-tx');
+        const titleEl = document.getElementById('cash-modal-title');
+
+        if (type === 'DEPOSIT') {
+            lblDep.className = "flex items-center justify-center gap-2 p-2.5 rounded-xl border border-cyan-500/40 bg-cyan-500/10 text-cyan-400 text-xs font-bold cursor-pointer transition-all";
+            lblWith.className = "flex items-center justify-center gap-2 p-2.5 rounded-xl border border-slate-800 bg-slate-900/60 text-slate-400 text-xs font-bold cursor-pointer transition-all";
+            btnSubmit.className = "w-full py-2.5 bg-gradient-to-r from-emerald-500 to-cyan-600 text-slate-950 font-bold text-xs rounded-xl hover:opacity-90 transition-all cursor-pointer";
+            btnSubmit.innerText = "Konfirmasi Setor Kas (Top Up)";
+            titleEl.innerText = "Setor Kas (Top Up Saldo)";
+        } else {
+            lblWith.className = "flex items-center justify-center gap-2 p-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-400 text-xs font-bold cursor-pointer transition-all";
+            lblDep.className = "flex items-center justify-center gap-2 p-2.5 rounded-xl border border-slate-800 bg-slate-900/60 text-slate-400 text-xs font-bold cursor-pointer transition-all";
+            btnSubmit.className = "w-full py-2.5 bg-gradient-to-r from-rose-500 to-amber-600 text-white font-bold text-xs rounded-xl hover:opacity-90 transition-all cursor-pointer";
+            btnSubmit.innerText = "Konfirmasi Tarik Kas (Withdraw)";
+            titleEl.innerText = "Tarik Kas (Penarikan Dana)";
+        }
+    }
+
+    function onCashAccountChange() {
+        const select = document.getElementById('cash-account-select');
+        const opt = select.options[select.selectedIndex];
+        if (opt && opt.dataset.cash !== undefined) {
+            const bal = Number(opt.dataset.cash || 0);
+            document.getElementById('cash-current-avail').innerText = `Rp ${Math.round(bal).toLocaleString('id-ID')}`;
+        }
+    }
+
+    async function submitCashTransaction(event) {
+        event.preventDefault();
+        const select = document.getElementById('cash-account-select');
+        const accountId = parseInt(select.value, 10);
+        const amount = parseFloat(document.getElementById('cash-amount').value);
+        const notes = document.getElementById('cash-notes').value.trim();
+
+        if (!accountId) {
+            alert("Pilih akun kas tujuan.");
+            return;
+        }
+
+        if (isNaN(amount) || amount <= 0) {
+            alert("Nominal transaksi harus lebih besar dari 0.");
+            return;
+        }
+
+        // Frontend validation for WITHDRAWAL
+        if (activeCashType === 'WITHDRAWAL') {
+            const opt = select.options[select.selectedIndex];
+            const currBal = Number(opt.dataset.cash || 0);
+            if (amount > currBal) {
+                alert(`Jumlah penarikan (Rp ${Math.round(amount).toLocaleString('id-ID')}) melebihi saldo kas yang tersedia (Rp ${Math.round(currBal).toLocaleString('id-ID')})!`);
+                return;
+            }
+        }
+
+        const btn = document.getElementById('btn-submit-cash-tx');
+        btn.disabled = true;
+        btn.innerText = "Memproses...";
+
+        try {
+            const payload = {
+                account_id: accountId,
+                transaction_type: activeCashType,
+                amount: amount,
+                quantity: 1.0,
+                price: amount,
+                notes: notes
+            };
+
+            const res = await fetch('/api/portfolio/v10/transactions/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await res.json();
+            if (res.ok && result.success) {
+                closeCashModal();
+                await fetchPortfolioStats();
+                if (typeof showToast === 'function') {
+                    showToast(`${activeCashType === 'DEPOSIT' ? 'Setor kas' : 'Tarik kas'} sebesar Rp ${Math.round(amount).toLocaleString('id-ID')} berhasil!`, "success");
+                }
+            } else {
+                alert(result.error || "Gagal memproses transaksi kas.");
+            }
+        } catch (err) {
+            console.error("Error submitting cash transaction:", err);
+            alert("Terjadi kesalahan sistem saat memproses transaksi kas.");
+        } finally {
+            btn.disabled = false;
+            onCashTypeChange(activeCashType);
         }
     }
 
