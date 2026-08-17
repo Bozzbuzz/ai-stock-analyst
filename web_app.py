@@ -71,6 +71,8 @@ from modules.portfolio_core.rebalancer import (
     set_user_target_allocation,
     calculate_rebalancing_simulation
 )
+from modules.performance.income_calendar import get_user_income_calendar
+from modules.performance.tax_summary import get_annual_tax_cost_breakdown
 
 # W-V11.5 AI Portfolio Advisor Engine Imports
 from modules.advisor.portfolio_analyzer import analyze_user_portfolio
@@ -614,6 +616,31 @@ def api_v10_target_allocation():
         except Exception as e:
             logger.error(f"Error fetching target allocation/simulation for user {user_id}: {e}")
             return jsonify({"error": str(e)}), 500
+
+@app.route('/api/portfolio/v10/income-calendar', methods=['GET'])
+@login_required
+def api_v10_income_calendar():
+    user_id = session.get('user_id')
+    months = int(request.args.get('months', 12))
+    try:
+        data = get_user_income_calendar(user_id, months_ahead=months)
+        return jsonify({"success": True, "calendar": data})
+    except Exception as e:
+        logger.error(f"Error generating income calendar for user {user_id}: {e}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/portfolio/v10/tax-summary', methods=['GET'])
+@login_required
+def api_v10_tax_summary():
+    user_id = session.get('user_id')
+    year_arg = request.args.get('year')
+    year = int(year_arg) if year_arg and year_arg.isdigit() else None
+    try:
+        data = get_annual_tax_cost_breakdown(user_id, year=year)
+        return jsonify({"success": True, "tax_summary": data})
+    except Exception as e:
+        logger.error(f"Error generating tax summary for user {user_id}: {e}")
+        return jsonify({"error": str(e)}), 500
 
 @app.route('/api/portfolio/v10/holdings')
 @login_required

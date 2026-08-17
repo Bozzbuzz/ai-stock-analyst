@@ -446,6 +446,84 @@
     </div>
 </section>
 
+<!-- 7.1 Dividend & Income Calendar Projection (W-V13.2) -->
+<section id="income-calendar-section" class="glass-card rounded-2xl p-6 space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+            <span class="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs">
+                <i class="fa-solid fa-calendar-check"></i>
+            </span>
+            <div>
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
+                    Dividend & Passive Income Calendar
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">12 Bulan ke Depan</span>
+                </h3>
+                <p class="text-slate-400 text-xs mt-0.5">Estimasi proyeksi aliran arus kas dividen saham dan kupon sukuk/deposito yang masuk ke rekening.</p>
+            </div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800 flex items-baseline gap-2 self-start sm:self-center">
+            <span class="text-[10px] text-slate-500 uppercase font-bold">Est. Total Pendapatan Pasif:</span>
+            <span id="income-cal-annual-total" class="text-emerald-400 font-mono font-bold text-sm">Rp 0</span>
+        </div>
+    </div>
+
+    <!-- Monthly Horizontal Scroll Timeline -->
+    <div id="income-calendar-timeline" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 lg:grid-cols-12 gap-2.5 pt-2">
+        <div class="p-3 rounded-xl bg-slate-950/40 border border-slate-800/60 text-center text-slate-500 italic text-xs col-span-full">
+            Memuat kalender proyeksi dividen & pendapatan...
+        </div>
+    </div>
+    <p class="text-[10px] text-slate-500 italic border-t border-slate-800/60 pt-2">
+        * Catatan: Proyeksi dividen saham bersifat estimasi berdasarkan musim pembagian dividen historis. Kupon sukuk & bunga deposito dihitung dari nilai pokok dan yield instrumen.
+    </p>
+</section>
+
+<!-- 7.2 Annual Tax & Transaction Cost Breakdown (W-V13.2) -->
+<section id="tax-breakdown-section" class="glass-card rounded-2xl p-6 space-y-4 border border-amber-500/20">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+            <span class="p-2 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+            </span>
+            <div>
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
+                    Annual Tax & Transaction Cost Breakdown
+                    <span id="tax-year-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 font-bold">Tahun 2026</span>
+                </h3>
+                <p class="text-slate-400 text-xs mt-0.5">Rekapitulasi biaya transaksi broker, potongan pajak PPh final, dan net realized profit tahun berjalan.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mandatory Tax Disclaimer -->
+    <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-start gap-2.5">
+        <i class="fa-solid fa-triangle-exclamation text-amber-400 mt-0.5"></i>
+        <p class="leading-relaxed">
+            <strong>Disclaimer Pajak:</strong> Estimasi ini disajikan untuk keperluan informasi pribadi investor, <strong>BUKAN</strong> pengganti konsultasi resmi dengan konsultan pajak profesional. Perhitungan PPh Final atas transaksi penjualan saham (0.1%) dan kupon obligasi/sukuk umumnya sudah dipotong otomatis secara final oleh sekuritas/bank kustodian saat transaksi terjadi.
+        </p>
+    </div>
+
+    <!-- Metrics Cards Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs">
+        <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+            <span class="text-[10px] text-slate-500 uppercase font-bold block mb-1">Total Fee Broker Terbayar</span>
+            <span id="tax-total-fee" class="text-rose-400 font-mono font-bold text-sm">Rp 0</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+            <span class="text-[10px] text-slate-500 uppercase font-bold block mb-1">Pajak PPh Final Terpotong</span>
+            <span id="tax-total-paid" class="text-rose-400 font-mono font-bold text-sm">Rp 0</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+            <span class="text-[10px] text-slate-500 uppercase font-bold block mb-1">Gross Trading Realized PnL</span>
+            <span id="tax-gross-realized" class="text-white font-mono font-bold text-sm">Rp 0</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+            <span class="text-[10px] text-slate-500 uppercase font-bold block mb-1">Net Realized PnL (Bersih)</span>
+            <span id="tax-net-realized" class="text-emerald-400 font-mono font-bold text-sm">Rp 0</span>
+        </div>
+    </div>
+</section>
+
 <!-- Modal 1: Add Asset Modal -->
 <div id="add-equity-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
     <div class="absolute inset-0 bg-[#050811]/80 backdrop-blur-sm" onclick="closeAddEquityModal()"></div>
@@ -897,6 +975,8 @@
         fetchPortfolioReturns();
         fetchRiskSnapshot();
         fetchTargetAllocationAndSimulation();
+        fetchIncomeCalendar();
+        fetchTaxSummary();
         runSimulation();
     });
 
@@ -921,6 +1001,8 @@
                 fetchPortfolioReturns();
                 fetchRiskSnapshot();
                 fetchTargetAllocationAndSimulation();
+                fetchIncomeCalendar();
+                fetchTaxSummary();
             } else {
                 console.error("Failed to load W-V10 portfolio data");
             }
@@ -2542,6 +2624,99 @@
         } catch (e) {
             console.error("Error submitting target allocation:", e);
             alert("Terjadi kesalahan saat menyimpan target alokasi.");
+        }
+    }
+
+    // W13.2-2: Dividend & Income Calendar Fetcher
+    async function fetchIncomeCalendar() {
+        const timeline = document.getElementById('income-calendar-timeline');
+        const totalEl = document.getElementById('income-cal-annual-total');
+        if (!timeline) return;
+
+        try {
+            const res = await fetch('/api/portfolio/v10/income-calendar?months=12');
+            if (res.ok) {
+                const data = await res.json();
+                const cal = data.calendar || {};
+                const months = cal.monthly_breakdown || [];
+                const annualTotal = cal.total_projected_annual_income || 0;
+
+                if (totalEl) {
+                    totalEl.innerText = `Rp ${Math.round(annualTotal).toLocaleString('id-ID')}`;
+                }
+
+                if (months.length === 0) {
+                    timeline.innerHTML = '<div class="p-3 rounded-xl bg-slate-950/40 border border-slate-800/60 text-center text-slate-500 italic text-xs col-span-full">Belum ada aset penghasil dividen/kupon.</div>';
+                    return;
+                }
+
+                timeline.innerHTML = months.map(m => {
+                    const hasIncome = m.total_income > 0;
+                    const eventsCount = (m.events || []).length;
+                    const eventBadges = (m.events || []).slice(0, 2).map(ev => `
+                        <div class="text-[9px] truncate p-1 rounded ${ev.is_certain ? 'bg-emerald-500/10 text-emerald-300' : 'bg-cyan-500/10 text-cyan-300'} font-bold flex justify-between" title="${ev.name}: Rp ${Math.round(ev.amount).toLocaleString('id-ID')}">
+                            <span>${ev.symbol}</span>
+                            <span>Rp ${Math.round(ev.amount).toLocaleString('id-ID')}</span>
+                        </div>
+                    `).join('');
+
+                    return `
+                        <div class="p-2.5 rounded-xl ${hasIncome ? 'bg-slate-900/60 border border-slate-800' : 'bg-slate-950/30 border border-slate-900/60 opacity-60'} flex flex-col justify-between min-h-[110px] space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-extrabold ${hasIncome ? 'text-white' : 'text-slate-500'} uppercase">${m.month_label}</span>
+                                ${hasIncome ? `<span class="text-[8px] px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-400 font-bold">${eventsCount}</span>` : ''}
+                            </div>
+                            <div class="space-y-1">
+                                ${eventBadges}
+                                ${eventsCount > 2 ? `<span class="text-[8px] text-slate-500 italic">+${eventsCount - 2} lainnya</span>` : ''}
+                            </div>
+                            <div class="border-t border-slate-800/60 pt-1 text-[10px] font-mono font-bold ${hasIncome ? 'text-emerald-400' : 'text-slate-600'} text-right">
+                                Rp ${Math.round(m.total_income).toLocaleString('id-ID')}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        } catch (e) {
+            console.warn("Failed to fetch income calendar:", e);
+        }
+    }
+
+    // W13.2-3: Annual Tax & Cost Breakdown Fetcher
+    async function fetchTaxSummary() {
+        try {
+            const res = await fetch('/api/portfolio/v10/tax-summary');
+            if (res.ok) {
+                const data = await res.json();
+                const ts = data.tax_summary || {};
+
+                const feeEl = document.getElementById('tax-total-fee');
+                if (feeEl) feeEl.innerText = `Rp ${Math.round(ts.total_broker_fee || 0).toLocaleString('id-ID')}`;
+
+                const taxEl = document.getElementById('tax-total-paid');
+                if (taxEl) taxEl.innerText = `Rp ${Math.round(ts.total_tax_paid || 0).toLocaleString('id-ID')}`;
+
+                const grossEl = document.getElementById('tax-gross-realized');
+                if (grossEl) {
+                    const g = ts.gross_trading_pnl || 0;
+                    grossEl.className = g >= 0 ? "text-white font-mono font-bold text-sm" : "text-rose-400 font-mono font-bold text-sm";
+                    grossEl.innerText = `Rp ${Math.round(g).toLocaleString('id-ID')}`;
+                }
+
+                const netEl = document.getElementById('tax-net-realized');
+                if (netEl) {
+                    const net = ts.net_realized_pnl || 0;
+                    netEl.className = net >= 0 ? "text-emerald-400 font-mono font-bold text-sm" : "text-rose-400 font-mono font-bold text-sm";
+                    netEl.innerText = `Rp ${Math.round(net).toLocaleString('id-ID')}`;
+                }
+
+                const yrBadge = document.getElementById('tax-year-badge');
+                if (yrBadge && ts.tax_year) {
+                    yrBadge.innerText = `Tahun ${ts.tax_year}`;
+                }
+            }
+        } catch (e) {
+            console.warn("Failed to fetch tax summary:", e);
         }
     }
 </script>
