@@ -120,12 +120,11 @@
                     <th onclick="sortHoldingsTable('current_value')" class="pb-3 font-bold uppercase tracking-wider text-cyan-400 cursor-pointer hover:text-white transition-colors">Value <span id="sort-icon-current_value" class="ml-1 text-[10px] text-slate-600">↕</span></th>
                     <th onclick="sortHoldingsTable('unrealized_pnl')" class="pb-3 font-bold uppercase tracking-wider text-right text-emerald-400 cursor-pointer hover:text-white transition-colors">PnL <span id="sort-icon-unrealized_pnl" class="ml-1 text-[10px] text-slate-600">↕</span></th>
                     <th onclick="sortHoldingsTable('unrealized_pnl_pct')" class="pb-3 font-bold uppercase tracking-wider text-right cursor-pointer hover:text-white transition-colors">% <span id="sort-icon-unrealized_pnl_pct" class="ml-1 text-[10px] text-slate-600">↕</span></th>
-                    <th class="pb-3 font-bold uppercase tracking-wider text-center">Action</th>
                 </tr>
             </thead>
             <tbody id="holdings-table-body" class="divide-y divide-slate-800/60">
                 <tr>
-                    <td colspan="9" class="py-8 text-center text-slate-500 italic">Memuat data portofolio...</td>
+                    <td colspan="8" class="py-8 text-center text-slate-500 italic">Memuat data portofolio...</td>
                 </tr>
             </tbody>
         </table>
@@ -499,9 +498,18 @@
             </div>
         </div>
 
-        <button type="button" onclick="closeAssetDetailModal()" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs rounded-xl transition-all cursor-pointer">
-            Tutup
-        </button>
+        <!-- Action Buttons: Edit & Jual (W-V12.7) -->
+        <div class="flex items-center gap-2 pt-2 border-t border-slate-800">
+            <button type="button" id="btn-detail-edit" onclick="triggerEditFromDetail()" class="flex-1 py-2.5 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-pen-to-square"></i> Edit Posisi
+            </button>
+            <button type="button" id="btn-detail-sell" onclick="triggerSellFromDetail()" class="flex-1 py-2.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-hand-holding-dollar"></i> Jual / Realisasi
+            </button>
+            <button type="button" onclick="closeAssetDetailModal()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-xs rounded-xl transition-all cursor-pointer">
+                Tutup
+            </button>
+        </div>
     </div>
 </div>
 {% endblock %}
@@ -648,11 +656,11 @@
         }
 
         if (filtered.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-500 italic">Tidak ada aset pada kategori ini. Klik "+ Add Asset" untuk menambah.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-500 italic">Tidak ada aset pada kategori ini. Klik "+ Add Asset" untuk menambah.</td></tr>`;
             return;
         }
 
-        tbody.innerHTML = filtered.map(h => {
+        const rowsHtml = filtered.map(h => {
             const rawName = h.name || h.symbol || '';
             const cleanName = rawName.replace(/^Saham\s+/i, '');
             const qty = Number(h.quantity || 0);
@@ -660,8 +668,8 @@
             const currPrice = Number(h.current_price || avgCost);
             const totalCost = Number(h.total_cost_basis || (qty * avgCost));
             const currVal = Number(h.current_value || (qty * currPrice));
-            const pnl = Number(h.unrealized_pnl || (currVal - totalCost));
-            const pnlPct = Number(h.unrealized_pnl_pct || (totalCost > 0 ? (pnl / totalCost) * 100 : 0));
+            const pnl = Number(h.unrealized_pnl !== undefined && h.unrealized_pnl !== null ? h.unrealized_pnl : (currVal - totalCost));
+            const pnlPct = Number(h.unrealized_pnl_pct !== undefined && h.unrealized_pnl_pct !== null ? h.unrealized_pnl_pct : (totalCost > 0 ? (pnl / totalCost) * 100 : 0));
             const isPos = pnl >= 0;
             const safeHoldingJson = JSON.stringify(h).replace(/"/g, '&quot;');
             const assetLabel = h.symbol || h.asset_class || cleanName;
@@ -685,19 +693,70 @@
                     <td class="py-3.5 text-right font-mono font-bold ${isPos ? 'text-emerald-400' : 'text-rose-400'}">
                         ${isPos ? '+' : ''}${pnlPct.toFixed(2)}%
                     </td>
-                    <td class="py-3.5 text-center">
-                        <div class="flex items-center justify-center gap-1.5">
-                            <button onclick="openEditModal(${safeHoldingJson})" class="px-2.5 py-1 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 rounded-lg text-[10px] font-bold transition-all cursor-pointer">
-                                <i class="fa-solid fa-pen-to-square mr-1"></i> Edit
-                            </button>
-                            <button onclick="openSellModal(${safeHoldingJson})" class="px-2.5 py-1 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded-lg text-[10px] font-bold transition-all cursor-pointer">
-                                <i class="fa-solid fa-hand-holding-dollar mr-1"></i> Jual
-                            </button>
-                        </div>
-                    </td>
                 </tr>
             `;
         }).join('');
+
+        // Calculate Totals for active filtered subset (W12.7-1)
+        const totalPnL = filtered.reduce((acc, h) => {
+            const qty = Number(h.quantity || 0);
+            const avgCost = Number(h.average_cost || 0);
+            const currPrice = Number(h.current_price || avgCost);
+            const totalCost = Number(h.total_cost_basis || (qty * avgCost));
+            const currVal = Number(h.current_value || (qty * currPrice));
+            const pnl = Number(h.unrealized_pnl !== undefined && h.unrealized_pnl !== null ? h.unrealized_pnl : (currVal - totalCost));
+            return acc + pnl;
+        }, 0);
+
+        const avgPnLPct = filtered.length > 0 ? (filtered.reduce((acc, h) => {
+            const qty = Number(h.quantity || 0);
+            const avgCost = Number(h.average_cost || 0);
+            const currPrice = Number(h.current_price || avgCost);
+            const totalCost = Number(h.total_cost_basis || (qty * avgCost));
+            const currVal = Number(h.current_value || (qty * currPrice));
+            const pnl = Number(h.unrealized_pnl !== undefined && h.unrealized_pnl !== null ? h.unrealized_pnl : (currVal - totalCost));
+            const pnlPct = Number(h.unrealized_pnl_pct !== undefined && h.unrealized_pnl_pct !== null ? h.unrealized_pnl_pct : (totalCost > 0 ? (pnl / totalCost) * 100 : 0));
+            return acc + pnlPct;
+        }, 0) / filtered.length) : 0;
+
+        const totalCostSum = filtered.reduce((acc, h) => {
+            const qty = Number(h.quantity || 0);
+            const avgCost = Number(h.average_cost || 0);
+            return acc + Number(h.total_cost_basis || (qty * avgCost));
+        }, 0);
+
+        const totalValSum = filtered.reduce((acc, h) => {
+            const qty = Number(h.quantity || 0);
+            const avgCost = Number(h.average_cost || 0);
+            const currPrice = Number(h.current_price || avgCost);
+            return acc + Number(h.current_value || (qty * currPrice));
+        }, 0);
+
+        const isTotalPos = totalPnL >= 0;
+        const isAvgPos = avgPnLPct >= 0;
+
+        const totalRowHtml = `
+            <tr class="bg-slate-900/90 border-t-2 border-slate-700/80 font-bold text-white shadow-inner">
+                <td class="py-3.5">
+                    <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-[10px] font-black uppercase tracking-wider">
+                        TOTAL (${filtered.length})
+                    </span>
+                </td>
+                <td class="py-3.5 text-slate-500 font-mono">-</td>
+                <td class="py-3.5 text-slate-500 font-mono">-</td>
+                <td class="py-3.5 text-slate-500 font-mono">-</td>
+                <td class="py-3.5 text-slate-200 font-mono">Rp ${Math.round(totalCostSum).toLocaleString('id-ID')}</td>
+                <td class="py-3.5 text-cyan-300 font-mono font-bold">Rp ${Math.round(totalValSum).toLocaleString('id-ID')}</td>
+                <td class="py-3.5 text-right font-mono font-extrabold ${isTotalPos ? 'text-emerald-400' : 'text-rose-400'}">
+                    ${isTotalPos ? '+' : ''}Rp ${Math.round(totalPnL).toLocaleString('id-ID')}
+                </td>
+                <td class="py-3.5 text-right font-mono font-extrabold ${isAvgPos ? 'text-emerald-400' : 'text-rose-400'}">
+                    ${isAvgPos ? '+' : ''}${avgPnLPct.toFixed(2)}%
+                </td>
+            </tr>
+        `;
+
+        tbody.innerHTML = rowsHtml + totalRowHtml;
     }
 
     function filterAssetInventory(cat, btn) {
@@ -738,7 +797,14 @@
             legend: { show: false },
             dataLabels: { enabled: false },
             tooltip: {
-                y: { formatter: (v) => 'Rp ' + Math.round(v).toLocaleString('id-ID') }
+                theme: 'dark',
+                y: {
+                    formatter: function(val, opts) {
+                        if (total <= 0) return 'Rp 0 (0%)';
+                        const pct = ((val / total) * 100).toFixed(1);
+                        return 'Rp ' + Math.round(val).toLocaleString('id-ID') + ' (' + pct + '%)';
+                    }
+                }
             }
         };
 
@@ -1053,9 +1119,12 @@
         }
     }
 
-    // Modal Handlers: Asset Detail Popup (C3)
+    // Modal Handlers: Asset Detail Popup (C3 & W-V12.7)
+    let currentDetailHolding = null;
+
     async function openAssetDetailModal(holding) {
         if (!holding) return;
+        currentDetailHolding = holding;
 
         const rawName = holding.name || holding.symbol || '';
         const cleanName = rawName.replace(/^Saham\s+/i, '');
@@ -1064,8 +1133,8 @@
         const currPrice = Number(holding.current_price || avgCost);
         const totalCost = Number(holding.total_cost_basis || (qty * avgCost));
         const currVal = Number(holding.current_value || (qty * currPrice));
-        const pnl = Number(holding.unrealized_pnl || (currVal - totalCost));
-        const pnlPct = Number(holding.unrealized_pnl_pct || (totalCost > 0 ? (pnl / totalCost) * 100 : 0));
+        const pnl = Number(holding.unrealized_pnl !== undefined && holding.unrealized_pnl !== null ? holding.unrealized_pnl : (currVal - totalCost));
+        const pnlPct = Number(holding.unrealized_pnl_pct !== undefined && holding.unrealized_pnl_pct !== null ? holding.unrealized_pnl_pct : (totalCost > 0 ? (pnl / totalCost) * 100 : 0));
         const isPos = pnl >= 0;
 
         document.getElementById('detail-asset-name').innerText = cleanName;
@@ -1113,6 +1182,20 @@
             console.warn("Failed to load asset detail transactions:", e);
             tbody.innerHTML = '<tr><td colspan="5" class="p-3 text-center text-rose-400 italic">Gagal memuat riwayat transaksi.</td></tr>';
         }
+    }
+
+    function triggerEditFromDetail() {
+        if (!currentDetailHolding) return;
+        const h = currentDetailHolding;
+        closeAssetDetailModal();
+        openEditModal(h);
+    }
+
+    function triggerSellFromDetail() {
+        if (!currentDetailHolding) return;
+        const h = currentDetailHolding;
+        closeAssetDetailModal();
+        openSellModal(h);
     }
 
     function closeAssetDetailModal() {
