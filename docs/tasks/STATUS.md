@@ -6,7 +6,7 @@
 
 | Task | File | Status | Prioritas |
 |---|---|---|---|
-| Tidak ada task aktif saat ini | - | `COMPLETED` | - |
+| W-V13 s/d W-V13.5 — menunggu verifikasi independen PM (lihat tabel di bawah) | [responses/](responses/) | `MENUNGGU VERIFIKASI PM` | - |
 
 ## Task Selesai
 
@@ -20,6 +20,12 @@
 | W-V12.1 — Integrasi Navigasi & Konsistensi Visual | [pm/2026-08-16-wv12.1-nav-integration-fix.md](pm/2026-08-16-wv12.1-nav-integration-fix.md) | `APPROVED` (2026-08-16, verifikasi independen PM — commit cff3357, 53 tests) |
 | W-V12.2 — Migrasi Portfolio Management ke Sistem W-V10 | [pm/2026-08-16-wv12.2-portfolio-page-migration.md](pm/2026-08-16-wv12.2-portfolio-page-migration.md) | `APPROVED` (commit 1dc8056, 58 tests) |
 | W-V12.3 — Live Price Refresh, Edit/Lot Input, dan Migrasi Data Nyata | [pm/2026-08-16-wv12.3-portfolio-live-price-and-ux-fixes.md](pm/2026-08-16-wv12.3-portfolio-live-price-and-ux-fixes.md) | `APPROVED` (2026-08-16, commit 94bc5c9 — 62 tests, live DB migration verified) |
+| W-V13 (P1) — Instant Search, Export CSV Transaksi, TWR/XIRR | [responses/2026-08-18-wv13-instant-search-export-twr-xirr-response.md](responses/2026-08-18-wv13-instant-search-export-twr-xirr-response.md) | `MENUNGGU VERIFIKASI PM` (2026-08-18, commit `099171a` — 87 tests passed, Track A kosong; tag Blue Chip/Small Cap/High Yield di-skip, dilaporkan ke W-V13.2) |
+| W-V13.1 (P2) — Target Allocation & Rebalancing Simulator, Risk Widget di Portfolio | [responses/2026-08-18-wv13.1-rebalancing-simulator-risk-widget-response.md](responses/2026-08-18-wv13.1-rebalancing-simulator-risk-widget-response.md) | `MENUNGGU VERIFIKASI PM` (2026-08-18, commit `c957aae` — 92 tests passed, Track A kosong; reuse engine risk W-V12, tanpa duplikasi logic) |
+| W-V13.2 (P3) — Dividend/Income Calendar & Annual Tax/Cost Breakdown | [responses/2026-08-18-wv13.2-dividend-calendar-tax-breakdown-response.md](responses/2026-08-18-wv13.2-dividend-calendar-tax-breakdown-response.md) | `MENUNGGU VERIFIKASI PM` (2026-08-18, commit `72b532b` — 96 tests passed, Track A kosong; riset kelayakan data dividen yfinance IDX = LAYAK) |
+| W-V13.5 (KRITIS) — Perbaiki Silent Demo Session Fallback (data user tercampur dengan demo) | [responses/2026-08-18-wv13.5-silent-demo-session-fallback-fix-response.md](responses/2026-08-18-wv13.5-silent-demo-session-fallback-fix-response.md) | `MENUNGGU VERIFIKASI PM` (2026-08-18, commit `402ab0e` — 100 tests passed, Track A kosong; root cause: field mismatch `session['user']` vs `session['user_id']` di route `/risk` & `/advisor`) |
+| W-V13.3 (SEDANG) — UI "Tambah Akun" dengan Nama Kustom | [responses/2026-08-18-wv13.3-add-account-custom-name-ui-response.md](responses/2026-08-18-wv13.3-add-account-custom-name-ui-response.md) | `MENUNGGU VERIFIKASI PM` (2026-08-18, commit `bb87329` — 103 tests passed, Track A kosong) |
+| W-V13.4 (TINGGI) — Perbaiki Skor Risiko Palsu (Field Mismatch) & Sector Concentration Non-Equity | [responses/2026-08-18-wv13.4-risk-score-field-mismatch-sector-fix-response.md](responses/2026-08-18-wv13.4-risk-score-field-mismatch-sector-fix-response.md) | `MENUNGGU VERIFIKASI PM` (2026-08-18, commit `f298e61` — 106 tests passed, Track A kosong) |
 
 ## Roadmap Besar (untuk konteks, lihat PDF terkait untuk detail lengkap)
 
@@ -34,7 +40,13 @@
 | W-V12.1 Nav Integration & Visual Fix | `APPROVED` |
 | W-V12.2 Portfolio Page Migration | `APPROVED` |
 | W-V12.3 Live Price Refresh, Edit/Lot Input, Migrasi Data Nyata | `APPROVED` — 62 tests passed, live DB migrated |
-| W-V13+ | Backlog — siap dikembangkan |
+| W-V13 Instant Search, Export CSV, TWR/XIRR | `MENUNGGU VERIFIKASI PM` — 87 tests passed |
+| W-V13.1 Rebalancing Simulator & Risk Widget | `MENUNGGU VERIFIKASI PM` — 92 tests passed |
+| W-V13.2 Dividend Calendar & Tax Breakdown | `MENUNGGU VERIFIKASI PM` — 96 tests passed |
+| W-V13.3 Add Account Custom Name UI | `MENUNGGU VERIFIKASI PM` — 103 tests passed |
+| W-V13.4 Risk Score Field Mismatch & Sector Fix | `MENUNGGU VERIFIKASI PM` — 106 tests passed |
+| W-V13.5 Silent Demo Session Fallback Fix (KRITIS) | `MENUNGGU VERIFIKASI PM` — 100 tests passed |
+| W-V14+ | Backlog — siap dikembangkan |
 
 ## Riwayat Singkat
 
@@ -50,3 +62,10 @@
 - 2026-08-16 (malam, lanjutan 4): Team IDEA selesai W-V12.2 — migrasi data legacy (dengan backup `.bak`, idempotent, TERBUKTI BENAR di unit test), rewire penuh `/portfolio` ke `/api/portfolio/v10/*`, tombol Sell/Buy berfungsi via transaksi SELL/BUY, endpoint legacy ditandai deprecated. Status `APPROVED`.
 - 2026-08-16 (malam, lanjutan 5): User cek `/portfolio` sendiri, kirim screenshot — sidebar & tema OK, TAPI hanya 1 aset ("DEWA") yang muncul (bukan seluruh portofolio lama), harga pasar = harga beli terus (PnL selalu 0%), tidak ada tombol Edit, Add Asset di posisi kurang pas, dan input quantity belum dalam satuan Lot. PM investigasi lebih lanjut: query langsung ke `data/users.db` membuktikan `migrate_legacy_portfolio()` dari W-V12.2 TERNYATA BELUM PERNAH benar-benar dijalankan ke database live (cuma terbukti benar di unit test dengan data sintetis). Dibuka W-V12.3.
 - 2026-08-16 (malam, lanjutan 6): Team IDEA selesai W-V12.3 — migrasi dijalankan ke database live `data/users.db` (10 aset terkonfirmasi via SQL query mentah), live price refresh engine dibangun (`price_refresh.py` via yfinance & accrued formula), tombol Edit posisi ditambahkan di UI & backend endpoint `/api/portfolio/v10/holdings/edit`, input Lot untuk saham IDX dengan auto-konversi ke lembar, tombol Add Asset dipindahkan ke header Multi-Asset Inventory card. Commit `94bc5c9`, 62 tests passed (100%). Status `APPROVED`.
+- 2026-08-18: Team IDEA submit W-V13 (P1) — Instant Search & filter Loss-Making di tabel holdings, Export CSV riwayat transaksi (UTF-8 BOM), metrik TWR/XIRR baru (`modules/performance/return_metrics.py`, Newton-Raphson + Bisection solver) dengan endpoint `/api/portfolio/v10/returns`. Tag Blue Chip/Small Cap/High Yield di-skip karena data market cap tier/yield belum terunifikasi lintas kelas aset. Commit `099171a`, 87 tests passed, Track A kosong. Status `MENUNGGU VERIFIKASI PM`.
+- 2026-08-18 (lanjutan): Team IDEA submit W-V13.1 (P2) — Widget Risk Snapshot di halaman Portfolio (reuse endpoint `/api/risk/var` & `/api/risk/alerts`, tanpa duplikasi logic), Target Allocation & Rebalancing Simulator baru (`modules/portfolio_core/rebalancer.py`, tabel `target_allocations`, simulasi indikatif SELL_REDUCE/BUY_ALLOCATE tanpa eksekusi otomatis). Commit `c957aae`, 92 tests passed, Track A kosong. Status `MENUNGGU VERIFIKASI PM`.
+- 2026-08-18 (lanjutan 2): Team IDEA submit W-V13.2 (P3) — Riset kelayakan data dividen yfinance untuk 8 saham IDX besar dinyatakan LAYAK (17-48 titik data historis per emiten), lalu dibangun Dividend/Income Calendar (kupon sukuk/deposito + proyeksi dividen saham berlabel "Estimasi") dan Annual Tax & Cost Breakdown dengan disclaimer pajak mencolok. Commit `72b532b`, 96 tests passed, Track A kosong. Status `MENUNGGU VERIFIKASI PM`.
+- 2026-08-18 (lanjutan 3): Team IDEA submit W-V13.5 (KRITIS) — bug data user tercampur dengan demo. Audit `data/users.db` membuktikan tidak ada transaksi user yang tersasar ke akun demo secara langsung; akar masalah sebenarnya adalah endpoint `/risk` & `/advisor` membaca `session.get('user', {'id': 1})` alih-alih `session['user_id']`, sehingga keliru memuat portofolio legacy `user_id=1` (~Rp 608 juta) untuk semua user. Silent auto-login demo dihapus total (redirect ke `/login` atau 401 jika sesi kosong), `@login_required` ditambahkan ke seluruh route finansial, sesi persisten 30 hari dikonfigurasi. Tidak ada modifikasi data live. Commit `402ab0e`, 100 tests passed, Track A kosong. Status `MENUNGGU VERIFIKASI PM`.
+- 2026-08-18 (lanjutan 4): Team IDEA submit W-V13.3 (SEDANG) — UI "Tambah Akun" dengan nama kustom (modal baru, tipe akun EQUITY_BROKER/BANK_DEPOSIT/CRYPTO_EXCHANGE/PHYSICAL_ASSET), badge nama akun ditampilkan di tabel holdings & riwayat transaksi untuk memudahkan pembedaan multi-akun. Commit `bb87329`, 103 tests passed, Track A kosong. Status `MENUNGGU VERIFIKASI PM`.
+- 2026-08-18 (lanjutan 5): Team IDEA submit W-V13.4 (TINGGI) — perbaikan skor risiko palsu di `/risk` (field mismatch `overall_risk_score` → `portfolio_health_score` dengan threshold LOW/MODERATE/ELEVATED yang benar), dan pembatasan scope sector concentration hanya untuk aset EQUITY (mencegah false alarm dari deposito/valas/sukuk non-saham). Commit `f298e61`, 106 tests passed, Track A kosong. Status `MENUNGGU VERIFIKASI PM`.
+- 2026-08-18 (sinkronisasi dokumen): `STATUS.md` disinkronkan — sebelumnya cuma tercatat sampai W-V12.3 meski 6 task tambahan (W-V13 s/d W-V13.5) sudah dikerjakan & didokumentasikan di `docs/tasks/responses/`. Catatan: seluruh task W-V13.x berstatus `MENUNGGU VERIFIKASI PM`, BUKAN `APPROVED` — setiap file response secara eksplisit menyatakan tidak boleh menulis "APPROVED" sebelum diverifikasi independen oleh PM.
