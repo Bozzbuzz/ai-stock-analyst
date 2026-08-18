@@ -2089,7 +2089,7 @@ def advisor_page():
 @app.route('/api/advisor/analyze', methods=['POST'])
 @login_required
 def api_advisor_analyze():
-    user_id = session.get('user_id')
+    user_id = session.get('user_id') or (session.get('user', {}).get('id') if isinstance(session.get('user'), dict) else None)
     data = analyze_user_portfolio(user_id)
     return jsonify(data)
 
@@ -2097,7 +2097,7 @@ def api_advisor_analyze():
 @app.route('/api/advisor/recommendations', methods=['POST'])
 @login_required
 def api_advisor_recommendations():
-    user_id = session.get('user_id')
+    user_id = session.get('user_id') or (session.get('user', {}).get('id') if isinstance(session.get('user'), dict) else None)
     force = (request.json or {}).get('force_refresh', False)
     data = generate_portfolio_recommendations(user_id, force_refresh=force)
     return jsonify(data)
@@ -2106,7 +2106,7 @@ def api_advisor_recommendations():
 @app.route('/api/advisor/chat', methods=['POST'])
 @login_required
 def api_advisor_chat():
-    user_id = session.get('user_id')
+    user_id = session.get('user_id') or (session.get('user', {}).get('id') if isinstance(session.get('user'), dict) else None)
     payload = request.json or {}
     query = payload.get('query', '').strip()
     if not query:
@@ -2115,14 +2115,13 @@ def api_advisor_chat():
     return jsonify(res)
 
 
-@app.route('/api/advisor/report', methods=['GET'])
+@app.route('/api/advisor/report', methods=['GET', 'POST'])
 @login_required
 def api_advisor_report():
-    user_id = session.get('user_id')
-    format_type = request.args.get('format', 'json').lower()
+    user_id = session.get('user_id') or (session.get('user', {}).get('id') if isinstance(session.get('user'), dict) else None)
+    format_type = (request.args.get('format') or (request.json or {}).get('format', 'json')).lower()
     if format_type == 'pdf':
         pdf_path = export_portfolio_report_pdf(user_id)
-        from flask import send_file
         return send_file(pdf_path, as_attachment=True, download_name=f"portfolio_report_user_{user_id}.pdf")
     else:
         report_data = generate_portfolio_report_json(user_id)
@@ -2144,7 +2143,7 @@ def risk_dashboard_view():
 @app.route('/api/risk/var', methods=['GET'])
 @login_required
 def api_risk_var():
-    user_id = session.get('user_id')
+    user_id = session.get('user_id') or (session.get('user', {}).get('id') if isinstance(session.get('user'), dict) else None)
     account_id = request.args.get('account_id', type=int)
     horizon = request.args.get('horizon_days', default=1, type=int)
     res = calculate_portfolio_var(user_id, account_id=account_id, time_horizon_days=horizon)
@@ -2154,7 +2153,7 @@ def api_risk_var():
 @app.route('/api/risk/stress-test', methods=['GET'])
 @login_required
 def api_risk_stress_test():
-    user_id = session.get('user_id')
+    user_id = session.get('user_id') or (session.get('user', {}).get('id') if isinstance(session.get('user'), dict) else None)
     account_id = request.args.get('account_id', type=int)
     macro_res = run_macro_stress_tests(user_id, account_id=account_id)
     hist_res = run_historical_stress_tests(user_id, account_id=account_id)
@@ -2171,7 +2170,7 @@ def api_risk_stress_test():
 @app.route('/api/risk/drawdown', methods=['GET'])
 @login_required
 def api_risk_drawdown():
-    user_id = session.get('user_id')
+    user_id = session.get('user_id') or (session.get('user', {}).get('id') if isinstance(session.get('user'), dict) else None)
     account_id = request.args.get('account_id', type=int)
     res = analyze_portfolio_drawdown(user_id, account_id=account_id)
     return jsonify(res)
@@ -2180,7 +2179,7 @@ def api_risk_drawdown():
 @app.route('/api/risk/correlation', methods=['GET'])
 @login_required
 def api_risk_correlation():
-    user_id = session.get('user_id')
+    user_id = session.get('user_id') or (session.get('user', {}).get('id') if isinstance(session.get('user'), dict) else None)
     account_id = request.args.get('account_id', type=int)
     res = calculate_correlation_risk_metrics(user_id, account_id=account_id)
     return jsonify(res)
@@ -2189,7 +2188,7 @@ def api_risk_correlation():
 @app.route('/api/risk/attribution', methods=['GET'])
 @login_required
 def api_risk_attribution():
-    user_id = session.get('user_id')
+    user_id = session.get('user_id') or (session.get('user', {}).get('id') if isinstance(session.get('user'), dict) else None)
     account_id = request.args.get('account_id', type=int)
     res = calculate_risk_factor_attribution(user_id, account_id=account_id)
     return jsonify(res)
@@ -2198,7 +2197,7 @@ def api_risk_attribution():
 @app.route('/api/risk/alerts', methods=['GET'])
 @login_required
 def api_risk_alerts():
-    user_id = session.get('user_id')
+    user_id = session.get('user_id') or (session.get('user', {}).get('id') if isinstance(session.get('user'), dict) else None)
     account_id = request.args.get('account_id', type=int)
     var_th = request.args.get('var_threshold', default=3.0, type=float)
     dd_th = request.args.get('drawdown_threshold', default=15.0, type=float)

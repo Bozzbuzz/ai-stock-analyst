@@ -494,10 +494,12 @@ async function fetchRiskAlerts() {
         const data = await res.json();
         if (data.status !== 'SUCCESS') return;
 
-        // Update Overall Health Score
-        const score = data.overall_risk_score ?? 85;
+        // Update Overall Health Score (W13.4-1 Fix)
+        const score = data.portfolio_health_score !== undefined ? data.portfolio_health_score : (data.overall_risk_score ?? 100);
         document.getElementById('risk-health-score').innerText = `${score}/100`;
-        document.getElementById('risk-health-status').innerText = data.overall_risk_level ? `Level: ${data.overall_risk_level}` : 'Status Optimal';
+        
+        const levelText = score >= 80 ? 'LOW RISK' : (score >= 60 ? 'MODERATE' : 'ELEVATED RISK');
+        document.getElementById('risk-health-status').innerText = `Level: ${levelText}`;
         
         const bar = document.getElementById('risk-health-bar');
         if (bar) bar.style.width = `${score}%`;

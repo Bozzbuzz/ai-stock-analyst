@@ -11,6 +11,7 @@ from database.db import get_db_connection
 from modules.portfolio_core.account import get_user_accounts, get_cash_balance
 from modules.portfolio_core.holdings_engine import get_account_holdings
 from modules.portfolio_core.equity_enricher import enrich_equity_holding
+from modules.portfolio import resolve_sector
 
 logger = logging.getLogger("modules.advisor.portfolio_analyzer")
 
@@ -73,6 +74,7 @@ def analyze_user_portfolio(
                 h["fair_value"] = intel.get("intrinsic_value")
                 h["technical_score"] = intel.get("smart_score")
                 h["market_regime"] = intel.get("market_regime")
+                h["sector"] = h.get("sector") or intel.get("sector") or resolve_sector(h.get("symbol", ""))
 
             val = float(h.get("current_value", 0.0))
             asset_class_values[h_class] = asset_class_values.get(h_class, 0.0) + val
@@ -87,8 +89,9 @@ def analyze_user_portfolio(
         for acls, aval in asset_class_values.items():
             asset_allocation[acls] = round((aval / total_portfolio_value) * 100, 2)
 
-    # 2. Sector Allocation for Equities (%)
+    # 2. Sector Allocation for Equities (%) - Scoped to Equity Only (W13.4-2)
     sector_values: Dict[str, float] = {}
+    total_equity_value = sum(float(h.get("current_value", 0.0)) for h in all_holdings if h.get("asset_class") == "EQUITY")
     for h in all_holdings:
         if h.get("asset_class") == "EQUITY":
             sec = h.get("sector") or "Unclassified"
@@ -96,9 +99,9 @@ def analyze_user_portfolio(
             sector_values[sec] = sector_values.get(sec, 0.0) + val
 
     sector_allocation: Dict[str, float] = {}
-    if total_holdings_value > 0:
+    if total_equity_value > 0:
         for sec, sval in sector_values.items():
-            sector_allocation[sec] = round((sval / total_holdings_value) * 100, 2)
+            sector_allocation[sec] = round((sval / total_equity_value) * 100, 2)
 
     # 3. Holding Weights & Concentration Risk (HHI)
     holding_weights: List[Dict[str, Any]] = []
@@ -118,6 +121,7 @@ def analyze_user_portfolio(
             "symbol": h.get("symbol"),
             "name": h.get("name") or h.get("symbol"),
             "asset_class": h.get("asset_class"),
+            "sector": h.get("sector"),
             "current_value": val,
             "weight_pct": weight_pct,
             "unrealized_pnl": float(h.get("unrealized_pnl", 0.0)),

@@ -48,13 +48,16 @@ def calculate_risk_factor_attribution(
     cr_w = _w(allocation, "CRYPTO")
     equity_beta_exposure = round((eq_w * 1.0 + cr_w * 2.5) / 100.0, 2)
 
-    # 2. Sector Concentration Factor
+    # 2. Sector Concentration Factor (EQUITY ONLY - W13.4-2)
     top_sector_pct = 0.0
     top_sector_name = "N/A"
-    for sec, info in sector_alloc.items():
-        w = float(info.get("weight_pct", 0.0)) if isinstance(info, dict) else float(info)
-        if w > top_sector_pct:
-            top_sector_pct = w
+
+    for sec, w in sector_alloc.items():
+        if sec in ["Unknown", "Unclassified", "N/A"]:
+            continue
+        weight = float(w.get("weight_pct", 0.0)) if isinstance(w, dict) else float(w)
+        if weight > top_sector_pct:
+            top_sector_pct = weight
             top_sector_name = sec
 
     # 3. Single-Asset Concentration Factor
@@ -106,7 +109,7 @@ def calculate_risk_factor_attribution(
         breaches.append({
             "type": "SECTOR_CONCENTRATION",
             "severity": "CRITICAL" if top_sector_pct > 40.0 else "WARNING",
-            "message": f"Sector '{top_sector_name}' ({top_sector_pct:.1f}%) exceeds maximum recommended threshold of 25.0%."
+            "message": f"Sector '{top_sector_name}' ({top_sector_pct:.1f}% dari alokasi saham) exceeds maximum recommended threshold of 25.0%."
         })
 
     if phys_w > 10.0:
