@@ -1,5 +1,7 @@
 import sys
 import os
+import datetime
+from datetime import timedelta
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -288,28 +290,17 @@ app = Flask(__name__)
 app.secret_key = os.getenv("FLASK_SECRET_KEY", "ai-stock-analyst-secure-production-secret-key-2026")
 app.config['SESSION_COOKIE_HTTPONLY'] = True
 app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
+app.config['PERMANENT_SESSION_LIFETIME'] = datetime.timedelta(days=30)
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
 
 def login_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
-        if not session.get('user_id'):
-            demo_user = auth.get_user_by_email("demo@stockanalyst.ai")
-            if not demo_user:
-                demo_user, _ = auth.register_user("demo@stockanalyst.ai", "DemoPassword123!", "Demo User")
-                if demo_user and "verification_code" in demo_user:
-                    auth.verify_email_code("demo@stockanalyst.ai", demo_user["verification_code"])
-                    demo_user = auth.get_user_by_email("demo@stockanalyst.ai")
-            if demo_user:
-                session['user_id'] = demo_user['id']
-                session['user_email'] = demo_user['email']
-                session['user_name'] = demo_user['full_name']
-                session['user_role'] = demo_user['role']
-                return f(*args, **kwargs)
-
+        user_id = session.get('user_id') or (session.get('user', {}).get('id') if isinstance(session.get('user'), dict) else None)
+        if not user_id:
             if request.path.startswith('/api/'):
                 return jsonify({"error": "Unauthorized. Silakan login terlebih dahulu."}), 401
-            return redirect(url_for('login'))
+            return redirect(url_for('login', next=request.url))
         return f(*args, **kwargs)
     return decorated_function
 
@@ -387,13 +378,17 @@ def api_login():
     if err:
         return jsonify({"error": err}), 400
 
+    session.permanent = True
     session['user_id'] = user['id']
     session['user_email'] = user['email']
     session['user_name'] = user['full_name']
     session['user_role'] = user['role']
-
-    if remember_me:
-        session.permanent = True
+    session['user'] = {
+        'id': user['id'],
+        'email': user['email'],
+        'full_name': user['full_name'],
+        'role': user['role']
+    }
 
     return jsonify({
         "success": True,
@@ -479,10 +474,17 @@ def auth_google():
         demo_email = request.args.get('email', 'alex.quant@gmail.com')
         demo_name = request.args.get('name', 'Alex Quant')
         user = auth.upsert_google_user(demo_email, demo_name)
+        session.permanent = True
         session['user_id'] = user['id']
         session['user_email'] = user['email']
         session['user_name'] = user['full_name']
         session['user_role'] = user['role']
+        session['user'] = {
+            'id': user['id'],
+            'email': user['email'],
+            'full_name': user['full_name'],
+            'role': user['role']
+        }
         return redirect(url_for('index'))
 
 @app.route('/auth/google/callback')
@@ -523,10 +525,17 @@ def auth_google_callback():
 
         if email:
             user = auth.upsert_google_user(email, full_name)
+            session.permanent = True
             session['user_id'] = user['id']
             session['user_email'] = user['email']
             session['user_name'] = user['full_name']
             session['user_role'] = user['role']
+            session['user'] = {
+                'id': user['id'],
+                'email': user['email'],
+                'full_name': user['full_name'],
+                'role': user['role']
+            }
             return redirect(url_for('index'))
     except Exception as e:
         logger.error(f"Google OAuth callback error: {e}")
@@ -2071,32 +2080,33 @@ Jawablah pertanyaan baru pengguna di atas dengan merujuk data konteks halaman ji
 # ============================================================================
 
 @app.route('/advisor')
+@login_required
 def advisor_page():
-    user = session.get('user')
+    user = session.get('user') or {'id': session.get('user_id'), 'email': session.get('user_email')}
     return render_template('advisor_dashboard.html', user=user, active_page='advisor')
 
 
 @app.route('/api/advisor/analyze', methods=['POST'])
+@login_required
 def api_advisor_analyze():
-    user = session.get('user', {})
-    user_id = user.get('id', 1)
+    user_id = session.get('user_id')
     data = analyze_user_portfolio(user_id)
     return jsonify(data)
 
 
 @app.route('/api/advisor/recommendations', methods=['POST'])
+@login_required
 def api_advisor_recommendations():
-    user = session.get('user', {})
-    user_id = user.get('id', 1)
+    user_id = session.get('user_id')
     force = (request.json or {}).get('force_refresh', False)
     data = generate_portfolio_recommendations(user_id, force_refresh=force)
     return jsonify(data)
 
 
 @app.route('/api/advisor/chat', methods=['POST'])
+@login_required
 def api_advisor_chat():
-    user = session.get('user', {})
-    user_id = user.get('id', 1)
+    user_id = session.get('user_id')
     payload = request.json or {}
     query = payload.get('query', '').strip()
     if not query:
@@ -2106,9 +2116,9 @@ def api_advisor_chat():
 
 
 @app.route('/api/advisor/report', methods=['GET'])
+@login_required
 def api_advisor_report():
-    user = session.get('user', {})
-    user_id = user.get('id', 1)
+    user_id = session.get('user_id')
     format_type = request.args.get('format', 'json').lower()
     if format_type == 'pdf':
         pdf_path = export_portfolio_report_pdf(user_id)
@@ -2124,16 +2134,17 @@ def api_advisor_report():
 # -------------------------------------------------------------
 
 @app.route('/risk')
+@login_required
 def risk_dashboard_view():
     """Renders the Risk Management & Portfolio Stress Testing dashboard."""
-    user = session.get('user', {'id': 1, 'email': 'demo@example.com'})
+    user = session.get('user') or {'id': session.get('user_id'), 'email': session.get('user_email')}
     return render_template('risk_dashboard.html', user=user)
 
 
 @app.route('/api/risk/var', methods=['GET'])
+@login_required
 def api_risk_var():
-    user = session.get('user', {'id': 1})
-    user_id = user.get('id', 1)
+    user_id = session.get('user_id')
     account_id = request.args.get('account_id', type=int)
     horizon = request.args.get('horizon_days', default=1, type=int)
     res = calculate_portfolio_var(user_id, account_id=account_id, time_horizon_days=horizon)
@@ -2141,9 +2152,9 @@ def api_risk_var():
 
 
 @app.route('/api/risk/stress-test', methods=['GET'])
+@login_required
 def api_risk_stress_test():
-    user = session.get('user', {'id': 1})
-    user_id = user.get('id', 1)
+    user_id = session.get('user_id')
     account_id = request.args.get('account_id', type=int)
     macro_res = run_macro_stress_tests(user_id, account_id=account_id)
     hist_res = run_historical_stress_tests(user_id, account_id=account_id)
@@ -2158,36 +2169,36 @@ def api_risk_stress_test():
 
 
 @app.route('/api/risk/drawdown', methods=['GET'])
+@login_required
 def api_risk_drawdown():
-    user = session.get('user', {'id': 1})
-    user_id = user.get('id', 1)
+    user_id = session.get('user_id')
     account_id = request.args.get('account_id', type=int)
     res = analyze_portfolio_drawdown(user_id, account_id=account_id)
     return jsonify(res)
 
 
 @app.route('/api/risk/correlation', methods=['GET'])
+@login_required
 def api_risk_correlation():
-    user = session.get('user', {'id': 1})
-    user_id = user.get('id', 1)
+    user_id = session.get('user_id')
     account_id = request.args.get('account_id', type=int)
     res = calculate_correlation_risk_metrics(user_id, account_id=account_id)
     return jsonify(res)
 
 
 @app.route('/api/risk/attribution', methods=['GET'])
+@login_required
 def api_risk_attribution():
-    user = session.get('user', {'id': 1})
-    user_id = user.get('id', 1)
+    user_id = session.get('user_id')
     account_id = request.args.get('account_id', type=int)
     res = calculate_risk_factor_attribution(user_id, account_id=account_id)
     return jsonify(res)
 
 
 @app.route('/api/risk/alerts', methods=['GET'])
+@login_required
 def api_risk_alerts():
-    user = session.get('user', {'id': 1})
-    user_id = user.get('id', 1)
+    user_id = session.get('user_id')
     account_id = request.args.get('account_id', type=int)
     var_th = request.args.get('var_threshold', default=3.0, type=float)
     dd_th = request.args.get('drawdown_threshold', default=15.0, type=float)
