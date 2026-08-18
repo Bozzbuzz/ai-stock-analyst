@@ -106,6 +106,10 @@
             <p class="text-slate-400 text-xs mt-0.5">Daftar lengkap kepemilikan aset dengan rincian modal awal, total value market, dan PnL nominal.</p>
         </div>
         <div class="flex items-center gap-2 self-start sm:self-center">
+            <button onclick="openAddAccountModal()" class="px-3.5 py-2 bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-plus-circle text-xs text-cyan-400"></i>
+                <span>Tambah Akun</span>
+            </button>
             <button onclick="openIncomeModal()" class="px-3.5 py-2 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-sm">
                 <i class="fa-solid fa-coins text-xs"></i>
                 <span>Catat Dividen/Bunga</span>
@@ -957,6 +961,54 @@
         </form>
     </div>
 </div>
+
+<!-- Modal 8: Add Custom Account Modal (W-V13.3) -->
+<div id="add-account-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-[#050811]/80 backdrop-blur-sm" onclick="closeAddAccountModal()"></div>
+    <div class="relative w-full max-w-md glass-card rounded-2xl border border-cyan-500/30 shadow-2xl p-6 z-10 space-y-4">
+        <div class="flex justify-between items-center pb-3 border-b border-slate-800">
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-plus-circle text-cyan-400"></i>
+                <span>Tambah Akun / Portofolio Baru</span>
+            </h3>
+            <button onclick="closeAddAccountModal()" class="text-slate-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <form id="add-account-form" onsubmit="submitAddAccount(event)" class="space-y-4">
+            <div class="flex flex-col space-y-1">
+                <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Nama Akun / Portofolio</label>
+                <input id="new-acc-name" required class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" placeholder="Contoh: Porto Satu, Mandiri Sekuritas, Tabungan Deposito" type="text">
+            </div>
+
+            <div class="flex flex-col space-y-1">
+                <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Tipe Akun</label>
+                <select id="new-acc-type" required class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
+                    <option value="EQUITY_BROKER">Sekuritas Saham (EQUITY_BROKER)</option>
+                    <option value="BANK_DEPOSIT">Bank & Deposito (BANK_DEPOSIT)</option>
+                    <option value="CRYPTO_EXCHANGE">Kripto Exchange (CRYPTO_EXCHANGE)</option>
+                    <option value="PHYSICAL_ASSET">Aset Fisik / Emas (PHYSICAL_ASSET)</option>
+                </select>
+            </div>
+
+            <div class="flex flex-col space-y-1">
+                <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Nomor Rekening / RDN (Opsional)</label>
+                <input id="new-acc-number" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" placeholder="Contoh: 123-456-7890" type="text">
+            </div>
+
+            <div class="flex flex-col space-y-1">
+                <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Mata Uang Dasar</label>
+                <select id="new-acc-currency" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
+                    <option value="IDR">IDR (Rupiah Indonesia)</option>
+                    <option value="USD">USD (Dolar Amerika)</option>
+                </select>
+            </div>
+
+            <button type="submit" id="btn-submit-add-acc" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-xs rounded-xl hover:opacity-90 transition-all cursor-pointer">
+                Buat Akun Portofolio
+            </button>
+        </form>
+    </div>
+</div>
 {% endblock %}
 
 {% block page_scripts %}
@@ -1168,10 +1220,13 @@
             return `
                 <tr class="hover:bg-slate-800/40 transition-colors">
                     <td class="py-3.5 font-bold">
-                        <button type="button" onclick="openAssetDetailModal(${safeHoldingJson})" class="px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-cyan-500/10 text-cyan-400 hover:text-cyan-300 border border-slate-700/80 hover:border-cyan-500/30 font-mono text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 shadow-sm" title="Klik untuk rincian: ${cleanName}">
-                            <i class="fa-solid fa-layer-group text-[10px] text-cyan-500/70"></i>
-                            <span>${assetLabel}</span>
-                        </button>
+                        <div class="inline-flex items-center gap-1.5 flex-wrap">
+                            <button type="button" onclick="openAssetDetailModal(${safeHoldingJson})" class="px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-cyan-500/10 text-cyan-400 hover:text-cyan-300 border border-slate-700/80 hover:border-cyan-500/30 font-mono text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 shadow-sm" title="Klik untuk rincian: ${cleanName}">
+                                <i class="fa-solid fa-layer-group text-[10px] text-cyan-500/70"></i>
+                                <span>${assetLabel}</span>
+                            </button>
+                            ${h.institution_name ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-400 border border-slate-700/60 font-sans">${h.institution_name}</span>` : ''}
+                        </div>
                     </td>
                     <td class="py-3.5 text-slate-300 font-mono">${qty.toLocaleString('id-ID', { maximumFractionDigits: 4 })}</td>
                     <td class="py-3.5 text-slate-300 font-mono">Rp ${Math.round(avgCost).toLocaleString('id-ID')}</td>
@@ -2717,6 +2772,70 @@
             }
         } catch (e) {
             console.warn("Failed to fetch tax summary:", e);
+        }
+    }
+
+    // W13.3-1: Add Custom Account Modal Handlers
+    function openAddAccountModal() {
+        const modal = document.getElementById('add-account-modal');
+        if (modal) {
+            document.getElementById('new-acc-name').value = '';
+            document.getElementById('new-acc-number').value = '';
+            document.getElementById('new-acc-type').value = 'EQUITY_BROKER';
+            document.getElementById('new-acc-currency').value = 'IDR';
+            modal.classList.remove('hidden');
+        }
+    }
+
+    function closeAddAccountModal() {
+        const modal = document.getElementById('add-account-modal');
+        if (modal) modal.classList.add('hidden');
+    }
+
+    async function submitAddAccount(event) {
+        event.preventDefault();
+        const name = document.getElementById('new-acc-name').value.trim();
+        const type = document.getElementById('new-acc-type').value;
+        const number = document.getElementById('new-acc-number').value.trim();
+        const currency = document.getElementById('new-acc-currency').value;
+
+        if (!name) {
+            alert("Nama akun/portofolio wajib diisi.");
+            return;
+        }
+
+        const btn = document.getElementById('btn-submit-add-acc');
+        btn.disabled = true;
+        btn.innerText = "Membuat Akun...";
+
+        try {
+            const res = await fetch('/api/portfolio/v10/accounts/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    institution_name: name,
+                    account_type: type,
+                    account_number: number,
+                    currency: currency
+                })
+            });
+
+            const data = await res.json();
+            if (res.ok && data.success) {
+                closeAddAccountModal();
+                await fetchPortfolioStats();
+                if (typeof showToast === 'function') {
+                    showToast(`Akun "${name}" berhasil dibuat!`, "success");
+                }
+            } else {
+                alert(data.error || "Gagal membuat akun.");
+            }
+        } catch (e) {
+            console.error("Error creating account:", e);
+            alert("Terjadi kesalahan sistem saat membuat akun.");
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Buat Akun Portofolio";
         }
     }
 </script>
