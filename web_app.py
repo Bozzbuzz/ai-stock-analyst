@@ -30,7 +30,7 @@ if api_key:
     genai.configure(api_key=api_key)
 
 # Setup Claude API Key
-claude_api_key = os.environ.get("CLAUDE_API_KEY", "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")
+claude_api_key = os.environ.get("CLAUDE_API_KEY")
 
 # Pastikan directory root masuk sys.path agar modul bisa diimport
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -287,7 +287,7 @@ def analyze_sentiment(title, summary):
 app = Flask(__name__)
 
 # Session & Auth Security Config
-app.secret_key = os.getenv("FLASK_SECRET_KEY", "ai-stock-analyst-secure-production-secret-key-2026")
+app.secret_key = os.getenv("FLASK_SECRET_KEY") or os.urandom(32).hex()
 app.config['SESSION_COOKIE_HTTPONLY'] = True
 app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 app.config['PERMANENT_SESSION_LIFETIME'] = datetime.timedelta(days=30)
@@ -2206,5 +2206,8 @@ def api_risk_alerts():
 
 
 if __name__ == '__main__':
-    # Jalankan di semua network interfaces agar bisa diakses dari device lain
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    # host 0.0.0.0 agar bisa diakses dari device lain di jaringan yang sama (iPad, HP).
+    # debug default mati: debugger Werkzeug memungkinkan eksekusi kode arbitrer
+    # dari siapa pun yang bisa menjangkau port ini. Aktifkan hanya via FLASK_DEBUG=1.
+    debug_mode = os.getenv("FLASK_DEBUG", "").lower() in ("1", "true", "yes")
+    app.run(host='0.0.0.0', port=5000, debug=debug_mode)

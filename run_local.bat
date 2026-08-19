@@ -17,9 +17,17 @@ venv\Scripts\python.exe -m pip install -r requirements.txt
 
 echo.
 echo ====================================================
-echo Running web_app.py at http://127.0.0.1:5000/
-echo Press Ctrl+C in this window to stop the server.
+echo   AKSES DARI KOMPUTER INI:
+echo   http://127.0.0.1:5000/
+echo.
+echo   AKSES DARI IPAD / HP (WiFi yang sama):
+for /f "tokens=2 delims=:" %%a in ('ipconfig ^| findstr /c:"IPv4"') do (
+    for /f "tokens=1" %%b in ("%%a") do echo   http://%%b:5000/
+)
+echo.
+echo   Tekan Ctrl+C untuk menghentikan server.
 echo ====================================================
+echo.
 venv\Scripts\python.exe web_app.py
 
 pause
