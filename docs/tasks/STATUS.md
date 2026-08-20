@@ -2,24 +2,13 @@
 
 > Team IDEA: cek file ini dulu sebelum mulai sesi kerja baru di Antigravity.
 
-> ⚠️ **WAJIB SYNC DULU (2026-08-20)**: PM mendeteksi repo lokal Team IDEA dan `main` di GitHub tidak sinkron.
-> Lokal Team IDEA sudah menandai W-V13 s/d W-V13.5 sebagai `APPROVED` (menutup status "MENUNGGU VERIFIKASI PM"
-> di tabel bawah), tapi perubahan itu belum pernah di-`push`. Sebaliknya, task **W-V14** & **W-V14.1** baru saja
-> di-merge ke `main` dan belum ada di repo lokal manapun. Sebelum mulai kerja apa pun:
-> 1. `git pull origin main` — ambil W-V14/W-V14.1 dan histori terbaru.
-> 2. `git push origin main` — kirim balik status approval W-V13.x yang sudah update di lokal (setelah dipastikan
->    tidak konflik dengan histori di atas).
-> 3. Verifikasi `git log --oneline -5` di lokal sama dengan `git log --oneline -5` di GitHub `main` sebelum lanjut.
-> GitHub `main` adalah single source of truth — jangan kerjakan task baru dari state lokal yang belum tersinkron.
-
 ## Task Aktif
 
 | Task | File | Status | Prioritas |
 |---|---|---|---|
-| W-V13 s/d W-V13.5 — menunggu verifikasi independen PM (lihat tabel di bawah) | [responses/](responses/) | `MENUNGGU VERIFIKASI PM` | - |
 | W-V14 (P1) — AI Advisor: Konektivitas Penuh ke Portfolio | [pm/2026-08-19-wv14-ai-advisor-portfolio-connectivity.md](pm/2026-08-19-wv14-ai-advisor-portfolio-connectivity.md) | `BELUM DIKERJAKAN` | TINGGI |
-| W-V14.1 (P2) — AI Advisor: Perbaikan UI/UX & Design Handoff | [pm/2026-08-19-wv14.1-ai-advisor-uiux-redesign.md](pm/2026-08-19-wv14.1-ai-advisor-uiux-redesign.md) | `BELUM DIKERJAKAN` | SEDANG |
 | W-V15 (P1) — Macro Economic Context Layer (BI Rate, Inflasi, Kurs) — Fase 1 dari epic Net Worth Intelligence | [pm/2026-08-20-wv15-macro-economic-context-layer.md](pm/2026-08-20-wv15-macro-economic-context-layer.md) | `BELUM DIKERJAKAN` | TINGGI |
+| W-V14.1 (P2) — AI Advisor: Perbaikan UI/UX & Design Handoff | [pm/2026-08-19-wv14.1-ai-advisor-uiux-redesign.md](pm/2026-08-19-wv14.1-ai-advisor-uiux-redesign.md) | `BELUM DIKERJAKAN` | SEDANG |
 
 ## Task Selesai
 
@@ -33,12 +22,12 @@
 | W-V12.1 — Integrasi Navigasi & Konsistensi Visual | [pm/2026-08-16-wv12.1-nav-integration-fix.md](pm/2026-08-16-wv12.1-nav-integration-fix.md) | `APPROVED` (2026-08-16, verifikasi independen PM — commit cff3357, 53 tests) |
 | W-V12.2 — Migrasi Portfolio Management ke Sistem W-V10 | [pm/2026-08-16-wv12.2-portfolio-page-migration.md](pm/2026-08-16-wv12.2-portfolio-page-migration.md) | `APPROVED` (commit 1dc8056, 58 tests) |
 | W-V12.3 — Live Price Refresh, Edit/Lot Input, dan Migrasi Data Nyata | [pm/2026-08-16-wv12.3-portfolio-live-price-and-ux-fixes.md](pm/2026-08-16-wv12.3-portfolio-live-price-and-ux-fixes.md) | `APPROVED` (2026-08-16, commit 94bc5c9 — 62 tests, live DB migration verified) |
-| W-V13 (P1) — Instant Search, Export CSV Transaksi, TWR/XIRR | [responses/2026-08-18-wv13-instant-search-export-twr-xirr-response.md](responses/2026-08-18-wv13-instant-search-export-twr-xirr-response.md) | `MENUNGGU VERIFIKASI PM` (2026-08-18, commit `099171a` — 87 tests passed, Track A kosong; tag Blue Chip/Small Cap/High Yield di-skip, dilaporkan ke W-V13.2) |
-| W-V13.1 (P2) — Target Allocation & Rebalancing Simulator, Risk Widget di Portfolio | [responses/2026-08-18-wv13.1-rebalancing-simulator-risk-widget-response.md](responses/2026-08-18-wv13.1-rebalancing-simulator-risk-widget-response.md) | `MENUNGGU VERIFIKASI PM` (2026-08-18, commit `c957aae` — 92 tests passed, Track A kosong; reuse engine risk W-V12, tanpa duplikasi logic) |
-| W-V13.2 (P3) — Dividend/Income Calendar & Annual Tax/Cost Breakdown | [responses/2026-08-18-wv13.2-dividend-calendar-tax-breakdown-response.md](responses/2026-08-18-wv13.2-dividend-calendar-tax-breakdown-response.md) | `MENUNGGU VERIFIKASI PM` (2026-08-18, commit `72b532b` — 96 tests passed, Track A kosong; riset kelayakan data dividen yfinance IDX = LAYAK) |
-| W-V13.5 (KRITIS) — Perbaiki Silent Demo Session Fallback (data user tercampur dengan demo) | [responses/2026-08-18-wv13.5-silent-demo-session-fallback-fix-response.md](responses/2026-08-18-wv13.5-silent-demo-session-fallback-fix-response.md) | `MENUNGGU VERIFIKASI PM` (2026-08-18, commit `402ab0e` — 100 tests passed, Track A kosong; root cause: field mismatch `session['user']` vs `session['user_id']` di route `/risk` & `/advisor`) |
-| W-V13.3 (SEDANG) — UI "Tambah Akun" dengan Nama Kustom | [responses/2026-08-18-wv13.3-add-account-custom-name-ui-response.md](responses/2026-08-18-wv13.3-add-account-custom-name-ui-response.md) | `MENUNGGU VERIFIKASI PM` (2026-08-18, commit `bb87329` — 103 tests passed, Track A kosong) |
-| W-V13.4 (TINGGI) — Perbaiki Skor Risiko Palsu (Field Mismatch) & Sector Concentration Non-Equity | [responses/2026-08-18-wv13.4-risk-score-field-mismatch-sector-fix-response.md](responses/2026-08-18-wv13.4-risk-score-field-mismatch-sector-fix-response.md) | `MENUNGGU VERIFIKASI PM` (2026-08-18, commit `f298e61` — 106 tests passed, Track A kosong) |
+| W-V13 (P1) — Instant Search, Export CSV Transaksi, TWR/XIRR | [responses/2026-08-18-wv13-instant-search-export-twr-xirr-response.md](responses/2026-08-18-wv13-instant-search-export-twr-xirr-response.md) | `APPROVED` (2026-08-18, commit `099171a` — 87 tests passed, Track A kosong) |
+| W-V13.1 (P2) — Target Allocation & Rebalancing Simulator, Risk Widget di Portfolio | [responses/2026-08-18-wv13.1-rebalancing-simulator-risk-widget-response.md](responses/2026-08-18-wv13.1-rebalancing-simulator-risk-widget-response.md) | `APPROVED` (2026-08-18, commit `c957aae` — 92 tests passed, Track A kosong) |
+| W-V13.2 (P3) — Dividend/Income Calendar & Annual Tax/Cost Breakdown | [responses/2026-08-18-wv13.2-dividend-calendar-tax-breakdown-response.md](responses/2026-08-18-wv13.2-dividend-calendar-tax-breakdown-response.md) | `APPROVED` (2026-08-18, commit `72b532b` — 96 tests passed, Track A kosong) |
+| W-V13.3 (SEDANG) — UI "Tambah Akun" dengan Nama Kustom | [responses/2026-08-18-wv13.3-add-account-custom-name-ui-response.md](responses/2026-08-18-wv13.3-add-account-custom-name-ui-response.md) | `APPROVED` (2026-08-18, commit `bb87329` — 103 tests passed, Track A kosong) |
+| W-V13.4 (TINGGI) — Perbaiki Skor Risiko Palsu (Field Mismatch) & Sector Concentration Non-Equity | [responses/2026-08-18-wv13.4-risk-score-field-mismatch-sector-fix-response.md](responses/2026-08-18-wv13.4-risk-score-field-mismatch-sector-fix-response.md) | `APPROVED` (2026-08-18, commit `f298e61` — 106 tests passed, Track A kosong) |
+| W-V13.5 (KRITIS) — Perbaiki Silent Demo Session Fallback (data user tercampur dengan demo) | [responses/2026-08-18-wv13.5-silent-demo-session-fallback-fix-response.md](responses/2026-08-18-wv13.5-silent-demo-session-fallback-fix-response.md) | `APPROVED` (2026-08-18, commit `402ab0e` — 100 tests passed, Track A kosong) |
 
 ## Roadmap Besar (untuk konteks, lihat PDF terkait untuk detail lengkap)
 
@@ -53,12 +42,7 @@
 | W-V12.1 Nav Integration & Visual Fix | `APPROVED` |
 | W-V12.2 Portfolio Page Migration | `APPROVED` |
 | W-V12.3 Live Price Refresh, Edit/Lot Input, Migrasi Data Nyata | `APPROVED` — 62 tests passed, live DB migrated |
-| W-V13 Instant Search, Export CSV, TWR/XIRR | `MENUNGGU VERIFIKASI PM` — 87 tests passed |
-| W-V13.1 Rebalancing Simulator & Risk Widget | `MENUNGGU VERIFIKASI PM` — 92 tests passed |
-| W-V13.2 Dividend Calendar & Tax Breakdown | `MENUNGGU VERIFIKASI PM` — 96 tests passed |
-| W-V13.3 Add Account Custom Name UI | `MENUNGGU VERIFIKASI PM` — 103 tests passed |
-| W-V13.4 Risk Score Field Mismatch & Sector Fix | `MENUNGGU VERIFIKASI PM` — 106 tests passed |
-| W-V13.5 Silent Demo Session Fallback Fix (KRITIS) | `MENUNGGU VERIFIKASI PM` — 100 tests passed |
+| W-V13 s.d. W-V13.5 (Instant Search, TWR/XIRR, Rebalancer, Dividend, Risk Fix, Custom Account, Session Fix) | `APPROVED` — 106 tests passed |
 | W-V14 AI Advisor Portfolio Connectivity | `BELUM DIKERJAKAN` |
 | W-V14.1 AI Advisor UI/UX & Design Handoff | `BELUM DIKERJAKAN` |
 | W-V15 Macro Economic Context Layer (Fase 1 — Net Worth Intelligence) | `BELUM DIKERJAKAN` |
