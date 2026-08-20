@@ -2,6 +2,16 @@
 
 > Team IDEA: cek file ini dulu sebelum mulai sesi kerja baru di Antigravity.
 
+> ⚠️ **WAJIB SYNC DULU (2026-08-20)**: PM mendeteksi repo lokal Team IDEA dan `main` di GitHub tidak sinkron.
+> Lokal Team IDEA sudah menandai W-V13 s/d W-V13.5 sebagai `APPROVED` (menutup status "MENUNGGU VERIFIKASI PM"
+> di tabel bawah), tapi perubahan itu belum pernah di-`push`. Sebaliknya, task **W-V14** & **W-V14.1** baru saja
+> di-merge ke `main` dan belum ada di repo lokal manapun. Sebelum mulai kerja apa pun:
+> 1. `git pull origin main` — ambil W-V14/W-V14.1 dan histori terbaru.
+> 2. `git push origin main` — kirim balik status approval W-V13.x yang sudah update di lokal (setelah dipastikan
+>    tidak konflik dengan histori di atas).
+> 3. Verifikasi `git log --oneline -5` di lokal sama dengan `git log --oneline -5` di GitHub `main` sebelum lanjut.
+> GitHub `main` adalah single source of truth — jangan kerjakan task baru dari state lokal yang belum tersinkron.
+
 ## Task Aktif
 
 | Task | File | Status | Prioritas |
