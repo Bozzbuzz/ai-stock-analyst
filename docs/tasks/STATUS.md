@@ -19,6 +19,7 @@
 | W-V13 s/d W-V13.5 — menunggu verifikasi independen PM (lihat tabel di bawah) | [responses/](responses/) | `MENUNGGU VERIFIKASI PM` | - |
 | W-V14 (P1) — AI Advisor: Konektivitas Penuh ke Portfolio | [pm/2026-08-19-wv14-ai-advisor-portfolio-connectivity.md](pm/2026-08-19-wv14-ai-advisor-portfolio-connectivity.md) | `BELUM DIKERJAKAN` | TINGGI |
 | W-V14.1 (P2) — AI Advisor: Perbaikan UI/UX & Design Handoff | [pm/2026-08-19-wv14.1-ai-advisor-uiux-redesign.md](pm/2026-08-19-wv14.1-ai-advisor-uiux-redesign.md) | `BELUM DIKERJAKAN` | SEDANG |
+| W-V15 (P1) — Macro Economic Context Layer (BI Rate, Inflasi, Kurs) — Fase 1 dari epic Net Worth Intelligence | [pm/2026-08-20-wv15-macro-economic-context-layer.md](pm/2026-08-20-wv15-macro-economic-context-layer.md) | `BELUM DIKERJAKAN` | TINGGI |
 
 ## Task Selesai
 
@@ -58,7 +59,10 @@
 | W-V13.3 Add Account Custom Name UI | `MENUNGGU VERIFIKASI PM` — 103 tests passed |
 | W-V13.4 Risk Score Field Mismatch & Sector Fix | `MENUNGGU VERIFIKASI PM` — 106 tests passed |
 | W-V13.5 Silent Demo Session Fallback Fix (KRITIS) | `MENUNGGU VERIFIKASI PM` — 100 tests passed |
-| W-V14+ | Backlog — siap dikembangkan |
+| W-V14 AI Advisor Portfolio Connectivity | `BELUM DIKERJAKAN` |
+| W-V14.1 AI Advisor UI/UX & Design Handoff | `BELUM DIKERJAKAN` |
+| W-V15 Macro Economic Context Layer (Fase 1 — Net Worth Intelligence) | `BELUM DIKERJAKAN` |
+| W-V15.x+ (Fase 2: Kategori Aset Tidak Bergerak; Fase 3: Liabilities/Beban & Future Value) | Backlog — menyusul setelah W-V15 |
 
 ## Riwayat Singkat
 
@@ -82,3 +86,5 @@
 - 2026-08-18 (lanjutan 5): Team IDEA submit W-V13.4 (TINGGI) — perbaikan skor risiko palsu di `/risk` (field mismatch `overall_risk_score` → `portfolio_health_score` dengan threshold LOW/MODERATE/ELEVATED yang benar), dan pembatasan scope sector concentration hanya untuk aset EQUITY (mencegah false alarm dari deposito/valas/sukuk non-saham). Commit `f298e61`, 106 tests passed, Track A kosong. Status `MENUNGGU VERIFIKASI PM`.
 - 2026-08-18 (sinkronisasi dokumen): `STATUS.md` disinkronkan — sebelumnya cuma tercatat sampai W-V12.3 meski 6 task tambahan (W-V13 s/d W-V13.5) sudah dikerjakan & didokumentasikan di `docs/tasks/responses/`. Catatan: seluruh task W-V13.x berstatus `MENUNGGU VERIFIKASI PM`, BUKAN `APPROVED` — setiap file response secara eksplisit menyatakan tidak boleh menulis "APPROVED" sebelum diverifikasi independen oleh PM.
 - 2026-08-19: User minta peningkatan halaman AI Advisor (`/advisor`), fokus (1) pastikan seluruh fungsi terkoneksi dengan Portfolio, dan (2) perbaikan UI/UX untuk persiapan kolaborasi dengan tim design profesional yang akan bergabung. PM investigasi kode (`templates/advisor_dashboard.html`, `modules/advisor/*`, route `/advisor` & `/api/advisor/*` di `web_app.py`): data dasar sudah live dari Portfolio W-V10 (bukan dummy), TAPI Advisor berjalan sebagai modul terisolasi — tidak menyerap fitur Portfolio W-V13.x (account filter, Risk Engine W-V12 reuse, TWR/XIRR, Rebalancing Simulator, Dividend/Tax calendar), dan UX-nya (loading state, chat feedback, error handling) di bawah standar `portfolio.html`/`risk_dashboard.html`. User setuju rencana, dibuka 2 task terpisah: **W-V14** (konektivitas data/backend, prioritas TINGGI) dan **W-V14.1** (UI/UX + Design Handoff Package untuk tim design, prioritas SEDANG, disarankan branch terpisah agar tidak saling blokir dengan W-V14).
+- 2026-08-19 (checkpoint): W-V14/W-V14.1 di-merge ke `main` (PR #1). PM temukan repo lokal Team IDEA tidak sinkron dengan GitHub `main` (lokal sudah `APPROVED` W-V13.x tapi belum push; W-V14/W-V14.1 belum ke-pull ke lokal) — ditambahkan banner WAJIB SYNC di atas file ini.
+- 2026-08-20 (checkpoint lanjutan): User jabarkan visi produk yang lebih besar — aplikasi akan menampilkan seluruh aset seseorang di Indonesia (bergerak & tidak bergerak: bank, valas, crypto, RDN multi-institusi) secara aktual, dikontekskan dengan kondisi makro (BI rate, inflasi), murni informasional (bukan platform jual-beli), dan ke depannya ada proyeksi future value serta "beban" (biaya kepemilikan, liabilities/utang, erosi inflasi) atas aset. PM audit arsitektur: multi-akun lintas institusi SUDAH siap (accounts W-V10/W-V11), tapi data makro TIDAK ADA sama sekali di codebase, dan `PHYSICAL_ASSET` masih generik (baru dilabeli "Aset Fisik/Emas", belum ada kategori properti/kendaraan). Dipecah jadi epic 3 fase: **Fase 1 (W-V15, dibuka)** — Macro Economic Context Layer (BI rate/inflasi/kurs, riset kelayakan dulu sebelum build, mengikuti pola W-V13.2); Fase 2 — kategori aset tidak bergerak (belum dibrief); Fase 3 — liabilities/beban kepemilikan & future value projection (belum dibrief). User pilih Fase 1 duluan.
