@@ -23,7 +23,7 @@ def calculate_correlation_risk_metrics(
     Computes asset correlation matrix, rolling correlation trends,
     tail dependence, and systemic correlation breakdown risk.
     """
-    analysis = analyze_user_portfolio(user_id, account_id=account_id, db_path=db_path)
+    analysis = analyze_user_portfolio(user_id, account_id=account_id, db_path=db_path, include_risk_engine=False)
     portfolio_value = float(analysis.get("total_portfolio_value", 0.0))
     allocation = analysis.get("asset_allocation", {})
     holdings = analysis.get("top_holdings", [])

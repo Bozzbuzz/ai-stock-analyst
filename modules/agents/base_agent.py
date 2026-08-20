@@ -35,6 +35,25 @@ def check_and_record_rate_limit(user_id: int) -> bool:
     return True
 
 
+def get_user_rate_limit_info(user_id: int) -> Dict[str, Any]:
+    """
+    Returns rate limit statistics for user (max_quota, used_count, remaining_quota).
+    """
+    now = time.time()
+    cutoff = now - 3600.0
+    history = _USER_QUERY_LOGS.get(user_id, [])
+    valid_history = [ts for ts in history if ts > cutoff]
+    max_quota = getattr(llm_config, 'MAX_QUERIES_PER_USER_PER_HOUR', 10)
+    used_count = len(valid_history)
+    remaining = max(0, max_quota - used_count)
+    return {
+        "max_quota": max_quota,
+        "used_count": used_count,
+        "remaining_quota": remaining
+    }
+
+
+
 class BaseAgent:
     """
     Abstract foundation for conversational financial AI agents.

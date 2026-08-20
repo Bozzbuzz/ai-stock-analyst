@@ -81,6 +81,7 @@ from modules.advisor.portfolio_analyzer import analyze_user_portfolio
 from modules.advisor.recommendation_engine import generate_portfolio_recommendations
 from modules.advisor.report_generator import generate_portfolio_report_json, export_portfolio_report_pdf
 from modules.agents.portfolio_advisor_agent import PortfolioAdvisorAgent
+from modules.agents.base_agent import get_user_rate_limit_info
 
 # W-V12 Risk Management Engine Imports
 from modules.risk_management.var_engine import calculate_portfolio_var
@@ -89,6 +90,9 @@ from modules.risk_management.drawdown_analysis import analyze_portfolio_drawdown
 from modules.risk_management.correlation_risk import calculate_correlation_risk_metrics
 from modules.risk_management.risk_attribution import calculate_risk_factor_attribution
 from modules.risk_management.alerts import check_risk_alerts
+
+# W-V15 Macro Economic Context Layer Imports
+from modules.macro.indonesia_macro import get_indonesia_macro_context
 
 advisor_agent = PortfolioAdvisorAgent()
 
@@ -2086,11 +2090,33 @@ def advisor_page():
     return render_template('advisor_dashboard.html', user=user, active_page='advisor')
 
 
+def _validate_advisor_account_id(user_id: int) -> Tuple[Optional[int], Optional[Any]]:
+    """Helper to parse and validate optional account_id parameter against user's active accounts (IDOR check)."""
+    req_json = request.get_json(silent=True) or {}
+    raw_acc = request.args.get('account_id') or req_json.get('account_id')
+    if raw_acc is None or str(raw_acc).strip() == '':
+        return None, None
+    try:
+        acc_id = int(raw_acc)
+    except (ValueError, TypeError):
+        return None, (jsonify({"status": "ERROR", "error": "Invalid account_id"}), 400)
+
+    user_accs = get_user_accounts(user_id, active_only=True)
+    if not any(a["id"] == acc_id for a in user_accs):
+        return None, (jsonify({"status": "ERROR", "error": "Unauthorized account access"}), 403)
+
+    return acc_id, None
+
+
 @app.route('/api/advisor/analyze', methods=['POST'])
 @login_required
 def api_advisor_analyze():
     user_id = session.get('user_id') or (session.get('user', {}).get('id') if isinstance(session.get('user'), dict) else None)
-    data = analyze_user_portfolio(user_id)
+    account_id, err_resp = _validate_advisor_account_id(user_id)
+    if err_resp:
+        return err_resp
+    data = analyze_user_portfolio(user_id, account_id=account_id)
+    data["rate_limit_info"] = get_user_rate_limit_info(user_id)
     return jsonify(data)
 
 
@@ -2098,8 +2124,12 @@ def api_advisor_analyze():
 @login_required
 def api_advisor_recommendations():
     user_id = session.get('user_id') or (session.get('user', {}).get('id') if isinstance(session.get('user'), dict) else None)
-    force = (request.json or {}).get('force_refresh', False)
-    data = generate_portfolio_recommendations(user_id, force_refresh=force)
+    account_id, err_resp = _validate_advisor_account_id(user_id)
+    if err_resp:
+        return err_resp
+    req_json = request.get_json(silent=True) or {}
+    force = req_json.get('force_refresh', False)
+    data = generate_portfolio_recommendations(user_id, account_id=account_id, force_refresh=force)
     return jsonify(data)
 
 
@@ -2107,11 +2137,14 @@ def api_advisor_recommendations():
 @login_required
 def api_advisor_chat():
     user_id = session.get('user_id') or (session.get('user', {}).get('id') if isinstance(session.get('user'), dict) else None)
-    payload = request.json or {}
-    query = payload.get('query', '').strip()
+    account_id, err_resp = _validate_advisor_account_id(user_id)
+    if err_resp:
+        return err_resp
+    req_json = request.get_json(silent=True) or {}
+    query = req_json.get('query', '').strip()
     if not query:
         return jsonify({"status": "ERROR", "error": "Query cannot be empty"}), 400
-    res = advisor_agent.answer_user_query(user_id, query)
+    res = advisor_agent.answer_user_query(user_id, query, account_id=account_id)
     return jsonify(res)
 
 
@@ -2119,13 +2152,28 @@ def api_advisor_chat():
 @login_required
 def api_advisor_report():
     user_id = session.get('user_id') or (session.get('user', {}).get('id') if isinstance(session.get('user'), dict) else None)
-    format_type = (request.args.get('format') or (request.json or {}).get('format', 'json')).lower()
+    account_id, err_resp = _validate_advisor_account_id(user_id)
+    if err_resp:
+        return err_resp
+    req_json = request.get_json(silent=True) or {}
+    format_type = (request.args.get('format') or req_json.get('format', 'json')).lower()
     if format_type == 'pdf':
-        pdf_path = export_portfolio_report_pdf(user_id)
+        pdf_path = export_portfolio_report_pdf(user_id, account_id=account_id)
         return send_file(pdf_path, as_attachment=True, download_name=f"portfolio_report_user_{user_id}.pdf")
     else:
-        report_data = generate_portfolio_report_json(user_id)
+        report_data = generate_portfolio_report_json(user_id, account_id=account_id)
         return jsonify(report_data)
+
+
+@app.route('/api/advisor/quota', methods=['GET'])
+@login_required
+def api_advisor_quota():
+    user_id = session.get('user_id') or (session.get('user', {}).get('id') if isinstance(session.get('user'), dict) else None)
+    return jsonify({
+        "status": "SUCCESS",
+        "rate_limit_info": get_user_rate_limit_info(user_id)
+    })
+
 
 
 # -------------------------------------------------------------
@@ -2202,6 +2250,14 @@ def api_risk_alerts():
     var_th = request.args.get('var_threshold', default=3.0, type=float)
     dd_th = request.args.get('drawdown_threshold', default=15.0, type=float)
     res = check_risk_alerts(user_id, account_id=account_id, var_threshold_pct=var_th, drawdown_threshold_pct=dd_th)
+    return jsonify(res)
+
+
+@app.route('/api/macro/indonesia', methods=['GET'])
+@login_required
+def api_macro_indonesia():
+    """Returns Indonesian macro economic indicators (BI Rate, Inflasi YoY, Kurs USD/IDR)."""
+    res = get_indonesia_macro_context()
     return jsonify(res)
 
 

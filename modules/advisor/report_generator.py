@@ -23,13 +23,14 @@ logger = logging.getLogger("modules.advisor.report_generator")
 
 def generate_portfolio_report_json(
     user_id: int,
+    account_id: Optional[int] = None,
     db_path: Optional[str] = None
 ) -> Dict[str, Any]:
     """
     Generates a structured comprehensive advisory report in JSON format.
     """
-    analyzer_data = analyze_user_portfolio(user_id, db_path=db_path)
-    recommendations_data = generate_portfolio_recommendations(user_id, db_path=db_path)
+    analyzer_data = analyze_user_portfolio(user_id, account_id=account_id, db_path=db_path)
+    recommendations_data = generate_portfolio_recommendations(user_id, account_id=account_id, db_path=db_path)
     
     try:
         total_return_data = calculate_user_total_return(user_id, db_path=db_path)
@@ -41,6 +42,7 @@ def generate_portfolio_report_json(
         "report_id": f"REP-{user_id}-{int(time.time())}",
         "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "user_id": user_id,
+        "account_id": account_id,
         "executive_summary": {
             "total_portfolio_value": analyzer_data.get("total_portfolio_value", 0.0),
             "total_cash_balance": analyzer_data.get("total_cash_balance", 0.0),
@@ -54,6 +56,8 @@ def generate_portfolio_report_json(
         "concentration_risk": analyzer_data.get("concentration_risk", {}),
         "track_a_intelligence": analyzer_data.get("track_a_metrics", {}),
         "risk_alerts": analyzer_data.get("risk_alerts", []),
+        "risk_engine": analyzer_data.get("risk_engine", {}),
+        "return_metrics": analyzer_data.get("return_metrics", {}),
         "ai_recommendations": {
             "top_buy": recommendations_data.get("buy_recommendations", [])[:3],
             "top_hold": recommendations_data.get("hold_recommendations", [])[:3],
@@ -66,6 +70,7 @@ def generate_portfolio_report_json(
 
 def export_portfolio_report_pdf(
     user_id: int,
+    account_id: Optional[int] = None,
     output_path: Optional[str] = None,
     db_path: Optional[str] = None
 ) -> str:
@@ -73,7 +78,8 @@ def export_portfolio_report_pdf(
     Generates and saves a PDF report containing the executive summary, asset allocations,
     and AI recommendations. Returns the absolute file path.
     """
-    report_json = generate_portfolio_report_json(user_id, db_path=db_path)
+    report_json = generate_portfolio_report_json(user_id, account_id=account_id, db_path=db_path)
+
     
     if not output_path:
         out_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "outputs")

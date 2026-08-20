@@ -8,9 +8,11 @@ File: modules/agents/portfolio_advisor_agent.py
 import json
 import logging
 from typing import Dict, Any, Optional
-from modules.agents.base_agent import BaseAgent
+from modules.agents.base_agent import BaseAgent, get_user_rate_limit_info
 from modules.advisor.portfolio_analyzer import analyze_user_portfolio
 from modules.advisor.recommendation_engine import generate_portfolio_recommendations
+from modules.performance.income_calendar import get_user_income_calendar
+from modules.performance.tax_summary import get_annual_tax_cost_breakdown, DISCLAIMER_TEXT
 
 logger = logging.getLogger("modules.agents.portfolio_advisor_agent")
 
@@ -19,11 +21,12 @@ You are Antigravity Portfolio Advisor, an elite institutional-grade investment s
 Your responsibility is to provide precise, data-driven, and objective financial guidance to users.
 
 Guidelines:
-1. Always ground your analysis strictly on the provided portfolio snapshot, holdings, Fair Value, and Market Regime data.
+1. Always ground your analysis strictly on the provided portfolio snapshot, holdings, Fair Value, Market Regime, dividend projections, and tax summary data.
 2. Never invent or hallucinate stock prices, yields, or balances not present in the context.
 3. Be concise, actionable, and transparent about risk vs reward.
 4. If asked for recommendations, reference the BUY, HOLD, or SELL categories with their respective rationales.
 5. Communicate in clear, professional Indonesian (or English if prompted in English).
+6. Always preserve tax and dividend estimation disclaimers when discussing tax or dividend projections.
 """
 
 
@@ -45,18 +48,51 @@ class PortfolioAdvisorAgent(BaseAgent):
         """
         Processes user financial questions with live portfolio context injection and session memory.
         """
-        # 1. Fetch live anonymized portfolio & recommendation context
+        # 1. Fetch live anonymized portfolio, recommendation, dividend, and tax context
         analysis = analyze_user_portfolio(user_id, account_id=account_id, db_path=db_path)
         recommendations = generate_portfolio_recommendations(user_id, account_id=account_id, db_path=db_path)
+        
+        income_cal = {}
+        try:
+            income_cal = get_user_income_calendar(user_id, db_path=db_path)
+        except Exception as e:
+            logger.warning(f"Error getting income calendar for advisor query: {e}")
+
+        tax_sum = {}
+        try:
+            tax_sum = get_annual_tax_cost_breakdown(user_id, db_path=db_path)
+        except Exception as e:
+            logger.warning(f"Error getting tax summary for advisor query: {e}")
+
+        macro_ctx = {}
+        try:
+            from modules.macro.indonesia_macro import get_indonesia_macro_context
+            macro_ctx = get_indonesia_macro_context(db_path=db_path)
+        except Exception as e:
+            logger.warning(f"Error getting macro context for advisor query: {e}")
 
         context_payload = {
             "total_portfolio_value": analysis.get("total_portfolio_value", 0.0),
             "total_cash": analysis.get("total_cash_balance", 0.0),
             "cash_ratio_pct": analysis.get("cash_ratio_pct", 0.0),
+            "return_metrics": analysis.get("return_metrics", {}),
+            "macro_context": macro_ctx.get("indicators", {}),
             "asset_allocation": analysis.get("asset_allocation", {}),
             "sector_allocation": analysis.get("sector_allocation", {}),
             "concentration_risk": analysis.get("concentration_risk", {}),
             "risk_alerts": analysis.get("risk_alerts", []),
+            "risk_engine": analysis.get("risk_engine", {}),
+            "dividend_income_summary": {
+                "total_projected_annual": income_cal.get("total_projected_annual", 0.0),
+                "events_count": len(income_cal.get("events", [])),
+                "disclaimer": "Estimasi/proyeksi pendapatan dividen dan kupon."
+            },
+            "annual_tax_summary": {
+                "tax_year": tax_sum.get("tax_year"),
+                "total_tax_paid": tax_sum.get("total_tax_paid", 0.0),
+                "total_broker_fee": tax_sum.get("total_broker_fee", 0.0),
+                "disclaimer": tax_sum.get("disclaimer", DISCLAIMER_TEXT)
+            },
             "top_holdings": [
                 {
                     "symbol": h.get("symbol"),
@@ -93,6 +129,8 @@ class PortfolioAdvisorAgent(BaseAgent):
             user_id=user_id
         )
 
+        rate_limit_info = get_user_rate_limit_info(user_id)
+
         if response.get("status") == "SUCCESS":
             answer_text = response.get("data", {}).get("content") or response.get("data", {}).get("answer") or str(response.get("data"))
             self.add_to_memory(role="assistant", content=answer_text)
@@ -103,7 +141,11 @@ class PortfolioAdvisorAgent(BaseAgent):
                 "answer": answer_text,
                 "agent": self.agent_name,
                 "provider": response.get("provider"),
-                "memory_turns_count": len(self.memory_buffer)
+                "memory_turns_count": len(self.memory_buffer),
+                "rate_limit_info": rate_limit_info
             }
         else:
+            if isinstance(response, dict):
+                response["rate_limit_info"] = rate_limit_info
             return response
+

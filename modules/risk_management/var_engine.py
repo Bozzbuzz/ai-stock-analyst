@@ -38,7 +38,7 @@ def _extract_return_series(
             return returns
 
     # Fallback to portfolio asset allocation weighted baseline volatility distribution
-    analysis = analyze_user_portfolio(user_id, account_id=account_id, db_path=db_path)
+    analysis = analyze_user_portfolio(user_id, account_id=account_id, db_path=db_path, include_risk_engine=False)
     allocation = analysis.get("asset_allocation", {})
     
     def _w(k: str, default: float = 0.0) -> float:
@@ -75,7 +75,7 @@ def calculate_portfolio_var(
     Computes comprehensive Value at Risk (VaR) and Expected Shortfall (ES)
     at 95% and 99% confidence levels for the given portfolio.
     """
-    analysis = analyze_user_portfolio(user_id, account_id=account_id, db_path=db_path)
+    analysis = analyze_user_portfolio(user_id, account_id=account_id, db_path=db_path, include_risk_engine=False)
     portfolio_value = float(analysis.get("total_portfolio_value", 0.0))
 
     if portfolio_value <= 0:
@@ -165,7 +165,7 @@ def calculate_marginal_var(
     """
     Decomposes total portfolio risk into marginal contribution to VaR per asset class.
     """
-    analysis = analyze_user_portfolio(user_id, account_id=account_id, db_path=db_path)
+    analysis = analyze_user_portfolio(user_id, account_id=account_id, db_path=db_path, include_risk_engine=False)
     allocation = analysis.get("asset_allocation", {})
     portfolio_value = float(analysis.get("total_portfolio_value", 0.0))
 

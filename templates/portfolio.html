@@ -43,6 +43,19 @@
     </div>
 </section>
 
+<!-- Macro Economic Context Layer Bar -->
+<section class="glass-card p-3 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs border border-slate-800">
+    <div class="flex items-center gap-3 flex-wrap">
+        <span class="font-bold text-slate-300 flex items-center gap-1.5"><i class="fa-solid fa-earth-asia text-cyan-400"></i> Kondisi Makro Indonesia:</span>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-200 border border-slate-700/50 font-mono" id="portfolio-macro-bi"><i class="fa-solid fa-building-columns text-cyan-400 mr-1"></i>BI-Rate: --%</span>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-200 border border-slate-700/50 font-mono" id="portfolio-macro-inflation"><i class="fa-solid fa-chart-line text-emerald-400 mr-1"></i>Inflasi YoY: --%</span>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-200 border border-slate-700/50 font-mono" id="portfolio-macro-usd"><i class="fa-solid fa-money-bill-transfer text-amber-400 mr-1"></i>USD/IDR: Rp --</span>
+    </div>
+    <span class="text-[10px] text-slate-500 flex items-center gap-1">
+        <i class="fa-solid fa-circle-info"></i> Informasi makroekonomi murni untuk konteks finansial, BUKAN rekomendasi investasi.
+    </span>
+</section>
+
 <!-- 2. Balance Summary Cards -->
 <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
     <!-- RDN Card -->
@@ -1029,8 +1042,28 @@
         fetchTargetAllocationAndSimulation();
         fetchIncomeCalendar();
         fetchTaxSummary();
+        fetchPortfolioMacroData();
         runSimulation();
     });
+
+    async function fetchPortfolioMacroData() {
+        try {
+            const res = await fetch('/api/macro/indonesia');
+            if (res.ok) {
+                const data = await res.json();
+                if (data.status === 'SUCCESS' && data.indicators) {
+                    const bi = data.indicators.bi_rate;
+                    const infl = data.indicators.inflation_yoy;
+                    const usd = data.indicators.usd_idr;
+                    if (bi) document.getElementById('portfolio-macro-bi').innerHTML = `<i class="fa-solid fa-building-columns text-cyan-400 mr-1"></i>BI-Rate: ${bi.value}%`;
+                    if (infl) document.getElementById('portfolio-macro-inflation').innerHTML = `<i class="fa-solid fa-chart-line text-emerald-400 mr-1"></i>Inflasi YoY: ${infl.value}%`;
+                    if (usd) document.getElementById('portfolio-macro-usd').innerHTML = `<i class="fa-solid fa-money-bill-transfer text-amber-400 mr-1"></i>USD/IDR: Rp ${Number(usd.value).toLocaleString()}`;
+                }
+            }
+        } catch (e) {
+            console.error("Error loading portfolio macro data:", e);
+        }
+    }
 
     async function fetchPortfolioStats() {
         try {

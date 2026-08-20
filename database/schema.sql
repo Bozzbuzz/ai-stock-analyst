@@ -97,3 +97,15 @@ CREATE TABLE IF NOT EXISTS target_allocations (
     updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS macro_indicators (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    indicator_code TEXT NOT NULL,
+    indicator_name TEXT NOT NULL,
+    value REAL NOT NULL,
+    unit TEXT NOT NULL,
+    effective_date TEXT NOT NULL,
+    source TEXT NOT NULL,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+

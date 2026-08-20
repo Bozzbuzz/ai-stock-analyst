@@ -4,14 +4,17 @@
 
 {% block content %}
 <div class="container-fluid py-4">
-  <div class="d-flex justify-content-between align-items-center mb-4">
+  <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <div>
       <h2 class="fw-bold text-white mb-1">
         <i class="bi bi-robot text-primary me-2"></i>AI Portfolio Advisor
       </h2>
       <p class="text-secondary mb-0">Multi-Asset Intelligence & Strategic Portfolio Guidance</p>
     </div>
-    <div class="d-flex gap-2">
+    <div class="d-flex align-items-center gap-2">
+      <select class="form-select bg-dark text-white border-secondary" id="account-filter" style="min-width: 200px;" onchange="loadAdvisorData()">
+        <option value="">Semua Akun (Agregat)</option>
+      </select>
       <button class="btn btn-outline-info" id="btn-refresh-advisor" onclick="loadAdvisorData()">
         <i class="bi bi-arrow-clockwise me-1"></i>Refresh
       </button>
@@ -21,33 +24,55 @@
     </div>
   </div>
 
+  <!-- Macro Economic Context Layer Banner -->
+  <div class="card bg-dark border-secondary p-3 mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <span class="fw-bold text-white small"><i class="bi bi-globe-americas text-info me-1"></i>Kondisi Makro Indonesia:</span>
+        <span class="badge bg-secondary bg-opacity-50 text-white border border-secondary p-2 font-mono" id="macro-bi-rate"><i class="bi bi-bank me-1"></i>BI-Rate: --%</span>
+        <span class="badge bg-secondary bg-opacity-50 text-white border border-secondary p-2 font-mono" id="macro-inflation"><i class="bi bi-graph-up me-1"></i>Inflasi YoY: --%</span>
+        <span class="badge bg-secondary bg-opacity-50 text-white border border-secondary p-2 font-mono" id="macro-usd-idr"><i class="bi bi-currency-exchange me-1"></i>USD/IDR: Rp --</span>
+      </div>
+      <span class="text-secondary small" style="font-size: 11px;">
+        <i class="bi bi-info-circle me-1"></i>Informasi makroekonomi murni untuk konteks finansial, BUKAN rekomendasi investasi.
+      </span>
+    </div>
+  </div>
+
   <!-- Row 1: Analytics & Risk Highlights -->
-  <div class="row g-4 mb-4">
-    <div class="col-md-3">
+  <div class="row g-3 mb-4">
+    <div class="col-md-2-4 col-sm-6">
       <div class="card bg-dark border-secondary h-100 p-3">
         <div class="text-secondary small">Total Portfolio Value</div>
-        <h3 class="text-white fw-bold my-2" id="stat-total-val">Rp 0</h3>
+        <h4 class="text-white fw-bold my-2" id="stat-total-val">Rp 0</h4>
         <div class="small text-muted" id="stat-cash-buffer">Cash Buffer: 0%</div>
       </div>
     </div>
-    <div class="col-md-3">
+    <div class="col-md-2-4 col-sm-6">
       <div class="card bg-dark border-secondary h-100 p-3">
         <div class="text-secondary small">Fair Value Upside (Weighted)</div>
-        <h3 class="text-success fw-bold my-2" id="stat-fv-upside">+0.0%</h3>
+        <h4 class="text-success fw-bold my-2" id="stat-fv-upside">+0.0%</h4>
         <div class="small text-muted">Track A Valuation</div>
       </div>
     </div>
-    <div class="col-md-3">
+    <div class="col-md-2-4 col-sm-6">
       <div class="card bg-dark border-secondary h-100 p-3">
-        <div class="text-secondary small">Concentration Risk (HHI)</div>
-        <h3 class="text-info fw-bold my-2" id="stat-concentration">Low</h3>
-        <div class="small text-muted" id="stat-max-weight">Max asset: 0%</div>
+        <div class="text-secondary small">Risk Engine W-V12 (95% Daily VaR)</div>
+        <h4 class="text-info fw-bold my-2" id="stat-risk-engine-var">0.0%</h4>
+        <div class="small text-muted" id="stat-risk-engine-alerts">0 Alert aktif</div>
       </div>
     </div>
-    <div class="col-md-3">
+    <div class="col-md-2-4 col-sm-6">
+      <div class="card bg-dark border-secondary h-100 p-3">
+        <div class="text-secondary small">Returns (TWR / XIRR)</div>
+        <h4 class="text-primary fw-bold my-2" id="stat-returns-twr">0.0% / 0.0%</h4>
+        <div class="small text-muted">TWR / XIRR Annualized</div>
+      </div>
+    </div>
+    <div class="col-md-2-4 col-sm-6">
       <div class="card bg-dark border-secondary h-100 p-3">
         <div class="text-secondary small">Technical Health</div>
-        <h3 class="text-warning fw-bold my-2" id="stat-tech-health">0 / 100</h3>
+        <h4 class="text-warning fw-bold my-2" id="stat-tech-health">0 / 100</h4>
         <div class="small text-muted">Multi-Factor Trend</div>
       </div>
     </div>
@@ -73,7 +98,7 @@
       <div class="card bg-dark border-secondary d-flex flex-column" style="height: 600px;">
         <div class="card-header border-secondary d-flex justify-content-between align-items-center">
           <span class="fw-bold text-white"><i class="bi bi-chat-dots-fill text-info me-2"></i>Advisor Chat Agent</span>
-          <span class="badge bg-secondary" id="chat-rate-limit">10 queries/hr</span>
+          <span class="badge bg-secondary" id="chat-rate-limit">-- queries/hr</span>
         </div>
         <div class="card-body overflow-auto flex-grow-1 p-3" id="chat-messages" style="background-color: #121418;">
           <div class="p-3 mb-3 rounded bg-secondary bg-opacity-25 text-white">
@@ -96,30 +121,98 @@
   </div>
 </div>
 
+<style>
+@media (min-width: 768px) {
+  .col-md-2-4 {
+    flex: 0 0 auto;
+    width: 20%;
+  }
+}
+</style>
+
 <script>
-async function loadAdvisorData() {
+let currentAccountId = null;
+
+async function loadAccounts() {
   try {
-    const res = await fetch('/api/advisor/analyze', { method: 'POST' });
+    const res = await fetch('/api/portfolio/v10/accounts');
     const data = await res.json();
+    if (data.status === 'SUCCESS' && data.accounts) {
+      const select = document.getElementById('account-filter');
+      select.innerHTML = '<option value="">Semua Akun (Agregat)</option>';
+      data.accounts.forEach(acc => {
+        const opt = document.createElement('option');
+        opt.value = acc.id;
+        opt.textContent = `${acc.institution_name} (${acc.account_type})`;
+        select.appendChild(opt);
+      });
+    }
+  } catch (err) {
+    console.error("Error loading account list:", err);
+  }
+}
+
+function getSelectedAccountId() {
+  const select = document.getElementById('account-filter');
+  const val = select ? select.value : '';
+  return val ? parseInt(val) : null;
+}
+
+async function loadAdvisorData() {
+  const accountId = getSelectedAccountId();
+  currentAccountId = accountId;
+
+  try {
+    const payload = accountId ? { account_id: accountId } : {};
+    const res = await fetch('/api/advisor/analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    
     if (data.status === 'SUCCESS') {
       document.getElementById('stat-total-val').innerText = 'Rp ' + Number(data.total_portfolio_value || 0).toLocaleString();
       document.getElementById('stat-cash-buffer').innerText = `Cash Buffer: ${data.cash_ratio_pct || 0}%`;
       document.getElementById('stat-fv-upside').innerText = `+${data.track_a_metrics?.weighted_fair_value_upside_pct || 0}%`;
       document.getElementById('stat-tech-health').innerText = `${data.track_a_metrics?.weighted_technical_score || 0} / 100`;
-      
-      const isConc = data.concentration_risk?.is_overconcentrated;
-      document.getElementById('stat-concentration').innerText = isConc ? 'High' : 'Healthy';
-      document.getElementById('stat-concentration').className = isConc ? 'text-danger fw-bold my-2' : 'text-success fw-bold my-2';
-      document.getElementById('stat-max-weight').innerText = `Max asset: ${data.concentration_risk?.max_holding_weight_pct || 0}%`;
+
+      // W-V12 Risk Engine Reuse
+      const varPct = data.risk_engine?.var_95_daily_pct || 0.0;
+      const alertsCount = (data.risk_engine?.risk_alerts || []).length;
+      document.getElementById('stat-risk-engine-var').innerText = `${varPct.toFixed(2)}%`;
+      document.getElementById('stat-risk-engine-alerts').innerText = `${alertsCount} Alert aktif (W-V12 Risk Engine)`;
+
+      // W-V13 Return Metrics Reuse
+      const twrPct = data.return_metrics?.twr_pct || 0.0;
+      const xirrPct = data.return_metrics?.xirr_pct || 0.0;
+      document.getElementById('stat-returns-twr').innerText = `${twrPct.toFixed(2)}% / ${xirrPct.toFixed(2)}%`;
+
+      if (data.rate_limit_info) {
+        updateRateLimitBadge(data.rate_limit_info);
+      }
     }
 
-    const recRes = await fetch('/api/advisor/recommendations', { method: 'POST' });
+    const recRes = await fetch('/api/advisor/recommendations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
     const recData = await recRes.json();
     if (recData.status === 'SUCCESS') {
       renderRecommendations(recData);
     }
   } catch (err) {
     console.error("Error loading advisor data:", err);
+  }
+}
+
+function updateRateLimitBadge(info) {
+  if (!info) return;
+  const badge = document.getElementById('chat-rate-limit');
+  if (badge) {
+    badge.innerText = `${info.remaining_quota}/${info.max_quota} queries/hr`;
+    badge.className = info.remaining_quota > 2 ? 'badge bg-success' : 'badge bg-warning text-dark';
   }
 }
 
@@ -138,6 +231,14 @@ function renderRecommendations(recData) {
     return;
   }
 
+  const rebalanceBtnHtml = `
+    <div class="mt-2">
+      <a href="/portfolio#target-allocation-modal" class="btn btn-sm btn-outline-light">
+        <i class="bi bi-sliders me-1"></i>Simulasi Rebalancing
+      </a>
+    </div>
+  `;
+
   buys.forEach(b => {
     html += `
       <div class="card bg-success bg-opacity-10 border-success mb-3 p-3">
@@ -147,6 +248,7 @@ function renderRecommendations(recData) {
         </div>
         <h5 class="text-white fw-bold mb-1">${b.symbol}</h5>
         <div class="text-secondary small">${b.rationale}</div>
+        ${rebalanceBtnHtml}
       </div>
     `;
   });
@@ -173,6 +275,7 @@ function renderRecommendations(recData) {
         </div>
         <h5 class="text-white fw-bold mb-1">${s.symbol}</h5>
         <div class="text-secondary small">${s.rationale}</div>
+        ${rebalanceBtnHtml}
       </div>
     `;
   });
@@ -196,11 +299,13 @@ async function sendChatMessage(e) {
   input.value = '';
   msgBox.scrollTop = msgBox.scrollHeight;
 
+  const accountId = getSelectedAccountId();
+
   try {
     const res = await fetch('/api/advisor/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query: query })
+      body: JSON.stringify({ query: query, account_id: accountId })
     });
     const data = await res.json();
     const reply = data.answer || data.error || "Tidak ada respon dari advisor.";
@@ -211,17 +316,47 @@ async function sendChatMessage(e) {
       </div>
     `;
     msgBox.scrollTop = msgBox.scrollHeight;
+
+    if (data.rate_limit_info) {
+      updateRateLimitBadge(data.rate_limit_info);
+    }
   } catch (err) {
     msgBox.innerHTML += `<div class="text-danger small mb-2">Error connecting to Advisor API.</div>`;
   }
 }
 
 function downloadReport() {
-  window.open('/api/advisor/report', '_blank');
+  const accountId = getSelectedAccountId();
+  let url = '/api/advisor/report?format=pdf';
+  if (accountId) {
+    url += `&account_id=${accountId}`;
+  }
+  window.open(url, '_blank');
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  loadAdvisorData();
+async function fetchMacroData() {
+  try {
+    const res = await fetch('/api/macro/indonesia');
+    const data = await res.json();
+    if (data.status === 'SUCCESS' && data.indicators) {
+      const bi = data.indicators.bi_rate;
+      const infl = data.indicators.inflation_yoy;
+      const usd = data.indicators.usd_idr;
+      if (bi) document.getElementById('macro-bi-rate').innerHTML = `<i class="bi bi-bank me-1"></i>BI-Rate: ${bi.value}%`;
+      if (infl) document.getElementById('macro-inflation').innerHTML = `<i class="bi bi-graph-up me-1"></i>Inflasi YoY: ${infl.value}%`;
+      if (usd) document.getElementById('macro-usd-idr').innerHTML = `<i class="bi bi-currency-exchange me-1"></i>USD/IDR: Rp ${Number(usd.value).toLocaleString()}`;
+    }
+  } catch (err) {
+    console.error("Error loading macro data:", err);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadAccounts();
+  await fetchMacroData();
+  await loadAdvisorData();
 });
+
 </script>
 {% endblock %}
+

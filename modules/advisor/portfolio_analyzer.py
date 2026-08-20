@@ -19,7 +19,8 @@ logger = logging.getLogger("modules.advisor.portfolio_analyzer")
 def analyze_user_portfolio(
     user_id: int,
     account_id: Optional[int] = None,
-    db_path: Optional[str] = None
+    db_path: Optional[str] = None,
+    include_risk_engine: bool = True
 ) -> Dict[str, Any]:
     """
     Performs comprehensive multi-asset portfolio analytics and risk screening.
@@ -183,6 +184,35 @@ def analyze_user_portfolio(
             "message": f"Low cash reserve ({cash_ratio}%). Recommended minimum buffer is 5-10%."
         })
 
+    # 6. Risk Engine W-V12 & Return Metrics W-V13 Integration
+    risk_engine_summary: Dict[str, Any] = {}
+    if include_risk_engine:
+        try:
+            from modules.risk_management.var_engine import calculate_portfolio_var
+            from modules.risk_management.alerts import check_risk_alerts
+            var_data = calculate_portfolio_var(user_id, account_id=account_id, db_path=db_path)
+            alerts_data = check_risk_alerts(user_id, account_id=account_id, db_path=db_path)
+            if var_data.get("status") == "SUCCESS":
+                metrics = var_data.get("metrics", {})
+                risk_engine_summary = {
+                    "var_95_daily_pct": metrics.get("historical_var_95_daily_pct", 0.0),
+                    "es_95_pct": metrics.get("expected_shortfall_95_pct", 0.0),
+                    "annualized_var_95_pct": metrics.get("annualized_var_95_pct", 0.0),
+                    "risk_alerts": alerts_data.get("alerts", [])
+                }
+        except Exception as e:
+            logger.warning(f"Error fetching W-V12 Risk Engine summary in analyzer: {e}")
+
+    returns_summary: Dict[str, float] = {"twr_pct": 0.0, "xirr_pct": 0.0}
+    try:
+        from modules.performance.return_metrics import calculate_portfolio_returns
+        ret_data = calculate_portfolio_returns(user_id, account_id=account_id, db_path=db_path)
+        if ret_data.get("status") == "SUCCESS":
+            returns_summary["twr_pct"] = ret_data.get("twr_pct", 0.0)
+            returns_summary["xirr_pct"] = ret_data.get("xirr_pct", 0.0)
+    except Exception as e:
+        logger.warning(f"Error fetching return metrics in analyzer: {e}")
+
     return {
         "status": "SUCCESS",
         "user_id": user_id,
@@ -205,5 +235,8 @@ def analyze_user_portfolio(
             "market_regime_distribution": regime_dist
         },
         "top_holdings": holding_weights,
-        "risk_alerts": risk_alerts
+        "risk_alerts": risk_alerts,
+        "risk_engine": risk_engine_summary,
+        "return_metrics": returns_summary
     }
+

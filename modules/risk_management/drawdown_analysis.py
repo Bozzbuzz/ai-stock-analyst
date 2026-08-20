@@ -25,7 +25,7 @@ def analyze_portfolio_drawdown(
     """
     Performs multi-period drawdown and recovery trajectory analysis.
     """
-    analysis = analyze_user_portfolio(user_id, account_id=account_id, db_path=db_path)
+    analysis = analyze_user_portfolio(user_id, account_id=account_id, db_path=db_path, include_risk_engine=False)
     portfolio_value = float(analysis.get("total_portfolio_value", 0.0))
 
     if portfolio_value <= 0:

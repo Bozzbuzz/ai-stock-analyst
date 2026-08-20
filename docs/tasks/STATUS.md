@@ -6,8 +6,8 @@
 
 | Task | File | Status | Prioritas |
 |---|---|---|---|
-| W-V14 (P1) — AI Advisor: Konektivitas Penuh ke Portfolio | [pm/2026-08-19-wv14-ai-advisor-portfolio-connectivity.md](pm/2026-08-19-wv14-ai-advisor-portfolio-connectivity.md) | `BELUM DIKERJAKAN` | TINGGI |
-| W-V15 (P1) — Macro Economic Context Layer (BI Rate, Inflasi, Kurs) — Fase 1 dari epic Net Worth Intelligence | [pm/2026-08-20-wv15-macro-economic-context-layer.md](pm/2026-08-20-wv15-macro-economic-context-layer.md) | `BELUM DIKERJAKAN` | TINGGI |
+| W-V14 (P1) — AI Advisor: Konektivitas Penuh ke Portfolio | [responses/2026-08-19-wv14-ai-advisor-portfolio-connectivity-response.md](responses/2026-08-19-wv14-ai-advisor-portfolio-connectivity-response.md) | `MENUNGGU VERIFIKASI PM` | TINGGI |
+| W-V15 (P1) — Macro Economic Context Layer (BI Rate, Inflasi, Kurs) — Fase 1 dari epic Net Worth Intelligence | [responses/2026-08-20-wv15-macro-economic-context-layer-response.md](responses/2026-08-20-wv15-macro-economic-context-layer-response.md) | `MENUNGGU VERIFIKASI PM` | TINGGI |
 | W-V14.1 (P2) — AI Advisor: Perbaikan UI/UX & Design Handoff | [pm/2026-08-19-wv14.1-ai-advisor-uiux-redesign.md](pm/2026-08-19-wv14.1-ai-advisor-uiux-redesign.md) | `BELUM DIKERJAKAN` | SEDANG |
 
 ## Task Selesai

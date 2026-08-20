@@ -36,8 +36,25 @@ def init_portfolio_db(db_path=None):
             sql_script = f.read()
         cursor.executescript(sql_script)
         conn.commit()
+
+        # Seed macro_indicators table if empty
+        try:
+            cursor.execute("SELECT COUNT(*) FROM macro_indicators")
+            if cursor.fetchone()[0] == 0:
+                cursor.execute("""
+                    INSERT INTO macro_indicators (indicator_code, indicator_name, value, unit, effective_date, source)
+                    VALUES 
+                    ('BI_RATE', 'BI-Rate (7-Day Reverse Repo)', 6.25, '%', '2026-08-01', 'Bank Indonesia (RDG Official Baseline)'),
+                    ('INFLATION_YOY', 'Inflasi IHK (YoY)', 2.12, '%', '2026-08-01', 'BPS (Indeks Harga Konsumen)'),
+                    ('USD_IDR', 'Kurs USD / IDR', 17740.0, 'IDR', '2026-08-20', 'yfinance (USDIDR=X)')
+                """)
+                conn.commit()
+        except Exception as e:
+            logger.warning(f"Error seeding macro_indicators: {e}")
+
         logger.info("Portfolio Core database schema initialized successfully.")
     else:
         logger.error(f"Schema file not found at {SCHEMA_PATH}")
 
     conn.close()
+

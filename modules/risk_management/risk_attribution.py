@@ -21,7 +21,7 @@ def calculate_risk_factor_attribution(
     Computes risk factor decomposition across 5 key risk dimensions
     and checks compliance against institutional concentration limits.
     """
-    analysis = analyze_user_portfolio(user_id, account_id=account_id, db_path=db_path)
+    analysis = analyze_user_portfolio(user_id, account_id=account_id, db_path=db_path, include_risk_engine=False)
     portfolio_value = float(analysis.get("total_portfolio_value", 0.0))
     allocation = analysis.get("asset_allocation", {})
     sector_alloc = analysis.get("sector_allocation", {})

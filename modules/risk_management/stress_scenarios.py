@@ -178,7 +178,7 @@ def run_macro_stress_tests(
     db_path: Optional[str] = None
 ) -> Dict[str, Any]:
     """Runs 5 macro stress scenarios against current portfolio."""
-    analysis = analyze_user_portfolio(user_id, account_id=account_id, db_path=db_path)
+    analysis = analyze_user_portfolio(user_id, account_id=account_id, db_path=db_path, include_risk_engine=False)
     portfolio_value = float(analysis.get("total_portfolio_value", 0.0))
     allocation = analysis.get("asset_allocation", {})
 
@@ -215,7 +215,7 @@ def run_historical_stress_tests(
     db_path: Optional[str] = None
 ) -> Dict[str, Any]:
     """Runs 3 historical crisis scenarios (2020 COVID, 2022 Tech Selloff, 2023 Banking)."""
-    analysis = analyze_user_portfolio(user_id, account_id=account_id, db_path=db_path)
+    analysis = analyze_user_portfolio(user_id, account_id=account_id, db_path=db_path, include_risk_engine=False)
     portfolio_value = float(analysis.get("total_portfolio_value", 0.0))
     allocation = analysis.get("asset_allocation", {})
 
