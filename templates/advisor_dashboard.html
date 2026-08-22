@@ -4,15 +4,20 @@
 
 {% block content %}
 <div class="container-fluid py-4">
+  <!-- Page Header -->
   <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <div>
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25 font-mono">AI Advisor v14.1</span>
+        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-25 font-mono"><i class="bi bi-shield-check me-1"></i>Portfolio Connected</span>
+      </div>
       <h2 class="fw-bold text-white mb-1">
         <i class="bi bi-robot text-primary me-2"></i>AI Portfolio Advisor
       </h2>
       <p class="text-secondary mb-0">Multi-Asset Intelligence & Strategic Portfolio Guidance</p>
     </div>
-    <div class="d-flex align-items-center gap-2">
-      <select class="form-select bg-dark text-white border-secondary" id="account-filter" style="min-width: 200px;" onchange="loadAdvisorData()">
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <select class="form-select bg-dark text-white border-secondary" id="account-filter" style="min-width: 200px;" onchange="onAccountChange()">
         <option value="">Semua Akun (Agregat)</option>
       </select>
       <button class="btn btn-outline-info" id="btn-refresh-advisor" onclick="loadAdvisorData()">
@@ -25,13 +30,19 @@
   </div>
 
   <!-- Macro Economic Context Layer Banner -->
-  <div class="card bg-dark border-secondary p-3 mb-4">
+  <div class="card bg-dark border-secondary p-3 mb-4 glass-card" id="macro-banner-card">
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-      <div class="d-flex align-items-center gap-2 flex-wrap">
+      <div class="d-flex align-items-center gap-2 flex-wrap" id="macro-indicators-container">
         <span class="fw-bold text-white small"><i class="bi bi-globe-americas text-info me-1"></i>Kondisi Makro Indonesia:</span>
-        <span class="badge bg-secondary bg-opacity-50 text-white border border-secondary p-2 font-mono" id="macro-bi-rate"><i class="bi bi-bank me-1"></i>BI-Rate: --%</span>
-        <span class="badge bg-secondary bg-opacity-50 text-white border border-secondary p-2 font-mono" id="macro-inflation"><i class="bi bi-graph-up me-1"></i>Inflasi YoY: --%</span>
-        <span class="badge bg-secondary bg-opacity-50 text-white border border-secondary p-2 font-mono" id="macro-usd-idr"><i class="bi bi-currency-exchange me-1"></i>USD/IDR: Rp --</span>
+        <span class="badge bg-secondary bg-opacity-50 text-white border border-secondary p-2 font-mono" id="macro-bi-rate">
+          <i class="bi bi-bank me-1"></i>BI-Rate: <span class="skeleton-shimmer" style="width: 40px; height: 12px;"></span>
+        </span>
+        <span class="badge bg-secondary bg-opacity-50 text-white border border-secondary p-2 font-mono" id="macro-inflation">
+          <i class="bi bi-graph-up me-1"></i>Inflasi YoY: <span class="skeleton-shimmer" style="width: 40px; height: 12px;"></span>
+        </span>
+        <span class="badge bg-secondary bg-opacity-50 text-white border border-secondary p-2 font-mono" id="macro-usd-idr">
+          <i class="bi bi-currency-exchange me-1"></i>USD/IDR: <span class="skeleton-shimmer" style="width: 60px; height: 12px;"></span>
+        </span>
       </div>
       <span class="text-secondary small" style="font-size: 11px;">
         <i class="bi bi-info-circle me-1"></i>Informasi makroekonomi murni untuk konteks finansial, BUKAN rekomendasi investasi.
@@ -39,40 +50,60 @@
     </div>
   </div>
 
+  <!-- Stat Cards Global Error Banner (Hidden by default) -->
+  <div id="stat-cards-error" class="alert alert-danger bg-danger bg-opacity-10 border-danger d-none mb-4 d-flex justify-content-between align-items-center">
+    <div><i class="bi bi-exclamation-triangle-fill me-2"></i>Gagal memuat analisis portofolio. Silakan periksa koneksi atau coba lagi.</div>
+    <button class="btn btn-sm btn-outline-danger" onclick="loadAdvisorData()"><i class="bi bi-arrow-clockwise me-1"></i>Coba Lagi</button>
+  </div>
+
   <!-- Row 1: Analytics & Risk Highlights -->
   <div class="row g-3 mb-4">
-    <div class="col-md-2-4 col-sm-6">
-      <div class="card bg-dark border-secondary h-100 p-3">
+    <div class="col-6 col-md-2-4">
+      <div class="card bg-dark border-secondary h-100 p-3 glass-card">
         <div class="text-secondary small">Total Portfolio Value</div>
-        <h4 class="text-white fw-bold my-2" id="stat-total-val">Rp 0</h4>
-        <div class="small text-muted" id="stat-cash-buffer">Cash Buffer: 0%</div>
+        <h4 class="text-white fw-bold my-2" id="stat-total-val">
+          <span class="skeleton-shimmer" style="width: 110px; height: 26px;"></span>
+        </h4>
+        <div class="small text-muted" id="stat-cash-buffer">
+          Cash Buffer: <span class="skeleton-shimmer" style="width: 35px; height: 12px;"></span>
+        </div>
       </div>
     </div>
-    <div class="col-md-2-4 col-sm-6">
-      <div class="card bg-dark border-secondary h-100 p-3">
+    <div class="col-6 col-md-2-4">
+      <div class="card bg-dark border-secondary h-100 p-3 glass-card">
         <div class="text-secondary small">Fair Value Upside (Weighted)</div>
-        <h4 class="text-success fw-bold my-2" id="stat-fv-upside">+0.0%</h4>
+        <h4 class="text-success fw-bold my-2" id="stat-fv-upside">
+          <span class="skeleton-shimmer" style="width: 70px; height: 26px;"></span>
+        </h4>
         <div class="small text-muted">Track A Valuation</div>
       </div>
     </div>
-    <div class="col-md-2-4 col-sm-6">
-      <div class="card bg-dark border-secondary h-100 p-3">
+    <div class="col-6 col-md-2-4">
+      <div class="card bg-dark border-secondary h-100 p-3 glass-card">
         <div class="text-secondary small">Risk Engine W-V12 (95% Daily VaR)</div>
-        <h4 class="text-info fw-bold my-2" id="stat-risk-engine-var">0.0%</h4>
-        <div class="small text-muted" id="stat-risk-engine-alerts">0 Alert aktif</div>
+        <h4 class="text-info fw-bold my-2" id="stat-risk-engine-var">
+          <span class="skeleton-shimmer" style="width: 65px; height: 26px;"></span>
+        </h4>
+        <div class="small text-muted" id="stat-risk-engine-alerts">
+          <span class="skeleton-shimmer" style="width: 90px; height: 12px;"></span>
+        </div>
       </div>
     </div>
-    <div class="col-md-2-4 col-sm-6">
-      <div class="card bg-dark border-secondary h-100 p-3">
+    <div class="col-6 col-md-2-4">
+      <div class="card bg-dark border-secondary h-100 p-3 glass-card">
         <div class="text-secondary small">Returns (TWR / XIRR)</div>
-        <h4 class="text-primary fw-bold my-2" id="stat-returns-twr">0.0% / 0.0%</h4>
+        <h4 class="text-primary fw-bold my-2" id="stat-returns-twr">
+          <span class="skeleton-shimmer" style="width: 120px; height: 26px;"></span>
+        </h4>
         <div class="small text-muted">TWR / XIRR Annualized</div>
       </div>
     </div>
-    <div class="col-md-2-4 col-sm-6">
-      <div class="card bg-dark border-secondary h-100 p-3">
+    <div class="col-12 col-md-2-4">
+      <div class="card bg-dark border-secondary h-100 p-3 glass-card">
         <div class="text-secondary small">Technical Health</div>
-        <h4 class="text-warning fw-bold my-2" id="stat-tech-health">0 / 100</h4>
+        <h4 class="text-warning fw-bold my-2" id="stat-tech-health">
+          <span class="skeleton-shimmer" style="width: 60px; height: 26px;"></span>
+        </h4>
         <div class="small text-muted">Multi-Factor Trend</div>
       </div>
     </div>
@@ -82,29 +113,51 @@
   <div class="row g-4">
     <!-- Left: AI Recommendations -->
     <div class="col-lg-7">
-      <div class="card bg-dark border-secondary mb-4">
-        <div class="card-header border-secondary d-flex justify-content-between align-items-center">
-          <span class="fw-bold text-white"><i class="bi bi-lightbulb text-warning me-2"></i>Strategic AI Recommendations</span>
-          <span class="badge bg-primary" id="badge-rec-count">0 Signals</span>
+      <div class="card bg-dark border-secondary mb-4 glass-card">
+        <div class="card-header border-secondary d-flex justify-content-between align-items-center py-3">
+          <span class="fw-bold text-white"><i class="bi bi-lightbulb-fill text-warning me-2"></i>Strategic AI Recommendations</span>
+          <span class="badge bg-primary" id="badge-rec-count">
+            <span class="skeleton-shimmer" style="width: 50px; height: 14px;"></span>
+          </span>
         </div>
-        <div class="card-body" id="recommendations-container">
-          <div class="text-center text-muted py-4">Loading strategic recommendations...</div>
+        <div class="card-body p-3" id="recommendations-container">
+          <!-- Skeleton Loading Initial State -->
+          <div class="recommendation-skeleton space-y-3">
+            <div class="card bg-secondary bg-opacity-10 border-secondary p-3 mb-3">
+              <div class="d-flex justify-content-between mb-2">
+                <span class="skeleton-shimmer" style="width: 90px; height: 18px;"></span>
+                <span class="skeleton-shimmer" style="width: 80px; height: 14px;"></span>
+              </div>
+              <span class="skeleton-shimmer mb-2" style="width: 120px; height: 22px;"></span>
+              <span class="skeleton-shimmer" style="width: 100%; height: 14px;"></span>
+            </div>
+            <div class="card bg-secondary bg-opacity-10 border-secondary p-3">
+              <div class="d-flex justify-content-between mb-2">
+                <span class="skeleton-shimmer" style="width: 90px; height: 18px;"></span>
+                <span class="skeleton-shimmer" style="width: 80px; height: 14px;"></span>
+              </div>
+              <span class="skeleton-shimmer mb-2" style="width: 120px; height: 22px;"></span>
+              <span class="skeleton-shimmer" style="width: 100%; height: 14px;"></span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
     <!-- Right: Agent Interactive Chat -->
     <div class="col-lg-5">
-      <div class="card bg-dark border-secondary d-flex flex-column" style="height: 600px;">
-        <div class="card-header border-secondary d-flex justify-content-between align-items-center">
-          <span class="fw-bold text-white"><i class="bi bi-chat-dots-fill text-info me-2"></i>Advisor Chat Agent</span>
+      <div class="card bg-dark border-secondary d-flex flex-column glass-card" style="height: 600px; max-height: 80vh;">
+        <div class="card-header border-secondary d-flex justify-content-between align-items-center py-3">
+          <div class="d-flex align-items-center gap-2">
+            <span class="fw-bold text-white"><i class="bi bi-chat-dots-fill text-info me-2"></i>Advisor Chat Agent</span>
+            <button class="btn btn-sm text-secondary p-0 ms-1" title="Clear Chat History" onclick="clearAdvisorChatSession()">
+              <i class="bi bi-trash text-muted hover-text-danger" style="font-size: 14px;"></i>
+            </button>
+          </div>
           <span class="badge bg-secondary" id="chat-rate-limit">-- queries/hr</span>
         </div>
-        <div class="card-body overflow-auto flex-grow-1 p-3" id="chat-messages" style="background-color: #121418;">
-          <div class="p-3 mb-3 rounded bg-secondary bg-opacity-25 text-white">
-            <div class="fw-bold text-info mb-1"><i class="bi bi-robot me-1"></i>Antigravity Advisor</div>
-            Halo! Saya adalah AI Portfolio Advisor Anda. Tanyakan apa saja mengenai alokasi portofolio, analisis Fair Value saham Anda, atau strategi rebalancing.
-          </div>
+        <div class="card-body overflow-auto flex-grow-1 p-3" id="chat-messages" style="background-color: #0d1117;">
+          <!-- Welcome message rendered dynamically or restored from sessionStorage -->
         </div>
         <div class="card-footer border-secondary p-3">
           <form id="chat-form" onsubmit="sendChatMessage(event)">
@@ -122,16 +175,211 @@
 </div>
 
 <style>
+/* CSS Shimmer Animation for Skeleton Loading */
+.skeleton-shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0.05) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+  display: inline-block;
+  vertical-align: middle;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
 @media (min-width: 768px) {
   .col-md-2-4 {
     flex: 0 0 auto;
     width: 20%;
   }
 }
+
+/* Chat bubble styling & markdown content */
+.advisor-chat-bubble {
+  max-width: 88%;
+  line-height: 1.5;
+  font-size: 13.5px;
+  word-wrap: break-word;
+}
+.advisor-chat-bubble p {
+  margin-bottom: 0.5rem;
+}
+.advisor-chat-bubble p:last-child {
+  margin-bottom: 0;
+}
+.advisor-chat-bubble ul, .advisor-chat-bubble ol {
+  padding-left: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.advisor-chat-bubble code {
+  font-family: monospace;
+  font-size: 12px;
+}
+
+/* Typing Indicator Animation */
+.typing-dots span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #0dcaf0;
+  margin-right: 3px;
+  animation: typing 1.4s infinite ease-in-out both;
+}
+.typing-dots span:nth-child(1) { animation-delay: 0s; }
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing {
+  0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* Recommendation Card Hover Effects & Visual Hierarchy */
+.rec-card-high-confidence {
+  border-left: 4px solid #198754 !important;
+}
+.rec-card-sell-urgent {
+  border-left: 4px solid #dc3545 !important;
+  box-shadow: 0 0 12px rgba(220, 53, 69, 0.25);
+}
 </style>
 
 <script>
 let currentAccountId = null;
+
+// Lightweight Markdown Formatter for Chat Bubble (HTML safe)
+function formatAdvisorMarkdown(text) {
+  if (!text) return '';
+  // 1. Escape HTML
+  let safe = text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+  // 2. Bold: **text**
+  safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>');
+  
+  // 3. Italic: *text* or _text_
+  safe = safe.replace(/\*(.*?)\*/g, '<em>$1</em>');
+  
+  // 4. Inline code: `code`
+  safe = safe.replace(/`([^`]+)`/g, '<code class="bg-dark text-info px-1 py-0.5 rounded border border-secondary">$1</code>');
+
+  // 5. Headings: ### Header
+  safe = safe.replace(/^### (.*$)/gim, '<h6 class="fw-bold text-info mt-2 mb-1">$1</h6>');
+  safe = safe.replace(/^## (.*$)/gim, '<h5 class="fw-bold text-white mt-2 mb-1">$1</h5>');
+
+  // 6. Bullet lists: lines starting with * or - or •
+  safe = safe.replace(/^\s*[\*\-\•]\s+(.*$)/gim, '<li class="ms-2 mb-1"><i class="bi bi-chevron-right text-info small me-1"></i>$1</li>');
+  
+  // Wrap adjacent <li> tags in <ul>
+  safe = safe.replace(/(<li[\s\S]*?<\/li>)+/g, '<ul class="list-unstyled my-2">$&</ul>');
+
+  // 7. Line breaks
+  safe = safe.replace(/\n\n/g, '</p><p class="mb-2">');
+  safe = safe.replace(/\n/g, '<br>');
+
+  return `<p class="mb-0">${safe}</p>`;
+}
+
+// SessionStorage Chat History Manager
+function getChatStorageKey() {
+  const accId = getSelectedAccountId();
+  return `advisor_chat_history_v14_1_acc_${accId !== null ? accId : 'all'}`;
+}
+
+function loadChatHistoryFromSession() {
+  const msgBox = document.getElementById('chat-messages');
+  if (!msgBox) return;
+
+  const key = getChatStorageKey();
+  const saved = sessionStorage.getItem(key);
+
+  if (saved) {
+    try {
+      const history = JSON.parse(saved);
+      if (Array.isArray(history) && history.length > 0) {
+        msgBox.innerHTML = '';
+        history.forEach(item => {
+          appendMessageBubble(item.sender, item.text, false);
+        });
+        msgBox.scrollTop = msgBox.scrollHeight;
+        return;
+      }
+    } catch (e) {
+      console.warn("Failed to parse chat history from sessionStorage:", e);
+    }
+  }
+
+  // Fallback default welcome message
+  renderWelcomeChatMessage();
+}
+
+function saveChatMessageToSession(sender, text) {
+  const key = getChatStorageKey();
+  let history = [];
+  const saved = sessionStorage.getItem(key);
+  if (saved) {
+    try {
+      history = JSON.parse(saved);
+      if (!Array.isArray(history)) history = [];
+    } catch (e) {
+      history = [];
+    }
+  }
+  history.push({ sender, text, timestamp: new Date().toISOString() });
+  // Limit session storage to last 50 messages
+  if (history.length > 50) history = history.slice(history.length - 50);
+  sessionStorage.setItem(key, JSON.stringify(history));
+}
+
+function clearAdvisorChatSession() {
+  const key = getChatStorageKey();
+  sessionStorage.removeItem(key);
+  renderWelcomeChatMessage();
+}
+
+function renderWelcomeChatMessage() {
+  const msgBox = document.getElementById('chat-messages');
+  if (!msgBox) return;
+  msgBox.innerHTML = `
+    <div class="p-3 mb-3 rounded bg-secondary bg-opacity-25 text-white advisor-chat-bubble">
+      <div class="fw-bold text-info mb-1"><i class="bi bi-robot me-1"></i>Antigravity Advisor</div>
+      Halo! Saya adalah AI Portfolio Advisor Anda. Tanyakan apa saja mengenai alokasi portofolio, analisis Fair Value saham Anda, kondisi makro Indonesia, atau strategi rebalancing.
+    </div>
+  `;
+}
+
+function appendMessageBubble(sender, text, shouldSave = true) {
+  const msgBox = document.getElementById('chat-messages');
+  if (!msgBox) return;
+
+  const formattedContent = sender === 'user' 
+    ? text.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>")
+    : formatAdvisorMarkdown(text);
+
+  const bubbleClass = sender === 'user'
+    ? 'p-3 mb-3 rounded bg-primary bg-opacity-25 text-white ms-auto advisor-chat-bubble border border-primary border-opacity-25'
+    : 'p-3 mb-3 rounded bg-secondary bg-opacity-25 text-white advisor-chat-bubble border border-secondary border-opacity-25';
+
+  const senderHeader = sender === 'user'
+    ? '<div class="fw-bold text-primary mb-1 text-end"><i class="bi bi-person-fill me-1"></i>You</div>'
+    : '<div class="fw-bold text-info mb-1"><i class="bi bi-robot me-1"></i>Antigravity Advisor</div>';
+
+  msgBox.innerHTML += `
+    <div class="${bubbleClass}">
+      ${senderHeader}
+      <div>${formattedContent}</div>
+    </div>
+  `;
+  msgBox.scrollTop = msgBox.scrollHeight;
+
+  if (shouldSave) {
+    saveChatMessageToSession(sender, text);
+  }
+}
 
 async function loadAccounts() {
   try {
@@ -158,9 +406,57 @@ function getSelectedAccountId() {
   return val ? parseInt(val) : null;
 }
 
+function onAccountChange() {
+  loadAdvisorData();
+  loadChatHistoryFromSession();
+}
+
+// Skeleton State Render Helpers
+function showStatCardsSkeleton() {
+  document.getElementById('stat-cards-error').classList.add('d-none');
+  document.getElementById('stat-total-val').innerHTML = '<span class="skeleton-shimmer" style="width: 110px; height: 26px;"></span>';
+  document.getElementById('stat-cash-buffer').innerHTML = 'Cash Buffer: <span class="skeleton-shimmer" style="width: 35px; height: 12px;"></span>';
+  document.getElementById('stat-fv-upside').innerHTML = '<span class="skeleton-shimmer" style="width: 70px; height: 26px;"></span>';
+  document.getElementById('stat-risk-engine-var').innerHTML = '<span class="skeleton-shimmer" style="width: 65px; height: 26px;"></span>';
+  document.getElementById('stat-risk-engine-alerts').innerHTML = '<span class="skeleton-shimmer" style="width: 90px; height: 12px;"></span>';
+  document.getElementById('stat-returns-twr').innerHTML = '<span class="skeleton-shimmer" style="width: 120px; height: 26px;"></span>';
+  document.getElementById('stat-tech-health').innerHTML = '<span class="skeleton-shimmer" style="width: 60px; height: 26px;"></span>';
+}
+
+function showRecommendationsSkeleton() {
+  const container = document.getElementById('recommendations-container');
+  const countBadge = document.getElementById('badge-rec-count');
+  countBadge.innerHTML = '<span class="skeleton-shimmer" style="width: 50px; height: 14px;"></span>';
+  container.innerHTML = `
+    <div class="recommendation-skeleton space-y-3">
+      <div class="card bg-secondary bg-opacity-10 border-secondary p-3 mb-3">
+        <div class="d-flex justify-content-between mb-2">
+          <span class="skeleton-shimmer" style="width: 110px; height: 18px;"></span>
+          <span class="skeleton-shimmer" style="width: 90px; height: 14px;"></span>
+        </div>
+        <span class="skeleton-shimmer mb-2" style="width: 130px; height: 22px;"></span>
+        <span class="skeleton-shimmer" style="width: 100%; height: 14px;"></span>
+      </div>
+      <div class="card bg-secondary bg-opacity-10 border-secondary p-3">
+        <div class="d-flex justify-content-between mb-2">
+          <span class="skeleton-shimmer" style="width: 110px; height: 18px;"></span>
+          <span class="skeleton-shimmer" style="width: 90px; height: 14px;"></span>
+        </div>
+        <span class="skeleton-shimmer mb-2" style="width: 130px; height: 22px;"></span>
+        <span class="skeleton-shimmer" style="width: 100%; height: 14px;"></span>
+      </div>
+    </div>
+  `;
+}
+
 async function loadAdvisorData() {
   const accountId = getSelectedAccountId();
   currentAccountId = accountId;
+
+  showStatCardsSkeleton();
+  showRecommendationsSkeleton();
+
+  let analyzeSuccess = false;
 
   try {
     const payload = accountId ? { account_id: accountId } : {};
@@ -172,16 +468,22 @@ async function loadAdvisorData() {
     const data = await res.json();
     
     if (data.status === 'SUCCESS') {
-      document.getElementById('stat-total-val').innerText = 'Rp ' + Number(data.total_portfolio_value || 0).toLocaleString();
+      analyzeSuccess = true;
+      document.getElementById('stat-total-val').innerText = 'Rp ' + Number(data.total_portfolio_value || 0).toLocaleString('id-ID');
       document.getElementById('stat-cash-buffer').innerText = `Cash Buffer: ${data.cash_ratio_pct || 0}%`;
-      document.getElementById('stat-fv-upside').innerText = `+${data.track_a_metrics?.weighted_fair_value_upside_pct || 0}%`;
+      
+      const upside = data.track_a_metrics?.weighted_fair_value_upside_pct || 0;
+      const upsideEl = document.getElementById('stat-fv-upside');
+      upsideEl.innerText = `${upside >= 0 ? '+' : ''}${upside}%`;
+      upsideEl.className = upside >= 0 ? "text-success fw-bold my-2" : "text-danger fw-bold my-2";
+
       document.getElementById('stat-tech-health').innerText = `${data.track_a_metrics?.weighted_technical_score || 0} / 100`;
 
       // W-V12 Risk Engine Reuse
       const varPct = data.risk_engine?.var_95_daily_pct || 0.0;
       const alertsCount = (data.risk_engine?.risk_alerts || []).length;
       document.getElementById('stat-risk-engine-var').innerText = `${varPct.toFixed(2)}%`;
-      document.getElementById('stat-risk-engine-alerts').innerText = `${alertsCount} Alert aktif (W-V12 Risk Engine)`;
+      document.getElementById('stat-risk-engine-alerts').innerText = `${alertsCount} Alert aktif (W-V12 Engine)`;
 
       // W-V13 Return Metrics Reuse
       const twrPct = data.return_metrics?.twr_pct || 0.0;
@@ -191,8 +493,16 @@ async function loadAdvisorData() {
       if (data.rate_limit_info) {
         updateRateLimitBadge(data.rate_limit_info);
       }
+    } else {
+      showStatCardsError(data.error || "Gagal memuat statistik portofolio.");
     }
+  } catch (err) {
+    console.error("Error loading advisor data:", err);
+    showStatCardsError("Terjadi kesalahan koneksi saat mengambil analisis.");
+  }
 
+  try {
+    const payload = accountId ? { account_id: accountId } : {};
     const recRes = await fetch('/api/advisor/recommendations', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -201,10 +511,31 @@ async function loadAdvisorData() {
     const recData = await recRes.json();
     if (recData.status === 'SUCCESS') {
       renderRecommendations(recData);
+    } else {
+      renderRecommendationsError(recData.error || "Gagal memuat sinyal rekomendasi.");
     }
   } catch (err) {
-    console.error("Error loading advisor data:", err);
+    console.error("Error loading recommendations:", err);
+    renderRecommendationsError("Koneksi gagal saat mengambil rekomendasi.");
   }
+}
+
+function showStatCardsError(msg) {
+  const errBanner = document.getElementById('stat-cards-error');
+  errBanner.classList.remove('d-none');
+  errBanner.querySelector('div').innerHTML = `<i class="bi bi-exclamation-triangle-fill me-2"></i>${msg}`;
+}
+
+function renderRecommendationsError(msg) {
+  const container = document.getElementById('recommendations-container');
+  const countBadge = document.getElementById('badge-rec-count');
+  countBadge.innerText = '0 Signals';
+  container.innerHTML = `
+    <div class="alert alert-danger bg-danger bg-opacity-10 border-danger d-flex justify-content-between align-items-center mb-0 p-3">
+      <div class="small"><i class="bi bi-exclamation-triangle-fill me-2"></i>${msg}</div>
+      <button class="btn btn-sm btn-outline-danger" onclick="loadAdvisorData()"><i class="bi bi-arrow-clockwise me-1"></i>Coba Lagi</button>
+    </div>
+  `;
 }
 
 function updateRateLimitBadge(info) {
@@ -227,55 +558,68 @@ function renderRecommendations(recData) {
   const sells = recData.sell_recommendations || [];
 
   if (buys.length === 0 && holds.length === 0 && sells.length === 0) {
-    container.innerHTML = '<div class="text-center text-muted py-4">No holdings to recommend currently.</div>';
+    container.innerHTML = `
+      <div class="text-center text-muted py-5">
+        <i class="bi bi-inbox fs-1 d-block mb-2 text-secondary opacity-50"></i>
+        <div class="fw-bold text-white mb-1">Tidak Ada Rekomendasi Aktif</div>
+        <div class="small">Portofolio pada akun ini dalam kondisi seimbang atau belum memiliki holdings.</div>
+      </div>
+    `;
     return;
   }
 
-  const rebalanceBtnHtml = `
-    <div class="mt-2">
-      <a href="/portfolio#target-allocation-modal" class="btn btn-sm btn-outline-light">
-        <i class="bi bi-sliders me-1"></i>Simulasi Rebalancing
+  const rebalanceBtnHtml = (actionType, symbol) => `
+    <div class="mt-3 pt-2 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <span class="small text-muted"><i class="bi bi-info-circle me-1"></i>Dibutuhkan penyesuaian alokasi</span>
+      <a href="/portfolio#target-allocation-modal" class="btn btn-sm ${actionType === 'SELL' ? 'btn-outline-danger' : 'btn-outline-success'}">
+        <i class="bi bi-sliders me-1"></i>Simulasi Rebalancing (${symbol})
       </a>
     </div>
   `;
 
   buys.forEach(b => {
+    const isHighConf = (b.confidence_score || 0) >= 80;
     html += `
-      <div class="card bg-success bg-opacity-10 border-success mb-3 p-3">
+      <div class="card bg-success bg-opacity-10 border-success mb-3 p-3 glass-card rec-card-high-confidence">
         <div class="d-flex justify-content-between align-items-center mb-1">
-          <span class="badge bg-success">BUY ACCUMULATE</span>
-          <span class="text-success small fw-bold">Confidence ${b.confidence_score}%</span>
+          <span class="badge ${isHighConf ? 'bg-success' : 'bg-success bg-opacity-75'}">
+            <i class="bi bi-arrow-up-circle-fill me-1"></i>BUY ACCUMULATE
+          </span>
+          <span class="text-success small fw-bold"><i class="bi bi-speedometer2 me-1"></i>Confidence ${b.confidence_score}%</span>
         </div>
-        <h5 class="text-white fw-bold mb-1">${b.symbol}</h5>
-        <div class="text-secondary small">${b.rationale}</div>
-        ${rebalanceBtnHtml}
+        <h5 class="text-white fw-bold my-1">${b.symbol}</h5>
+        <div class="text-secondary small leading-relaxed">${b.rationale}</div>
+        ${rebalanceBtnHtml('BUY', b.symbol)}
       </div>
     `;
   });
 
   holds.forEach(h => {
     html += `
-      <div class="card bg-info bg-opacity-10 border-info mb-3 p-3">
+      <div class="card bg-info bg-opacity-10 border-info mb-3 p-3 glass-card">
         <div class="d-flex justify-content-between align-items-center mb-1">
-          <span class="badge bg-info text-dark">HOLD</span>
-          <span class="text-info small fw-bold">Confidence ${h.confidence_score}%</span>
+          <span class="badge bg-info text-dark"><i class="bi bi-dash-circle-fill me-1"></i>HOLD</span>
+          <span class="text-info small fw-bold"><i class="bi bi-speedometer2 me-1"></i>Confidence ${h.confidence_score}%</span>
         </div>
-        <h5 class="text-white fw-bold mb-1">${h.symbol}</h5>
-        <div class="text-secondary small">${h.rationale}</div>
+        <h5 class="text-white fw-bold my-1">${h.symbol}</h5>
+        <div class="text-secondary small leading-relaxed">${h.rationale}</div>
       </div>
     `;
   });
 
   sells.forEach(s => {
+    const isUrgent = (s.confidence_score || 0) >= 80;
     html += `
-      <div class="card bg-danger bg-opacity-10 border-danger mb-3 p-3">
+      <div class="card bg-danger bg-opacity-10 border-danger mb-3 p-3 glass-card ${isUrgent ? 'rec-card-sell-urgent' : ''}">
         <div class="d-flex justify-content-between align-items-center mb-1">
-          <span class="badge bg-danger">${s.action || 'SELL'}</span>
-          <span class="text-danger small fw-bold">Confidence ${s.confidence_score}%</span>
+          <span class="badge bg-danger">
+            <i class="bi bi-exclamation-octagon-fill me-1"></i>${s.action || 'SELL / TRIM'}
+          </span>
+          <span class="text-danger small fw-bold"><i class="bi bi-speedometer2 me-1"></i>Confidence ${s.confidence_score}%</span>
         </div>
-        <h5 class="text-white fw-bold mb-1">${s.symbol}</h5>
-        <div class="text-secondary small">${s.rationale}</div>
-        ${rebalanceBtnHtml}
+        <h5 class="text-white fw-bold my-1">${s.symbol}</h5>
+        <div class="text-secondary small leading-relaxed">${s.rationale}</div>
+        ${rebalanceBtnHtml('SELL', s.symbol)}
       </div>
     `;
   });
@@ -286,17 +630,30 @@ function renderRecommendations(recData) {
 async function sendChatMessage(e) {
   e.preventDefault();
   const input = document.getElementById('chat-input');
+  const btnSubmit = document.getElementById('btn-send-chat');
   const query = input.value.trim();
   if (!query) return;
 
+  // Append User Message Bubble
+  appendMessageBubble('user', query, true);
+
+  input.value = '';
+  input.disabled = true;
+  btnSubmit.disabled = true;
+
   const msgBox = document.getElementById('chat-messages');
+
+  // Show Typing Indicator
+  const typingId = 'typing-indicator-' + Date.now();
   msgBox.innerHTML += `
-    <div class="p-3 mb-3 rounded bg-primary bg-opacity-25 text-white ms-auto" style="max-width: 85%;">
-      <div class="fw-bold text-primary mb-1">You</div>
-      ${query}
+    <div id="${typingId}" class="p-3 mb-3 rounded bg-secondary bg-opacity-25 text-white advisor-chat-bubble border border-secondary border-opacity-25">
+      <div class="fw-bold text-info mb-1"><i class="bi bi-robot me-1"></i>Antigravity Advisor</div>
+      <div class="d-flex align-items-center gap-2">
+        <div class="typing-dots"><span></span><span></span><span></span></div>
+        <span class="small text-secondary">Menganalisis portofolio & kondisi pasar...</span>
+      </div>
     </div>
   `;
-  input.value = '';
   msgBox.scrollTop = msgBox.scrollHeight;
 
   const accountId = getSelectedAccountId();
@@ -308,20 +665,32 @@ async function sendChatMessage(e) {
       body: JSON.stringify({ query: query, account_id: accountId })
     });
     const data = await res.json();
-    const reply = data.answer || data.error || "Tidak ada respon dari advisor.";
-    msgBox.innerHTML += `
-      <div class="p-3 mb-3 rounded bg-secondary bg-opacity-25 text-white" style="max-width: 85%;">
-        <div class="fw-bold text-info mb-1"><i class="bi bi-robot me-1"></i>Antigravity Advisor</div>
-        ${reply}
-      </div>
-    `;
-    msgBox.scrollTop = msgBox.scrollHeight;
+    
+    // Remove Typing Indicator
+    const typingElem = document.getElementById(typingId);
+    if (typingElem) typingElem.remove();
+
+    if (data.status === 'SUCCESS' || data.answer) {
+      const reply = data.answer || "Tidak ada respon spesifik dari advisor.";
+      appendMessageBubble('bot', reply, true);
+    } else {
+      const errMsg = data.error || "Gagal mendapatkan respon dari AI Advisor.";
+      appendMessageBubble('bot', `⚠️ **Error:** ${errMsg}`, false);
+    }
 
     if (data.rate_limit_info) {
       updateRateLimitBadge(data.rate_limit_info);
     }
   } catch (err) {
-    msgBox.innerHTML += `<div class="text-danger small mb-2">Error connecting to Advisor API.</div>`;
+    const typingElem = document.getElementById(typingId);
+    if (typingElem) typingElem.remove();
+
+    console.error("Chat API error:", err);
+    appendMessageBubble('bot', `⚠️ **Kesalahan Koneksi:** Gagal terhubung ke Advisor API server. Silakan coba lagi.`, false);
+  } finally {
+    input.disabled = false;
+    btnSubmit.disabled = false;
+    input.focus();
   }
 }
 
@@ -344,7 +713,7 @@ async function fetchMacroData() {
       const usd = data.indicators.usd_idr;
       if (bi) document.getElementById('macro-bi-rate').innerHTML = `<i class="bi bi-bank me-1"></i>BI-Rate: ${bi.value}%`;
       if (infl) document.getElementById('macro-inflation').innerHTML = `<i class="bi bi-graph-up me-1"></i>Inflasi YoY: ${infl.value}%`;
-      if (usd) document.getElementById('macro-usd-idr').innerHTML = `<i class="bi bi-currency-exchange me-1"></i>USD/IDR: Rp ${Number(usd.value).toLocaleString()}`;
+      if (usd) document.getElementById('macro-usd-idr').innerHTML = `<i class="bi bi-currency-exchange me-1"></i>USD/IDR: Rp ${Number(usd.value).toLocaleString('id-ID')}`;
     }
   } catch (err) {
     console.error("Error loading macro data:", err);
@@ -353,10 +722,11 @@ async function fetchMacroData() {
 
 document.addEventListener('DOMContentLoaded', async () => {
   await loadAccounts();
-  await fetchMacroData();
-  await loadAdvisorData();
+  fetchMacroData();
+  loadChatHistoryFromSession();
+  loadAdvisorData();
 });
-
 </script>
 {% endblock %}
+
 

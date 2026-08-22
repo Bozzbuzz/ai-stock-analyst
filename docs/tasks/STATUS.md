@@ -8,7 +8,7 @@
 |---|---|---|---|
 | W-V14 (P1) — AI Advisor: Konektivitas Penuh ke Portfolio | [responses/2026-08-19-wv14-ai-advisor-portfolio-connectivity-response.md](responses/2026-08-19-wv14-ai-advisor-portfolio-connectivity-response.md) | `MENUNGGU VERIFIKASI PM` | TINGGI |
 | W-V15 (P1) — Macro Economic Context Layer (BI Rate, Inflasi, Kurs) — Fase 1 dari epic Net Worth Intelligence | [responses/2026-08-20-wv15-macro-economic-context-layer-response.md](responses/2026-08-20-wv15-macro-economic-context-layer-response.md) | `MENUNGGU VERIFIKASI PM` | TINGGI |
-| W-V14.1 (P2) — AI Advisor: Perbaikan UI/UX & Design Handoff | [pm/2026-08-19-wv14.1-ai-advisor-uiux-redesign.md](pm/2026-08-19-wv14.1-ai-advisor-uiux-redesign.md) | `BELUM DIKERJAKAN` | SEDANG |
+| W-V14.1 (P2) — AI Advisor: Perbaikan UI/UX & Design Handoff | [responses/2026-08-19-wv14.1-ai-advisor-uiux-redesign-response.md](responses/2026-08-19-wv14.1-ai-advisor-uiux-redesign-response.md) | `MENUNGGU VERIFIKASI PM` | SEDANG |
 
 ## Task Selesai
 
@@ -43,9 +43,9 @@
 | W-V12.2 Portfolio Page Migration | `APPROVED` |
 | W-V12.3 Live Price Refresh, Edit/Lot Input, Migrasi Data Nyata | `APPROVED` — 62 tests passed, live DB migrated |
 | W-V13 s.d. W-V13.5 (Instant Search, TWR/XIRR, Rebalancer, Dividend, Risk Fix, Custom Account, Session Fix) | `APPROVED` — 106 tests passed |
-| W-V14 AI Advisor Portfolio Connectivity | `BELUM DIKERJAKAN` |
-| W-V14.1 AI Advisor UI/UX & Design Handoff | `BELUM DIKERJAKAN` |
-| W-V15 Macro Economic Context Layer (Fase 1 — Net Worth Intelligence) | `BELUM DIKERJAKAN` |
+| W-V14 AI Advisor Portfolio Connectivity | `MENUNGGU VERIFIKASI PM` |
+| W-V14.1 AI Advisor UI/UX & Design Handoff | `MENUNGGU VERIFIKASI PM` |
+| W-V15 Macro Economic Context Layer (Fase 1 — Net Worth Intelligence) | `MENUNGGU VERIFIKASI PM` |
 | W-V15.x+ (Fase 2: Kategori Aset Tidak Bergerak; Fase 3: Liabilities/Beban & Future Value) | Backlog — menyusul setelah W-V15 |
 
 ## Riwayat Singkat
