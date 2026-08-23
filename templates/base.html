@@ -249,35 +249,42 @@
 <body class="text-slate-100 font-sans min-h-screen antialiased bg-[#050811] flex flex-col md:flex-row">
 
     <!-- Left Vertical Sidebar (Collapsible & Expandable) -->
-    <aside id="sidebar" class="w-full md:w-72 flex-shrink-0 bg-[#070b14]/90 backdrop-blur-xl border-r border-white/10 flex flex-col justify-between p-6 sticky top-0 md:h-screen z-40 shadow-2xl transition-all duration-300 ease-in-out">
+    <aside id="sidebar" class="w-full md:w-72 flex-shrink-0 bg-[#070b14]/90 backdrop-blur-xl border-r border-white/10 flex flex-col justify-between p-4 md:p-6 sticky top-0 md:h-screen z-40 shadow-2xl transition-all duration-300 ease-in-out">
         
         <div>
-            <!-- Header Sidebar (Logo, Version Tag & Collapse Button) -->
-            <div class="flex items-center justify-between pb-6 mb-6 border-b border-slate-800/80">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-slate-950 font-bold shadow-lg shadow-cyan-500/20 border border-cyan-400/30 flex-shrink-0">
-                        <i class="fa-solid fa-microchip text-lg"></i>
+            <!-- Header Sidebar (Logo, Version Tag, Compact Mobile Status & Hamburger Toggle) -->
+            <div class="flex items-center justify-between pb-3 md:pb-6 mb-0 md:mb-6 border-b border-slate-800/80">
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-slate-950 font-bold shadow-lg shadow-cyan-500/20 border border-cyan-400/30 flex-shrink-0">
+                        <i class="fa-solid fa-microchip text-base sm:text-lg"></i>
                     </div>
                     <div class="sidebar-text transition-opacity duration-300">
-                        <h1 class="text-base font-extrabold tracking-tight text-white font-outfit whitespace-nowrap">AI STOCK ANALYST</h1>
+                        <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white font-outfit whitespace-nowrap">AI STOCK ANALYST</h1>
                         <span class="inline-block px-2 py-0.5 text-[9px] font-bold tracking-widest text-cyan-400 bg-cyan-950/80 border border-cyan-500/30 rounded-md uppercase">VERSION 12.0</span>
                     </div>
+                    <!-- Compact Server Status Indicator Dot (Mobile Only) -->
+                    <div class="flex md:hidden items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-500/30 ms-1" title="Server Online">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="text-[9px] font-extrabold text-emerald-400 tracking-wider">ONLINE</span>
+                    </div>
                 </div>
-                <!-- Desktop Collapse Toggle -->
-                <button onclick="toggleSidebar()" id="sidebar-toggle-btn" title="Toggle Sidebar" class="hidden md:flex items-center justify-center w-8 h-8 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 border border-slate-800/80 transition-all">
-                    <i id="sidebar-toggle-icon" class="fa-solid fa-chevron-left text-xs transition-transform duration-300"></i>
-                </button>
-                <!-- Mobile Toggle -->
-                <button onclick="document.getElementById('nav-menu').classList.toggle('hidden')" class="md:hidden text-slate-400 hover:text-white p-2">
-                    <i class="fa-solid fa-bars text-xl"></i>
-                </button>
+                <div class="flex items-center gap-2">
+                    <!-- Desktop Collapse Toggle -->
+                    <button onclick="toggleSidebar()" id="sidebar-toggle-btn" title="Toggle Sidebar" class="hidden md:flex items-center justify-center w-8 h-8 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 border border-slate-800/80 transition-all">
+                        <i id="sidebar-toggle-icon" class="fa-solid fa-chevron-left text-xs transition-transform duration-300"></i>
+                    </button>
+                    <!-- Mobile Drawer Hamburger Toggle -->
+                    <button onclick="toggleMobileMenu()" id="mobile-menu-btn" title="Toggle Menu" class="md:hidden text-slate-400 hover:text-white p-2 focus:outline-none">
+                        <i id="mobile-hamburger-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
             </div>
 
-            <!-- Navigation List -->
+            <!-- Unified Navigation & Mobile Drawer -->
             {% set active_class = "flex items-center gap-3.5 px-4 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500/20 to-blue-600/10 text-cyan-400 font-bold border-l-4 border-cyan-400 shadow-sm shadow-cyan-500/10 transition-all duration-200" %}
             {% set inactive_class = "flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/40 font-medium transition-all duration-200" %}
 
-            <nav id="nav-menu" class="hidden md:flex flex-col space-y-2">
+            <nav id="nav-menu" class="hidden md:flex flex-col space-y-2 pt-3 md:pt-0">
                 <a href="/" id="nav-dashboard" title="Dashboard" class="{{ active_class if request.path == '/' else inactive_class }}">
                     <i class="fa-solid fa-table-cells-large text-base w-5 text-center flex-shrink-0"></i>
                     <span class="text-sm sidebar-text whitespace-nowrap">Dashboard</span>
@@ -310,26 +317,25 @@
                     <i class="fa-solid fa-user-gear text-base w-5 text-center flex-shrink-0"></i>
                     <span class="text-sm sidebar-text whitespace-nowrap">Profile</span>
                 </a>
+
+                <!-- Sidebar Footer & Server Status (Integrated into drawer menu) -->
+                <div class="mt-4 md:mt-8 pt-4 md:pt-6 border-t border-slate-800/80 space-y-3">
+                    <!-- Desktop Server Status Card Widget -->
+                    <div id="sidebar-footer-widget" class="hidden md:flex p-3 rounded-xl bg-slate-900/60 border border-slate-800/80 items-center justify-between shadow-inner">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0"></span>
+                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider sidebar-text whitespace-nowrap">SERVER ONLINE</span>
+                        </div>
+                    </div>
+
+                    <!-- Sign Out Action Button (Only visible in open menu drawer on mobile) -->
+                    <a href="/logout" id="btn-sidebar-signout" title="Sign Out" class="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl border border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:text-red-300 font-bold text-xs transition-all duration-200 shadow-md">
+                        <i class="fa-solid fa-right-from-bracket flex-shrink-0"></i>
+                        <span class="sidebar-text whitespace-nowrap">Sign Out</span>
+                    </a>
+                </div>
             </nav>
         </div>
-
-        <!-- Sidebar Footer & Server Status -->
-        <div class="mt-8 pt-6 border-t border-slate-800/80 space-y-4">
-            <!-- Server Status Widget -->
-            <div id="sidebar-footer-widget" class="p-3 rounded-xl bg-slate-900/60 border border-slate-800/80 flex items-center justify-between shadow-inner">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0"></span>
-                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider sidebar-text whitespace-nowrap">SERVER ONLINE</span>
-                </div>
-            </div>
-
-            <!-- Sign Out Action Button -->
-            <a href="/logout" id="btn-sidebar-signout" title="Sign Out" class="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl border border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:text-red-300 font-bold text-xs transition-all duration-200 shadow-md">
-                <i class="fa-solid fa-right-from-bracket flex-shrink-0"></i>
-                <span class="sidebar-text whitespace-nowrap">Sign Out</span>
-            </a>
-        </div>
-
     </aside>
 
     <!-- Main Content Area -->
@@ -339,27 +345,27 @@
         <div id="main-content-scroll" class="flex-grow min-w-0 flex flex-col h-full overflow-y-auto transition-all duration-300">
             
             <!-- Global Sticky Header -->
-            <header class="sticky top-0 z-30 w-full bg-[#070b14]/85 backdrop-blur-md border-b border-slate-800/80 px-6 py-2.5 flex items-center justify-between shrink-0">
-                <div class="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs">
-                    <div class="flex items-center gap-2">
+            <header class="sticky top-0 z-30 w-full bg-[#070b14]/85 backdrop-blur-md border-b border-slate-800/80 px-3 sm:px-6 py-2.5 flex items-center justify-between shrink-0">
+                <div class="flex flex-wrap items-center gap-x-3 sm:gap-x-6 gap-y-1 text-xs">
+                    <div class="flex items-center gap-1.5 sm:gap-2">
                         <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">IHSG:</span>
                         <span id="hdr-ihsg-val" class="font-extrabold text-white">7,142.45</span>
                         <span id="hdr-ihsg-change" class="font-bold flex items-center gap-1"></span>
                     </div>
                     <span class="text-slate-800 hidden sm:inline">|</span>
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1.5 sm:gap-2">
                         <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">REGIME:</span>
                         <span id="hdr-regime-val" class="font-black text-cyan-400">BULL MARKET</span>
                     </div>
                     <span class="text-slate-800 hidden sm:inline">|</span>
-                    <div class="flex items-center gap-2">
-                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">MARKET HEALTH:</span>
+                    <div class="flex items-center gap-1.5 sm:gap-2">
+                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">HEALTH:</span>
                         <span id="hdr-health-val" class="font-extrabold text-emerald-400">78/100</span>
                     </div>
                 </div>
                 
                 <!-- Quick Actions: Search Bar, Theme Toggle & AI Assistant -->
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2 sm:gap-3">
                     <!-- Global Search Bar -->
                     <div class="relative hidden sm:block">
                         <input type="text" id="global-search" placeholder="Cari saham (Contoh: BBCA)..." class="w-48 lg:w-64 bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-1.5 pl-8 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 transition-all" />
@@ -372,9 +378,9 @@
                     </button>
 
                     <!-- AI Assistant Drawer Button -->
-                    <button id="ai-trigger" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 text-xs font-bold transition-all cursor-pointer">
+                    <button id="ai-trigger" class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 text-xs font-bold transition-all cursor-pointer">
                         <i class="fa-solid fa-robot"></i>
-                        <span>AI Assistant</span>
+                        <span class="hidden sm:inline">AI Assistant</span>
                     </button>
 
                     <!-- Profile Link Badge -->
@@ -452,8 +458,22 @@
             } else {
                 sidebar.classList.remove('md:w-72', 'p-6');
                 sidebar.classList.add('md:w-20', 'px-3');
-                if (toggleIcon) toggleIcon.className = "fa-solid fa-chevron-right text-xs transition-transform duration-300";
                 document.querySelectorAll('.sidebar-text').forEach(el => el.classList.add('hidden'));
+            }
+        }
+
+        // Mobile Menu Drawer Toggle Controller
+        function toggleMobileMenu() {
+            const navMenu = document.getElementById('nav-menu');
+            const icon = document.getElementById('mobile-hamburger-icon');
+            if (!navMenu) return;
+            const isHidden = navMenu.classList.contains('hidden');
+            if (isHidden) {
+                navMenu.classList.remove('hidden');
+                if (icon) icon.className = "fa-solid fa-xmark text-xl text-cyan-400";
+            } else {
+                navMenu.classList.add('hidden');
+                if (icon) icon.className = "fa-solid fa-bars text-xl";
             }
         }
 

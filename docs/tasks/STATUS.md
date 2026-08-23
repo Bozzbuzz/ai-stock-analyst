@@ -7,7 +7,7 @@
 | Task | File | Status | Prioritas |
 |---|---|---|---|
 | W-V14.1 (P2) — AI Advisor: Perbaikan UI/UX & Design Handoff | [responses/2026-08-19-wv14.1-ai-advisor-uiux-redesign-response.md](responses/2026-08-19-wv14.1-ai-advisor-uiux-redesign-response.md) | `MENUNGGU VERIFIKASI PM` | SEDANG |
-| W-V16 (P2) — Mobile Header/Sidebar Cleanup & Sitewide Mobile Audit | [pm/2026-08-20-wv16-mobile-header-sidebar-audit.md](pm/2026-08-20-wv16-mobile-header-sidebar-audit.md) | `BELUM DIKERJAKAN` | SEDANG |
+| W-V16 (P2) — Mobile Header/Sidebar Cleanup & Sitewide Mobile Audit | [responses/2026-08-20-wv16-mobile-header-sidebar-audit-response.md](responses/2026-08-20-wv16-mobile-header-sidebar-audit-response.md) | `MENUNGGU VERIFIKASI PM` | SEDANG |
 
 ## Task Selesai
 
@@ -47,7 +47,7 @@
 | W-V14 AI Advisor Portfolio Connectivity | `APPROVED` — 4 tests passed (setelah hotfix kritis) |
 | W-V15 Macro Economic Context Layer (Fase 1 — Net Worth Intelligence) | `APPROVED` — 4 tests passed (setelah hotfix kritis) |
 | W-V14.1 AI Advisor UI/UX & Design Handoff | `MENUNGGU VERIFIKASI PM` |
-| W-V16 Mobile Header/Sidebar Cleanup & Sitewide Mobile Audit | `BELUM DIKERJAKAN` |
+| W-V16 Mobile Header/Sidebar Cleanup & Sitewide Mobile Audit | `MENUNGGU VERIFIKASI PM` |
 | W-V15.x+ (Fase 2: Kategori Aset Tidak Bergerak; Fase 3: Liabilities/Beban & Future Value) | Backlog — menyusul setelah W-V15 |
 
 ## Riwayat Singkat
