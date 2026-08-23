@@ -1,6 +1,12 @@
 # Status Task — Ringkasan Aktif
 
-> Team IDEA: cek file ini dulu sebelum mulai sesi kerja baru di Antigravity.
+> ⚠️ **WAJIB SEBELUM BACA FILE INI**: jalankan `git pull origin main` dulu, SETIAP KALI, tanpa
+> terkecuali — sebelum mulai sesi kerja baru di Antigravity, dan sebelum submit hasil kerja apa pun.
+> File ini di `main`, bukan di branch lokal Anda. Kalau tidak pull dulu, versi yang Anda baca BISA
+> BASI (task baru dari PM tidak akan kelihatan, atau Anda bisa submit ulang task yang sudah
+> `APPROVED` sebelumnya — ini sudah kejadian berkali-kali, lihat Riwayat Singkat). Jadikan
+> `git pull origin main` sebagai reflex pertama tiap buka project ini, sama seperti membuka file ini
+> sendiri — jangan tunggu diingatkan PM.
 
 ## Task Aktif
 
