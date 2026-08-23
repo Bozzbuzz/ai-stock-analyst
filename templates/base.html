@@ -458,6 +458,7 @@
             } else {
                 sidebar.classList.remove('md:w-72', 'p-6');
                 sidebar.classList.add('md:w-20', 'px-3');
+                if (toggleIcon) toggleIcon.className = "fa-solid fa-chevron-right text-xs transition-transform duration-300";
                 document.querySelectorAll('.sidebar-text').forEach(el => el.classList.add('hidden'));
             }
         }

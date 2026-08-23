@@ -1313,30 +1313,37 @@ def market_intelligence():
             return jsonify(cached_data)
         return jsonify({"error": f"Failed to generate market intelligence: {str(e)}"}), 500
 
+def _current_user_id():
+    return session.get('user_id') or (session.get('user', {}).get('id') if isinstance(session.get('user'), dict) else None)
+
 @app.route('/api/watchlist', methods=['GET'])
+@login_required
 def api_get_watchlist():
-    return jsonify(get_watchlist())
+    return jsonify(get_watchlist(_current_user_id()))
 
 @app.route('/api/watchlist/add', methods=['POST'])
+@login_required
 def api_add_watchlist():
     data = request.json
     ticker = data.get('ticker')
     if not ticker:
         return jsonify({"error": "Ticker required"}), 400
-    return jsonify(add_ticker(ticker))
+    return jsonify(add_ticker(_current_user_id(), ticker))
 
 @app.route('/api/watchlist/remove', methods=['POST'])
+@login_required
 def api_remove_watchlist():
     data = request.json
     ticker = data.get('ticker')
     if not ticker:
         return jsonify({"error": "Ticker required"}), 400
-    return jsonify(remove_ticker(ticker))
+    return jsonify(remove_ticker(_current_user_id(), ticker))
 
 @app.route('/api/watchlist/scan', methods=['GET'])
+@login_required
 def api_scan_watchlist():
     try:
-        return jsonify(scan_and_alert())
+        return jsonify(scan_and_alert(_current_user_id()))
     except Exception as e:
         import traceback
         traceback.print_exc()

@@ -26,18 +26,7 @@
                 </form>
 
                 <div class="flex-grow overflow-y-auto max-h-64 pr-2 space-y-2" id="watchlist-tickers-container">
-                    <div class="flex justify-between items-center p-3 bg-slate-900/80 border border-slate-800 rounded-xl">
-                        <span class="font-bold text-white text-xs">BBCA.JK</span>
-                        <button onclick="this.parentElement.remove()" class="text-slate-500 hover:text-red-400 text-xs"><i class="fa-solid fa-trash-can"></i></button>
-                    </div>
-                    <div class="flex justify-between items-center p-3 bg-slate-900/80 border border-slate-800 rounded-xl">
-                        <span class="font-bold text-white text-xs">BBRI.JK</span>
-                        <button onclick="this.parentElement.remove()" class="text-slate-500 hover:text-red-400 text-xs"><i class="fa-solid fa-trash-can"></i></button>
-                    </div>
-                    <div class="flex justify-between items-center p-3 bg-slate-900/80 border border-slate-800 rounded-xl">
-                        <span class="font-bold text-white text-xs">TLKM.JK</span>
-                        <button onclick="this.parentElement.remove()" class="text-slate-500 hover:text-red-400 text-xs"><i class="fa-solid fa-trash-can"></i></button>
-                    </div>
+                    <div class="text-center text-slate-500 text-xs py-4">Memuat watchlist...</div>
                 </div>
             </div>
 
@@ -54,10 +43,7 @@
                     <i class="fa-solid fa-bell mr-2 animate-pulse"></i> Smart Alerts
                 </h3>
                 <div id="watchlist-alerts-container" class="space-y-3 max-h-48 overflow-y-auto pr-2">
-                    <div class="p-3 bg-slate-900/80 border border-slate-800 rounded-xl text-xs flex items-center justify-between">
-                        <span class="text-slate-300"><strong class="text-white">BBCA</strong> berada dekat zona akumulasi EMA20</span>
-                        <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 font-bold rounded text-[10px]">BULLISH</span>
-                    </div>
+                    <div class="text-center text-slate-500 text-xs py-4">Belum ada alert. Jalankan scan untuk memeriksa sinyal terbaru.</div>
                 </div>
             </div>
 
@@ -84,23 +70,8 @@
                             </tr>
                         </thead>
                         <tbody id="scan-results-tbody" class="divide-y divide-slate-800/50">
-                            <tr class="hover:bg-slate-800/30">
-                                <td class="px-4 py-3 font-bold text-white">BBCA.JK</td>
-                                <td class="px-4 py-3 text-center font-black text-cyan-400">88</td>
-                                <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 rounded font-bold text-[10px]">STRONG BUY</span></td>
-                                <td class="px-4 py-3 text-right font-bold text-white">Rp 8.500</td>
-                                <td class="px-4 py-3 text-right">
-                                    <a href="/analysis?ticker=BBCA" class="px-2.5 py-1 bg-cyan-500/20 text-cyan-400 rounded font-bold hover:bg-cyan-500/30 transition-all">Buka</a>
-                                </td>
-                            </tr>
-                            <tr class="hover:bg-slate-800/30">
-                                <td class="px-4 py-3 font-bold text-white">BBRI.JK</td>
-                                <td class="px-4 py-3 text-center font-black text-cyan-400">82</td>
-                                <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 rounded font-bold text-[10px]">BUY</span></td>
-                                <td class="px-4 py-3 text-right font-bold text-white">Rp 4.300</td>
-                                <td class="px-4 py-3 text-right">
-                                    <a href="/analysis?ticker=BBRI" class="px-2.5 py-1 bg-cyan-500/20 text-cyan-400 rounded font-bold hover:bg-cyan-500/30 transition-all">Buka</a>
-                                </td>
+                            <tr>
+                                <td colspan="5" class="text-center text-slate-500 text-xs py-6">Klik "Scan Watchlist Sekarang" untuk melihat hasil analisa terbaru.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -120,21 +91,111 @@
                 e.preventDefault();
                 const input = document.getElementById('watchlist-ticker-input');
                 if (input && input.value.trim()) {
-                    addTickerToWatchlist(input.value.trim().toUpperCase());
+                    addTickerToWatchlist(input.value.trim());
                     input.value = '';
                 }
             });
         }
+        loadWatchlist();
     });
 
-    function addTickerToWatchlist(ticker) {
+    function renderWatchlist(tickers) {
         const container = document.getElementById('watchlist-tickers-container');
         if (!container) return;
-        const item = document.createElement('div');
-        item.className = 'flex justify-between items-center p-3 bg-slate-900/80 border border-slate-800 rounded-xl';
-        item.innerHTML = `<span class="font-bold text-white text-xs">${ticker}</span><button onclick="this.parentElement.remove()" class="text-slate-500 hover:text-red-400 text-xs"><i class="fa-solid fa-trash-can"></i></button>`;
-        container.appendChild(item);
-        showToast(`Ticker ${ticker} berhasil ditambahkan`, 'success');
+        if (!tickers || tickers.length === 0) {
+            container.innerHTML = '<div class="text-center text-slate-500 text-xs py-4">Watchlist masih kosong. Tambahkan ticker di atas.</div>';
+            return;
+        }
+        container.innerHTML = tickers.map(ticker => `
+            <div class="flex justify-between items-center p-3 bg-slate-900/80 border border-slate-800 rounded-xl">
+                <span class="font-bold text-white text-xs">${ticker}</span>
+                <button onclick="removeTickerFromWatchlist('${ticker}')" class="text-slate-500 hover:text-red-400 text-xs"><i class="fa-solid fa-trash-can"></i></button>
+            </div>
+        `).join('');
+    }
+
+    function loadWatchlist() {
+        fetch('/api/watchlist')
+            .then(res => res.json())
+            .then(tickers => renderWatchlist(tickers))
+            .catch(err => {
+                console.error("Load watchlist error:", err);
+                showToast("Gagal memuat watchlist", "error");
+            });
+    }
+
+    function addTickerToWatchlist(ticker) {
+        fetch('/api/watchlist/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ticker: ticker })
+        })
+            .then(res => res.json())
+            .then(tickers => {
+                renderWatchlist(tickers);
+                showToast(`Ticker berhasil ditambahkan`, 'success');
+            })
+            .catch(err => {
+                console.error("Add ticker error:", err);
+                showToast("Gagal menambahkan ticker", "error");
+            });
+    }
+
+    function removeTickerFromWatchlist(ticker) {
+        fetch('/api/watchlist/remove', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ticker: ticker })
+        })
+            .then(res => res.json())
+            .then(tickers => renderWatchlist(tickers))
+            .catch(err => {
+                console.error("Remove ticker error:", err);
+                showToast("Gagal menghapus ticker", "error");
+            });
+    }
+
+    function renderScanResults(results) {
+        const tbody = document.getElementById('scan-results-tbody');
+        if (!tbody) return;
+        if (!results || results.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center text-slate-500 text-xs py-6">Tidak ada hasil. Tambahkan ticker ke watchlist terlebih dahulu.</td></tr>';
+            return;
+        }
+        tbody.innerHTML = results.map(r => {
+            const rec = (r.recommendation || '-').toUpperCase();
+            const badgeClass = rec.includes('BUY') ? 'bg-emerald-500/20 text-emerald-400' :
+                rec.includes('SELL') ? 'bg-red-500/20 text-red-400' : 'bg-slate-500/20 text-slate-300';
+            const priceStr = r.price ? `Rp ${Number(r.price).toLocaleString('id-ID')}` : '-';
+            const symbol = (r.ticker || '').replace('.JK', '');
+            return `
+                <tr class="hover:bg-slate-800/30">
+                    <td class="px-4 py-3 font-bold text-white">${r.ticker}</td>
+                    <td class="px-4 py-3 text-center font-black text-cyan-400">${r.score ?? '-'}</td>
+                    <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 ${badgeClass} rounded font-bold text-[10px]">${rec}</span></td>
+                    <td class="px-4 py-3 text-right font-bold text-white">${priceStr}</td>
+                    <td class="px-4 py-3 text-right">
+                        <a href="/analysis?ticker=${symbol}" class="px-2.5 py-1 bg-cyan-500/20 text-cyan-400 rounded font-bold hover:bg-cyan-500/30 transition-all">Buka</a>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function renderAlerts(alerts) {
+        const container = document.getElementById('watchlist-alerts-container');
+        if (!container) return;
+        if (!alerts || alerts.length === 0) {
+            container.innerHTML = '<div class="text-center text-slate-500 text-xs py-4">Tidak ada alert baru dari scan terakhir.</div>';
+            return;
+        }
+        const levelClass = { success: 'bg-emerald-500/20 text-emerald-400', info: 'bg-cyan-500/20 text-cyan-400', warning: 'bg-amber-500/20 text-amber-400' };
+        container.innerHTML = alerts.map(a => `
+            <div class="p-3 bg-slate-900/80 border border-slate-800 rounded-xl text-xs flex items-center justify-between gap-2">
+                <span class="text-slate-300"><strong class="text-white">${(a.ticker || '').replace('.JK', '')}</strong> ${a.message}</span>
+                <span class="px-2 py-0.5 ${levelClass[a.level] || 'bg-slate-500/20 text-slate-300'} font-bold rounded text-[10px] uppercase flex-shrink-0">${a.type}</span>
+            </div>
+        `).join('');
     }
 
     function scanWatchlist() {
@@ -146,10 +207,17 @@
         fetch('/api/watchlist/scan')
             .then(res => res.json())
             .then(data => {
+                if (data.error) {
+                    showToast(data.error, "error");
+                    return;
+                }
+                renderScanResults(data.results);
+                renderAlerts(data.alerts);
                 showToast("Scanning Watchlist selesai!", "success");
             })
             .catch(err => {
                 console.error("Scan watchlist error:", err);
+                showToast("Gagal melakukan scan watchlist", "error");
             })
             .finally(() => {
                 if (loading) loading.classList.add('hidden');
