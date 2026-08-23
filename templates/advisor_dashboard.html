@@ -3,174 +3,174 @@
 {% block title %}AI Portfolio Advisor — Antigravity Intelligence{% endblock %}
 
 {% block content %}
-<div class="container-fluid py-4">
+<div class="pb-12 space-y-5">
+
   <!-- Page Header -->
-  <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div class="flex items-end justify-between flex-wrap gap-4">
     <div>
-      <div class="d-flex align-items-center gap-2 mb-1">
-        <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25 font-mono">AI Advisor v14.1</span>
-        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-25 font-mono"><i class="bi bi-shield-check me-1"></i>Portfolio Connected</span>
+      <div class="flex items-center gap-2 mb-2 flex-wrap">
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 font-mono">AI ADVISOR</span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+          <i class="fa-solid fa-circle-check"></i>Portofolio Terhubung
+        </span>
       </div>
-      <h2 class="fw-bold text-white mb-1">
-        <i class="bi bi-robot text-primary me-2"></i>AI Portfolio Advisor
-      </h2>
-      <p class="text-secondary mb-0">Multi-Asset Intelligence & Strategic Portfolio Guidance</p>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white font-outfit flex items-center gap-3">
+        <i class="fa-solid fa-robot text-cyan-400"></i>AI Portfolio Advisor
+      </h1>
+      <p class="text-slate-400 text-xs sm:text-sm mt-1">Ringkasan portofolio Anda hari ini, dan langkah yang disarankan.</p>
     </div>
-    <div class="d-flex align-items-center gap-2 flex-wrap">
-      <select class="form-select bg-dark text-white border-secondary" id="account-filter" style="min-width: 200px;" onchange="onAccountChange()">
+    <div class="flex items-center gap-2 flex-wrap">
+      <select id="account-filter" onchange="onAccountChange()" class="bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-500/50 transition-all" style="min-width: 200px;">
         <option value="">Semua Akun (Agregat)</option>
       </select>
-      <button class="btn btn-outline-info" id="btn-refresh-advisor" onclick="loadAdvisorData()">
-        <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+      <button id="btn-refresh-advisor" onclick="loadAdvisorData()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800/60 hover:bg-slate-700/60 border border-slate-700/60 text-slate-300 hover:text-white text-xs sm:text-sm font-bold transition-all">
+        <i class="fa-solid fa-arrow-rotate-right"></i>Refresh
       </button>
-      <button class="btn btn-primary" id="btn-export-report" onclick="downloadReport()">
-        <i class="bi bi-file-earmark-arrow-down me-1"></i>Export Report
+      <button id="btn-export-report" onclick="downloadReport()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 text-xs sm:text-sm font-bold hover:shadow-lg hover:shadow-cyan-500/20 transition-all">
+        <i class="fa-solid fa-file-arrow-down"></i>Export Report
       </button>
     </div>
   </div>
 
-  <!-- Macro Economic Context Layer Banner -->
-  <div class="card bg-dark border-secondary p-3 mb-4 glass-card" id="macro-banner-card">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-      <div class="d-flex align-items-center gap-2 flex-wrap" id="macro-indicators-container">
-        <span class="fw-bold text-white small"><i class="bi bi-globe-americas text-info me-1"></i>Kondisi Makro Indonesia:</span>
-        <span class="badge bg-secondary bg-opacity-50 text-white border border-secondary p-2 font-mono" id="macro-bi-rate">
-          <i class="bi bi-bank me-1"></i>BI-Rate: <span class="skeleton-shimmer" style="width: 40px; height: 12px;"></span>
-        </span>
-        <span class="badge bg-secondary bg-opacity-50 text-white border border-secondary p-2 font-mono" id="macro-inflation">
-          <i class="bi bi-graph-up me-1"></i>Inflasi YoY: <span class="skeleton-shimmer" style="width: 40px; height: 12px;"></span>
-        </span>
-        <span class="badge bg-secondary bg-opacity-50 text-white border border-secondary p-2 font-mono" id="macro-usd-idr">
-          <i class="bi bi-currency-exchange me-1"></i>USD/IDR: <span class="skeleton-shimmer" style="width: 60px; height: 12px;"></span>
-        </span>
+  <!-- Global Error Banner (hidden by default) -->
+  <div id="stat-cards-error" class="hidden p-4 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-between gap-3 flex-wrap">
+    <div class="text-sm text-red-400 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation"></i><span>Gagal memuat analisis portofolio. Silakan periksa koneksi atau coba lagi.</span></div>
+    <button onclick="loadAdvisorData()" class="px-3 py-1.5 rounded-lg border border-red-500/40 text-red-400 hover:bg-red-500/10 text-xs font-bold flex items-center gap-1.5">
+      <i class="fa-solid fa-arrow-rotate-right"></i>Coba Lagi
+    </button>
+  </div>
+
+  <!-- Onboarding Empty State (no holdings at all) -->
+  <div id="advisor-empty-state" class="hidden">
+    <div class="glass-card rounded-2xl p-10 sm:p-14 max-w-xl mx-auto text-center">
+      <div class="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mx-auto mb-5">
+        <i class="fa-solid fa-robot text-2xl text-cyan-400"></i>
       </div>
-      <span class="text-secondary small" style="font-size: 11px;">
-        <i class="bi bi-info-circle me-1"></i>Informasi makroekonomi murni untuk konteks finansial, BUKAN rekomendasi investasi.
-      </span>
+      <h2 class="text-xl font-extrabold text-white font-outfit mb-2">Belum Ada Portofolio untuk Dianalisis</h2>
+      <p class="text-sm text-slate-400 leading-relaxed mb-6">
+        AI Advisor butuh data holdings Anda untuk memberi rekomendasi dan menjawab pertanyaan. Tambahkan akun atau transaksi pertama Anda di Portfolio Management untuk mulai.
+      </p>
+      <a href="/portfolio" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-sm hover:shadow-lg hover:shadow-cyan-500/20 transition-all">
+        <i class="fa-solid fa-plus"></i>Tambah Portofolio Pertama
+      </a>
     </div>
   </div>
 
-  <!-- Stat Cards Global Error Banner (Hidden by default) -->
-  <div id="stat-cards-error" class="alert alert-danger bg-danger bg-opacity-10 border-danger d-none mb-4 d-flex justify-content-between align-items-center">
-    <div><i class="bi bi-exclamation-triangle-fill me-2"></i>Gagal memuat analisis portofolio. Silakan periksa koneksi atau coba lagi.</div>
-    <button class="btn btn-sm btn-outline-danger" onclick="loadAdvisorData()"><i class="bi bi-arrow-clockwise me-1"></i>Coba Lagi</button>
-  </div>
+  <!-- Main Content (hero + workspace), hidden while onboarding empty state is shown -->
+  <div id="advisor-main-content" class="space-y-5">
 
-  <!-- Row 1: Analytics & Risk Highlights -->
-  <div class="row g-3 mb-4">
-    <div class="col-6 col-md-2-4">
-      <div class="card bg-dark border-secondary h-100 p-3 glass-card">
-        <div class="text-secondary small">Total Portfolio Value</div>
-        <h4 class="text-white fw-bold my-2" id="stat-total-val">
-          <span class="skeleton-shimmer" style="width: 110px; height: 26px;"></span>
-        </h4>
-        <div class="small text-muted" id="stat-cash-buffer">
-          Cash Buffer: <span class="skeleton-shimmer" style="width: 35px; height: 12px;"></span>
+    <!-- HERO: Portfolio Snapshot (single dominant panel) -->
+    <div class="glass-card rounded-2xl p-6 sm:p-8">
+      <div class="flex flex-wrap gap-8 items-start">
+        <div class="min-w-[240px]">
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Total Nilai Portofolio</div>
+          <div id="stat-total-val" class="font-outfit text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+            <span class="skeleton-shimmer" style="width: 180px; height: 34px;"></span>
+          </div>
+          <div class="flex items-center gap-2.5 mt-2.5 flex-wrap">
+            <span id="stat-fv-upside" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+              <span class="skeleton-shimmer" style="width: 90px; height: 12px;"></span>
+            </span>
+            <span id="stat-cash-buffer" class="text-xs text-slate-500">Cash Buffer: <span class="skeleton-shimmer" style="width: 30px; height: 10px;"></span></span>
+          </div>
         </div>
-      </div>
-    </div>
-    <div class="col-6 col-md-2-4">
-      <div class="card bg-dark border-secondary h-100 p-3 glass-card">
-        <div class="text-secondary small">Fair Value Upside (Weighted)</div>
-        <h4 class="text-success fw-bold my-2" id="stat-fv-upside">
-          <span class="skeleton-shimmer" style="width: 70px; height: 26px;"></span>
-        </h4>
-        <div class="small text-muted">Track A Valuation</div>
-      </div>
-    </div>
-    <div class="col-6 col-md-2-4">
-      <div class="card bg-dark border-secondary h-100 p-3 glass-card">
-        <div class="text-secondary small">Risk Engine W-V12 (95% Daily VaR)</div>
-        <h4 class="text-info fw-bold my-2" id="stat-risk-engine-var">
-          <span class="skeleton-shimmer" style="width: 65px; height: 26px;"></span>
-        </h4>
-        <div class="small text-muted" id="stat-risk-engine-alerts">
-          <span class="skeleton-shimmer" style="width: 90px; height: 12px;"></span>
-        </div>
-      </div>
-    </div>
-    <div class="col-6 col-md-2-4">
-      <div class="card bg-dark border-secondary h-100 p-3 glass-card">
-        <div class="text-secondary small">Returns (TWR / XIRR)</div>
-        <h4 class="text-primary fw-bold my-2" id="stat-returns-twr">
-          <span class="skeleton-shimmer" style="width: 120px; height: 26px;"></span>
-        </h4>
-        <div class="small text-muted">TWR / XIRR Annualized</div>
-      </div>
-    </div>
-    <div class="col-12 col-md-2-4">
-      <div class="card bg-dark border-secondary h-100 p-3 glass-card">
-        <div class="text-secondary small">Technical Health</div>
-        <h4 class="text-warning fw-bold my-2" id="stat-tech-health">
-          <span class="skeleton-shimmer" style="width: 60px; height: 26px;"></span>
-        </h4>
-        <div class="small text-muted">Multi-Factor Trend</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Row 2: Recommendation Board & Interactive Chat -->
-  <div class="row g-4">
-    <!-- Left: AI Recommendations -->
-    <div class="col-lg-7">
-      <div class="card bg-dark border-secondary mb-4 glass-card">
-        <div class="card-header border-secondary d-flex justify-content-between align-items-center py-3">
-          <span class="fw-bold text-white"><i class="bi bi-lightbulb-fill text-warning me-2"></i>Strategic AI Recommendations</span>
-          <span class="badge bg-primary" id="badge-rec-count">
-            <span class="skeleton-shimmer" style="width: 50px; height: 14px;"></span>
-          </span>
-        </div>
-        <div class="card-body p-3" id="recommendations-container">
-          <!-- Skeleton Loading Initial State -->
-          <div class="recommendation-skeleton space-y-3">
-            <div class="card bg-secondary bg-opacity-10 border-secondary p-3 mb-3">
-              <div class="d-flex justify-content-between mb-2">
-                <span class="skeleton-shimmer" style="width: 90px; height: 18px;"></span>
-                <span class="skeleton-shimmer" style="width: 80px; height: 14px;"></span>
-              </div>
-              <span class="skeleton-shimmer mb-2" style="width: 120px; height: 22px;"></span>
-              <span class="skeleton-shimmer" style="width: 100%; height: 14px;"></span>
+        <div class="flex-1 min-w-[280px] grid grid-cols-3 gap-4 border-l border-white/10 pl-6 sm:pl-8">
+          <div>
+            <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Risk (VaR 95%)</div>
+            <h4 id="stat-risk-engine-var" class="text-lg sm:text-xl font-bold text-sky-400">
+              <span class="skeleton-shimmer" style="width: 60px; height: 22px;"></span>
+            </h4>
+            <div id="stat-risk-engine-alerts" class="text-[11px] text-slate-500 mt-0.5">
+              <span class="skeleton-shimmer" style="width: 85px; height: 10px;"></span>
             </div>
-            <div class="card bg-secondary bg-opacity-10 border-secondary p-3">
-              <div class="d-flex justify-content-between mb-2">
-                <span class="skeleton-shimmer" style="width: 90px; height: 18px;"></span>
-                <span class="skeleton-shimmer" style="width: 80px; height: 14px;"></span>
-              </div>
-              <span class="skeleton-shimmer mb-2" style="width: 120px; height: 22px;"></span>
-              <span class="skeleton-shimmer" style="width: 100%; height: 14px;"></span>
-            </div>
+          </div>
+          <div>
+            <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Return (TWR / XIRR)</div>
+            <h4 id="stat-returns-twr" class="text-lg sm:text-xl font-bold text-white">
+              <span class="skeleton-shimmer" style="width: 100px; height: 22px;"></span>
+            </h4>
+            <div class="text-[11px] text-slate-500 mt-0.5">Annualized</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Technical Health</div>
+            <h4 id="stat-tech-health" class="text-lg sm:text-xl font-bold text-amber-400">
+              <span class="skeleton-shimmer" style="width: 60px; height: 22px;"></span>
+            </h4>
+            <div class="text-[11px] text-slate-500 mt-0.5">Multi-Factor Trend</div>
           </div>
         </div>
       </div>
+
+      <!-- Macro banner, demoted to a slim footer strip inside the hero -->
+      <div id="macro-banner-card" class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between flex-wrap gap-2">
+        <div id="macro-indicators-container" class="flex items-center gap-4 sm:gap-5 flex-wrap text-xs text-slate-400">
+          <i class="fa-solid fa-earth-americas text-slate-500"></i>
+          <span id="macro-bi-rate" class="font-mono">BI-Rate: <span class="skeleton-shimmer" style="width: 40px; height: 11px;"></span></span>
+          <span id="macro-inflation" class="font-mono">Inflasi YoY: <span class="skeleton-shimmer" style="width: 40px; height: 11px;"></span></span>
+          <span id="macro-usd-idr" class="font-mono">USD/IDR: <span class="skeleton-shimmer" style="width: 60px; height: 11px;"></span></span>
+        </div>
+        <span class="text-[10.5px] text-slate-600">Informasi makroekonomi murni untuk konteks finansial, BUKAN rekomendasi investasi.</span>
+      </div>
     </div>
 
-    <!-- Right: Agent Interactive Chat -->
-    <div class="col-lg-5">
-      <div class="card bg-dark border-secondary d-flex flex-column glass-card" style="height: 600px; max-height: 80vh;">
-        <div class="card-header border-secondary d-flex justify-content-between align-items-center py-3">
-          <div class="d-flex align-items-center gap-2">
-            <span class="fw-bold text-white"><i class="bi bi-chat-dots-fill text-info me-2"></i>Advisor Chat Agent</span>
-            <button class="btn btn-sm text-secondary p-0 ms-1" title="Clear Chat History" onclick="clearAdvisorChatSession()">
-              <i class="bi bi-trash text-muted hover-text-danger" style="font-size: 14px;"></i>
+    <!-- ADVISOR WORKSPACE: recommendations + chat unified under one shared frame -->
+    <div class="glass-card rounded-2xl overflow-hidden">
+      <div class="px-5 sm:px-6 py-4 border-b border-white/10 flex items-center gap-2.5 flex-wrap">
+        <i class="fa-solid fa-robot text-cyan-400"></i>
+        <h2 class="text-sm font-bold text-white font-outfit">Strategic Advisor</h2>
+        <span class="text-xs text-slate-500">— rekomendasi dan tanya-jawab dalam satu alur</span>
+        <span id="badge-rec-count" class="ml-auto px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+          <span class="skeleton-shimmer" style="width: 50px; height: 12px;"></span>
+        </span>
+      </div>
+
+      <div class="flex flex-col lg:flex-row">
+        <!-- Left: Recommendations -->
+        <div class="flex-[1.4] p-5 sm:p-6 border-b lg:border-b-0 lg:border-r border-white/10" id="recommendations-container">
+          <div class="space-y-3">
+            <div class="p-4 rounded-xl border border-white/10 bg-white/[0.02]">
+              <div class="flex justify-between mb-2"><span class="skeleton-shimmer" style="width: 100px; height: 16px;"></span><span class="skeleton-shimmer" style="width: 70px; height: 12px;"></span></div>
+              <span class="skeleton-shimmer block mb-2" style="width: 140px; height: 20px;"></span>
+              <span class="skeleton-shimmer block" style="width: 100%; height: 12px;"></span>
+            </div>
+            <div class="p-4 rounded-xl border border-white/10 bg-white/[0.02]">
+              <div class="flex justify-between mb-2"><span class="skeleton-shimmer" style="width: 100px; height: 16px;"></span><span class="skeleton-shimmer" style="width: 70px; height: 12px;"></span></div>
+              <span class="skeleton-shimmer block mb-2" style="width: 140px; height: 20px;"></span>
+              <span class="skeleton-shimmer block" style="width: 100%; height: 12px;"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Chat -->
+        <div class="w-full lg:w-[380px] flex-shrink-0 flex flex-col bg-black/10">
+          <div class="px-5 py-3.5 border-b border-white/10 flex items-center gap-2">
+            <i class="fa-solid fa-comment-dots text-cyan-400"></i>
+            <span class="font-bold text-sm text-white">Tanya Advisor</span>
+            <button title="Clear Chat History" onclick="clearAdvisorChatSession()" class="text-slate-500 hover:text-red-400 transition-colors">
+              <i class="fa-solid fa-trash-can text-xs"></i>
             </button>
+            <span id="chat-rate-limit" class="ml-auto text-[10.5px] font-bold text-slate-500">-- queries/hr</span>
           </div>
-          <span class="badge bg-secondary" id="chat-rate-limit">-- queries/hr</span>
-        </div>
-        <div class="card-body overflow-auto flex-grow-1 p-3" id="chat-messages" style="background-color: #0d1117;">
-          <!-- Welcome message rendered dynamically or restored from sessionStorage -->
-        </div>
-        <div class="card-footer border-secondary p-3">
-          <form id="chat-form" onsubmit="sendChatMessage(event)">
-            <div class="input-group">
-              <input type="text" id="chat-input" class="form-control bg-dark text-white border-secondary" placeholder="Tanyakan saran portofolio..." autocomplete="off">
-              <button class="btn btn-primary" type="submit" id="btn-send-chat">
-                <i class="bi bi-send-fill"></i>
+          <div id="chat-messages" class="flex-grow overflow-y-auto p-4 space-y-3" style="max-height: 420px; min-height: 260px; background-color: rgba(0,0,0,0.15);">
+            <!-- Welcome message rendered dynamically or restored from sessionStorage -->
+          </div>
+          <div class="px-4 py-3 flex flex-wrap gap-1.5" id="chat-quick-prompts">
+            <button type="button" onclick="sendQuickPrompt('Bagaimana kondisi saya?')" class="text-[11px] text-cyan-400 border border-cyan-500/30 bg-cyan-500/[0.08] hover:bg-cyan-500/20 rounded-full px-3 py-1.5 transition-colors">Bagaimana kondisi saya?</button>
+            <button type="button" onclick="sendQuickPrompt('Sebaiknya jual apa?')" class="text-[11px] text-cyan-400 border border-cyan-500/30 bg-cyan-500/[0.08] hover:bg-cyan-500/20 rounded-full px-3 py-1.5 transition-colors">Sebaiknya jual apa?</button>
+            <button type="button" onclick="sendQuickPrompt('Apa risiko terbesar saya?')" class="text-[11px] text-cyan-400 border border-cyan-500/30 bg-cyan-500/[0.08] hover:bg-cyan-500/20 rounded-full px-3 py-1.5 transition-colors">Apa risiko terbesar saya?</button>
+          </div>
+          <div class="p-3.5 border-t border-white/10">
+            <form id="chat-form" onsubmit="sendChatMessage(event)" class="flex gap-2">
+              <input type="text" id="chat-input" placeholder="Tanyakan saran portofolio..." autocomplete="off" class="flex-1 bg-slate-900/80 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 transition-all">
+              <button type="submit" id="btn-send-chat" class="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 hover:shadow-lg hover:shadow-cyan-500/20 transition-all">
+                <i class="fa-solid fa-paper-plane text-sm"></i>
               </button>
-            </div>
-          </form>
+            </form>
+          </div>
         </div>
       </div>
     </div>
+
   </div>
 </div>
 
@@ -189,18 +189,11 @@
   100% { background-position: -200% 0; }
 }
 
-@media (min-width: 768px) {
-  .col-md-2-4 {
-    flex: 0 0 auto;
-    width: 20%;
-  }
-}
-
 /* Chat bubble styling & markdown content */
 .advisor-chat-bubble {
   max-width: 88%;
   line-height: 1.5;
-  font-size: 13.5px;
+  font-size: 13px;
   word-wrap: break-word;
 }
 .advisor-chat-bubble p {
@@ -224,7 +217,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #0dcaf0;
+  background-color: #22d3ee;
   margin-right: 3px;
   animation: typing 1.4s infinite ease-in-out both;
 }
@@ -234,15 +227,6 @@
 @keyframes typing {
   0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
   40% { transform: scale(1); opacity: 1; }
-}
-
-/* Recommendation Card Hover Effects & Visual Hierarchy */
-.rec-card-high-confidence {
-  border-left: 4px solid #198754 !important;
-}
-.rec-card-sell-urgent {
-  border-left: 4px solid #dc3545 !important;
-  box-shadow: 0 0 12px rgba(220, 53, 69, 0.25);
 }
 </style>
 
@@ -260,22 +244,22 @@ function formatAdvisorMarkdown(text) {
 
   // 2. Bold: **text**
   safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>');
-  
+
   // 3. Italic: *text* or _text_
   safe = safe.replace(/\*(.*?)\*/g, '<em>$1</em>');
-  
+
   // 4. Inline code: `code`
-  safe = safe.replace(/`([^`]+)`/g, '<code class="bg-dark text-info px-1 py-0.5 rounded border border-secondary">$1</code>');
+  safe = safe.replace(/`([^`]+)`/g, '<code class="bg-slate-900 text-cyan-400 px-1 py-0.5 rounded border border-slate-700">$1</code>');
 
   // 5. Headings: ### Header
-  safe = safe.replace(/^### (.*$)/gim, '<h6 class="fw-bold text-info mt-2 mb-1">$1</h6>');
-  safe = safe.replace(/^## (.*$)/gim, '<h5 class="fw-bold text-white mt-2 mb-1">$1</h5>');
+  safe = safe.replace(/^### (.*$)/gim, '<h6 class="font-bold text-cyan-400 mt-2 mb-1">$1</h6>');
+  safe = safe.replace(/^## (.*$)/gim, '<h5 class="font-bold text-white mt-2 mb-1">$1</h5>');
 
   // 6. Bullet lists: lines starting with * or - or •
-  safe = safe.replace(/^\s*[\*\-\•]\s+(.*$)/gim, '<li class="ms-2 mb-1"><i class="bi bi-chevron-right text-info small me-1"></i>$1</li>');
-  
+  safe = safe.replace(/^\s*[\*\-\•]\s+(.*$)/gim, '<li class="ms-2 mb-1"><i class="fa-solid fa-chevron-right text-cyan-400 text-[10px] mr-1"></i>$1</li>');
+
   // Wrap adjacent <li> tags in <ul>
-  safe = safe.replace(/(<li[\s\S]*?<\/li>)+/g, '<ul class="list-unstyled my-2">$&</ul>');
+  safe = safe.replace(/(<li[\s\S]*?<\/li>)+/g, '<ul class="list-none my-2">$&</ul>');
 
   // 7. Line breaks
   safe = safe.replace(/\n\n/g, '</p><p class="mb-2">');
@@ -345,8 +329,8 @@ function renderWelcomeChatMessage() {
   const msgBox = document.getElementById('chat-messages');
   if (!msgBox) return;
   msgBox.innerHTML = `
-    <div class="p-3 mb-3 rounded bg-secondary bg-opacity-25 text-white advisor-chat-bubble">
-      <div class="fw-bold text-info mb-1"><i class="bi bi-robot me-1"></i>Antigravity Advisor</div>
+    <div class="p-3 rounded-xl rounded-tl-sm bg-white/[0.06] text-slate-300 advisor-chat-bubble">
+      <div class="font-bold text-cyan-400 mb-1 text-xs"><i class="fa-solid fa-robot mr-1"></i>Antigravity Advisor</div>
       Halo! Saya adalah AI Portfolio Advisor Anda. Tanyakan apa saja mengenai alokasi portofolio, analisis Fair Value saham Anda, kondisi makro Indonesia, atau strategi rebalancing.
     </div>
   `;
@@ -356,17 +340,17 @@ function appendMessageBubble(sender, text, shouldSave = true) {
   const msgBox = document.getElementById('chat-messages');
   if (!msgBox) return;
 
-  const formattedContent = sender === 'user' 
+  const formattedContent = sender === 'user'
     ? text.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>")
     : formatAdvisorMarkdown(text);
 
   const bubbleClass = sender === 'user'
-    ? 'p-3 mb-3 rounded bg-primary bg-opacity-25 text-white ms-auto advisor-chat-bubble border border-primary border-opacity-25'
-    : 'p-3 mb-3 rounded bg-secondary bg-opacity-25 text-white advisor-chat-bubble border border-secondary border-opacity-25';
+    ? 'p-3 rounded-xl rounded-tr-sm bg-gradient-to-r from-cyan-500/20 to-blue-600/20 text-white ms-auto advisor-chat-bubble border border-cyan-500/20'
+    : 'p-3 rounded-xl rounded-tl-sm bg-white/[0.06] text-slate-300 advisor-chat-bubble border border-white/[0.06]';
 
   const senderHeader = sender === 'user'
-    ? '<div class="fw-bold text-primary mb-1 text-end"><i class="bi bi-person-fill me-1"></i>You</div>'
-    : '<div class="fw-bold text-info mb-1"><i class="bi bi-robot me-1"></i>Antigravity Advisor</div>';
+    ? '<div class="font-bold text-cyan-300 mb-1 text-end text-xs"><i class="fa-solid fa-circle-user mr-1"></i>You</div>'
+    : '<div class="font-bold text-cyan-400 mb-1 text-xs"><i class="fa-solid fa-robot mr-1"></i>Antigravity Advisor</div>';
 
   msgBox.innerHTML += `
     <div class="${bubbleClass}">
@@ -379,6 +363,15 @@ function appendMessageBubble(sender, text, shouldSave = true) {
   if (shouldSave) {
     saveChatMessageToSession(sender, text);
   }
+}
+
+function sendQuickPrompt(text) {
+  const input = document.getElementById('chat-input');
+  if (!input) return;
+  input.value = text;
+  const form = document.getElementById('chat-form');
+  if (form.requestSubmit) form.requestSubmit();
+  else sendChatMessage({ preventDefault: () => {} });
 }
 
 async function loadAccounts() {
@@ -411,39 +404,41 @@ function onAccountChange() {
   loadChatHistoryFromSession();
 }
 
+function setAdvisorEmptyState(isEmpty) {
+  const emptyEl = document.getElementById('advisor-empty-state');
+  const mainEl = document.getElementById('advisor-main-content');
+  if (!emptyEl || !mainEl) return;
+  emptyEl.classList.toggle('hidden', !isEmpty);
+  mainEl.classList.toggle('hidden', isEmpty);
+}
+
 // Skeleton State Render Helpers
 function showStatCardsSkeleton() {
-  document.getElementById('stat-cards-error').classList.add('d-none');
-  document.getElementById('stat-total-val').innerHTML = '<span class="skeleton-shimmer" style="width: 110px; height: 26px;"></span>';
-  document.getElementById('stat-cash-buffer').innerHTML = 'Cash Buffer: <span class="skeleton-shimmer" style="width: 35px; height: 12px;"></span>';
-  document.getElementById('stat-fv-upside').innerHTML = '<span class="skeleton-shimmer" style="width: 70px; height: 26px;"></span>';
-  document.getElementById('stat-risk-engine-var').innerHTML = '<span class="skeleton-shimmer" style="width: 65px; height: 26px;"></span>';
-  document.getElementById('stat-risk-engine-alerts').innerHTML = '<span class="skeleton-shimmer" style="width: 90px; height: 12px;"></span>';
-  document.getElementById('stat-returns-twr').innerHTML = '<span class="skeleton-shimmer" style="width: 120px; height: 26px;"></span>';
-  document.getElementById('stat-tech-health').innerHTML = '<span class="skeleton-shimmer" style="width: 60px; height: 26px;"></span>';
+  document.getElementById('stat-cards-error').classList.add('hidden');
+  document.getElementById('stat-total-val').innerHTML = '<span class="skeleton-shimmer" style="width: 180px; height: 34px;"></span>';
+  document.getElementById('stat-cash-buffer').innerHTML = 'Cash Buffer: <span class="skeleton-shimmer" style="width: 30px; height: 10px;"></span>';
+  document.getElementById('stat-fv-upside').innerHTML = '<span class="skeleton-shimmer" style="width: 90px; height: 12px;"></span>';
+  document.getElementById('stat-risk-engine-var').innerHTML = '<span class="skeleton-shimmer" style="width: 60px; height: 22px;"></span>';
+  document.getElementById('stat-risk-engine-alerts').innerHTML = '<span class="skeleton-shimmer" style="width: 85px; height: 10px;"></span>';
+  document.getElementById('stat-returns-twr').innerHTML = '<span class="skeleton-shimmer" style="width: 100px; height: 22px;"></span>';
+  document.getElementById('stat-tech-health').innerHTML = '<span class="skeleton-shimmer" style="width: 60px; height: 22px;"></span>';
 }
 
 function showRecommendationsSkeleton() {
   const container = document.getElementById('recommendations-container');
   const countBadge = document.getElementById('badge-rec-count');
-  countBadge.innerHTML = '<span class="skeleton-shimmer" style="width: 50px; height: 14px;"></span>';
+  countBadge.innerHTML = '<span class="skeleton-shimmer" style="width: 50px; height: 12px;"></span>';
   container.innerHTML = `
-    <div class="recommendation-skeleton space-y-3">
-      <div class="card bg-secondary bg-opacity-10 border-secondary p-3 mb-3">
-        <div class="d-flex justify-content-between mb-2">
-          <span class="skeleton-shimmer" style="width: 110px; height: 18px;"></span>
-          <span class="skeleton-shimmer" style="width: 90px; height: 14px;"></span>
-        </div>
-        <span class="skeleton-shimmer mb-2" style="width: 130px; height: 22px;"></span>
-        <span class="skeleton-shimmer" style="width: 100%; height: 14px;"></span>
+    <div class="space-y-3">
+      <div class="p-4 rounded-xl border border-white/10 bg-white/[0.02]">
+        <div class="flex justify-between mb-2"><span class="skeleton-shimmer" style="width: 110px; height: 16px;"></span><span class="skeleton-shimmer" style="width: 80px; height: 12px;"></span></div>
+        <span class="skeleton-shimmer block mb-2" style="width: 140px; height: 20px;"></span>
+        <span class="skeleton-shimmer block" style="width: 100%; height: 12px;"></span>
       </div>
-      <div class="card bg-secondary bg-opacity-10 border-secondary p-3">
-        <div class="d-flex justify-content-between mb-2">
-          <span class="skeleton-shimmer" style="width: 110px; height: 18px;"></span>
-          <span class="skeleton-shimmer" style="width: 90px; height: 14px;"></span>
-        </div>
-        <span class="skeleton-shimmer mb-2" style="width: 130px; height: 22px;"></span>
-        <span class="skeleton-shimmer" style="width: 100%; height: 14px;"></span>
+      <div class="p-4 rounded-xl border border-white/10 bg-white/[0.02]">
+        <div class="flex justify-between mb-2"><span class="skeleton-shimmer" style="width: 110px; height: 16px;"></span><span class="skeleton-shimmer" style="width: 80px; height: 12px;"></span></div>
+        <span class="skeleton-shimmer block mb-2" style="width: 140px; height: 20px;"></span>
+        <span class="skeleton-shimmer block" style="width: 100%; height: 12px;"></span>
       </div>
     </div>
   `;
@@ -455,6 +450,7 @@ async function loadAdvisorData() {
 
   showStatCardsSkeleton();
   showRecommendationsSkeleton();
+  setAdvisorEmptyState(false);
 
   let analyzeSuccess = false;
 
@@ -466,24 +462,32 @@ async function loadAdvisorData() {
       body: JSON.stringify(payload)
     });
     const data = await res.json();
-    
+
+    if (data.status === 'EMPTY' || (data.status === 'SUCCESS' && data.holdings_count === 0)) {
+      setAdvisorEmptyState(true);
+      return;
+    }
+
     if (data.status === 'SUCCESS') {
       analyzeSuccess = true;
       document.getElementById('stat-total-val').innerText = 'Rp ' + Number(data.total_portfolio_value || 0).toLocaleString('id-ID');
       document.getElementById('stat-cash-buffer').innerText = `Cash Buffer: ${data.cash_ratio_pct || 0}%`;
-      
+
       const upside = data.track_a_metrics?.weighted_fair_value_upside_pct || 0;
       const upsideEl = document.getElementById('stat-fv-upside');
-      upsideEl.innerText = `${upside >= 0 ? '+' : ''}${upside}%`;
-      upsideEl.className = upside >= 0 ? "text-success fw-bold my-2" : "text-danger fw-bold my-2";
+      const upsideIsPos = upside >= 0;
+      upsideEl.innerHTML = `<i class="fa-solid ${upsideIsPos ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down'}"></i>${upsideIsPos ? '+' : ''}${upside}% Fair Value Upside`;
+      upsideEl.className = upsideIsPos
+        ? "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30"
+        : "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-500/10 text-red-400 border border-red-500/30";
 
-      document.getElementById('stat-tech-health').innerText = `${data.track_a_metrics?.weighted_technical_score || 0} / 100`;
+      document.getElementById('stat-tech-health').innerText = `${data.track_a_metrics?.weighted_technical_score || 0}/100`;
 
       // W-V12 Risk Engine Reuse
       const varPct = data.risk_engine?.var_95_daily_pct || 0.0;
       const alertsCount = (data.risk_engine?.risk_alerts || []).length;
       document.getElementById('stat-risk-engine-var').innerText = `${varPct.toFixed(2)}%`;
-      document.getElementById('stat-risk-engine-alerts').innerText = `${alertsCount} Alert aktif (W-V12 Engine)`;
+      document.getElementById('stat-risk-engine-alerts').innerText = `${alertsCount} alert aktif`;
 
       // W-V13 Return Metrics Reuse
       const twrPct = data.return_metrics?.twr_pct || 0.0;
@@ -522,8 +526,8 @@ async function loadAdvisorData() {
 
 function showStatCardsError(msg) {
   const errBanner = document.getElementById('stat-cards-error');
-  errBanner.classList.remove('d-none');
-  errBanner.querySelector('div').innerHTML = `<i class="bi bi-exclamation-triangle-fill me-2"></i>${msg}`;
+  errBanner.classList.remove('hidden');
+  errBanner.querySelector('div').innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i><span>${msg}</span>`;
 }
 
 function renderRecommendationsError(msg) {
@@ -531,9 +535,11 @@ function renderRecommendationsError(msg) {
   const countBadge = document.getElementById('badge-rec-count');
   countBadge.innerText = '0 Signals';
   container.innerHTML = `
-    <div class="alert alert-danger bg-danger bg-opacity-10 border-danger d-flex justify-content-between align-items-center mb-0 p-3">
-      <div class="small"><i class="bi bi-exclamation-triangle-fill me-2"></i>${msg}</div>
-      <button class="btn btn-sm btn-outline-danger" onclick="loadAdvisorData()"><i class="bi bi-arrow-clockwise me-1"></i>Coba Lagi</button>
+    <div class="p-4 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-between gap-3 flex-wrap">
+      <div class="text-xs text-red-400 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation"></i><span>${msg}</span></div>
+      <button onclick="loadAdvisorData()" class="px-2.5 py-1 rounded-lg border border-red-500/40 text-red-400 hover:bg-red-500/10 text-[11px] font-bold flex items-center gap-1">
+        <i class="fa-solid fa-arrow-rotate-right"></i>Coba Lagi
+      </button>
     </div>
   `;
 }
@@ -543,86 +549,93 @@ function updateRateLimitBadge(info) {
   const badge = document.getElementById('chat-rate-limit');
   if (badge) {
     badge.innerText = `${info.remaining_quota}/${info.max_quota} queries/hr`;
-    badge.className = info.remaining_quota > 2 ? 'badge bg-success' : 'badge bg-warning text-dark';
+    badge.className = info.remaining_quota > 2 ? 'ml-auto text-[10.5px] font-bold text-emerald-400' : 'ml-auto text-[10.5px] font-bold text-amber-400';
   }
+}
+
+const REC_TYPE_STYLES = {
+  BUY: { pill: 'bg-emerald-500 text-emerald-950', label: 'BUY', icon: 'fa-arrow-up' },
+  HOLD: { pill: 'bg-sky-500/15 text-sky-400 border border-sky-500/30', label: 'HOLD', icon: 'fa-minus' },
+  SELL: { pill: 'bg-red-500 text-red-950', label: 'JUAL', icon: 'fa-triangle-exclamation' }
+};
+
+function rebalanceLinkHtml(symbol) {
+  return `<a href="/portfolio#target-allocation-modal" class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap text-[11px] text-slate-500 hover:text-cyan-400 transition-colors">
+    <span><i class="fa-solid fa-circle-info mr-1"></i>Dibutuhkan penyesuaian alokasi</span>
+    <span class="font-bold text-cyan-400"><i class="fa-solid fa-sliders mr-1"></i>Lihat di Rebalancing Simulator</span>
+  </a>`;
 }
 
 function renderRecommendations(recData) {
   const container = document.getElementById('recommendations-container');
   const countBadge = document.getElementById('badge-rec-count');
-  countBadge.innerText = `${recData.total_recommendations || 0} Signals`;
-  
-  let html = '';
-  const buys = recData.buy_recommendations || [];
-  const holds = recData.hold_recommendations || [];
-  const sells = recData.sell_recommendations || [];
+  const total = recData.total_recommendations || 0;
+  countBadge.innerText = `${total} Signals`;
 
-  if (buys.length === 0 && holds.length === 0 && sells.length === 0) {
+  const buys = (recData.buy_recommendations || []).map(r => ({ ...r, type: 'BUY' }));
+  const holds = (recData.hold_recommendations || []).map(r => ({ ...r, type: 'HOLD' }));
+  const sells = (recData.sell_recommendations || []).map(r => ({ ...r, type: 'SELL' }));
+  const all = [...buys, ...holds, ...sells];
+
+  if (all.length === 0) {
     container.innerHTML = `
-      <div class="text-center text-muted py-5">
-        <i class="bi bi-inbox fs-1 d-block mb-2 text-secondary opacity-50"></i>
-        <div class="fw-bold text-white mb-1">Tidak Ada Rekomendasi Aktif</div>
-        <div class="small">Portofolio pada akun ini dalam kondisi seimbang atau belum memiliki holdings.</div>
+      <div class="text-center text-slate-500 py-10">
+        <i class="fa-solid fa-inbox text-3xl mb-3 opacity-40 block"></i>
+        <div class="font-bold text-white mb-1">Tidak Ada Rekomendasi Aktif</div>
+        <div class="text-xs">Portofolio pada akun ini dalam kondisi seimbang atau belum memiliki holdings.</div>
       </div>
     `;
     return;
   }
 
-  const rebalanceBtnHtml = (actionType, symbol) => `
-    <div class="mt-3 pt-2 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center flex-wrap gap-2">
-      <span class="small text-muted"><i class="bi bi-info-circle me-1"></i>Dibutuhkan penyesuaian alokasi</span>
-      <a href="/portfolio#target-allocation-modal" class="btn btn-sm ${actionType === 'SELL' ? 'btn-outline-danger' : 'btn-outline-success'}">
-        <i class="bi bi-sliders me-1"></i>Simulasi Rebalancing (${symbol})
-      </a>
+  // Featured pick: highest-confidence BUY, else highest-confidence urgent SELL, else highest-confidence overall.
+  const byConfidenceDesc = (a, b) => (b.confidence_score || 0) - (a.confidence_score || 0);
+  const featured = [...buys].sort(byConfidenceDesc)[0]
+    || [...sells].sort(byConfidenceDesc)[0]
+    || [...all].sort(byConfidenceDesc)[0];
+  const rest = all.filter(r => r !== featured);
+
+  const featuredStyle = REC_TYPE_STYLES[featured.type];
+  const featuredIsBuy = featured.type === 'BUY';
+  const featuredIsSell = featured.type === 'SELL';
+  const featuredWrapClass = featuredIsBuy
+    ? 'border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 to-transparent'
+    : (featuredIsSell ? 'border border-red-500/30 bg-gradient-to-br from-red-500/10 to-transparent' : 'border border-sky-500/30 bg-gradient-to-br from-sky-500/10 to-transparent');
+
+  let html = `
+    <div class="rounded-2xl p-5 mb-4 ${featuredWrapClass}">
+      <div class="flex items-center gap-2 flex-wrap mb-2.5">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold ${featuredStyle.pill}">
+          <i class="fa-solid ${featuredStyle.icon}"></i>SINYAL UTAMA · ${featured.type === 'SELL' ? (featured.action || 'JUAL') : featuredStyle.label}
+        </span>
+        <span class="text-[11px] text-slate-500">Confidence ${featured.confidence_score}%</span>
+      </div>
+      <h3 class="font-outfit text-xl font-extrabold text-white mb-1.5">${featured.symbol}</h3>
+      <p class="text-sm text-slate-400 leading-relaxed">${featured.rationale || ''}</p>
+      ${featured.type !== 'HOLD' ? rebalanceLinkHtml(featured.symbol) : ''}
     </div>
   `;
 
-  buys.forEach(b => {
-    const isHighConf = (b.confidence_score || 0) >= 80;
-    html += `
-      <div class="card bg-success bg-opacity-10 border-success mb-3 p-3 glass-card rec-card-high-confidence">
-        <div class="d-flex justify-content-between align-items-center mb-1">
-          <span class="badge ${isHighConf ? 'bg-success' : 'bg-success bg-opacity-75'}">
-            <i class="bi bi-arrow-up-circle-fill me-1"></i>BUY ACCUMULATE
-          </span>
-          <span class="text-success small fw-bold"><i class="bi bi-speedometer2 me-1"></i>Confidence ${b.confidence_score}%</span>
+  if (rest.length > 0) {
+    html += `<div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2.5">Sinyal Lainnya (${rest.length})</div>`;
+    html += `<div class="space-y-2">`;
+    rest.forEach(r => {
+      const style = REC_TYPE_STYLES[r.type];
+      const isUrgentSell = r.type === 'SELL' && (r.confidence_score || 0) >= 80;
+      const rowWrapClass = isUrgentSell ? 'border border-red-500/30 bg-red-500/5' : 'border border-white/10';
+      const label = r.type === 'SELL' ? (r.action || 'JUAL') : style.label;
+      html += `
+        <div class="flex items-center justify-between gap-3 rounded-xl px-4 py-3 ${rowWrapClass}">
+          <div class="flex items-center gap-3">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${style.pill}">${label}</span>
+            <span class="font-bold text-sm text-white">${r.symbol}</span>
+          </div>
+          <span class="text-[11px] ${isUrgentSell ? 'text-red-400 font-bold' : 'text-slate-500'}">${isUrgentSell ? 'Urgent · ' : ''}Confidence ${r.confidence_score}%</span>
         </div>
-        <h5 class="text-white fw-bold my-1">${b.symbol}</h5>
-        <div class="text-secondary small leading-relaxed">${b.rationale}</div>
-        ${rebalanceBtnHtml('BUY', b.symbol)}
-      </div>
-    `;
-  });
-
-  holds.forEach(h => {
-    html += `
-      <div class="card bg-info bg-opacity-10 border-info mb-3 p-3 glass-card">
-        <div class="d-flex justify-content-between align-items-center mb-1">
-          <span class="badge bg-info text-dark"><i class="bi bi-dash-circle-fill me-1"></i>HOLD</span>
-          <span class="text-info small fw-bold"><i class="bi bi-speedometer2 me-1"></i>Confidence ${h.confidence_score}%</span>
-        </div>
-        <h5 class="text-white fw-bold my-1">${h.symbol}</h5>
-        <div class="text-secondary small leading-relaxed">${h.rationale}</div>
-      </div>
-    `;
-  });
-
-  sells.forEach(s => {
-    const isUrgent = (s.confidence_score || 0) >= 80;
-    html += `
-      <div class="card bg-danger bg-opacity-10 border-danger mb-3 p-3 glass-card ${isUrgent ? 'rec-card-sell-urgent' : ''}">
-        <div class="d-flex justify-content-between align-items-center mb-1">
-          <span class="badge bg-danger">
-            <i class="bi bi-exclamation-octagon-fill me-1"></i>${s.action || 'SELL / TRIM'}
-          </span>
-          <span class="text-danger small fw-bold"><i class="bi bi-speedometer2 me-1"></i>Confidence ${s.confidence_score}%</span>
-        </div>
-        <h5 class="text-white fw-bold my-1">${s.symbol}</h5>
-        <div class="text-secondary small leading-relaxed">${s.rationale}</div>
-        ${rebalanceBtnHtml('SELL', s.symbol)}
-      </div>
-    `;
-  });
+      `;
+    });
+    html += `</div>`;
+  }
 
   container.innerHTML = html;
 }
@@ -646,11 +659,11 @@ async function sendChatMessage(e) {
   // Show Typing Indicator
   const typingId = 'typing-indicator-' + Date.now();
   msgBox.innerHTML += `
-    <div id="${typingId}" class="p-3 mb-3 rounded bg-secondary bg-opacity-25 text-white advisor-chat-bubble border border-secondary border-opacity-25">
-      <div class="fw-bold text-info mb-1"><i class="bi bi-robot me-1"></i>Antigravity Advisor</div>
-      <div class="d-flex align-items-center gap-2">
+    <div id="${typingId}" class="p-3 rounded-xl rounded-tl-sm bg-white/[0.06] text-slate-300 advisor-chat-bubble border border-white/[0.06]">
+      <div class="font-bold text-cyan-400 mb-1 text-xs"><i class="fa-solid fa-robot mr-1"></i>Antigravity Advisor</div>
+      <div class="flex items-center gap-2">
         <div class="typing-dots"><span></span><span></span><span></span></div>
-        <span class="small text-secondary">Menganalisis portofolio & kondisi pasar...</span>
+        <span class="text-xs text-slate-500">Menganalisis portofolio & kondisi pasar...</span>
       </div>
     </div>
   `;
@@ -665,7 +678,7 @@ async function sendChatMessage(e) {
       body: JSON.stringify({ query: query, account_id: accountId })
     });
     const data = await res.json();
-    
+
     // Remove Typing Indicator
     const typingElem = document.getElementById(typingId);
     if (typingElem) typingElem.remove();
@@ -711,9 +724,9 @@ async function fetchMacroData() {
       const bi = data.indicators.bi_rate;
       const infl = data.indicators.inflation_yoy;
       const usd = data.indicators.usd_idr;
-      if (bi) document.getElementById('macro-bi-rate').innerHTML = `<i class="bi bi-bank me-1"></i>BI-Rate: ${bi.value}%`;
-      if (infl) document.getElementById('macro-inflation').innerHTML = `<i class="bi bi-graph-up me-1"></i>Inflasi YoY: ${infl.value}%`;
-      if (usd) document.getElementById('macro-usd-idr').innerHTML = `<i class="bi bi-currency-exchange me-1"></i>USD/IDR: Rp ${Number(usd.value).toLocaleString('id-ID')}`;
+      if (bi) document.getElementById('macro-bi-rate').innerHTML = `BI-Rate: <span class="text-slate-300 font-bold">${bi.value}%</span>`;
+      if (infl) document.getElementById('macro-inflation').innerHTML = `Inflasi YoY: <span class="text-slate-300 font-bold">${infl.value}%</span>`;
+      if (usd) document.getElementById('macro-usd-idr').innerHTML = `USD/IDR: <span class="text-slate-300 font-bold">Rp ${Number(usd.value).toLocaleString('id-ID')}</span>`;
     }
   } catch (err) {
     console.error("Error loading macro data:", err);
@@ -728,5 +741,3 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 </script>
 {% endblock %}
-
-
