@@ -10,6 +10,10 @@
 
 ## Task Aktif
 
+> 🔔 **PENGINGAT (2026-08-24)**: W-V18 di bawah ini sudah menunggu **13+ jam** tanpa progres sejak
+> W-V17 di-approve. Kalau Anda baca ini, mohon segera mulai kerjakan atau kabari PM/User kalau ada
+> blocker — jangan biarkan task menggantung tanpa update.
+
 | Task | File | Status | Prioritas |
 |---|---|---|---|
 | W-V18 (P2) — Aset Tidak Bergerak: Kategori & Valuasi Manual (Fase 2 Net Worth Intelligence) — **W-V17 sudah selesai, task ini SUDAH BOLEH dikerjakan** | [pm/2026-08-23-wv18-aset-tidak-bergerak-kategori-valuasi.md](pm/2026-08-23-wv18-aset-tidak-bergerak-kategori-valuasi.md) | `BELUM DIKERJAKAN` | SEDANG |
