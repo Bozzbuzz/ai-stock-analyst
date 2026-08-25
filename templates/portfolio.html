@@ -1116,6 +1116,79 @@
             </button>
         </form>
     </div>
+<!-- W-V20: Proyeksi Nilai Aset Modal -->
+<div id="manage-projection-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm" onclick="closeProjectionModal()"></div>
+    <div class="relative bg-slate-900 border border-indigo-500/30 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-chart-line text-indigo-400"></i>
+                <span>Proyeksi Nilai Aset — <span id="proj-modal-holding-name" class="text-indigo-400 font-mono"></span></span>
+            </h3>
+            <button onclick="closeProjectionModal()" class="text-slate-400 hover:text-white transition-colors cursor-pointer text-sm">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <input type="hidden" id="proj-holding-id">
+
+        <!-- Default vs Active Rate Info Card -->
+        <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-2">
+            <div class="flex justify-between items-center text-xs">
+                <span class="text-slate-400">Kategori Aset:</span>
+                <span id="proj-asset-class-badge" class="font-bold text-white font-mono"></span>
+            </div>
+            <div class="flex justify-between items-center text-xs">
+                <span class="text-slate-400">Nilai Saat Ini (Baseline):</span>
+                <span id="proj-current-value" class="font-extrabold text-cyan-400 font-mono">Rp 0</span>
+            </div>
+            <div class="flex justify-between items-center text-xs">
+                <span class="text-slate-400">Asumsi Rate Pertumbuhan/Depresiasi:</span>
+                <span id="proj-active-rate-badge" class="font-bold text-indigo-400 font-mono"></span>
+            </div>
+        </div>
+
+        <!-- Custom Rate Override Form -->
+        <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2 text-xs">
+            <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider block">Override Rate Proyeksi Tahunan (%)</span>
+            <div class="flex items-center gap-2">
+                <input type="number" id="proj-custom-rate-input" step="any" placeholder="Misal: 5.0 (untuk +5% per tahun)" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white font-mono placeholder-slate-600 focus:border-indigo-500 focus:outline-none">
+                <button type="button" onclick="submitCustomGrowthRate()" class="px-3 py-2 bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 rounded-xl font-bold cursor-pointer transition-colors">Simpan Rate</button>
+                <button type="button" onclick="resetDefaultGrowthRate()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-400 rounded-xl font-bold cursor-pointer transition-colors" title="Kembalikan ke rate default kategori">Reset</button>
+            </div>
+            <p class="text-[10px] text-slate-500 leading-normal">Ketik angka persen (misal 8.5 untuk 8.5% atau -10 untuk -10%). Kosongkan / Reset untuk kembali ke rate default kategori.</p>
+        </div>
+
+        <!-- Projections Table (1, 5, 10, 20 Years) -->
+        <div class="space-y-1.5">
+            <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider block">Hasil Proyeksi Nilai Masa Depan</span>
+            <div class="border border-slate-800/80 rounded-xl overflow-hidden bg-slate-950/40">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead class="bg-slate-900/90 text-slate-400 font-bold border-b border-slate-800">
+                        <tr>
+                            <th class="p-2.5">Horizon</th>
+                            <th class="p-2.5 text-right">Rate</th>
+                            <th class="p-2.5 text-right text-cyan-400">Proyeksi Nilai</th>
+                            <th class="p-2.5 text-right text-emerald-400">Delta Nominal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="proj-table-body" class="divide-y divide-slate-800/50 font-mono">
+                        <tr>
+                            <td colspan="4" class="p-4 text-center text-slate-500 italic">Memuat proyeksi...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Mandatory Disclaimer Box -->
+        <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-start gap-2.5">
+            <i class="fa-solid fa-triangle-exclamation text-amber-400 mt-0.5 text-sm shrink-0"></i>
+            <p class="leading-relaxed text-[11px]" id="proj-disclaimer-text">
+                <strong>Disclaimer:</strong> Proyeksi ini estimasi kasar berbasis asumsi rate tetap, <strong>BUKAN</strong> prediksi finansial akurat. Nilai aktual bisa sangat berbeda tergantung kondisi pasar.
+            </p>
+        </div>
+    </div>
 </div>
 {% endblock %}
 
@@ -1388,10 +1461,13 @@
             const physicalMeta = getPhysicalAssetMeta(h);
 
             const hId = h.holding_id;
+            const isPhysical = physicalMeta !== null;
             const hasLiabilities = Number(h.total_liabilities || 0) > 0;
             const liabBtn = hId ? (hasLiabilities 
                 ? `<button type="button" onclick="openLiabilitiesModal(${hId}, '${cleanName.replace(/'/g, "\\'")}')" class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30 font-sans font-semibold inline-flex items-center gap-1 hover:bg-amber-500/20 cursor-pointer shadow-sm" title="Kelola Kewajiban Aset"><i class="fa-solid fa-file-invoice-dollar text-amber-400"></i> Utang: Rp ${Math.round(h.total_liabilities).toLocaleString('id-ID')}</button>`
                 : `<button type="button" onclick="openLiabilitiesModal(${hId}, '${cleanName.replace(/'/g, "\\'")}')" class="text-[9px] px-1.5 py-0.5 rounded bg-slate-900 text-slate-400 hover:text-cyan-300 border border-slate-700 font-sans inline-flex items-center gap-1 cursor-pointer transition-colors" title="Tambah Kewajiban / Beban"><i class="fa-solid fa-file-invoice-dollar text-slate-500"></i> +Liabilitas</button>`) : '';
+
+            const projBtn = hId && isPhysical ? `<button type="button" onclick="openProjectionModal(${hId}, '${cleanName.replace(/'/g, "\\'")}')" class="text-[9px] px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/30 font-sans font-semibold inline-flex items-center gap-1 hover:bg-indigo-500/20 cursor-pointer shadow-sm" title="Proyeksi Future Value (1, 5, 10, 20 Thn)"><i class="fa-solid fa-chart-line text-indigo-400"></i> Proyeksi</button>` : '';
 
             return `
                 <tr class="hover:bg-slate-800/40 transition-colors">
@@ -1404,6 +1480,7 @@
                             ${h.institution_name ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-400 border border-slate-700/60 font-sans">${h.institution_name}</span>` : ''}
                             ${physicalMeta ? `<span class="text-[9px] px-1.5 py-0.5 rounded border font-sans font-semibold inline-flex items-center gap-1 ${physicalMeta.cls}"><i class="fa-solid ${physicalMeta.icon}"></i>${physicalMeta.label}</span>` : ''}
                             ${physicalMeta ? getValuationAgeBadge(h.last_valued_at) : ''}
+                            ${projBtn}
                             ${liabBtn}
                         </div>
                     </td>
@@ -3228,6 +3305,143 @@
                 alert('Gagal menghapus kewajiban: ' + (res.error || 'Unknown error'));
             }
         } catch(err) {
+            alert('Error: ' + err.message);
+        }
+    }
+
+    // W-V20: Proyeksi Nilai Aset modal JS handlers
+    let currentProjHoldingId = null;
+
+    async function openProjectionModal(holdingId, name) {
+        currentProjHoldingId = holdingId;
+        document.getElementById('proj-holding-id').value = holdingId;
+        document.getElementById('proj-modal-holding-name').innerText = name || ('Holding #' + holdingId);
+        document.getElementById('proj-custom-rate-input').value = '';
+        document.getElementById('manage-projection-modal').classList.remove('hidden');
+        await loadHoldingProjectionData(holdingId);
+    }
+
+    function closeProjectionModal() {
+        document.getElementById('manage-projection-modal').classList.add('hidden');
+        currentProjHoldingId = null;
+    }
+
+    async function loadHoldingProjectionData(holdingId) {
+        const tbody = document.getElementById('proj-table-body');
+        const assetClassBadge = document.getElementById('proj-asset-class-badge');
+        const curValEl = document.getElementById('proj-current-value');
+        const rateBadge = document.getElementById('proj-active-rate-badge');
+        const customInput = document.getElementById('proj-custom-rate-input');
+        if (!tbody) return;
+
+        tbody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-slate-500 italic">Memuat data proyeksi...</td></tr>';
+
+        try {
+            const resp = await fetch(`/api/portfolio/v10/holdings/${holdingId}/projection`);
+            const data = await resp.json();
+            if (data.status !== 'SUCCESS') {
+                tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-rose-400 font-sans">${data.error || 'Gagal memuat proyeksi.'}</td></tr>`;
+                return;
+            }
+
+            const curVal = Number(data.current_value || 0);
+            const activeRate = Number(data.active_growth_rate || 0);
+            const activePct = (activeRate * 100).toFixed(1);
+            const defaultPct = (Number(data.default_growth_rate || 0) * 100).toFixed(1);
+            const isCustom = Boolean(data.is_custom);
+
+            if (assetClassBadge) {
+                assetClassBadge.innerText = `${data.asset_class || 'ASSET'}${isCustom ? ' (Custom Override)' : ' (Default)'}`;
+            }
+
+            if (curValEl) {
+                curValEl.innerText = 'Rp ' + Math.round(curVal).toLocaleString('id-ID');
+            }
+
+            if (rateBadge) {
+                rateBadge.className = activeRate >= 0 ? "font-bold text-emerald-400 font-mono" : "font-bold text-rose-400 font-mono";
+                rateBadge.innerText = `${activeRate >= 0 ? '+' : ''}${activePct}% / thn ${isCustom ? '(Override User)' : `(Default ${data.asset_class})`}`;
+            }
+
+            if (customInput && isCustom && data.custom_growth_rate !== null) {
+                customInput.value = (Number(data.custom_growth_rate) * 100).toFixed(2);
+            }
+
+            const projections = data.projections || {};
+            const yearsKeys = Object.keys(projections).map(Number).sort((a, b) => a - b);
+
+            tbody.innerHTML = yearsKeys.map(y => {
+                const projVal = Number(projections[y] || 0);
+                const delta = projVal - curVal;
+                const isPos = delta >= 0;
+                return `
+                    <tr class="hover:bg-slate-900/60 transition-colors">
+                        <td class="p-2.5 font-bold text-white font-sans">${y} Tahun (${new Date().getFullYear() + y})</td>
+                        <td class="p-2.5 text-right ${activeRate >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${activeRate >= 0 ? '+' : ''}${activePct}%</td>
+                        <td class="p-2.5 text-right font-extrabold text-cyan-400">Rp ${Math.round(projVal).toLocaleString('id-ID')}</td>
+                        <td class="p-2.5 text-right font-bold ${isPos ? 'text-emerald-400' : 'text-rose-400'}">
+                            ${isPos ? '+' : ''}Rp ${Math.round(delta).toLocaleString('id-ID')}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+        } catch (err) {
+            tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-rose-400 font-sans">Error: ${err.message}</td></tr>`;
+        }
+    }
+
+    async function submitCustomGrowthRate() {
+        const holdingId = currentProjHoldingId;
+        if (!holdingId) return;
+
+        const valStr = document.getElementById('proj-custom-rate-input').value.trim();
+        if (!valStr) {
+            alert("Masukkan angka persen rate pertumbuhan/depresiasi (misal 5.0 atau -12.0).");
+            return;
+        }
+
+        const ratePct = parseFloat(valStr);
+        if (isNaN(ratePct)) {
+            alert("Rate harus berupa angka.");
+            return;
+        }
+
+        try {
+            const resp = await fetch(`/api/portfolio/v10/holdings/${holdingId}/growth-rate`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ growth_rate: ratePct })
+            });
+            const res = await resp.json();
+            if (res.success) {
+                await loadHoldingProjectionData(holdingId);
+            } else {
+                alert('Gagal menyimpan rate: ' + (res.error || 'Unknown error'));
+            }
+        } catch (err) {
+            alert('Error: ' + err.message);
+        }
+    }
+
+    async function resetDefaultGrowthRate() {
+        const holdingId = currentProjHoldingId;
+        if (!holdingId) return;
+
+        try {
+            const resp = await fetch(`/api/portfolio/v10/holdings/${holdingId}/growth-rate`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ growth_rate: null })
+            });
+            const res = await resp.json();
+            if (res.success) {
+                document.getElementById('proj-custom-rate-input').value = '';
+                await loadHoldingProjectionData(holdingId);
+            } else {
+                alert('Gagal reset rate: ' + (res.error || 'Unknown error'));
+            }
+        } catch (err) {
             alert('Error: ' + err.message);
         }
     }

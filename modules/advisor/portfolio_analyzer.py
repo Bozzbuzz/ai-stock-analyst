@@ -236,6 +236,15 @@ def analyze_user_portfolio(
 
     net_worth = total_portfolio_value - total_liabilities
 
+    # W-V20 Net Worth Intelligence: 10-Year Future Value Net Worth Projection
+    projected_net_worth_10y = net_worth
+    try:
+        from modules.portfolio_core.future_value_engine import get_portfolio_net_worth_projection
+        proj = get_portfolio_net_worth_projection(user_id, years=10, db_path=db_path)
+        projected_net_worth_10y = proj.get("projected_net_worth", net_worth)
+    except Exception as e:
+        logger.warning(f"Error calculating 10Y net worth projection in analyzer: {e}")
+
     return {
         "status": "SUCCESS",
         "user_id": user_id,
@@ -244,6 +253,7 @@ def analyze_user_portfolio(
         "total_cash_balance": round(total_cash, 2),
         "total_liabilities": round(total_liabilities, 2),
         "net_worth": round(net_worth, 2),
+        "projected_net_worth_10y": round(projected_net_worth_10y, 2),
         "total_monthly_payments": round(total_monthly_payments, 2),
         "cash_ratio_pct": cash_ratio,
         "holdings_count": len(all_holdings),

@@ -46,6 +46,13 @@ def init_portfolio_db(db_path=None):
         except sqlite3.OperationalError:
             pass
 
+        # W-V20: Non-destructive column migration for custom_annual_growth_rate
+        try:
+            cursor.execute("ALTER TABLE holdings ADD COLUMN custom_annual_growth_rate REAL")
+            conn.commit()
+        except sqlite3.OperationalError:
+            pass
+
         # Seed macro_indicators table if empty
         try:
             cursor.execute("SELECT COUNT(*) FROM macro_indicators")

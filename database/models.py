@@ -100,6 +100,8 @@ class HoldingRecord:
     unrealized_pnl: float = 0.0
     realized_pnl: float = 0.0
     updated_at: Optional[str] = None
+    last_valued_at: Optional[str] = None
+    custom_annual_growth_rate: Optional[float] = None
 
 
 @dataclass

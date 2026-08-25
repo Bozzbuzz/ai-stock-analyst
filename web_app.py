@@ -95,6 +95,13 @@ from modules.risk_management.alerts import check_risk_alerts
 # W-V15 Macro Economic Context Layer Imports
 from modules.macro.indonesia_macro import get_indonesia_macro_context
 
+# W-V20 Future Value Projection Engine Imports
+from modules.portfolio_core.future_value_engine import (
+    get_holding_projection,
+    set_custom_growth_rate,
+    get_portfolio_net_worth_projection,
+)
+
 advisor_agent = PortfolioAdvisorAgent()
 
 # Initialize Portfolio Core DB schema
@@ -845,6 +852,70 @@ def api_v10_delete_liability():
         return jsonify({"success": success})
     except Exception as e:
         logger.error(f"Error deleting liability {liability_id}: {e}")
+        return jsonify({"error": str(e)}), 500
+
+
+# W-V20: Future Value Projection Endpoints
+@app.route('/api/portfolio/v10/holdings/<int:holding_id>/projection', methods=['GET'])
+@login_required
+def api_v10_get_holding_projection(holding_id: int):
+    user_id = session.get('user_id')
+    if not _check_user_owns_holding(user_id, holding_id):
+        return jsonify({"error": "Akses ditolak: Holding ID tidak ditemukan atau bukan milik Anda."}), 403
+
+    try:
+        years_arg = request.args.get('years', default='1,5,10,20')
+        years_list = [int(y.strip()) for y in years_arg.split(',') if y.strip().isdigit()]
+        if not years_list:
+            years_list = [1, 5, 10, 20]
+        data = get_holding_projection(holding_id, years_list=years_list)
+        return jsonify(data)
+    except Exception as e:
+        logger.error(f"Error fetching holding projection for holding {holding_id}: {e}")
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route('/api/portfolio/v10/holdings/<int:holding_id>/growth-rate', methods=['POST'])
+@login_required
+def api_v10_set_holding_growth_rate(holding_id: int):
+    user_id = session.get('user_id')
+    if not _check_user_owns_holding(user_id, holding_id):
+        return jsonify({"error": "Akses ditolak: Holding ID tidak ditemukan atau bukan milik Anda."}), 403
+
+    data = request.json or {}
+    raw_rate = data.get('growth_rate')
+    try:
+        if raw_rate is not None and str(raw_rate).strip() != '':
+            rate = float(raw_rate)
+            # If rate is passed as percentage (e.g. 5.0 for 5%), convert to decimal
+            if abs(rate) > 1.0:
+                rate = rate / 100.0
+        else:
+            rate = None
+    except (ValueError, TypeError):
+        return jsonify({"error": "Nilai growth_rate tidak valid."}), 400
+
+    try:
+        success = set_custom_growth_rate(holding_id, rate)
+        proj = get_holding_projection(holding_id)
+        return jsonify({"success": success, "projection": proj})
+    except Exception as e:
+        logger.error(f"Error setting custom growth rate for holding {holding_id}: {e}")
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route('/api/portfolio/v10/projections/net-worth', methods=['GET'])
+@login_required
+def api_v10_get_net_worth_projection():
+    user_id = session.get('user_id')
+    years = request.args.get('years', default=10, type=int)
+    if years <= 0:
+        years = 10
+    try:
+        data = get_portfolio_net_worth_projection(user_id, years=years)
+        return jsonify(data)
+    except Exception as e:
+        logger.error(f"Error calculating net worth projection for user {user_id}: {e}")
         return jsonify({"error": str(e)}), 500
 
 

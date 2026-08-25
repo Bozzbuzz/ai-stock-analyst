@@ -60,6 +60,7 @@ CREATE TABLE IF NOT EXISTS holdings (
     realized_pnl REAL DEFAULT 0,
     updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
     last_valued_at TEXT, -- W-V18: timestamp valuasi manual terakhir (aset tidak bergerak: properti/kendaraan/logam mulia)
+    custom_annual_growth_rate REAL, -- W-V20: custom annual growth/depreciation rate override for future value projection
     FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE,
     FOREIGN KEY (asset_id) REFERENCES assets(id) ON DELETE CASCADE,
     UNIQUE(account_id, asset_id)

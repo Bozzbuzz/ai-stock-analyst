@@ -61,11 +61,12 @@ def update_account_holdings(
                 # W-V18: preserve manual valuation timestamp — this upsert never writes to
                 # last_valued_at, so it survives recalculation untouched.
                 cursor.execute(
-                    "SELECT last_valued_at FROM holdings WHERE account_id = ? AND asset_id = ?",
+                    "SELECT last_valued_at, custom_annual_growth_rate FROM holdings WHERE account_id = ? AND asset_id = ?",
                     (account_id, asset_id)
                 )
                 existing_row = cursor.fetchone()
                 last_valued_at = existing_row["last_valued_at"] if existing_row else None
+                custom_annual_growth_rate = existing_row["custom_annual_growth_rate"] if existing_row else None
 
                 cursor.execute(
                     """
@@ -86,12 +87,13 @@ def update_account_holdings(
                 )
 
                 cursor.execute(
-                    "SELECT id, last_valued_at FROM holdings WHERE account_id = ? AND asset_id = ?",
+                    "SELECT id, last_valued_at, custom_annual_growth_rate FROM holdings WHERE account_id = ? AND asset_id = ?",
                     (account_id, asset_id)
                 )
                 h_row = cursor.fetchone()
                 holding_id = h_row["id"] if h_row else None
                 last_valued_at = h_row["last_valued_at"] if h_row else None
+                custom_annual_growth_rate = h_row["custom_annual_growth_rate"] if h_row else None
 
                 # Fetch liabilities for this holding
                 liabilities_list = []
@@ -120,6 +122,7 @@ def update_account_holdings(
                     "unrealized_pnl_pct": round((unrealized_pnl / cost_basis) * 100, 2) if cost_basis > 0 else 0.0,
                     "realized_pnl": realized_pnl,
                     "last_valued_at": last_valued_at,
+                    "custom_annual_growth_rate": custom_annual_growth_rate,
                     "liabilities": liabilities_list,
                     "total_liabilities": round(total_liab_val, 2)
                 })
