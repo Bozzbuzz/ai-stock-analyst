@@ -221,12 +221,30 @@ def analyze_user_portfolio(
     except Exception as e:
         logger.warning(f"Error fetching return metrics in analyzer: {e}")
 
+    # W-V19 Net Worth Intelligence: Liabilities & Net Worth calculation
+    total_liabilities = 0.0
+    total_monthly_payments = 0.0
+    try:
+        from modules.portfolio_core.liability_engine import (
+            get_total_liabilities_for_user,
+            get_total_monthly_payments_for_user,
+        )
+        total_liabilities = get_total_liabilities_for_user(user_id, db_path=db_path)
+        total_monthly_payments = get_total_monthly_payments_for_user(user_id, db_path=db_path)
+    except Exception as e:
+        logger.warning(f"Error calculating total liabilities in analyzer: {e}")
+
+    net_worth = total_portfolio_value - total_liabilities
+
     return {
         "status": "SUCCESS",
         "user_id": user_id,
         "total_portfolio_value": round(total_portfolio_value, 2),
         "total_holdings_value": round(total_holdings_value, 2),
         "total_cash_balance": round(total_cash, 2),
+        "total_liabilities": round(total_liabilities, 2),
+        "net_worth": round(net_worth, 2),
+        "total_monthly_payments": round(total_monthly_payments, 2),
         "cash_ratio_pct": cash_ratio,
         "holdings_count": len(all_holdings),
         "asset_allocation": asset_allocation,

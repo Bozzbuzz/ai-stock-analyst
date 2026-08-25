@@ -41,6 +41,14 @@ class TransactionType(str, Enum):
     CORPORATE_ACTION = "CORPORATE_ACTION"
 
 
+class LiabilityType(str, Enum):
+    MORTGAGE = "MORTGAGE"
+    VEHICLE_LOAN = "VEHICLE_LOAN"
+    TAX = "TAX"
+    MAINTENANCE = "MAINTENANCE"
+    OTHER = "OTHER"
+
+
 @dataclass
 class AccountRecord:
     id: int
@@ -105,3 +113,18 @@ class SnapshotRecord:
     total_unrealized_pnl: float
     total_realized_pnl: float
     snapshot_at: str
+
+
+@dataclass
+class LiabilityRecord:
+    id: int
+    holding_id: int
+    liability_type: str
+    outstanding_balance: float = 0.0
+    monthly_payment: float = 0.0
+    interest_rate: Optional[float] = None
+    due_date: Optional[str] = None
+    notes: Optional[str] = None
+    created_at: Optional[str] = None
+    updated_at: Optional[str] = None
+

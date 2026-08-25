@@ -705,6 +705,149 @@ def api_v10_edit_holding():
         logger.error(f"Error editing W-V10 holding for user {user_id}: {e}")
         return jsonify({"error": str(e)}), 500
 
+
+# W-V19: Liabilities & Beban Kepemilikan API Endpoints
+def _check_user_owns_holding(user_id: int, holding_id: int) -> bool:
+    from database.db import get_db_connection
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        """
+        SELECT h.id FROM holdings h
+        JOIN accounts a ON h.account_id = a.id
+        WHERE h.id = ? AND a.user_id = ?
+        """,
+        (holding_id, user_id),
+    )
+    row = cursor.fetchone()
+    conn.close()
+    return bool(row)
+
+
+def _check_user_owns_liability(user_id: int, liability_id: int) -> bool:
+    from database.db import get_db_connection
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        """
+        SELECT l.id FROM liabilities l
+        JOIN holdings h ON l.holding_id = h.id
+        JOIN accounts a ON h.account_id = a.id
+        WHERE l.id = ? AND a.user_id = ?
+        """,
+        (liability_id, user_id),
+    )
+    row = cursor.fetchone()
+    conn.close()
+    return bool(row)
+
+
+@app.route('/api/portfolio/v10/liabilities', methods=['GET'])
+@login_required
+def api_v10_get_liabilities():
+    user_id = session.get('user_id')
+    holding_id_arg = request.args.get('holding_id')
+    if not holding_id_arg or not holding_id_arg.isdigit():
+        return jsonify({"error": "holding_id parameter wajib diisi."}), 400
+    holding_id = int(holding_id_arg)
+    if not _check_user_owns_holding(user_id, holding_id):
+        return jsonify({"error": "Akses ditolak: Holding ID tidak ditemukan atau bukan milik Anda."}), 403
+    try:
+        from modules.portfolio_core.liability_engine import get_liabilities_for_holding
+        liabilities = get_liabilities_for_holding(holding_id)
+        return jsonify({"success": True, "holding_id": holding_id, "liabilities": liabilities})
+    except Exception as e:
+        logger.error(f"Error fetching liabilities for holding {holding_id}: {e}")
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route('/api/portfolio/v10/liabilities/add', methods=['POST'])
+@login_required
+def api_v10_add_liability():
+    user_id = session.get('user_id')
+    data = request.json or {}
+    holding_id = data.get('holding_id')
+    liability_type = data.get('liability_type')
+    try:
+        outstanding_balance = float(data.get('outstanding_balance', 0.0))
+        monthly_payment = float(data.get('monthly_payment', 0.0))
+        interest_rate = float(data.get('interest_rate')) if data.get('interest_rate') is not None and str(data.get('interest_rate')).strip() != '' else None
+    except (ValueError, TypeError):
+        return jsonify({"error": "Nilai numerik tidak valid."}), 400
+
+    if not holding_id or not liability_type or outstanding_balance < 0:
+        return jsonify({"error": "Data liability tidak valid. holding_id, liability_type, dan outstanding_balance (>= 0) wajib diisi."}), 400
+
+    if not _check_user_owns_holding(user_id, holding_id):
+        return jsonify({"error": "Akses ditolak: Holding ID tidak ditemukan atau bukan milik Anda."}), 403
+
+    try:
+        from modules.portfolio_core.liability_engine import add_liability
+        liability_id = add_liability(
+            holding_id=holding_id,
+            liability_type=liability_type,
+            outstanding_balance=outstanding_balance,
+            monthly_payment=monthly_payment,
+            interest_rate=interest_rate,
+            due_date=data.get('due_date'),
+            notes=data.get('notes'),
+        )
+        return jsonify({"success": True, "liability_id": liability_id})
+    except Exception as e:
+        logger.error(f"Error adding liability for user {user_id}: {e}")
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route('/api/portfolio/v10/liabilities/update', methods=['POST'])
+@login_required
+def api_v10_update_liability():
+    user_id = session.get('user_id')
+    data = request.json or {}
+    liability_id = data.get('liability_id')
+    if not liability_id or not _check_user_owns_liability(user_id, liability_id):
+        return jsonify({"error": "Akses ditolak: Liability ID tidak ditemukan atau bukan milik Anda."}), 403
+
+    try:
+        outstanding_balance = float(data.get('outstanding_balance')) if data.get('outstanding_balance') is not None else None
+        monthly_payment = float(data.get('monthly_payment')) if data.get('monthly_payment') is not None else None
+        interest_rate = float(data.get('interest_rate')) if data.get('interest_rate') is not None and str(data.get('interest_rate')).strip() != '' else None
+    except (ValueError, TypeError):
+        return jsonify({"error": "Nilai numerik tidak valid."}), 400
+
+    try:
+        from modules.portfolio_core.liability_engine import update_liability
+        success = update_liability(
+            liability_id=liability_id,
+            outstanding_balance=outstanding_balance,
+            monthly_payment=monthly_payment,
+            interest_rate=interest_rate,
+            due_date=data.get('due_date'),
+            notes=data.get('notes'),
+        )
+        return jsonify({"success": success})
+    except Exception as e:
+        logger.error(f"Error updating liability {liability_id}: {e}")
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route('/api/portfolio/v10/liabilities/delete', methods=['POST'])
+@login_required
+def api_v10_delete_liability():
+    user_id = session.get('user_id')
+    data = request.json or {}
+    liability_id = data.get('liability_id')
+    if not liability_id or not _check_user_owns_liability(user_id, liability_id):
+        return jsonify({"error": "Akses ditolak: Liability ID tidak ditemukan atau bukan milik Anda."}), 403
+
+    try:
+        from modules.portfolio_core.liability_engine import delete_liability
+        success = delete_liability(liability_id)
+        return jsonify({"success": success})
+    except Exception as e:
+        logger.error(f"Error deleting liability {liability_id}: {e}")
+        return jsonify({"error": str(e)}), 500
+
+
 @app.route('/api/portfolio/v10/accounts', methods=['GET'])
 @login_required
 def api_v10_get_accounts():

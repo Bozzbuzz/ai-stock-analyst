@@ -1046,6 +1046,75 @@
                 Buat Akun Portofolio
             </button>
         </form>
+<!-- W-V19: Kelola Liabilitas Modal -->
+<div id="manage-liabilities-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm" onclick="closeLiabilitiesModal()"></div>
+    <div class="relative bg-slate-900 border border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-file-invoice-dollar text-amber-400"></i>
+                <span>Kelola Liabilitas — <span id="liab-modal-holding-name" class="text-cyan-400 font-mono"></span></span>
+            </h3>
+            <button onclick="closeLiabilitiesModal()" class="text-slate-400 hover:text-white transition-colors cursor-pointer text-sm">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Summary & List -->
+        <div id="liab-list-container" class="space-y-2">
+            <div class="p-3 rounded-xl bg-slate-950/50 border border-slate-800 flex justify-between items-center text-xs">
+                <span class="text-slate-400 font-semibold">Total Kewajiban Aset Ini:</span>
+                <span id="liab-summary-total" class="text-amber-400 font-bold font-mono text-sm">Rp 0</span>
+            </div>
+            <div id="liab-items-list" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                <!-- Loaded via JS -->
+            </div>
+        </div>
+
+        <!-- Add Liability Form -->
+        <form id="form-add-liability" onsubmit="submitAddLiability(event)" class="border-t border-slate-800 pt-4 space-y-3">
+            <input type="hidden" id="liab-holding-id" value="">
+            <h4 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-plus-circle text-cyan-400"></i> Tambah Kewajiban / Beban Baru
+            </h4>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+                <div>
+                    <label class="block text-slate-400 mb-1">Tipe Kewajiban</label>
+                    <select id="liab-type" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-cyan-500">
+                        <option value="MORTGAGE">KPR / Pinjaman Properti (MORTGAGE)</option>
+                        <option value="VEHICLE_LOAN">Kredit Kendaraan (VEHICLE_LOAN)</option>
+                        <option value="TAX">Pajak / PBB (TAX)</option>
+                        <option value="MAINTENANCE">Biaya Perawatan (MAINTENANCE)</option>
+                        <option value="OTHER">Lainnya (OTHER)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">Sisa Saldo Utang (Rp)</label>
+                    <input type="number" id="liab-balance" required min="0" step="any" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-cyan-500" placeholder="Contoh: 250000000">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">Cicilan / Bulan (Rp)</label>
+                    <input type="number" id="liab-monthly" min="0" step="any" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-cyan-500" placeholder="Contoh: 3500000">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">Bunga (% / thn)</label>
+                    <input type="number" id="liab-rate" min="0" step="any" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-cyan-500" placeholder="Contoh: 7.5">
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+                <div>
+                    <label class="block text-slate-400 mb-1">Tanggal Jatuh Tempo / End Tenor</label>
+                    <input type="date" id="liab-due-date" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-cyan-500">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">Catatan</label>
+                    <input type="text" id="liab-notes" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-cyan-500" placeholder="Contoh: Bank BCA KPR Tenor 15 thn">
+                </div>
+            </div>
+            <button type="submit" id="btn-submit-add-liab" class="w-full py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-bold text-xs rounded-xl hover:opacity-90 transition-all cursor-pointer shadow-lg shadow-amber-500/10">
+                Simpan Kewajiban
+            </button>
+        </form>
     </div>
 </div>
 {% endblock %}
@@ -1318,6 +1387,12 @@
             const assetLabel = h.symbol || h.asset_class || cleanName;
             const physicalMeta = getPhysicalAssetMeta(h);
 
+            const hId = h.holding_id;
+            const hasLiabilities = Number(h.total_liabilities || 0) > 0;
+            const liabBtn = hId ? (hasLiabilities 
+                ? `<button type="button" onclick="openLiabilitiesModal(${hId}, '${cleanName.replace(/'/g, "\\'")}')" class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30 font-sans font-semibold inline-flex items-center gap-1 hover:bg-amber-500/20 cursor-pointer shadow-sm" title="Kelola Kewajiban Aset"><i class="fa-solid fa-file-invoice-dollar text-amber-400"></i> Utang: Rp ${Math.round(h.total_liabilities).toLocaleString('id-ID')}</button>`
+                : `<button type="button" onclick="openLiabilitiesModal(${hId}, '${cleanName.replace(/'/g, "\\'")}')" class="text-[9px] px-1.5 py-0.5 rounded bg-slate-900 text-slate-400 hover:text-cyan-300 border border-slate-700 font-sans inline-flex items-center gap-1 cursor-pointer transition-colors" title="Tambah Kewajiban / Beban"><i class="fa-solid fa-file-invoice-dollar text-slate-500"></i> +Liabilitas</button>`) : '';
+
             return `
                 <tr class="hover:bg-slate-800/40 transition-colors">
                     <td class="py-3.5 font-bold">
@@ -1329,6 +1404,7 @@
                             ${h.institution_name ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-400 border border-slate-700/60 font-sans">${h.institution_name}</span>` : ''}
                             ${physicalMeta ? `<span class="text-[9px] px-1.5 py-0.5 rounded border font-sans font-semibold inline-flex items-center gap-1 ${physicalMeta.cls}"><i class="fa-solid ${physicalMeta.icon}"></i>${physicalMeta.label}</span>` : ''}
                             ${physicalMeta ? getValuationAgeBadge(h.last_valued_at) : ''}
+                            ${liabBtn}
                         </div>
                     </td>
                     <td class="py-3.5 text-slate-300 font-mono">${qty.toLocaleString('id-ID', { maximumFractionDigits: 4 })}</td>
@@ -2992,6 +3068,167 @@
         } finally {
             btn.disabled = false;
             btn.innerText = "Buat Akun Portofolio";
+        }
+    }
+
+    // W-V19: Liabilities modal JS handlers
+    let currentLiabHoldingId = null;
+
+    async function openLiabilitiesModal(holdingId, name) {
+        currentLiabHoldingId = holdingId;
+        document.getElementById('liab-holding-id').value = holdingId;
+        document.getElementById('liab-modal-holding-name').innerText = name || ('Holding #' + holdingId);
+        document.getElementById('manage-liabilities-modal').classList.remove('hidden');
+        await loadLiabilitiesList(holdingId);
+    }
+
+    function closeLiabilitiesModal() {
+        document.getElementById('manage-liabilities-modal').classList.add('hidden');
+        currentLiabHoldingId = null;
+    }
+
+    async function loadLiabilitiesList(holdingId) {
+        const listEl = document.getElementById('liab-items-list');
+        const totalEl = document.getElementById('liab-summary-total');
+        if (!listEl) return;
+        listEl.innerHTML = '<div class="text-xs text-slate-500 py-2 text-center">Memuat daftar kewajiban...</div>';
+        
+        try {
+            const resp = await fetch(`/api/portfolio/v10/liabilities?holding_id=${holdingId}`);
+            const data = await resp.json();
+            if (!data.success) {
+                listEl.innerHTML = `<div class="text-xs text-rose-400 py-2">${data.error || 'Gagal memuat kewajiban.'}</div>`;
+                return;
+            }
+            const liabilities = data.liabilities || [];
+            const total = liabilities.reduce((acc, l) => acc + Number(l.outstanding_balance || 0), 0);
+            if (totalEl) totalEl.innerText = 'Rp ' + Math.round(total).toLocaleString('id-ID');
+
+            if (liabilities.length === 0) {
+                listEl.innerHTML = '<div class="text-xs text-slate-500 py-2 text-center italic bg-slate-950/30 rounded-lg p-2">Belum ada kewajiban / utang yang dicatat untuk aset ini.</div>';
+                return;
+            }
+
+            const typeLabels = {
+                'MORTGAGE': 'KPR',
+                'VEHICLE_LOAN': 'Kredit Kendaraan',
+                'TAX': 'Pajak / PBB',
+                'MAINTENANCE': 'Biaya Perawatan',
+                'OTHER': 'Lainnya'
+            };
+
+            listEl.innerHTML = liabilities.map(l => {
+                const bal = Number(l.outstanding_balance || 0);
+                const mPay = Number(l.monthly_payment || 0);
+                const typeLabel = typeLabels[l.liability_type] || l.liability_type;
+                return `
+                    <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center text-xs">
+                        <div>
+                            <div class="font-bold text-white flex items-center gap-1.5">
+                                <span class="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[10px]">${typeLabel}</span>
+                                <span>Rp ${Math.round(bal).toLocaleString('id-ID')}</span>
+                            </div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">
+                                ${mPay > 0 ? `Cicilan: Rp ${Math.round(mPay).toLocaleString('id-ID')}/bln` : ''} 
+                                ${l.interest_rate ? `| Bunga: ${l.interest_rate}%` : ''}
+                                ${l.due_date ? `| Tempo: ${l.due_date}` : ''}
+                                ${l.notes ? `| ${l.notes}` : ''}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button type="button" onclick="editLiabilityBalance(${l.id}, ${bal})" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-cyan-400 rounded-lg text-[10px] font-bold transition-colors cursor-pointer" title="Update Saldo Utang">Edit</button>
+                            <button type="button" onclick="deleteLiabilityItem(${l.id})" class="px-2 py-1 bg-slate-800 hover:bg-rose-500/20 text-rose-400 rounded-lg text-[10px] font-bold transition-colors cursor-pointer" title="Hapus Kewajiban">Hapus</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        } catch(e) {
+            listEl.innerHTML = `<div class="text-xs text-rose-400 py-2">Error: ${e.message}</div>`;
+        }
+    }
+
+    async function submitAddLiability(e) {
+        e.preventDefault();
+        const holdingId = currentLiabHoldingId;
+        if (!holdingId) return;
+
+        const body = {
+            holding_id: holdingId,
+            liability_type: document.getElementById('liab-type').value,
+            outstanding_balance: parseFloat(document.getElementById('liab-balance').value) || 0,
+            monthly_payment: parseFloat(document.getElementById('liab-monthly').value) || 0,
+            interest_rate: document.getElementById('liab-rate').value ? parseFloat(document.getElementById('liab-rate').value) : null,
+            due_date: document.getElementById('liab-due-date').value || null,
+            notes: document.getElementById('liab-notes').value || null
+        };
+
+        try {
+            const resp = await fetch('/api/portfolio/v10/liabilities/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            const res = await resp.json();
+            if (res.success) {
+                document.getElementById('liab-balance').value = '';
+                document.getElementById('liab-monthly').value = '';
+                document.getElementById('liab-rate').value = '';
+                document.getElementById('liab-due-date').value = '';
+                document.getElementById('liab-notes').value = '';
+                await loadLiabilitiesList(holdingId);
+                if (typeof fetchPortfolioData === 'function') fetchPortfolioData();
+            } else {
+                alert('Gagal menambah kewajiban: ' + (res.error || 'Unknown error'));
+            }
+        } catch(err) {
+            alert('Error: ' + err.message);
+        }
+    }
+
+    async function editLiabilityBalance(liabilityId, currentBal) {
+        const newBalStr = prompt("Masukkan Sisa Saldo Utang baru (Rp):", currentBal);
+        if (newBalStr === null) return;
+        const newBal = parseFloat(newBalStr);
+        if (isNaN(newBal) || newBal < 0) {
+            alert("Sisa Saldo Utang harus berupa angka >= 0.");
+            return;
+        }
+
+        try {
+            const resp = await fetch('/api/portfolio/v10/liabilities/update', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ liability_id: liabilityId, outstanding_balance: newBal })
+            });
+            const res = await resp.json();
+            if (res.success) {
+                await loadLiabilitiesList(currentLiabHoldingId);
+                if (typeof fetchPortfolioData === 'function') fetchPortfolioData();
+            } else {
+                alert('Gagal update kewajiban: ' + (res.error || 'Unknown error'));
+            }
+        } catch(err) {
+            alert('Error: ' + err.message);
+        }
+    }
+
+    async function deleteLiabilityItem(liabilityId) {
+        if (!confirm("Apakah Anda yakin ingin menghapus pencatatan kewajiban ini?")) return;
+        try {
+            const resp = await fetch('/api/portfolio/v10/liabilities/delete', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ liability_id: liabilityId })
+            });
+            const res = await resp.json();
+            if (res.success) {
+                await loadLiabilitiesList(currentLiabHoldingId);
+                if (typeof fetchPortfolioData === 'function') fetchPortfolioData();
+            } else {
+                alert('Gagal menghapus kewajiban: ' + (res.error || 'Unknown error'));
+            }
+        } catch(err) {
+            alert('Error: ' + err.message);
         }
     }
 </script>

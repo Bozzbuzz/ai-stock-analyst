@@ -110,3 +110,18 @@ CREATE TABLE IF NOT EXISTS macro_indicators (
     created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS liabilities (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    holding_id INTEGER NOT NULL,
+    liability_type TEXT NOT NULL, -- MORTGAGE, VEHICLE_LOAN, TAX, MAINTENANCE, OTHER
+    outstanding_balance REAL NOT NULL DEFAULT 0,
+    monthly_payment REAL DEFAULT 0,
+    interest_rate REAL,
+    due_date TEXT,
+    notes TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (holding_id) REFERENCES holdings(id) ON DELETE CASCADE
+);
+
+

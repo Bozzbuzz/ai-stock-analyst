@@ -81,12 +81,29 @@ def calculate_user_portfolio_summary(
 
     unrealized_pct = round((total_unrealized_pnl / total_cost_basis) * 100, 2) if total_cost_basis > 0 else 0.0
 
+    total_liabilities = 0.0
+    total_monthly_payments = 0.0
+    try:
+        from modules.portfolio_core.liability_engine import (
+            get_total_liabilities_for_user,
+            get_total_monthly_payments_for_user,
+        )
+        total_liabilities = get_total_liabilities_for_user(user_id, db_path=db_path)
+        total_monthly_payments = get_total_monthly_payments_for_user(user_id, db_path=db_path)
+    except Exception as e:
+        logger.warning(f"Error getting liabilities summary for user {user_id}: {e}")
+
+    net_worth = total_portfolio_value - total_liabilities
+
     return {
         "user_id": user_id,
         "total_portfolio_value": round(total_portfolio_value, 2),
         "total_cash": round(total_cash, 2),
         "total_cost_basis": round(total_cost_basis, 2),
         "total_holdings_value": round(total_holdings_value, 2),
+        "total_liabilities": round(total_liabilities, 2),
+        "net_worth": round(net_worth, 2),
+        "total_monthly_payments": round(total_monthly_payments, 2),
         "total_unrealized_pnl": round(total_unrealized_pnl, 2),
         "total_unrealized_pnl_pct": unrealized_pct,
         "total_realized_pnl": round(total_realized_pnl, 2),
@@ -95,3 +112,4 @@ def calculate_user_portfolio_summary(
         "accounts": account_summaries,
         "all_holdings": all_holdings
     }
+

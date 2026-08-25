@@ -63,9 +63,13 @@
     <div class="glass-card rounded-2xl p-6 sm:p-8">
       <div class="flex flex-wrap gap-8 items-start">
         <div class="min-w-[240px]">
-          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Total Nilai Portofolio</div>
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Total Nilai Portofolio (Aset Kotor)</div>
           <div id="stat-total-val" class="font-outfit text-3xl sm:text-4xl font-extrabold text-white leading-tight">
             <span class="skeleton-shimmer" style="width: 180px; height: 34px;"></span>
+          </div>
+          <div class="mt-2 text-xs text-slate-300">
+            Net Worth Bersih: <span id="stat-net-worth" class="font-bold text-emerald-400 font-mono">Rp 0</span>
+            <span id="stat-liabilities-badge" class="hidden text-amber-400 ml-1.5 font-mono">(Utang: <span id="stat-total-liabilities">Rp 0</span>)</span>
           </div>
           <div class="flex items-center gap-2.5 mt-2.5 flex-wrap">
             <span id="stat-fv-upside" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
@@ -472,6 +476,19 @@ async function loadAdvisorData() {
     if (data.status === 'SUCCESS') {
       analyzeSuccess = true;
       document.getElementById('stat-total-val').innerText = 'Rp ' + Number(data.total_portfolio_value || 0).toLocaleString('id-ID');
+      const netWorth = data.net_worth !== undefined ? data.net_worth : (data.total_portfolio_value || 0);
+      const totalLiabilities = data.total_liabilities || 0;
+      const elNetWorth = document.getElementById('stat-net-worth');
+      if (elNetWorth) elNetWorth.innerText = 'Rp ' + Number(netWorth).toLocaleString('id-ID');
+      const liabBadge = document.getElementById('stat-liabilities-badge');
+      if (liabBadge) {
+        if (totalLiabilities > 0) {
+          document.getElementById('stat-total-liabilities').innerText = 'Rp ' + Number(totalLiabilities).toLocaleString('id-ID');
+          liabBadge.classList.remove('hidden');
+        } else {
+          liabBadge.classList.add('hidden');
+        }
+      }
       document.getElementById('stat-cash-buffer').innerText = `Cash Buffer: ${data.cash_ratio_pct || 0}%`;
       renderPhysicalAssetsChip(data.top_holdings || []);
 

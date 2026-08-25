@@ -85,7 +85,27 @@ def update_account_holdings(
                     (account_id, asset_id, qty, avg_unit_cost, current_val, unrealized_pnl, realized_pnl)
                 )
 
+                cursor.execute(
+                    "SELECT id, last_valued_at FROM holdings WHERE account_id = ? AND asset_id = ?",
+                    (account_id, asset_id)
+                )
+                h_row = cursor.fetchone()
+                holding_id = h_row["id"] if h_row else None
+                last_valued_at = h_row["last_valued_at"] if h_row else None
+
+                # Fetch liabilities for this holding
+                liabilities_list = []
+                total_liab_val = 0.0
+                if holding_id:
+                    try:
+                        from modules.portfolio_core.liability_engine import get_liabilities_for_holding
+                        liabilities_list = get_liabilities_for_holding(holding_id, db_path=db_path)
+                        total_liab_val = sum(float(l.get("outstanding_balance", 0.0)) for l in liabilities_list)
+                    except Exception as e:
+                        logger.warning(f"Error fetching liabilities for holding {holding_id}: {e}")
+
                 calculated_holdings.append({
+                    "holding_id": holding_id,
                     "account_id": account_id,
                     "asset_id": asset_id,
                     "symbol": asset_info["symbol"] if asset_info else f"ASSET_{asset_id}",
@@ -99,7 +119,9 @@ def update_account_holdings(
                     "unrealized_pnl": unrealized_pnl,
                     "unrealized_pnl_pct": round((unrealized_pnl / cost_basis) * 100, 2) if cost_basis > 0 else 0.0,
                     "realized_pnl": realized_pnl,
-                    "last_valued_at": last_valued_at
+                    "last_valued_at": last_valued_at,
+                    "liabilities": liabilities_list,
+                    "total_liabilities": round(total_liab_val, 2)
                 })
             else:
                 cursor.execute("DELETE FROM holdings WHERE account_id = ? AND asset_id = ?", (account_id, asset_id))
