@@ -3176,7 +3176,7 @@
                 document.getElementById('liab-due-date').value = '';
                 document.getElementById('liab-notes').value = '';
                 await loadLiabilitiesList(holdingId);
-                if (typeof fetchPortfolioData === 'function') fetchPortfolioData();
+                if (typeof fetchPortfolioStats === 'function') fetchPortfolioStats();
             } else {
                 alert('Gagal menambah kewajiban: ' + (res.error || 'Unknown error'));
             }
@@ -3203,7 +3203,7 @@
             const res = await resp.json();
             if (res.success) {
                 await loadLiabilitiesList(currentLiabHoldingId);
-                if (typeof fetchPortfolioData === 'function') fetchPortfolioData();
+                if (typeof fetchPortfolioStats === 'function') fetchPortfolioStats();
             } else {
                 alert('Gagal update kewajiban: ' + (res.error || 'Unknown error'));
             }
@@ -3223,7 +3223,7 @@
             const res = await resp.json();
             if (res.success) {
                 await loadLiabilitiesList(currentLiabHoldingId);
-                if (typeof fetchPortfolioData === 'function') fetchPortfolioData();
+                if (typeof fetchPortfolioStats === 'function') fetchPortfolioStats();
             } else {
                 alert('Gagal menghapus kewajiban: ' + (res.error || 'Unknown error'));
             }
