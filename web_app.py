@@ -62,7 +62,7 @@ from database.db import init_portfolio_db
 from modules.portfolio_core.account import create_account, get_user_accounts, get_account_by_id, update_cash_balance
 from modules.portfolio_core.asset import get_or_create_asset, update_asset_price
 from modules.transactions.models import record_transaction, get_account_transactions
-from modules.portfolio_core.holdings_engine import update_account_holdings, get_account_holdings, edit_holding_position
+from modules.portfolio_core.holdings_engine import update_account_holdings, get_account_holdings, edit_holding_position, mark_holding_valued, PHYSICAL_ASSET_CLASSES
 from modules.portfolio_core.pnl_engine import calculate_user_portfolio_summary, calculate_account_pnl
 from modules.portfolio_core.snapshot_engine import create_portfolio_snapshot, get_portfolio_snapshots
 from modules.portfolio_core.equity_enricher import enrich_holdings_list
@@ -684,6 +684,7 @@ def api_v10_edit_holding():
     data = request.json or {}
     account_id = data.get('account_id')
     asset_id = data.get('asset_id')
+    notes = data.get('notes')
     try:
         new_qty = float(data.get('quantity', 0.0))
         new_cost = float(data.get('average_cost', 0.0))
@@ -698,7 +699,7 @@ def api_v10_edit_holding():
         return jsonify({"error": "Akses ditolak: Account ID tidak ditemukan atau bukan milik Anda."}), 403
 
     try:
-        result = edit_holding_position(account_id, asset_id, new_qty, new_cost)
+        result = edit_holding_position(account_id, asset_id, new_qty, new_cost, notes=notes)
         return jsonify(result)
     except Exception as e:
         logger.error(f"Error editing W-V10 holding for user {user_id}: {e}")
@@ -794,6 +795,9 @@ def api_v10_add_transaction():
         elif asset_class in ["DEPOSIT", "FOREX"]:
             target_account_type = "BANK_DEPOSIT"
             inst_name = "BCA Wealth Management"
+        elif asset_class in PHYSICAL_ASSET_CLASSES:
+            target_account_type = "PHYSICAL_ASSET"
+            inst_name = "Aset Fisik Pribadi"
 
         user_accs = get_user_accounts(user_id)
         matching = [a for a in user_accs if a.get("account_type") == target_account_type]
@@ -849,6 +853,11 @@ def api_v10_add_transaction():
 
         # Recalculate holdings
         update_account_holdings(account_id)
+
+        # W-V18: stamp initial valuation timestamp for physical assets (no live price feed)
+        if tx_type == "BUY" and asset_id and asset_class in PHYSICAL_ASSET_CLASSES:
+            mark_holding_valued(account_id, asset_id)
+
         # Create portfolio snapshots: both account-specific and total portfolio (account_id=None)
         create_portfolio_snapshot(user_id, account_id=account_id)
         create_portfolio_snapshot(user_id, account_id=None)

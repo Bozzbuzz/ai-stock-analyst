@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS accounts (
 CREATE TABLE IF NOT EXISTS assets (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     symbol TEXT UNIQUE NOT NULL, -- Misal: BBRI.JK, BTC-USD, GOLD
-    asset_class TEXT NOT NULL, -- EQUITY, CRYPTO, FOREX, DEPOSIT, COMMODITY
+    asset_class TEXT NOT NULL, -- EQUITY, CRYPTO, FOREX, DEPOSIT, COMMODITY, PROPERTY, VEHICLE
     name TEXT NOT NULL,
     currency TEXT DEFAULT 'IDR',
     created_at TEXT DEFAULT CURRENT_TIMESTAMP
@@ -59,6 +59,7 @@ CREATE TABLE IF NOT EXISTS holdings (
     unrealized_pnl REAL DEFAULT 0,
     realized_pnl REAL DEFAULT 0,
     updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    last_valued_at TEXT, -- W-V18: timestamp valuasi manual terakhir (aset tidak bergerak: properti/kendaraan/logam mulia)
     FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE,
     FOREIGN KEY (asset_id) REFERENCES assets(id) ON DELETE CASCADE,
     UNIQUE(account_id, asset_id)

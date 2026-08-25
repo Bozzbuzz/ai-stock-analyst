@@ -13,6 +13,9 @@ from modules.portfolio_core.cost_basis import calculate_cost_basis_fifo, calcula
 
 logger = logging.getLogger("modules.portfolio_core.holdings_engine")
 
+# W-V18: asset classes without a live price feed — valuation must be updated manually.
+PHYSICAL_ASSET_CLASSES = {"PROPERTY", "VEHICLE", "COMMODITY"}
+
 
 def update_account_holdings(
     account_id: int,
@@ -55,6 +58,15 @@ def update_account_holdings(
             unrealized_pnl = round(current_val - cost_basis, 2) if qty > 0 else 0.0
 
             if qty > 0 or realized_pnl != 0.0:
+                # W-V18: preserve manual valuation timestamp — this upsert never writes to
+                # last_valued_at, so it survives recalculation untouched.
+                cursor.execute(
+                    "SELECT last_valued_at FROM holdings WHERE account_id = ? AND asset_id = ?",
+                    (account_id, asset_id)
+                )
+                existing_row = cursor.fetchone()
+                last_valued_at = existing_row["last_valued_at"] if existing_row else None
+
                 cursor.execute(
                     """
                     INSERT INTO holdings (
@@ -72,7 +84,7 @@ def update_account_holdings(
                     """,
                     (account_id, asset_id, qty, avg_unit_cost, current_val, unrealized_pnl, realized_pnl)
                 )
-                
+
                 calculated_holdings.append({
                     "account_id": account_id,
                     "asset_id": asset_id,
@@ -86,7 +98,8 @@ def update_account_holdings(
                     "current_value": current_val,
                     "unrealized_pnl": unrealized_pnl,
                     "unrealized_pnl_pct": round((unrealized_pnl / cost_basis) * 100, 2) if cost_basis > 0 else 0.0,
-                    "realized_pnl": realized_pnl
+                    "realized_pnl": realized_pnl,
+                    "last_valued_at": last_valued_at
                 })
             else:
                 cursor.execute("DELETE FROM holdings WHERE account_id = ? AND asset_id = ?", (account_id, asset_id))
@@ -109,16 +122,49 @@ def get_account_holdings(
     return update_account_holdings(account_id, cost_method=cost_method, db_path=db_path)
 
 
+def mark_holding_valued(
+    account_id: int,
+    asset_id: int,
+    db_path: Optional[str] = None
+) -> Optional[str]:
+    """
+    Stamps a holding's last_valued_at with the current time (W-V18 manual valuation workflow
+    for physical assets without a live price feed). Returns the new timestamp.
+    """
+    conn = get_db_connection(db_path)
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            "UPDATE holdings SET last_valued_at = CURRENT_TIMESTAMP WHERE account_id = ? AND asset_id = ?",
+            (account_id, asset_id)
+        )
+        conn.commit()
+        cursor.execute(
+            "SELECT last_valued_at FROM holdings WHERE account_id = ? AND asset_id = ?",
+            (account_id, asset_id)
+        )
+        row = cursor.fetchone()
+        return row["last_valued_at"] if row else None
+    finally:
+        conn.close()
+
+
 def edit_holding_position(
     account_id: int,
     asset_id: int,
     new_quantity: float,
     new_average_cost: float,
-    db_path: Optional[str] = None
+    db_path: Optional[str] = None,
+    notes: Optional[str] = None
 ) -> Dict[str, Any]:
     """
     Safely adjusts quantity and average buy cost for a holding in an account.
     Updates BUY transaction(s) directly to maintain ledger consistency.
+
+    For physical assets (PROPERTY/VEHICLE/COMMODITY — no live price feed), this doubles as
+    the manual valuation workflow (W-V18): new_average_cost is the user-entered estimated
+    value, and last_valued_at is stamped automatically since there is no separate "market
+    price" concept for these asset classes (see holdings_engine current_value fallback).
     """
     if new_quantity <= 0 or new_average_cost <= 0:
         raise ValueError("Quantity dan Average Cost harus lebih besar dari 0.")
@@ -130,38 +176,59 @@ def edit_holding_position(
     cursor = conn.cursor()
     try:
         buy_txs = [t for t in asset_txs if t.get("transaction_type", "").upper() == "BUY"]
-        
+        tx_notes = notes.strip() if notes and notes.strip() else 'Added via Holding Edit'
+
         if not buy_txs:
             cursor.execute(
                 """
                 INSERT INTO transactions (account_id, asset_id, transaction_type, quantity, price, amount, transaction_date, notes)
-                VALUES (?, ?, 'BUY', ?, ?, ?, CURRENT_TIMESTAMP, 'Added via Holding Edit')
+                VALUES (?, ?, 'BUY', ?, ?, ?, CURRENT_TIMESTAMP, ?)
                 """,
-                (account_id, asset_id, float(new_quantity), float(new_average_cost), float(new_quantity * new_average_cost))
+                (account_id, asset_id, float(new_quantity), float(new_average_cost), float(new_quantity * new_average_cost), tx_notes)
             )
         elif len(buy_txs) == 1:
             tx_id = buy_txs[0]["id"]
-            cursor.execute(
-                """
-                UPDATE transactions
-                SET quantity = ?, price = ?, amount = ?
-                WHERE id = ?
-                """,
-                (float(new_quantity), float(new_average_cost), float(new_quantity * new_average_cost), tx_id)
-            )
+            if notes and notes.strip():
+                cursor.execute(
+                    """
+                    UPDATE transactions
+                    SET quantity = ?, price = ?, amount = ?, notes = ?
+                    WHERE id = ?
+                    """,
+                    (float(new_quantity), float(new_average_cost), float(new_quantity * new_average_cost), notes.strip(), tx_id)
+                )
+            else:
+                cursor.execute(
+                    """
+                    UPDATE transactions
+                    SET quantity = ?, price = ?, amount = ?
+                    WHERE id = ?
+                    """,
+                    (float(new_quantity), float(new_average_cost), float(new_quantity * new_average_cost), tx_id)
+                )
         else:
             first_tx_id = buy_txs[0]["id"]
             other_buy_ids = [t["id"] for t in buy_txs[1:]]
             placeholders = ",".join(["?"] * len(other_buy_ids))
             cursor.execute(f"DELETE FROM transactions WHERE id IN ({placeholders})", other_buy_ids)
-            cursor.execute(
-                """
-                UPDATE transactions
-                SET quantity = ?, price = ?, amount = ?
-                WHERE id = ?
-                """,
-                (float(new_quantity), float(new_average_cost), float(new_quantity * new_average_cost), first_tx_id)
-            )
+            if notes and notes.strip():
+                cursor.execute(
+                    """
+                    UPDATE transactions
+                    SET quantity = ?, price = ?, amount = ?, notes = ?
+                    WHERE id = ?
+                    """,
+                    (float(new_quantity), float(new_average_cost), float(new_quantity * new_average_cost), notes.strip(), first_tx_id)
+                )
+            else:
+                cursor.execute(
+                    """
+                    UPDATE transactions
+                    SET quantity = ?, price = ?, amount = ?
+                    WHERE id = ?
+                    """,
+                    (float(new_quantity), float(new_average_cost), float(new_quantity * new_average_cost), first_tx_id)
+                )
 
         conn.commit()
     except Exception as e:
@@ -173,5 +240,9 @@ def edit_holding_position(
 
     updated = update_account_holdings(account_id, db_path=db_path)
     target_holding = next((h for h in updated if h["asset_id"] == asset_id), None)
+
+    if target_holding and (target_holding.get("asset_class") or "").upper() in PHYSICAL_ASSET_CLASSES:
+        target_holding["last_valued_at"] = mark_holding_valued(account_id, asset_id, db_path=db_path)
+
     return {"success": True, "holding": target_holding}
 

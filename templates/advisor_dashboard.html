@@ -72,6 +72,7 @@
               <span class="skeleton-shimmer" style="width: 90px; height: 12px;"></span>
             </span>
             <span id="stat-cash-buffer" class="text-xs text-slate-500">Cash Buffer: <span class="skeleton-shimmer" style="width: 30px; height: 10px;"></span></span>
+            <span id="stat-physical-assets" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border"></span>
           </div>
         </div>
         <div class="flex-1 min-w-[280px] grid grid-cols-3 gap-4 border-l border-white/10 pl-6 sm:pl-8">
@@ -472,6 +473,7 @@ async function loadAdvisorData() {
       analyzeSuccess = true;
       document.getElementById('stat-total-val').innerText = 'Rp ' + Number(data.total_portfolio_value || 0).toLocaleString('id-ID');
       document.getElementById('stat-cash-buffer').innerText = `Cash Buffer: ${data.cash_ratio_pct || 0}%`;
+      renderPhysicalAssetsChip(data.top_holdings || []);
 
       const upside = data.track_a_metrics?.weighted_fair_value_upside_pct || 0;
       const upsideEl = document.getElementById('stat-fv-upside');
@@ -522,6 +524,33 @@ async function loadAdvisorData() {
     console.error("Error loading recommendations:", err);
     renderRecommendationsError("Koneksi gagal saat mengambil rekomendasi.");
   }
+}
+
+// W-V18: compact hero chip summarizing physical assets (Properti/Kendaraan/Logam Mulia) —
+// amber if any of them hasn't been manually revalued in over 6 months. Hidden entirely if none.
+function renderPhysicalAssetsChip(topHoldings) {
+  const chip = document.getElementById('stat-physical-assets');
+  if (!chip) return;
+
+  const physicalHoldings = (topHoldings || []).filter(h => (h.asset_class || '').toUpperCase() === 'PHYSICAL_ASSET');
+  if (physicalHoldings.length === 0) {
+    chip.classList.add('hidden');
+    return;
+  }
+
+  const now = Date.now();
+  const isStale = (lastValuedAt) => {
+    if (!lastValuedAt) return true;
+    const then = new Date(lastValuedAt.replace(' ', 'T') + 'Z').getTime();
+    const months = (now - then) / (1000 * 60 * 60 * 24 * 30.44);
+    return months > 6;
+  };
+  const staleCount = physicalHoldings.filter(h => isStale(h.last_valued_at)).length;
+
+  chip.innerHTML = `<i class="fa-solid fa-house-chimney-window"></i>${physicalHoldings.length} Aset Fisik${staleCount > 0 ? ` &middot; ${staleCount} perlu valuasi ulang` : ''}`;
+  chip.className = staleCount > 0
+    ? "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30"
+    : "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-500/10 text-slate-400 border border-slate-500/30";
 }
 
 function showStatCardsError(msg) {

@@ -58,14 +58,20 @@ def analyze_user_portfolio(
         for h in h_list:
             # Map asset class from account type
             h_class = "EQUITY"
+            physical_subcategory = None
             if acc_type == "CRYPTO_EXCHANGE":
                 h_class = "CRYPTO"
             elif acc_type == "BANK_DEPOSIT":
                 h_class = "DEPOSIT"
             elif acc_type == "PHYSICAL_ASSET":
+                # W-V18: keep the blended "PHYSICAL_ASSET" bucket for allocation/risk logic
+                # (unchanged, per Track A risk_management assumptions), but retain the granular
+                # DB asset_class (PROPERTY/VEHICLE/COMMODITY) separately for UI display only.
+                physical_subcategory = h.get("asset_class")
                 h_class = "PHYSICAL_ASSET"
-            
+
             h["asset_class"] = h_class
+            h["physical_subcategory"] = physical_subcategory
             h["account_name"] = acc.get("institution_name", "Account")
 
             # Enrich Equities with Track A intelligence
@@ -122,6 +128,8 @@ def analyze_user_portfolio(
             "symbol": h.get("symbol"),
             "name": h.get("name") or h.get("symbol"),
             "asset_class": h.get("asset_class"),
+            "physical_subcategory": h.get("physical_subcategory"),
+            "last_valued_at": h.get("last_valued_at"),
             "sector": h.get("sector"),
             "current_value": val,
             "weight_pct": weight_pct,

@@ -559,6 +559,16 @@
                     <option value="FOREX">Valas (USD Cash)</option>
                     <option value="CRYPTO">Kripto (Crypto)</option>
                     <option value="DEPOSIT">Sukuk & Deposito Bank</option>
+                    <option value="PHYSICAL_ASSET">Aset Fisik (Properti/Kendaraan/Logam Mulia)</option>
+                </select>
+            </div>
+            <div id="div-add-physical-subcategory" class="flex flex-col space-y-1 hidden">
+                <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Sub-Kategori Aset Fisik</label>
+                <select id="add-physical-subcategory" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white">
+                    <option value="PROPERTY">Properti (Tanah / Rumah)</option>
+                    <option value="VEHICLE">Kendaraan</option>
+                    <option value="COMMODITY">Logam Mulia (Emas)</option>
+                    <option value="COMMODITY">Lainnya</option>
                 </select>
             </div>
             <div id="div-add-name" class="flex flex-col space-y-1">
@@ -658,19 +668,24 @@
     <div class="absolute inset-0 bg-[#050811]/80 backdrop-blur-sm" onclick="closeEditModal()"></div>
     <div class="relative w-full max-w-md glass-card rounded-2xl border border-cyan-500/30 shadow-2xl p-6 z-10">
         <div class="flex justify-between items-center pb-4 border-b border-slate-800">
-            <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                <i class="fa-solid fa-pen-to-square text-cyan-400"></i> Edit Posisi Aset (Koreksi Lot / Avg Cost)
+            <h3 id="edit-modal-title" class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <i id="edit-modal-icon" class="fa-solid fa-pen-to-square text-cyan-400"></i> <span id="edit-modal-title-text">Edit Posisi Aset (Koreksi Lot / Avg Cost)</span>
             </h3>
             <button onclick="closeEditModal()" class="text-slate-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <form id="edit-asset-form" onsubmit="submitEditAsset(event)" class="mt-4 space-y-4">
             <input type="hidden" id="edit-account-id">
             <input type="hidden" id="edit-asset-id">
+            <input type="hidden" id="edit-asset-class">
 
-            <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
                 <div class="flex justify-between items-center text-xs">
                     <span class="text-slate-400">Aset:</span>
                     <span id="edit-asset-display" class="text-white font-bold">BBCA.JK</span>
+                </div>
+                <div id="edit-valuation-age-row" class="hidden flex justify-between items-center text-xs">
+                    <span class="text-slate-400">Valuasi Terakhir:</span>
+                    <span id="edit-valuation-age"></span>
                 </div>
             </div>
 
@@ -682,6 +697,11 @@
             <div class="flex flex-col space-y-1">
                 <label id="lbl-edit-cost" class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Harga Beli Rata-rata / Cost Basis (Rp)</label>
                 <input id="edit-cost" required min="0.00001" step="any" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" type="number">
+            </div>
+
+            <div id="div-edit-valuation-notes" class="hidden flex flex-col space-y-1">
+                <label class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Catatan Valuasi (Opsional)</label>
+                <textarea id="edit-valuation-notes" rows="2" placeholder="Contoh: berdasarkan NJOP terbaru / estimasi showroom" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white resize-none"></textarea>
             </div>
 
             <div class="pt-2 flex flex-col gap-2">
@@ -739,6 +759,12 @@
                 <span class="text-[9px] text-slate-400 uppercase font-bold tracking-wider block">Unrealized PnL</span>
                 <span id="detail-pnl" class="text-emerald-400 font-mono font-bold text-sm">+Rp 0 (0%)</span>
             </div>
+        </div>
+
+        <!-- W-V18: Physical Asset Valuation Info (only shown for PROPERTY/VEHICLE/COMMODITY holdings) -->
+        <div id="detail-valuation-info" class="hidden p-3 rounded-xl bg-slate-900/60 border border-slate-800/80 flex items-center justify-between text-xs">
+            <span class="text-slate-400 flex items-center gap-1.5"><i class="fa-solid fa-clock-rotate-left text-slate-500"></i> Status Valuasi Manual:</span>
+            <span id="detail-valuation-age"></span>
         </div>
 
         <!-- Asset Transactions History Table -->
@@ -999,7 +1025,7 @@
                     <option value="EQUITY_BROKER">Sekuritas Saham (EQUITY_BROKER)</option>
                     <option value="BANK_DEPOSIT">Bank & Deposito (BANK_DEPOSIT)</option>
                     <option value="CRYPTO_EXCHANGE">Kripto Exchange (CRYPTO_EXCHANGE)</option>
-                    <option value="PHYSICAL_ASSET">Aset Fisik / Emas (PHYSICAL_ASSET)</option>
+                    <option value="PHYSICAL_ASSET">Aset Fisik: Properti/Kendaraan/Logam Mulia (PHYSICAL_ASSET)</option>
                 </select>
             </div>
 
@@ -1203,6 +1229,47 @@
         renderHoldingsTable(currentHoldingsList);
     }
 
+    // W-V18: Physical asset category badge (icon + label) — Properti/Kendaraan/Logam Mulia/Lainnya.
+    // COMMODITY covers both "Logam Mulia" and "Lainnya" (no separate enum for generic physical
+    // items per brief scope), so a lightweight name heuristic picks the closer icon for display only.
+    function getPhysicalAssetMeta(h) {
+        const aClass = (h.asset_class || '').toUpperCase();
+        const nameCheck = `${h.name || ''} ${h.symbol || ''}`.toLowerCase();
+        if (aClass === 'PROPERTY') {
+            return { icon: 'fa-house', label: 'Properti', cls: 'text-amber-400 bg-amber-500/10 border-amber-500/30' };
+        }
+        if (aClass === 'VEHICLE') {
+            return { icon: 'fa-car', label: 'Kendaraan', cls: 'text-sky-400 bg-sky-500/10 border-sky-500/30' };
+        }
+        if (aClass === 'COMMODITY') {
+            const isPreciousMetal = /emas|gold|logam|perak|silver|antam/.test(nameCheck);
+            return isPreciousMetal
+                ? { icon: 'fa-coins', label: 'Logam Mulia', cls: 'text-yellow-400 bg-yellow-500/10 border-yellow-500/30' }
+                : { icon: 'fa-box', label: 'Aset Fisik Lainnya', cls: 'text-slate-400 bg-slate-500/10 border-slate-500/30' };
+        }
+        return null;
+    }
+
+    function isPhysicalAssetClass(assetClass) {
+        return ['PROPERTY', 'VEHICLE', 'COMMODITY'].includes((assetClass || '').toUpperCase());
+    }
+
+    // W-V18: "usia valuasi" badge — amber warning once a manual valuation is older than 6 months.
+    function getValuationAgeBadge(lastValuedAt) {
+        if (!lastValuedAt) {
+            return `<span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-500 border border-slate-700 font-sans" title="Belum pernah divaluasi manual">Belum divaluasi</span>`;
+        }
+        const then = new Date(lastValuedAt.replace(' ', 'T') + 'Z');
+        const months = (Date.now() - then.getTime()) / (1000 * 60 * 60 * 24 * 30.44);
+        const roundedMonths = Math.max(0, Math.round(months));
+        const label = roundedMonths <= 0 ? 'Baru saja' : (roundedMonths === 1 ? '1 bulan lalu' : `${roundedMonths} bulan lalu`);
+        const isStale = months > 6;
+        const cls = isStale
+            ? 'text-amber-400 bg-amber-500/10 border-amber-500/30'
+            : 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30';
+        return `<span class="text-[9px] px-1.5 py-0.5 rounded border font-sans font-semibold ${cls}" title="Valuasi terakhir: ${label}">${isStale ? '<i class="fa-solid fa-triangle-exclamation"></i> ' : ''}Valuasi: ${label}</span>`;
+    }
+
     function renderHoldingsTable(holdings) {
         const tbody = document.getElementById('holdings-table-body');
         if (!tbody) return;
@@ -1249,6 +1316,7 @@
             const isPos = pnl >= 0;
             const safeHoldingJson = JSON.stringify(h).replace(/"/g, '&quot;');
             const assetLabel = h.symbol || h.asset_class || cleanName;
+            const physicalMeta = getPhysicalAssetMeta(h);
 
             return `
                 <tr class="hover:bg-slate-800/40 transition-colors">
@@ -1259,6 +1327,8 @@
                                 <span>${assetLabel}</span>
                             </button>
                             ${h.institution_name ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-400 border border-slate-700/60 font-sans">${h.institution_name}</span>` : ''}
+                            ${physicalMeta ? `<span class="text-[9px] px-1.5 py-0.5 rounded border font-sans font-semibold inline-flex items-center gap-1 ${physicalMeta.cls}"><i class="fa-solid ${physicalMeta.icon}"></i>${physicalMeta.label}</span>` : ''}
+                            ${physicalMeta ? getValuationAgeBadge(h.last_valued_at) : ''}
                         </div>
                     </td>
                     <td class="py-3.5 text-slate-300 font-mono">${qty.toLocaleString('id-ID', { maximumFractionDigits: 4 })}</td>
@@ -1527,6 +1597,9 @@
         const lblQty = document.getElementById('lbl-add-qty');
         const inputShares = document.getElementById('add-shares');
         const lblPrice = document.getElementById('lbl-add-price');
+        const divPhysicalSub = document.getElementById('div-add-physical-subcategory');
+
+        divPhysicalSub.classList.toggle('hidden', cat !== 'PHYSICAL_ASSET');
 
         if (cat === 'EQUITY') {
             lblName.innerText = "Ticker Saham (Contoh: BBCA.JK)";
@@ -1546,6 +1619,12 @@
             lblQty.innerText = "Jumlah Unit Coin";
             inputShares.placeholder = "0.5";
             lblPrice.innerText = "Harga Beli Per Coin (IDR)";
+        } else if (cat === 'PHYSICAL_ASSET') {
+            lblName.innerText = "Nama Aset (Contoh: Rumah Jl. Kenanga, Toyota Avanza 2022)";
+            inputTicker.placeholder = "Rumah Kavling Bekasi";
+            lblQty.innerText = "Jumlah Unit (Umumnya 1)";
+            inputShares.placeholder = "1";
+            lblPrice.innerText = "Nilai Estimasi Saat Ini (Rp)";
         } else {
             lblName.innerText = "Nama Produk Deposito / Sukuk";
             inputTicker.placeholder = "SBN012 atau Deposito BCA";
@@ -1574,6 +1653,12 @@
             finalShares = inputQty * 100;
         }
 
+        // W-V18: Physical assets (Properti/Kendaraan/Logam Mulia) resolve their real asset_class
+        // from the sub-category dropdown; account_type stays PHYSICAL_ASSET (auto-matched server-side).
+        const assetClass = cat === 'PHYSICAL_ASSET'
+            ? document.getElementById('add-physical-subcategory').value
+            : cat;
+
         const btn = document.getElementById('btn-submit-add-asset');
         btn.disabled = true;
         btn.innerText = "Menyimpan Transaksi...";
@@ -1585,7 +1670,7 @@
                 body: JSON.stringify({
                     transaction_type: "BUY",
                     symbol: ticker,
-                    asset_class: cat,
+                    asset_class: assetClass,
                     quantity: finalShares,
                     price: price,
                     amount: finalShares * price,
@@ -1611,16 +1696,23 @@
         }
     }
 
-    // Modal Handlers: Edit Position (EDIT)
+    // Modal Handlers: Edit Position (EDIT) — also doubles as the W-V18 manual valuation workflow
+    // for physical assets (PROPERTY/VEHICLE/COMMODITY), reusing this same modal & endpoint.
     function openEditModal(holding) {
         if (!holding) return;
         document.getElementById('edit-account-id').value = holding.account_id || '';
         document.getElementById('edit-asset-id').value = holding.asset_id || '';
+        document.getElementById('edit-asset-class').value = holding.asset_class || '';
         document.getElementById('edit-asset-display').innerText = `${holding.name || holding.symbol} (${holding.symbol || holding.asset_class})`;
 
         const aClass = (holding.asset_class || '').toUpperCase();
         const lblQty = document.getElementById('lbl-edit-qty');
         const lblCost = document.getElementById('lbl-edit-cost');
+        const titleText = document.getElementById('edit-modal-title-text');
+        const titleIcon = document.getElementById('edit-modal-icon');
+        const valuationAgeRow = document.getElementById('edit-valuation-age-row');
+        const valuationNotesDiv = document.getElementById('div-edit-valuation-notes');
+        const valuationNotesInput = document.getElementById('edit-valuation-notes');
 
         if (aClass === 'EQUITY') {
             lblQty.innerText = "Jumlah Total Lembar (1 Lot = 100 Lembar)";
@@ -1628,6 +1720,22 @@
         } else {
             lblQty.innerText = "Jumlah Unit / Nominal";
             lblCost.innerText = "Harga Beli / Nominal Pokok (Rp)";
+        }
+
+        if (isPhysicalAssetClass(aClass)) {
+            titleText.innerText = "Update Valuasi Aset Fisik";
+            titleIcon.className = "fa-solid fa-house-chimney-window text-cyan-400";
+            lblQty.innerText = "Jumlah Unit (Umumnya 1 untuk Properti/Kendaraan)";
+            lblCost.innerText = "Nilai Estimasi Saat Ini (Rp)";
+            valuationAgeRow.classList.remove('hidden');
+            document.getElementById('edit-valuation-age').innerHTML = getValuationAgeBadge(holding.last_valued_at);
+            valuationNotesDiv.classList.remove('hidden');
+            valuationNotesInput.value = '';
+        } else {
+            titleText.innerText = "Edit Posisi Aset (Koreksi Lot / Avg Cost)";
+            titleIcon.className = "fa-solid fa-pen-to-square text-cyan-400";
+            valuationAgeRow.classList.add('hidden');
+            valuationNotesDiv.classList.add('hidden');
         }
 
         document.getElementById('edit-qty').value = holding.quantity || 0;
@@ -1644,17 +1752,22 @@
         e.preventDefault();
         const accountId = parseInt(document.getElementById('edit-account-id').value);
         const assetId = parseInt(document.getElementById('edit-asset-id').value);
+        const assetClass = document.getElementById('edit-asset-class').value;
         const qty = parseFloat(document.getElementById('edit-qty').value) || 0;
         const cost = parseFloat(document.getElementById('edit-cost').value) || 0;
+        const isValuationUpdate = isPhysicalAssetClass(assetClass);
+        const valuationNotes = isValuationUpdate ? document.getElementById('edit-valuation-notes').value.trim() : '';
 
         if (qty <= 0 || cost <= 0) {
-            alert("Jumlah unit dan harga beli rata-rata harus lebih besar dari 0.");
+            alert(isValuationUpdate
+                ? "Jumlah unit dan nilai estimasi harus lebih besar dari 0. Nilai estimasi wajib diisi manual, tidak bisa dikosongkan."
+                : "Jumlah unit dan harga beli rata-rata harus lebih besar dari 0.");
             return;
         }
 
         const btn = document.getElementById('btn-submit-edit-asset');
         btn.disabled = true;
-        btn.innerText = "Menyimpan Perubahan...";
+        btn.innerText = isValuationUpdate ? "Menyimpan Valuasi..." : "Menyimpan Perubahan...";
 
         try {
             const res = await fetch('/api/portfolio/v10/holdings/edit', {
@@ -1664,7 +1777,8 @@
                     account_id: accountId,
                     asset_id: assetId,
                     quantity: qty,
-                    average_cost: cost
+                    average_cost: cost,
+                    notes: valuationNotes || undefined
                 })
             });
 
@@ -1672,7 +1786,7 @@
             if (res.ok && result.success) {
                 closeEditModal();
                 await fetchPortfolioStats();
-                if (typeof showToast === 'function') showToast("Posisi aset berhasil diperbarui!", "success");
+                if (typeof showToast === 'function') showToast(isValuationUpdate ? "Valuasi aset berhasil diperbarui!" : "Posisi aset berhasil diperbarui!", "success");
             } else {
                 alert(result.error || "Gagal memperbarui posisi aset.");
             }
@@ -1762,6 +1876,15 @@
         const pnlEl = document.getElementById('detail-pnl');
         pnlEl.className = isPos ? "text-emerald-400 font-mono font-bold text-sm" : "text-rose-400 font-mono font-bold text-sm";
         pnlEl.innerText = `${isPos ? '+' : ''}Rp ${Math.round(pnl).toLocaleString('id-ID')} (${isPos ? '+' : ''}${pnlPct.toFixed(2)}%)`;
+
+        // W-V18: physical asset valuation age (no live price feed for PROPERTY/VEHICLE/COMMODITY)
+        const detailValuationInfo = document.getElementById('detail-valuation-info');
+        if (isPhysicalAssetClass(holding.asset_class)) {
+            document.getElementById('detail-valuation-age').innerHTML = getValuationAgeBadge(holding.last_valued_at);
+            detailValuationInfo.classList.remove('hidden');
+        } else {
+            detailValuationInfo.classList.add('hidden');
+        }
 
         document.getElementById('asset-detail-modal').classList.remove('hidden');
 

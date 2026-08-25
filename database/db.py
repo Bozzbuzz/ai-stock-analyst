@@ -37,6 +37,15 @@ def init_portfolio_db(db_path=None):
         cursor.executescript(sql_script)
         conn.commit()
 
+        # W-V18: Non-destructive column migration for DBs created before last_valued_at existed.
+        # ALTER TABLE ADD COLUMN is safe/idempotent here since sqlite3 raises OperationalError
+        # (caught below) if the column is already present; no existing data is touched.
+        try:
+            cursor.execute("ALTER TABLE holdings ADD COLUMN last_valued_at TEXT")
+            conn.commit()
+        except sqlite3.OperationalError:
+            pass
+
         # Seed macro_indicators table if empty
         try:
             cursor.execute("SELECT COUNT(*) FROM macro_indicators")

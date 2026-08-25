@@ -16,7 +16,7 @@
 
 | Task | File | Status | Prioritas |
 |---|---|---|---|
-| W-V18 (P2) — Aset Tidak Bergerak: Kategori & Valuasi Manual (Fase 2 Net Worth Intelligence) — **W-V17 sudah selesai, task ini SUDAH BOLEH dikerjakan** | [pm/2026-08-23-wv18-aset-tidak-bergerak-kategori-valuasi.md](pm/2026-08-23-wv18-aset-tidak-bergerak-kategori-valuasi.md) | `BELUM DIKERJAKAN` | SEDANG |
+| W-V18 (P2) — Aset Tidak Bergerak: Kategori & Valuasi Manual (Fase 2 Net Worth Intelligence) | [responses/2026-08-23-wv18-aset-tidak-bergerak-response.md](responses/2026-08-23-wv18-aset-tidak-bergerak-response.md) | `MENUNGGU VERIFIKASI PM` | SEDANG |
 
 ## Task Selesai
 
@@ -63,7 +63,7 @@
 | W-V16 Mobile Header/Sidebar Cleanup & Sitewide Mobile Audit | `APPROVED` — 113 tests passed |
 | Watchlist Frontend Disconnect Fix (PM langsung, tidak lewat Team IDEA) | `APPROVED` — 113 tests passed |
 | W-V17 AI Advisor Framework Migration & Redesign | `APPROVED` (dikerjakan PM langsung) — 113/114 tests passed |
-| W-V18 Aset Tidak Bergerak: Kategori & Valuasi (Fase 2 Net Worth Intelligence) | `BELUM DIKERJAKAN` — SUDAH BOLEH dikerjakan sekarang |
+| W-V18 Aset Tidak Bergerak: Kategori & Valuasi (Fase 2 Net Worth Intelligence) | `MENUNGGU VERIFIKASI PM` — 12 tests passed |
 | Fase 3: Liabilities/Beban Kepemilikan & Future Value Projection | Backlog — menyusul setelah W-V18, perlu diskusi skema dulu |
 
 ## Riwayat Singkat

@@ -21,6 +21,8 @@ class AssetClass(str, Enum):
     FOREX = "FOREX"
     DEPOSIT = "DEPOSIT"
     COMMODITY = "COMMODITY"
+    PROPERTY = "PROPERTY"
+    VEHICLE = "VEHICLE"
 
 
 class TransactionType(str, Enum):
