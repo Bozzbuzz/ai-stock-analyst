@@ -1,4 +1,7 @@
 @echo off
+:: Moving to script directory
+cd /d "%~dp0"
+
 TITLE AI-STOCK-ANALYST Cloud VPS Server Startup
 CLS
 
@@ -7,12 +10,13 @@ echo               AI-STOCK-ANALYST - CLOUD VPS STARTUP SCRIPT
 echo =========================================================================
 echo.
 
-:: 1. Cek Virtual Environment
-IF EXIST "venv\Scripts\activate.bat" (
-    echo [OK] Mengaktifkan Python Virtual Environment (venv)...
-    call venv\Scripts\activate.bat
+:: Check Python executable (Virtualenv vs System)
+IF EXIST "venv\Scripts\python.exe" (
+    echo [OK] Virtual Environment ditemukan: venv\Scripts\python.exe
+    set "PYTHON_CMD=venv\Scripts\python.exe"
 ) ELSE (
-    echo [WARNING] venv tidak ditemukan, menggunakan Python bawaan sistem...
+    echo [WARNING] venv tidak ditemukan, mencoba Python bawaan sistem...
+    set "PYTHON_CMD=python"
 )
 
 echo.
@@ -26,49 +30,59 @@ echo [3] LOCALHOST ONLY (Akses hanya dari laptop ini 127.0.0.1)
 echo -------------------------------------------------------------------------
 echo.
 
+set "mode=1"
 set /p mode="Masukkan pilihan [1-3] (Default: 1): "
-IF "%mode%"=="" set mode=1
 
+IF "%mode%"=="1" GOTO MODE_TUNNEL
+IF "%mode%"=="2" GOTO MODE_LAN
+IF "%mode%"=="3" GOTO MODE_LOCAL
+
+:MODE_TUNNEL
 echo.
-IF "%mode%"=="1" (
-    echo [INFO] Memulai Mode Public Cloud Tunnel...
-    echo.
-    WHERE cloudflared >nul 2>nul
-    IF %ERRORLEVEL% EQU 0 (
-        echo [OK] Cloudflare Tunnel ditemukan! Membuka Public HTTPS Tunnel...
-        echo -------------------------------------------------------------------------
-        start "Cloudflare Tunnel" cmd /k "cloudflared tunnel --url http://localhost:5000"
-        echo [SUCCESS] Cloudflare Tunnel telah dibuka di jendela terpisah.
-        echo [INFO] Tautan Public HTTPS akan muncul di jendela Cloudflare Tunnel!
-        echo -------------------------------------------------------------------------
-    ) ELSE (
-        WHERE ngrok >nul 2>nul
-        IF %ERRORLEVEL% EQU 0 (
-            echo [OK] Ngrok ditemukan! Membuka Public Tunnel...
-            start "Ngrok Tunnel" cmd /k "ngrok http 5000"
-            echo [SUCCESS] Ngrok Tunnel dibuka di jendela terpisah.
-        ) ELSE (
-            echo [NOTICE] cloudflared / ngrok belum terinstall pada sistem.
-            echo.
-            echo Untuk menginstall Cloudflare Tunnel gratis (1x klik):
-            echo   winget install Cloudflare.cloudflared
-            echo.
-            echo Atau Ngrok:
-            echo   winget install ngrok.ngrok
-            echo.
-            echo Server tetap berjalan dalam Mode LAN...
-        )
-    )
-    set HOST=0.0.0.0
-) ELSE IF "%mode%"=="2" (
-    echo [INFO] Memulai Mode LAN Wi-Fi Lokal...
-    set HOST=0.0.0.0
-) ELSE (
-    echo [INFO] Memulai Mode Localhost Only...
-    set HOST=127.0.0.1
+echo [INFO] Memulai Mode Public Cloud Tunnel...
+echo.
+WHERE cloudflared >nul 2>nul
+IF %ERRORLEVEL% EQU 0 (
+    echo [OK] Cloudflare Tunnel ditemukan! Membuka Public HTTPS Tunnel...
+    echo -------------------------------------------------------------------------
+    start "Cloudflare Public Tunnel" cmd /k "cloudflared tunnel --url http://localhost:5000"
+    echo [SUCCESS] Cloudflare Tunnel telah dibuka di jendela terpisah.
+    echo [INFO] Tautan Public HTTPS akan muncul di jendela Cloudflare Tunnel!
+    echo -------------------------------------------------------------------------
+    GOTO LAUNCH_SERVER
 )
 
-set PORT=5000
+WHERE ngrok >nul 2>nul
+IF %ERRORLEVEL% EQU 0 (
+    echo [OK] Ngrok ditemukan! Membuka Public Tunnel...
+    start "Ngrok Public Tunnel" cmd /k "ngrok http 5000"
+    echo [SUCCESS] Ngrok Tunnel dibuka di jendela terpisah.
+    GOTO LAUNCH_SERVER
+)
+
+echo [NOTICE] cloudflared / ngrok belum terinstall pada sistem.
+echo.
+echo Untuk menginstall Cloudflare Tunnel gratis (1x klik):
+echo   winget install Cloudflare.cloudflared
+echo.
+echo Atau Ngrok:
+echo   winget install ngrok.ngrok
+echo.
+echo Server tetap berjalan dalam Mode LAN...
+GOTO MODE_LAN
+
+:MODE_LAN
+set "HOST=0.0.0.0"
+GOTO LAUNCH_SERVER
+
+:MODE_LOCAL
+set "HOST=127.0.0.1"
+GOTO LAUNCH_SERVER
+
+:LAUNCH_SERVER
+IF "%HOST%"=="" set "HOST=0.0.0.0"
+set "PORT=5000"
+
 echo.
 echo =========================================================================
 echo   MEMULAI SERVER FLASK (http://%HOST%:%PORT%)...
@@ -76,5 +90,14 @@ echo   Tekan CTRL+C di jendela ini untuk menghentikan server.
 echo =========================================================================
 echo.
 
-python web_app.py
+%PYTHON_CMD% web_app.py
+
+if %ERRORLEVEL% NEQ 0 (
+    echo.
+    echo [ERROR] Terjadi kesalahan saat menjalankan aplikasi (Code %ERRORLEVEL%).
+    echo.
+)
+
+echo.
+echo Server telah berhenti.
 pause
