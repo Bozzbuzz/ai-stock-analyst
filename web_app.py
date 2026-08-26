@@ -31,7 +31,9 @@ if api_key:
     genai.configure(api_key=api_key)
 
 # Setup Claude API Key
-claude_api_key = os.environ.get("CLAUDE_API_KEY", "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")
+claude_api_key = os.environ.get("CLAUDE_API_KEY")
+if not claude_api_key:
+    logger.warning("CLAUDE_API_KEY tidak ditemukan. Fitur AI berbasis Claude dinonaktifkan.")
 
 # Pastikan directory root masuk sys.path agar modul bisa diimport
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -2493,5 +2495,9 @@ def api_macro_indonesia():
 
 
 if __name__ == '__main__':
-    # Jalankan di localhost port 5000
-    app.run(host='127.0.0.1', port=5000, debug=True)
+    # Binding ke host dan port (default 0.0.0.0:5000 agar dapat diakses via LAN / Public Cloud Tunnel)
+    host = os.environ.get("HOST", "0.0.0.0")
+    port = int(os.environ.get("PORT", 5000))
+    debug_mode = os.environ.get("FLASK_DEBUG", "True").lower() in ("true", "1", "yes")
+    logger.info(f"Memulai server AI-Stock-Analyst pada http://{host}:{port} (Debug: {debug_mode})")
+    app.run(host=host, port=port, debug=debug_mode)
