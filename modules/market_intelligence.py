@@ -60,6 +60,62 @@ COMPANY_NAMES = {
     "SMDR.JK": "Samudera Indonesia Tbk"
 }
 
+# Bank Indonesia RDG (Rapat Dewan Gubernur) 2026 official schedule — published by BI, source:
+# https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2730825.aspx
+# Each meeting runs 2 days; the BI7DRR rate decision is announced on the 2nd (final) day.
+# This list must be updated once a year when BI publishes the next year's schedule.
+BI_RDG_2026_DECISION_DATES = [
+    date(2026, 1, 21), date(2026, 2, 19), date(2026, 3, 17), date(2026, 4, 22),
+    date(2026, 5, 20), date(2026, 6, 18), date(2026, 7, 22), date(2026, 8, 19),
+    date(2026, 9, 23), date(2026, 10, 21), date(2026, 11, 18), date(2026, 12, 16),
+]
+
+
+def _next_business_day(d: date) -> date:
+    """Nudges a date forward past Sat/Sun. Does not account for public holidays."""
+    while d.weekday() >= 5:
+        d += timedelta(days=1)
+    return d
+
+
+def _next_monthly_occurrence(today: date, day_of_month: int) -> date:
+    """Next occurrence (today or later) of day_of_month, adjusted to the following business
+    day — approximates BPS' pattern of releasing monthly inflation on the 1st business day."""
+    candidate = _next_business_day(date(today.year, today.month, day_of_month))
+    if candidate < today:
+        next_month, next_year = (today.month % 12) + 1, today.year + (today.month // 12)
+        candidate = _next_business_day(date(next_year, next_month, day_of_month))
+    return candidate
+
+
+def _next_quarterly_gdp_release(today: date) -> date:
+    """BPS releases quarterly GDP (PDB) figures around the 5th business day of Feb/May/Aug/Nov."""
+    candidates = [
+        _next_business_day(date(y, m, 5))
+        for y in (today.year, today.year + 1)
+        for m in (2, 5, 8, 11)
+    ]
+    return min(c for c in candidates if c >= today)
+
+
+def _next_bi_rdg_date(today: date) -> date:
+    upcoming = [d for d in BI_RDG_2026_DECISION_DATES if d >= today]
+    return upcoming[0] if upcoming else BI_RDG_2026_DECISION_DATES[0]
+
+
+def _next_financial_reporting_deadline(today: date):
+    """Next OJK periodic financial statement submission deadline (normal condition, not
+    extended), per POJK/SEOJK rules: Q1 interim ~31 May, Semester I (limited review) ~31 Aug,
+    Q3 interim ~30 Nov, Annual audited ~31 Mar of the following year."""
+    candidates = []
+    for y in (today.year, today.year + 1):
+        candidates.append((date(y, 3, 31), f"Batas Waktu Laporan Keuangan Tahunan {y - 1}"))
+        candidates.append((date(y, 5, 31), f"Batas Waktu Laporan Keuangan Q1 {y}"))
+        candidates.append((date(y, 8, 31), f"Batas Waktu Laporan Keuangan Semester I {y}"))
+        candidates.append((date(y, 11, 30), f"Batas Waktu Laporan Keuangan Q3 {y}"))
+    return min((item for item in candidates if item[0] >= today), key=lambda item: item[0])
+
+
 def generate_market_intelligence():
     """
     Generate comprehensive institutional Market Intelligence dataset covering all 12 sections.
@@ -481,17 +537,23 @@ def generate_market_intelligence():
             "level": alert.get("level", "info")
         })
 
-    # 9. Sidebar Data
+    # 9. Sidebar Data — dynamically computed from real official schedules/rules (BI RDG 2026
+    # calendar, BPS release cadence, OJK POJK/SEOJK reporting deadlines), NOT static placeholder
+    # dates, so this always reflects genuinely upcoming events relative to today.
+    today_date = now.date()
+    calendar_items = sorted([
+        (_next_bi_rdg_date(today_date), "Keputusan Suku Bunga BI (BI7DRR)", "High Impact", "RDG Bulanan BI"),
+        (_next_monthly_occurrence(today_date, 1), "Rilis Inflasi YoY Indonesia", "Medium Impact", "Rilis BPS"),
+        (_next_quarterly_gdp_release(today_date), "Pertumbuhan PDB Indonesia", "High Impact", "Rilis BPS"),
+    ], key=lambda item: item[0])
     economic_calendar = [
-        {"date": "28 Jul", "event": "Keputusan Suku Bunga BI (BI7DRR)", "impact": "High Impact", "forecast": "6.25%"},
-        {"date": "01 Aug", "event": "Rilis Inflasi YoY Indonesia", "impact": "Medium Impact", "forecast": "2.51%"},
-        {"date": "05 Aug", "event": "Pertumbuhan PDB Q2 Indonesia", "impact": "High Impact", "forecast": "5.05%"}
+        {"date": d.strftime("%d %b"), "event": event, "impact": impact, "forecast": forecast}
+        for d, event, impact, forecast in calendar_items
     ]
 
+    next_deadline_date, next_deadline_label = _next_financial_reporting_deadline(today_date)
     earnings_schedule = [
-        {"date": "29 Jul", "ticker": "BBCA", "title": "Laporan Keuangan Q2 2026"},
-        {"date": "30 Jul", "ticker": "TLKM", "title": "Laporan Keuangan Q2 2026"},
-        {"date": "02 Aug", "ticker": "ASII", "title": "Laporan Keuangan Q2 2026"}
+        {"date": next_deadline_date.strftime("%d %b %Y"), "ticker": "Seluruh Emiten", "title": next_deadline_label}
     ]
 
     return {
