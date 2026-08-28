@@ -10,14 +10,13 @@
 
 ## Task Aktif
 
-| Task | File | Prioritas |
-|---|---|---|
-| W-V21 — Perbaiki Halaman Profile: Tidak Terhubung ke Sistem Multi-User | [pm/2026-08-28-wv21-profile-multiuser-fix.md](pm/2026-08-28-wv21-profile-multiuser-fix.md) | TINGGI |
+_(Tidak ada task aktif saat ini — W-V21 sudah disubmit dan berstatus `MENUNGGU VERIFIKASI PM`.)_
 
-## Task Selesai
+## Task Selesai / Menunggu Verifikasi
 
 | Task | File | Status |
 |---|---|---|
+| W-V21 (TINGGI) — Perbaiki Halaman Profile: Tidak Terhubung ke Sistem Multi-User | [responses/2026-08-28-wv21-profile-multiuser-fix-response.md](responses/2026-08-28-wv21-profile-multiuser-fix-response.md) | `MENUNGGU VERIFIKASI PM` (2026-08-29 — 144/144 tests passed, Track A kosong, global dict USER_PROFILE_DATA dihapus, auth per-user diintegrasikan ke tabel users, email uniqueness validation, modal edit & dynamic UI di profile.html) |
 | W-V20 (P2) — Future Value Projection (Fase 3b Net Worth Intelligence, TERAKHIR dari epic ini) | [responses/2026-08-25-wv20-future-value-projection-response.md](responses/2026-08-25-wv20-future-value-projection-response.md) | `APPROVED` (2026-08-26, verifikasi independen PM — commit `dae3ccb` — 137/138 tests passed (full suite dijalankan ulang oleh PM secara terisolasi, bukan cuma 6 test baru yang diklaim Team IDEA), 1 gagal adalah kegagalan jaringan sandbox yang sama & sudah didokumentasikan di W-V17/W-V18/W-V19 (tidak terkait); Track A kosong; default rate PROPERTY +5%/VEHICLE -12%/COMMODITY +6%, exclusion EQUITY/CRYPTO/FOREX/DEPOSIT, liabilities tidak diproyeksikan, formula compound growth, endpoint API dengan proteksi IDOR, semua dicek langsung ada di kode DAN diuji end-to-end dengan server sungguhan + Playwright (buat holding properti, buka modal "Proyeksi Nilai", verifikasi tabel 1/5/10/20 tahun dengan angka tepat, override & reset rate custom berfungsi, disclaimer tampil, `/advisor` menampilkan Proyeksi Net Worth 10 tahun dengan angka yang cocok) — tidak ada bug ditemukan kali ini, submission bersih) |
 | W-V19 (P2) — Liabilities & Beban Kepemilikan (Fase 3a Net Worth Intelligence) | [responses/2026-08-25-wv19-liabilities-beban-kepemilikan-response.md](responses/2026-08-25-wv19-liabilities-beban-kepemilikan-response.md) | `APPROVED` (2026-08-25, verifikasi independen PM — commit `93843c0` — 131/132 tests passed (full suite dijalankan ulang oleh PM, bukan cuma 6 test baru yang diklaim Team IDEA), 1 gagal adalah kegagalan jaringan sandbox yang sama & sudah didokumentasikan di W-V17/W-V18 (tidak terkait); Track A kosong; tabel `liabilities`, CRUD engine, endpoint API dengan proteksi IDOR (diverifikasi lewat test IDOR 403 dua-user), integrasi Net Worth Bersih di `/advisor`, modal "Kelola Liabilitas" di `/portfolio` semua dicek langsung ada di kode DAN diuji end-to-end dengan server sungguhan + Playwright, bukan cuma dipercaya dari klaim. Ditemukan 1 bug nyata lewat pengujian end-to-end: badge "Utang: Rp X" tidak auto-refresh setelah CRUD liability karena salah panggil nama fungsi (`fetchPortfolioData` yang tidak ada, seharusnya `fetchPortfolioStats`) — PM perbaiki langsung (commit `282521e`) dan re-verifikasi lolos) |
 | W-V10 Portfolio Core — kembalikan Track A ke baseline | [pm/2026-08-15-wv10-round3-blocked.md](pm/2026-08-15-wv10-round3-blocked.md) | `APPROVED` |

@@ -6,6 +6,7 @@ email verification code generation, password reset tokens, and role/tier handlin
 
 import os
 import sqlite3
+import json
 import secrets
 import logging
 from datetime import datetime, timedelta
@@ -59,6 +60,17 @@ def init_db():
             UNIQUE(user_id, ticker)
         );
     """)
+
+    # Non-destructive idempotent migrations for user profile preferences and AI customization
+    try:
+        cursor.execute("ALTER TABLE users ADD COLUMN preferences TEXT")
+    except sqlite3.OperationalError:
+        pass
+
+    try:
+        cursor.execute("ALTER TABLE users ADD COLUMN ai_customization TEXT")
+    except sqlite3.OperationalError:
+        pass
 
     conn.commit()
     conn.close()
@@ -368,6 +380,130 @@ def remove_user_watchlist(user_id: int, ticker_input: str) -> dict:
     conn.commit()
     conn.close()
     return {"status": "success", "message": f"{ticker} dihapus dari watchlist pribadi."}
+
+
+DEFAULT_PREFERENCES = {
+    "email_notifications": True,
+    "push_notifications": True,
+    "two_factor_auth": False
+}
+
+DEFAULT_AI_CUSTOMIZATION = {
+    "aggression": "Moderate",
+    "preferred_markets": ["IHSG (IDX)", "NASDAQ", "NYSE", "Crypto", "Forex"]
+}
+
+
+def get_user_profile(user_id: int):
+    """
+    Fetches user profile including display name, email, role, preferences, and AI customization.
+    """
+    user = get_user_by_id(user_id)
+    if not user:
+        return None
+
+    # Parse preferences with defaults
+    prefs = dict(DEFAULT_PREFERENCES)
+    if user.get("preferences"):
+        try:
+            saved_prefs = json.loads(user["preferences"])
+            if isinstance(saved_prefs, dict):
+                prefs.update(saved_prefs)
+        except Exception:
+            pass
+
+    # Parse AI customization with defaults
+    ai_cust = dict(DEFAULT_AI_CUSTOMIZATION)
+    if user.get("ai_customization"):
+        try:
+            saved_ai = json.loads(user["ai_customization"])
+            if isinstance(saved_ai, dict):
+                ai_cust.update(saved_ai)
+        except Exception:
+            pass
+
+    role = user.get("role") or "free"
+    display_name = user.get("full_name") or (user.get("email", "").split("@")[0].capitalize() if user.get("email") else "User")
+
+    return {
+        "id": user["id"],
+        "display_name": display_name,
+        "email": user["email"],
+        "role": role,
+        "email_verified": bool(user.get("email_verified")),
+        "provider": user.get("provider", "email"),
+        "preferences": prefs,
+        "ai_customization": ai_cust,
+        "created_at": user.get("created_at")
+    }
+
+
+def update_user_profile(user_id: int, data: dict):
+    """
+    Updates user profile data scoped to the given user_id.
+    Validates email uniqueness and formats.
+    Returns (updated_profile_dict, error_message).
+    """
+    user = get_user_by_id(user_id)
+    if not user:
+        return None, "User tidak ditemukan."
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    # Update display_name (stored in users.full_name)
+    if "display_name" in data:
+        name = str(data["display_name"]).strip()
+        if not name:
+            conn.close()
+            return None, "Nama tampilan tidak boleh kosong."
+        cursor.execute("UPDATE users SET full_name = ? WHERE id = ?", (name, user_id))
+
+    # Update email with uniqueness check
+    if "email" in data:
+        new_email = str(data["email"]).strip().lower()
+        if not new_email or "@" not in new_email:
+            conn.close()
+            return None, "Format email tidak valid."
+        
+        cursor.execute("SELECT id FROM users WHERE LOWER(email) = LOWER(?) AND id != ?", (new_email, user_id))
+        if cursor.fetchone():
+            conn.close()
+            return None, "Email sudah digunakan oleh akun lain."
+        cursor.execute("UPDATE users SET email = ? WHERE id = ?", (new_email, user_id))
+
+    # Update preferences
+    if "preferences" in data and isinstance(data["preferences"], dict):
+        current_prefs = dict(DEFAULT_PREFERENCES)
+        if user.get("preferences"):
+            try:
+                saved_prefs = json.loads(user["preferences"])
+                if isinstance(saved_prefs, dict):
+                    current_prefs.update(saved_prefs)
+            except Exception:
+                pass
+        current_prefs.update(data["preferences"])
+        cursor.execute("UPDATE users SET preferences = ? WHERE id = ?", (json.dumps(current_prefs), user_id))
+
+    # Update AI customization
+    if "ai_customization" in data and isinstance(data["ai_customization"], dict):
+        current_ai = dict(DEFAULT_AI_CUSTOMIZATION)
+        if user.get("ai_customization"):
+            try:
+                saved_ai = json.loads(user["ai_customization"])
+                if isinstance(saved_ai, dict):
+                    current_ai.update(saved_ai)
+            except Exception:
+                pass
+        current_ai.update(data["ai_customization"])
+        cursor.execute("UPDATE users SET ai_customization = ? WHERE id = ?", (json.dumps(current_ai), user_id))
+
+    conn.commit()
+    conn.close()
+
+    updated = get_user_profile(user_id)
+    logger.info(f"User profile updated for user ID: {user_id}")
+    return updated, None
 
 
 # Auto-initialize database on module import

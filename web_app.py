@@ -1968,51 +1968,37 @@ def analyze():
         return jsonify({"error": f"Terjadi kesalahan saat memproses data: {str(e)}"}), 500
 
 # ====================================================
-# PROFILE API ROUTES
+# PROFILE API ROUTES (MULTI-USER SECURED)
 # ====================================================
-USER_PROFILE_DATA = {
-    "display_name": "Alpha User",
-    "email": "alpha.analyst@intell.institutional",
-    "role": "Institutional Elite",
-    "badges": ["INSTITUTIONAL ELITE", "BETA ACCESS"],
-    "preferences": {
-        "email_notifications": True,
-        "push_notifications": True,
-        "two_factor_auth": False
-    },
-    "subscription": {
-        "plan_name": "Premium Plan",
-        "billing_cycle": "Billed Monthly",
-        "price": "$299.00/mo",
-        "next_billing": "Oct 24, 2026",
-        "status": "ACTIVE"
-    },
-    "ai_customization": {
-        "aggression": "Moderate",
-        "preferred_markets": ["IHSG (IDX)", "NASDAQ", "NYSE", "Crypto", "Forex"]
-    }
-}
 
 @app.route('/api/profile', methods=['GET'])
+@login_required
 def get_profile():
-    return jsonify(USER_PROFILE_DATA)
+    user_id = session.get('user_id') or (session.get('user', {}).get('id') if isinstance(session.get('user'), dict) else None)
+    profile = auth.get_user_profile(user_id)
+    if not profile:
+        return jsonify({"error": "User tidak ditemukan."}), 404
+    return jsonify(profile)
+
 
 @app.route('/api/profile/update', methods=['POST'])
+@login_required
 def update_profile():
+    user_id = session.get('user_id') or (session.get('user', {}).get('id') if isinstance(session.get('user'), dict) else None)
     data = request.json or {}
-    if "display_name" in data:
-        USER_PROFILE_DATA["display_name"] = data["display_name"]
-    if "email" in data:
-        USER_PROFILE_DATA["email"] = data["email"]
-    if "preferences" in data:
-        USER_PROFILE_DATA["preferences"].update(data["preferences"])
-    if "ai_customization" in data:
-        if "aggression" in data["ai_customization"]:
-            USER_PROFILE_DATA["ai_customization"]["aggression"] = data["ai_customization"]["aggression"]
-        if "preferred_markets" in data["ai_customization"]:
-            USER_PROFILE_DATA["ai_customization"]["preferred_markets"] = data["ai_customization"]["preferred_markets"]
-            
-    return jsonify({"success": True, "profile": USER_PROFILE_DATA, "message": "Profil berhasil diperbarui!"})
+    updated_profile, error_msg = auth.update_user_profile(user_id, data)
+    if error_msg:
+        return jsonify({"success": False, "error": error_msg}), 400
+    
+    # Keep session cache synchronized if present
+    if isinstance(session.get('user'), dict):
+        if "display_name" in data:
+            session['user']['full_name'] = updated_profile["display_name"]
+        if "email" in data:
+            session['user']['email'] = updated_profile["email"]
+        session.modified = True
+
+    return jsonify({"success": True, "profile": updated_profile, "message": "Profil berhasil diperbarui!"})
 
 
 
