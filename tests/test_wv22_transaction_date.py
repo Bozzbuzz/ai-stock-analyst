@@ -98,9 +98,11 @@ def test_transaction_date_default_when_omitted(client):
     assert resp.status_code == 200
     data = resp.get_json()
     assert data["success"] is True
-    # Today's date prefix
-    today_str = datetime.date.today().isoformat()
-    assert data["transaction"]["transaction_date"].startswith(today_str)
+    # Today's date prefix (support both local date and SQLite CURRENT_TIMESTAMP UTC date)
+    today_local = datetime.date.today().isoformat()
+    today_utc = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    tx_date = data["transaction"]["transaction_date"]
+    assert tx_date.startswith(today_local) or tx_date.startswith(today_utc)
 
 
 def test_transaction_date_invalid_formats_rejected(client):

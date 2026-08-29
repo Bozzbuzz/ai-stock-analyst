@@ -2453,13 +2453,28 @@ def api_risk_stress_test():
     account_id = request.args.get('account_id', type=int)
     macro_res = run_macro_stress_tests(user_id, account_id=account_id)
     hist_res = run_historical_stress_tests(user_id, account_id=account_id)
+
+    macro_scenarios = macro_res.get("scenarios", [])
+    historical_scenarios = hist_res.get("scenarios", [])
+    all_scenarios = list(macro_scenarios) + list(historical_scenarios)
+
+    if all_scenarios:
+        worst_case = max(all_scenarios, key=lambda x: float(x.get("projected_loss_pct", 0.0)))
+        worst_name = worst_case.get("name")
+        worst_loss_pct = worst_case.get("projected_loss_pct", 0.0)
+        worst_loss_amount = worst_case.get("projected_loss_amount", 0.0)
+    else:
+        worst_name = None
+        worst_loss_pct = 0.0
+        worst_loss_amount = 0.0
+
     return jsonify({
         "status": "SUCCESS",
-        "macro_scenarios": macro_res.get("scenarios", []),
-        "historical_scenarios": hist_res.get("scenarios", []),
-        "worst_case_scenario": macro_res.get("worst_case_scenario"),
-        "worst_case_loss_pct": macro_res.get("worst_case_loss_pct"),
-        "worst_case_loss_amount": macro_res.get("worst_case_loss_amount")
+        "macro_scenarios": macro_scenarios,
+        "historical_scenarios": historical_scenarios,
+        "worst_case_scenario": worst_name,
+        "worst_case_loss_pct": worst_loss_pct,
+        "worst_case_loss_amount": worst_loss_amount
     })
 
 

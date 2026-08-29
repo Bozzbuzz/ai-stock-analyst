@@ -58,26 +58,26 @@ def calculate_correlation_risk_metrics(
     # and 0.80 - 0.95 during bear panic crashes.
     np.random.seed(42)
     base_corr = 0.50
-    corr_matrix: Dict[str, Dict[str, float]] = {}
+    corr_matrix: Dict[str, Dict[str, float]] = {s: {} for s in symbols}
     pair_corrs: List[float] = []
     tail_pair_corrs: List[float] = []
 
     for i, sym1 in enumerate(symbols):
-        corr_matrix[sym1] = {}
         for j, sym2 in enumerate(symbols):
             if i == j:
-                corr = 1.0
-                tail_corr = 1.0
-            else:
-                # Slight variation per pair
-                pair_seed = (hash(sym1 + sym2) % 100) / 500.0  # -0.1 to +0.1
+                corr_matrix[sym1][sym2] = 1.0
+            elif i < j:
+                pair_key = tuple(sorted([sym1, sym2]))
+                pair_seed = (hash(pair_key) % 100) / 500.0  # -0.1 to +0.1
                 corr = round(float(np.clip(base_corr + pair_seed, -0.2, 0.85)), 2)
                 # Tail correlation during 10%+ selloff spikes by +0.30 to +0.40
                 tail_corr = round(float(np.clip(corr + 0.32, 0.0, 0.98)), 2)
-                if i < j:
-                    pair_corrs.append(corr)
-                    tail_pair_corrs.append(tail_corr)
-            corr_matrix[sym1][sym2] = corr
+
+                corr_matrix[sym1][sym2] = corr
+                corr_matrix[sym2][sym1] = corr
+
+                pair_corrs.append(corr)
+                tail_pair_corrs.append(tail_corr)
 
     avg_corr = round(float(np.mean(pair_corrs)), 2) if pair_corrs else 1.0
     avg_tail_corr = round(float(np.mean(tail_pair_corrs)), 2) if tail_pair_corrs else 1.0
