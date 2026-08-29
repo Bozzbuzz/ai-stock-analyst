@@ -996,6 +996,34 @@ def api_v10_add_transaction():
     tax = float(data.get('tax', 0.0))
     notes = data.get('notes', '')
 
+    raw_tx_date = data.get('transaction_date')
+    transaction_date = None
+    if raw_tx_date is not None and str(raw_tx_date).strip():
+        raw_tx_str = str(raw_tx_date).strip()
+        try:
+            if len(raw_tx_str) < 10:
+                return jsonify({"error": "Format transaction_date tidak valid. Gunakan format YYYY-MM-DD."}), 400
+
+            parsed_date = datetime.datetime.strptime(raw_tx_str[:10], "%Y-%m-%d").date()
+
+            if len(raw_tx_str) > 10:
+                time_delim = raw_tx_str[10]
+                if time_delim in (' ', 'T'):
+                    try:
+                        dt_full = datetime.datetime.fromisoformat(raw_tx_str.replace("Z", ""))
+                        parsed_date = dt_full.date()
+                    except Exception:
+                        return jsonify({"error": "Format transaction_date tidak valid. Gunakan format YYYY-MM-DD."}), 400
+                else:
+                    return jsonify({"error": "Format transaction_date tidak valid. Gunakan format YYYY-MM-DD."}), 400
+
+            if parsed_date > datetime.date.today():
+                return jsonify({"error": "Tanggal transaksi tidak boleh di masa depan."}), 400
+
+            transaction_date = raw_tx_str
+        except (ValueError, TypeError):
+            return jsonify({"error": "Format transaction_date tidak valid. Gunakan format YYYY-MM-DD."}), 400
+
     if account_id:
         acc_info = get_account_by_id(account_id)
         if not acc_info or acc_info.get("user_id") != user_id:
@@ -1052,6 +1080,7 @@ def api_v10_add_transaction():
             amount=amount,
             fee=fee,
             tax=tax,
+            transaction_date=transaction_date,
             notes=notes
         )
 
