@@ -11,7 +11,7 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 import pandas as pd
 import yfinance as yf
-from flask import Flask, jsonify, request, render_template, session, redirect, url_for
+from flask import Flask, jsonify, request, render_template, session, redirect, url_for, send_file
 from functools import wraps
 import modules.auth as auth
 from dateutil import parser as date_parser
