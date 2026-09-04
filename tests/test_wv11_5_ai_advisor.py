@@ -181,10 +181,21 @@ def test_w11_5_4_report_generator_json_and_pdf(test_db, tmp_path):
     assert "ai_recommendations" in report_json
 
     # PDF Report
+    from pypdf import PdfReader
     pdf_out = str(tmp_path / "test_advisor_report.pdf")
     generated_path = export_portfolio_report_pdf(user_id, output_path=pdf_out, db_path=db_path)
     assert os.path.exists(generated_path)
     assert os.path.getsize(generated_path) > 0
+
+    # Verify real text content exists in generated PDF (Bug #3 fix)
+    reader = PdfReader(generated_path)
+    assert len(reader.pages) >= 1
+    extracted_text = "".join(page.extract_text() or "" for page in reader.pages)
+    assert len(extracted_text.strip()) > 100
+    assert "AI PORTFOLIO ADVISOR REPORT" in extracted_text
+    assert "EXECUTIVE SUMMARY" in extracted_text
+    assert f"User ID   : {user_id}" in extracted_text
+    assert "Rp 15,000,000.00" in extracted_text
 
 
 def test_w11_5_5_portfolio_advisor_agent_dialog(test_db):

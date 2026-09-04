@@ -130,6 +130,7 @@ def analyze_user_portfolio(
             "asset_class": h.get("asset_class"),
             "physical_subcategory": h.get("physical_subcategory"),
             "last_valued_at": h.get("last_valued_at"),
+            "quantity": float(h.get("quantity", 1.0)),
             "sector": h.get("sector"),
             "current_value": val,
             "weight_pct": weight_pct,
@@ -213,9 +214,9 @@ def analyze_user_portfolio(
 
     returns_summary: Dict[str, float] = {"twr_pct": 0.0, "xirr_pct": 0.0}
     try:
-        from modules.performance.return_metrics import calculate_portfolio_returns
-        ret_data = calculate_portfolio_returns(user_id, account_id=account_id, db_path=db_path)
-        if ret_data.get("status") == "SUCCESS":
+        from modules.performance.return_metrics import calculate_user_return_metrics
+        ret_data = calculate_user_return_metrics(user_id, db_path=db_path)
+        if ret_data.get("has_valid_metrics"):
             returns_summary["twr_pct"] = ret_data.get("twr_pct", 0.0)
             returns_summary["xirr_pct"] = ret_data.get("xirr_pct", 0.0)
     except Exception as e:
