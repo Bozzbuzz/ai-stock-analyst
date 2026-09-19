@@ -125,4 +125,19 @@ CREATE TABLE IF NOT EXISTS liabilities (
     FOREIGN KEY (holding_id) REFERENCES holdings(id) ON DELETE CASCADE
 );
 
+-- W-V29: Immutable audit trail for compliance & debugging
+CREATE TABLE IF NOT EXISTS audit_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    timestamp TEXT DEFAULT CURRENT_TIMESTAMP,
+    action_type TEXT NOT NULL, -- BUY, SELL, EDIT_VALUATION, ADD_LIABILITY, UPDATE_LIABILITY, DELETE_LIABILITY, SET_GROWTH_RATE, RESET_GROWTH_RATE, etc.
+    entity_type TEXT NOT NULL, -- holding, liability, account, portfolio_settings
+    entity_id INTEGER, -- holding_id, liability_id, account_id, or NULL for portfolio-level actions
+    field_changes TEXT, -- JSON {"field_name": {"old": value, "new": value}, ...}
+    source TEXT NOT NULL, -- API endpoint path (e.g., "/api/portfolio/v10/transactions/add") or UI component (e.g., "UI:portfolio-edit-modal")
+    ip_address TEXT, -- Client IP address
+    user_agent TEXT, -- Browser/client user agent string
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
 

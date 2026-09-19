@@ -2,12 +2,15 @@
 Transaction Model & Recorder (Task W10-4)
 Universal transaction schema supporting 11 transaction types.
 File: modules/transactions/models.py
+
+W-V29: Integrated audit logging for all transactions.
 """
 
 import logging
 from typing import Optional, Dict, Any, List
 from database.db import get_db_connection
 from database.models import TransactionType
+from modules.portfolio_core.audit_log import log_audit_event
 
 logger = logging.getLogger("modules.transactions.models")
 
@@ -24,11 +27,21 @@ def record_transaction(
     currency: str = "IDR",
     transaction_date: Optional[str] = None,
     notes: Optional[str] = None,
-    db_path: Optional[str] = None
+    db_path: Optional[str] = None,
+    user_id: Optional[int] = None,
+    source: str = "/api/portfolio/v10/transactions/add",
+    request=None
 ) -> Dict[str, Any]:
     """
     Records a transaction in the database.
     Supports all 11 Universal Transaction Types from C-Level directive.
+
+    W-V29: Audit logging integrated. Logs transaction with field changes.
+
+    Args:
+        user_id (int, optional): User ID for audit logging
+        source (str): Source of transaction (API endpoint or UI component)
+        request (Flask request, optional): Flask request for IP/User-Agent extraction
     """
     valid_types = [tt.value for tt in TransactionType]
     norm_type = transaction_type.upper().strip()
@@ -59,7 +72,32 @@ def record_transaction(
         tx_id = cursor.lastrowid
         conn.commit()
 
-        return get_transaction_by_id(tx_id, db_path=db_path)
+        result = get_transaction_by_id(tx_id, db_path=db_path)
+
+        # W-V29: Audit logging
+        if user_id is not None:
+            field_changes = {
+                "transaction_type": {"old": None, "new": norm_type},
+                "quantity": {"old": None, "new": float(quantity)},
+                "price": {"old": None, "new": float(price)},
+                "amount": {"old": None, "new": float(calc_amount)},
+            }
+            if fee > 0:
+                field_changes["fee"] = {"old": None, "new": float(fee)}
+            if tax > 0:
+                field_changes["tax"] = {"old": None, "new": float(tax)}
+
+            log_audit_event(
+                user_id=user_id,
+                action_type=norm_type,
+                entity_type="transaction",
+                entity_id=tx_id,
+                field_changes=field_changes,
+                source=source,
+                request=request
+            )
+
+        return result
     except Exception as e:
         conn.rollback()
         logger.error(f"Error recording transaction for account {account_id}: {e}")
