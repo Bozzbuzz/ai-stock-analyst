@@ -10,7 +10,14 @@
 
 ## Task Aktif
 
-*Tidak ada task aktif saat ini.*
+**Baru dibuka (2026-09-19):**
+| Task | Prioritas | Status |
+|---|---|---|
+| **W-V28** — Market Intelligence: Fetch Resilience & Timeout Handling | SEDANG | `SIAP DIKERJAKAN` |
+| **W-V29** — Transaction Audit Log: Immutable History & Change Tracking | SEDANG | `SIAP DIKERJAKAN` |
+| **W-V30** — IDOR Security: Boundary Audit & Multi-User Isolation | SEDANG-TINGGI | `SIAP DIKERJAKAN` |
+
+*Urutan eksekusi recommended: W-V28 → W-V29 → W-V30 (independen tapi W-V30 bisa parallel setelah W-V27 APPROVED)*
 
 ## Task Selesai / Menunggu Verifikasi
 
