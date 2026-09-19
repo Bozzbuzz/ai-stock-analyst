@@ -116,6 +116,259 @@ def _next_financial_reporting_deadline(today: date):
     return min((item for item in candidates if item[0] >= today), key=lambda item: item[0])
 
 
+MACRO_ASSET_SPECS = [
+    {
+        "symbol": "USD/IDR",
+        "name": "Rupiah FX",
+        "ticker": "USDIDR=X",
+        "impact_rules": {"threshold": 0.3, "pos": "Neutral", "neg": "Neutral"},
+        "affected": "Banking, Imports",
+        "prefix": "",
+        "suffix": "",
+        "format": "{:,.0f}",
+        "fallback_value": "16,200",
+        "fallback_change": "+0.15%"
+    },
+    {
+        "symbol": "GOLD",
+        "name": "Gold Commodity",
+        "ticker": "GC=F",
+        "impact_rules": {"threshold": 0.5, "pos": "Bullish", "neg": "Bearish"},
+        "affected": "MDKA, ANTM",
+        "prefix": "$",
+        "suffix": "",
+        "format": "{:,.2f}",
+        "fallback_value": "$2,385.40",
+        "fallback_change": "+0.85%"
+    },
+    {
+        "symbol": "OIL (WTI)",
+        "name": "Crude Oil",
+        "ticker": "CL=F",
+        "impact_rules": {"threshold": 0.5, "pos": "Bullish", "neg": "Bearish"},
+        "affected": "MEDC, Energy",
+        "prefix": "$",
+        "suffix": "",
+        "format": "{:,.2f}",
+        "fallback_value": "$81.40",
+        "fallback_change": "-0.45%"
+    },
+    {
+        "symbol": "COAL (NEWC)",
+        "name": "Newcastle Coal",
+        "ticker": None,
+        "impact": "Bullish",
+        "affected": "ADRO, PTBA, UNTR",
+        "fallback_value": "$134.50",
+        "fallback_change": "+1.20%"
+    },
+    {
+        "symbol": "NICKEL",
+        "name": "LME Nickel",
+        "ticker": None,
+        "impact": "Bullish",
+        "affected": "INCO, ANTM, AMMN",
+        "fallback_value": "$17,250",
+        "fallback_change": "+2.10%"
+    },
+    {
+        "symbol": "CPO",
+        "name": "Malaysian Palm Oil",
+        "ticker": None,
+        "impact": "Bullish",
+        "affected": "AALI, LSIP",
+        "fallback_value": "MYR 3,920",
+        "fallback_change": "+0.55%"
+    },
+    {
+        "symbol": "BTC/USD",
+        "name": "Bitcoin",
+        "ticker": "BTC-USD",
+        "impact_rules": {"threshold": 1.0, "pos": "Bullish", "neg": "Bearish"},
+        "affected": "Tech & Sentiment",
+        "prefix": "$",
+        "suffix": "",
+        "format": "{:,.0f}",
+        "fallback_value": "$67,420",
+        "fallback_change": "+3.40%"
+    },
+    {
+        "symbol": "S&P 500",
+        "name": "US Market",
+        "ticker": "^GSPC",
+        "impact_rules": {"threshold": 0.5, "pos": "Bullish", "neg": "Bearish"},
+        "affected": "Global Funds",
+        "prefix": "",
+        "suffix": "",
+        "format": "{:,.2f}",
+        "fallback_value": "5,464.60",
+        "fallback_change": "+0.62%"
+    },
+    {
+        "symbol": "NASDAQ",
+        "name": "US Tech",
+        "ticker": "^IXIC",
+        "impact_rules": {"threshold": 0.5, "pos": "Bullish", "neg": "Bearish"},
+        "affected": "GOTO, Tech",
+        "prefix": "",
+        "suffix": "",
+        "format": "{:,.2f}",
+        "fallback_value": "17,350.20",
+        "fallback_change": "+1.14%"
+    },
+    {
+        "symbol": "DOW JONES",
+        "name": "US Industrial",
+        "ticker": "^DJI",
+        "impact_rules": {"threshold": 0.5, "pos": "Bullish", "neg": "Bearish"},
+        "affected": "Global Macro",
+        "prefix": "",
+        "suffix": "",
+        "format": "{:,.2f}",
+        "fallback_value": "40,589.30",
+        "fallback_change": "+0.41%"
+    },
+    {
+        "symbol": "HANG SENG",
+        "name": "Hong Kong",
+        "ticker": "^HSI",
+        "impact_rules": {"threshold": 0.5, "pos": "Bullish", "neg": "Bearish"},
+        "affected": "Asian Region",
+        "prefix": "",
+        "suffix": "",
+        "format": "{:,.2f}",
+        "fallback_value": "17,021.50",
+        "fallback_change": "-0.32%"
+    },
+    {
+        "symbol": "NIKKEI 225",
+        "name": "Japan Index",
+        "ticker": "^N225",
+        "impact_rules": {"threshold": 0.5, "pos": "Bullish", "neg": "Bearish"},
+        "affected": "Asian Region",
+        "prefix": "",
+        "suffix": "",
+        "format": "{:,.2f}",
+        "fallback_value": "37,860.00",
+        "fallback_change": "+0.78%"
+    },
+    {
+        "symbol": "SHANGHAI",
+        "name": "China Index",
+        "ticker": "000001.SS",
+        "impact_rules": {"threshold": 0.5, "pos": "Bullish", "neg": "Bearish"},
+        "affected": "Commodity Export",
+        "prefix": "",
+        "suffix": "",
+        "format": "{:,.2f}",
+        "fallback_value": "2,890.15",
+        "fallback_change": "-0.15%"
+    }
+]
+
+
+def fetch_macro_assets_data(macro_df=None) -> list:
+    """
+    Fetches real-time market data for macro assets (FX, commodities, global indices) via yfinance.
+    For assets without free public live feeds (COAL, NICKEL, CPO) or when offline/fetch fails,
+    transparently falls back with is_live=False, is_static_placeholder=True, and clear source labels.
+    """
+    tickers_to_fetch = [s["ticker"] for s in MACRO_ASSET_SPECS if s.get("ticker")]
+
+    if macro_df is None:
+        try:
+            macro_df = yf.download(tickers_to_fetch, period="5d", group_by="ticker", auto_adjust=True, progress=False)
+        except Exception as e:
+            logger.warning(f"Failed to download live macro assets data: {e}")
+            macro_df = None
+
+    results = []
+    for spec in MACRO_ASSET_SPECS:
+        symbol = spec["symbol"]
+        name = spec["name"]
+        affected = spec.get("affected", "")
+        ticker = spec.get("ticker")
+
+        # Non-ticker commodities (OTC / LME benchmarks without free liquid yfinance feeds)
+        if not ticker:
+            results.append({
+                "symbol": symbol,
+                "name": name,
+                "value": spec.get("fallback_value", "--"),
+                "change": spec.get("fallback_change", "0.00%"),
+                "impact": spec.get("impact", "Neutral"),
+                "affected": affected,
+                "is_live": False,
+                "is_static_placeholder": True,
+                "source": "Acuan Pasar / Estimasi"
+            })
+            continue
+
+        extracted = False
+        if macro_df is not None and not macro_df.empty:
+            try:
+                if isinstance(macro_df.columns, pd.MultiIndex):
+                    if ticker in macro_df.columns.levels[0]:
+                        sub_df = macro_df[ticker].dropna(subset=["Close"])
+                    else:
+                        sub_df = pd.DataFrame()
+                else:
+                    sub_df = macro_df.dropna(subset=["Close"]) if ticker in tickers_to_fetch else pd.DataFrame()
+
+                if not sub_df.empty and len(sub_df) >= 1:
+                    last_c = float(sub_df["Close"].iloc[-1])
+                    if len(sub_df) >= 2:
+                        prev_c = float(sub_df["Close"].iloc[-2])
+                        change_pct = ((last_c - prev_c) / prev_c) * 100.0 if prev_c > 0 else 0.0
+                    else:
+                        change_pct = 0.0
+
+                    fmt = spec.get("format", "{:,.2f}")
+                    prefix = spec.get("prefix", "")
+                    suffix = spec.get("suffix", "")
+                    val_str = f"{prefix}{fmt.format(last_c)}{suffix}"
+                    chg_str = f"{change_pct:+.2f}%"
+
+                    rules = spec.get("impact_rules", {})
+                    threshold = rules.get("threshold", 0.5)
+                    if change_pct >= threshold:
+                        impact = rules.get("pos", "Bullish")
+                    elif change_pct <= -threshold:
+                        impact = rules.get("neg", "Bearish")
+                    else:
+                        impact = "Neutral"
+
+                    results.append({
+                        "symbol": symbol,
+                        "name": name,
+                        "value": val_str,
+                        "change": chg_str,
+                        "impact": impact,
+                        "affected": affected,
+                        "is_live": True,
+                        "is_static_placeholder": False,
+                        "source": "Yahoo Finance (Live)"
+                    })
+                    extracted = True
+            except Exception as ex:
+                logger.warning(f"Error parsing live macro ticker {ticker}: {ex}")
+
+        if not extracted:
+            results.append({
+                "symbol": symbol,
+                "name": name,
+                "value": spec.get("fallback_value", "--"),
+                "change": spec.get("fallback_change", "0.00%"),
+                "impact": spec.get("impact", "Neutral"),
+                "affected": affected,
+                "is_live": False,
+                "is_static_placeholder": True,
+                "source": "Data Acuan (Offline)"
+            })
+
+    return results
+
+
 def generate_market_intelligence():
     """
     Generate comprehensive institutional Market Intelligence dataset covering all 12 sections.
@@ -468,22 +721,8 @@ def generate_market_intelligence():
 
     sector_rotation = sorted(sector_rotation, key=lambda x: x["rs_score"], reverse=True)
 
-    # 5. Macro Assets Overview
-    macro_assets = [
-        {"symbol": "USD/IDR", "name": "Rupiah FX", "value": "15,845", "change": "+0.15%", "impact": "Neutral", "affected": "Banking, Imports"},
-        {"symbol": "GOLD", "name": "Gold Commodity", "value": "$2,385.40", "change": "+0.85%", "impact": "Bullish", "affected": "MDKA, ANTM"},
-        {"symbol": "OIL (WTI)", "name": "Crude Oil", "value": "$81.40", "change": "-0.45%", "impact": "Neutral", "affected": "MEDC, Energy"},
-        {"symbol": "COAL (NEWC)", "name": "Newcastle Coal", "value": "$134.50", "change": "+1.20%", "impact": "Bullish", "affected": "ADRO, PTBA, UNTR"},
-        {"symbol": "NICKEL", "name": "LME Nickel", "value": "$17,250", "change": "+2.10%", "impact": "Bullish", "affected": "INCO, ANTM, AMMN"},
-        {"symbol": "CPO", "name": "Malaysian Palm Oil", "value": "MYR 3,920", "change": "+0.55%", "impact": "Bullish", "affected": "AALI, LSIP"},
-        {"symbol": "BTC/USD", "name": "Bitcoin", "value": "$67,420", "change": "+3.40%", "impact": "Bullish", "affected": "Tech & Sentiment"},
-        {"symbol": "S&P 500", "name": "US Market", "value": "5,464.60", "change": "+0.62%", "impact": "Bullish", "affected": "Global Funds"},
-        {"symbol": "NASDAQ", "name": "US Tech", "value": "17,350.20", "change": "+1.14%", "impact": "Bullish", "affected": "GOTO, Tech"},
-        {"symbol": "DOW JONES", "name": "US Industrial", "value": "40,589.30", "change": "+0.41%", "impact": "Bullish", "affected": "Global Macro"},
-        {"symbol": "HANG SENG", "name": "Hong Kong", "value": "17,021.50", "change": "-0.32%", "impact": "Bearish", "affected": "Asian Region"},
-        {"symbol": "NIKKEI 225", "name": "Japan Index", "value": "37,860.00", "change": "+0.78%", "impact": "Bullish", "affected": "Asian Region"},
-        {"symbol": "SHANGHAI", "name": "China Index", "value": "2,890.15", "change": "-0.15%", "impact": "Neutral", "affected": "Commodity Export"}
-    ]
+    # 5. Macro Assets Overview (Fetched dynamically via yfinance with transparent labeling)
+    macro_assets = fetch_macro_assets_data()
 
     # 6. Institutional Flow Summary
     institutional_flow = {
@@ -505,17 +744,12 @@ def generate_market_intelligence():
     )
 
     # 8. AI Alert Stream Processing & Deduplication
-    fallback_alerts = [
-        {"type": "BREAKOUT", "ticker": "BBCA", "msg": "Volume spike 1.8x, menembus resisten kunci 9,850.", "level": "success", "priority": 95},
-        {"type": "FOREIGN FLOW", "ticker": "BMRI", "msg": "Akumulasi asing bersih > Rp 120B dalam 2 jam terakhir.", "level": "success", "priority": 90},
-        {"type": "GOLDEN CROSS", "ticker": "AMMN", "msg": "EMA20 memotong EMA50 ke atas pada grafik daily.", "level": "info", "priority": 85},
-        {"type": "RSI OVERSOLD", "ticker": "UNVR", "msg": "RSI(14) menyentuh level 28.4 (Potensi technical rebound).", "level": "warning", "priority": 80}
-    ]
-
-    all_raw_alerts = dynamic_alerts + fallback_alerts
+    # Dynamic alerts are strictly evaluated from real daily market technical triggers
+    # (Breakout, Volume Spike, Foreign Flow, Golden Cross, RSI, High Momentum).
+    # Static fallback alerts are NOT merged unconditionally.
     seen_keys = set()
     unique_alerts = []
-    for item in sorted(all_raw_alerts, key=lambda x: x.get("priority", 50), reverse=True):
+    for item in sorted(dynamic_alerts, key=lambda x: x.get("priority", 50), reverse=True):
         key = (item["ticker"], item["type"])
         if key not in seen_keys:
             seen_keys.add(key)
@@ -523,18 +757,18 @@ def generate_market_intelligence():
         if len(unique_alerts) >= 6:
             break
 
-    # Format timestamps dynamically relative to current time
+    # Format timestamps dynamically for actual alerts detected
     now_dt = datetime.now()
+    time_str = now_dt.strftime("%H:%M WIB")
     ai_alerts = []
-    for idx, alert in enumerate(unique_alerts):
-        mins = idx * 18 + 7
-        t_str = (now_dt - timedelta(minutes=mins)).strftime("%H:%M WIB")
+    for alert in unique_alerts:
         ai_alerts.append({
-            "time": t_str,
+            "time": time_str,
             "type": alert["type"],
             "ticker": alert["ticker"],
             "msg": alert["msg"],
-            "level": alert.get("level", "info")
+            "level": alert.get("level", "info"),
+            "is_dynamic": True
         })
 
     # 9. Sidebar Data — dynamically computed from real official schedules/rules (BI RDG 2026
