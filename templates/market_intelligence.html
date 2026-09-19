@@ -12,7 +12,7 @@
                 <h2 class="text-3xl font-black text-white tracking-tight font-outfit">Market Intelligence</h2>
                 <span id="mi-market-status" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 tracking-wider uppercase">MARKET OPEN</span>
             </div>
-            <p class="text-xs text-slate-400 mt-1">Real-time macro analysis, sector rotation, relative strength, and institutional strength metrics.</p>
+            <p class="text-xs text-slate-400 mt-1">Market analysis, sector rotation, relative strength, and institutional strength metrics.</p>
         </div>
         
         <div class="flex items-center gap-4 text-xs font-mono text-slate-400">
@@ -171,8 +171,11 @@
 
                 <!-- Macro Commodities -->
                 <div class="glass-card rounded-2xl p-6 border border-slate-800">
-                    <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2 pb-4 border-b border-slate-800/80 mb-5 font-outfit">
-                        <i class="fa-solid fa-globe text-blue-400"></i> Macro & Global Commodities Dashboard
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center justify-between pb-4 border-b border-slate-800/80 mb-5 font-outfit">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-globe text-blue-400"></i> Macro & Global Commodities Dashboard
+                        </span>
+                        <span class="text-[10px] px-2.5 py-0.5 rounded-full font-bold text-slate-400 bg-slate-800/80 border border-slate-700 tracking-wider">MARKET DATA & ACUAN</span>
                     </h3>
 
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="mi-macro-container">
@@ -484,10 +487,13 @@
             const macroContainer = document.getElementById('mi-macro-container');
             if (macroContainer) {
                 macroContainer.innerHTML = data.macro_assets.map(m => `
-                    <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 hover:border-slate-700 transition-all">
+                    <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 hover:border-slate-700 transition-all" title="${m.source || ''}">
                         <div class="flex justify-between items-center mb-1">
-                            <span class="font-bold text-white text-xs">${m.symbol || 'Asset'}</span>
-                            <span class="text-[10px] font-bold ${(m.change || '').includes('+') ? 'text-emerald-400' : 'text-red-400'}">${m.change || '0%'}</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-bold text-white text-xs">${m.symbol || 'Asset'}</span>
+                                ${m.is_live ? '<span class="text-[8px] font-black px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">LIVE</span>' : '<span class="text-[8px] font-medium px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400/80 border border-amber-500/20">ACUAN</span>'}
+                            </div>
+                            <span class="text-[10px] font-bold ${(m.change || '').includes('+') ? 'text-emerald-400' : ((m.change || '').includes('-') ? 'text-red-400' : 'text-slate-400')}">${m.change || '0%'}</span>
                         </div>
                         <div class="text-sm font-black text-slate-200">${m.value || '--'}</div>
                     </div>
@@ -504,15 +510,26 @@
         if (data.ai_alerts) {
             const alertsContainer = document.getElementById('mi-alerts-feed');
             if (alertsContainer) {
-                alertsContainer.innerHTML = data.ai_alerts.map(a => `
-                    <div onclick="window.location.href='/analysis?ticker=${a.ticker}'" class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-cyan-500/50 transition-all cursor-pointer">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="px-2 py-0.5 text-[9px] font-extrabold rounded bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 uppercase">${a.type}</span>
-                            <span class="text-xs font-bold text-white">${a.ticker}</span>
+                if (data.ai_alerts.length === 0) {
+                    alertsContainer.innerHTML = `
+                        <div class="p-6 rounded-xl bg-slate-900/60 border border-slate-800 text-center text-slate-400 text-xs">
+                            <i class="fa-solid fa-bell-slash text-slate-600 mb-2 text-xl block"></i>
+                            <span class="font-medium text-slate-300">Tidak ada alert teknikal signifikan saat ini</span>
+                            <p class="text-[10px] text-slate-500 mt-1">Sinyal teknikal akan muncul otomatis saat terdeteksi lonjakan volume atau pergerakan harga signifikan.</p>
                         </div>
-                        <p class="text-[11px] text-slate-300">${a.msg || ''}</p>
-                    </div>
-                `).join('');
+                    `;
+                } else {
+                    alertsContainer.innerHTML = data.ai_alerts.map(a => `
+                        <div onclick="window.location.href='/analysis?ticker=${a.ticker}'" class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-cyan-500/50 transition-all cursor-pointer">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="px-2 py-0.5 text-[9px] font-extrabold rounded ${a.level === 'warning' ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' : (a.level === 'success' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/30')} uppercase">${a.type}</span>
+                                <span class="text-xs font-bold text-white">${a.ticker}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-300">${a.msg || ''}</p>
+                            ${a.time ? `<div class="text-[10px] text-slate-500 mt-1 flex items-center justify-between"><span>${a.time}</span></div>` : ''}
+                        </div>
+                    `).join('');
+                }
             }
         }
 
