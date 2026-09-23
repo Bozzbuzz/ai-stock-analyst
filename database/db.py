@@ -37,6 +37,31 @@ def init_portfolio_db(db_path=None):
         cursor.executescript(sql_script)
         conn.commit()
 
+        # Ensure users table exists for foreign keys and multi-user isolation
+        try:
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS users (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    username TEXT UNIQUE,
+                    email TEXT UNIQUE NOT NULL,
+                    password_hash TEXT,
+                    full_name TEXT,
+                    provider TEXT DEFAULT 'email',
+                    role TEXT DEFAULT 'free',
+                    email_verified INTEGER DEFAULT 0,
+                    verification_code TEXT,
+                    reset_token TEXT,
+                    reset_token_expires TEXT,
+                    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                    last_login_at TEXT,
+                    failed_attempts INTEGER DEFAULT 0,
+                    locked_until TEXT
+                );
+            """)
+            conn.commit()
+        except sqlite3.OperationalError:
+            pass
+
         # W-V18: Non-destructive column migration for DBs created before last_valued_at existed.
         # ALTER TABLE ADD COLUMN is safe/idempotent here since sqlite3 raises OperationalError
         # (caught below) if the column is already present; no existing data is touched.

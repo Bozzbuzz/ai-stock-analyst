@@ -29,7 +29,8 @@ def log_audit_event(
     entity_id: Optional[int] = None,
     field_changes: Optional[Dict[str, Any]] = None,
     source: str = "API",
-    request=None
+    request=None,
+    db_path: Optional[str] = None
 ) -> bool:
     """
     Log an audit trail event for portfolio mutations.
@@ -79,7 +80,7 @@ def log_audit_event(
                 field_changes_json = json.dumps({"_error": str(e)})
 
         # Insert audit log entry
-        conn = get_db_connection()
+        conn = get_db_connection(db_path)
         cursor = conn.cursor()
 
         cursor.execute("""
@@ -109,7 +110,7 @@ def log_audit_event(
         return False
 
 
-def get_user_audit_log(user_id: int, limit: int = 10, offset: int = 0) -> list:
+def get_user_audit_log(user_id: int, limit: int = 10, offset: int = 0, db_path: Optional[str] = None) -> list:
     """
     Retrieve user's audit log entries (user can only see their own).
 
@@ -117,6 +118,7 @@ def get_user_audit_log(user_id: int, limit: int = 10, offset: int = 0) -> list:
         user_id (int): User ID
         limit (int): Maximum entries to return (default 10)
         offset (int): Offset for pagination (default 0)
+        db_path (str, optional): Custom database path
 
     Returns:
         list: List of audit log entries (most recent first)
@@ -127,7 +129,7 @@ def get_user_audit_log(user_id: int, limit: int = 10, offset: int = 0) -> list:
         ...     print(f"{entry['timestamp']}: {entry['action_type']} on {entry['entity_type']}")
     """
     try:
-        conn = get_db_connection()
+        conn = get_db_connection(db_path)
         cursor = conn.cursor()
 
         cursor.execute("""

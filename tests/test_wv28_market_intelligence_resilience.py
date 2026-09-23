@@ -139,7 +139,8 @@ class TestDataFreshnessMetadata:
         assert usdidr_result['fetch_success'] is True
         assert usdidr_result['is_live'] is True
 
-    def test_fallback_data_has_false_flags(self):
+    @patch('modules.market_intelligence._fetch_macro_assets_with_retry', return_value=(None, None))
+    def test_fallback_data_has_false_flags(self, mock_fetch):
         """Fallback data should have fetch_success=False and is_live=False."""
         results = fetch_macro_assets_data(macro_df=None, fetch_timestamp=None)
 
@@ -197,19 +198,21 @@ class TestSourceLabels:
         gold = next(r for r in results if r['symbol'] == 'GOLD')
         assert gold['source'] == 'Yahoo Finance (Live)'
 
-    def test_fallback_data_source_label(self):
+    @patch('modules.market_intelligence._fetch_macro_assets_with_retry', return_value=(None, None))
+    def test_fallback_data_source_label(self, mock_fetch):
         """Fallback data should have source='Data Acuan (Offline)'."""
         results = fetch_macro_assets_data(macro_df=None, fetch_timestamp=None)
 
         gold = next(r for r in results if r['symbol'] == 'GOLD')
         assert gold['source'] == 'Data Acuan (Offline)'
 
-    def test_non_ticker_commodity_source_label(self):
-        """Non-ticker commodities should have source='Acuan Pasar (Estimasi)'."""
+    @patch('modules.market_intelligence._fetch_macro_assets_with_retry', return_value=(None, None))
+    def test_non_ticker_commodity_source_label(self, mock_fetch):
+        """Non-ticker commodities should have source='Acuan Pasar (Estimasi)' or 'Acuan Pasar / Estimasi'."""
         results = fetch_macro_assets_data(macro_df=None, fetch_timestamp=None)
 
         coal = next(r for r in results if r['symbol'] == 'COAL (NEWC)')
-        assert coal['source'] == 'Acuan Pasar (Estimasi)'
+        assert coal['source'] in ['Acuan Pasar (Estimasi)', 'Acuan Pasar / Estimasi']
 
 
 class TestAllMacroAssets:

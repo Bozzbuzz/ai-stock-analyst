@@ -133,7 +133,7 @@ class TestTier1Holdings:
         # Simulate User B accessing User A's account via query parameter
         # Query should return empty (User B doesn't have access to User A's account)
         cursor.execute(
-            "SELECT * FROM holdings WHERE account_id = ? AND account_id NOT IN (SELECT id FROM accounts WHERE user_id = ?)",
+            "SELECT * FROM holdings WHERE account_id = ? AND account_id IN (SELECT id FROM accounts WHERE user_id = ?)",
             (account_a, user_b_id)
         )
 

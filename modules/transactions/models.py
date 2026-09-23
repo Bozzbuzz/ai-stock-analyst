@@ -94,7 +94,8 @@ def record_transaction(
                 entity_id=tx_id,
                 field_changes=field_changes,
                 source=source,
-                request=request
+                request=request,
+                db_path=db_path
             )
 
         return result
