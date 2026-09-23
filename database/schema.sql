@@ -140,4 +140,16 @@ CREATE TABLE IF NOT EXISTS audit_log (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
-
+-- W-V31: Market Benchmarks Foundation (IHSG, S&P 500, Gold, USD/IDR, Bonds)
+CREATE TABLE IF NOT EXISTS benchmarks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    symbol TEXT NOT NULL,
+    name TEXT NOT NULL,
+    asset_class TEXT NOT NULL,
+    date TEXT NOT NULL,
+    price REAL NOT NULL,
+    return_pct REAL DEFAULT 0,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(symbol, date)
+);
+CREATE INDEX IF NOT EXISTS idx_benchmarks_symbol_date ON benchmarks(symbol, date);

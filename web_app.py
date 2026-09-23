@@ -53,6 +53,13 @@ from modules.portfolio_core.snapshot_engine import create_portfolio_snapshot, ge
 from modules.portfolio_core.equity_enricher import enrich_holdings_list
 from modules.portfolio_core.price_refresh import refresh_portfolio_prices
 from modules.performance.benchmark import compare_portfolio_vs_benchmark, compare_holdings_vs_benchmark
+from modules.performance.benchmark_engine import (
+    get_available_benchmarks,
+    get_benchmark_series,
+    get_benchmark_performance_summary,
+    seed_default_benchmarks,
+    fetch_and_store_benchmark_data
+)
 from modules.performance.return_metrics import calculate_user_return_metrics
 from modules.portfolio_core.rebalancer import (
     get_user_target_allocation,
@@ -1991,6 +1998,111 @@ def api_macro_indonesia():
     """Returns Indonesian macro economic indicators (BI Rate, Inflasi YoY, Kurs USD/IDR)."""
     res = get_indonesia_macro_context()
     return jsonify(res)
+
+
+# ==============================================================================
+# W-V31 WEALTH BENCHMARK FOUNDATION ROUTES
+# ==============================================================================
+
+@app.route('/api/benchmarks/list', methods=['GET'])
+@login_required
+def api_benchmarks_list():
+    """Returns metadata for all available benchmark indices."""
+    benchmarks = get_available_benchmarks()
+    return jsonify({
+        "status": "SUCCESS",
+        "benchmarks": benchmarks
+    })
+
+
+@app.route('/api/benchmarks/returns', methods=['GET'])
+@login_required
+def api_benchmarks_returns():
+    """
+    Returns time series and performance metrics for a specific benchmark.
+    Query params: symbol (e.g. '^JKSE'), period ('1M', '3M', '6M', 'YTD', '1Y', '3Y', 'ALL'),
+                  start_date ('YYYY-MM-DD'), end_date ('YYYY-MM-DD').
+    """
+    symbol = request.args.get('symbol', '^JKSE').strip()
+    period = request.args.get('period', '1Y').strip().upper()
+    start_date = request.args.get('start_date')
+    end_date = request.args.get('end_date')
+
+    try:
+        data = get_benchmark_series(
+            symbol=symbol,
+            period=period,
+            start_date=start_date,
+            end_date=end_date
+        )
+        return jsonify({
+            "status": "SUCCESS",
+            "benchmark": data
+        })
+    except ValueError as ve:
+        return jsonify({
+            "status": "ERROR",
+            "message": str(ve)
+        }), 400
+    except Exception as e:
+        logger.error(f"Error fetching benchmark returns for {symbol}: {e}", exc_info=True)
+        return jsonify({
+            "status": "ERROR",
+            "message": "Internal server error fetching benchmark series."
+        }), 500
+
+
+@app.route('/api/benchmarks/summary', methods=['GET'])
+@login_required
+def api_benchmarks_summary():
+    """
+    Returns high-level comparison cards for all benchmarks across a period.
+    Query params: period ('1M', '3M', '6M', 'YTD', '1Y', '3Y', 'ALL').
+    """
+    period = request.args.get('period', '1Y').strip().upper()
+    try:
+        summary = get_benchmark_performance_summary(period=period)
+        return jsonify({
+            "status": "SUCCESS",
+            "period": period,
+            "benchmarks": summary
+        })
+    except Exception as e:
+        logger.error(f"Error fetching benchmark summary: {e}", exc_info=True)
+        return jsonify({
+            "status": "ERROR",
+            "message": "Internal server error fetching benchmark summary."
+        }), 500
+
+
+@app.route('/api/benchmarks/sync', methods=['POST'])
+@login_required
+def api_benchmarks_sync():
+    """
+    Synchronizes benchmark historical data.
+    Optional JSON payload: {"symbol": "^JKSE"} to sync a single index.
+    """
+    req_data = request.get_json(silent=True) or {}
+    symbol = req_data.get('symbol')
+
+    try:
+        if symbol:
+            count = fetch_and_store_benchmark_data(symbol)
+            msg = f"Synced {count} records for benchmark {symbol}."
+        else:
+            count = seed_default_benchmarks(force=True)
+            msg = f"Default benchmarks re-seeded ({count} total records)."
+
+        return jsonify({
+            "status": "SUCCESS",
+            "message": msg,
+            "records_processed": count
+        })
+    except ValueError as ve:
+        return jsonify({"status": "ERROR", "message": str(ve)}), 400
+    except Exception as e:
+        logger.error(f"Error syncing benchmark data: {e}", exc_info=True)
+        return jsonify({"status": "ERROR", "message": "Failed to synchronize benchmark data."}), 500
 
 
 if __name__ == '__main__':

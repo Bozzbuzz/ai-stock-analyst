@@ -4,4 +4,6 @@ __pycache__/
 .env
 cache/
 logs/
-data/users.db
+data/users.db
+.claude/
+

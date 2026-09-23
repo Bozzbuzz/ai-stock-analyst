@@ -85,6 +85,12 @@ def init_portfolio_db(db_path=None):
         except sqlite3.OperationalError:
             logger.warning("audit_log table does not exist; ensure schema.sql is up to date")
 
+        # W-V31: Market Benchmarks table verification
+        try:
+            cursor.execute("SELECT COUNT(*) FROM benchmarks")
+        except sqlite3.OperationalError:
+            logger.warning("benchmarks table does not exist; ensure schema.sql is up to date")
+
         # Seed macro_indicators table if empty
         try:
             cursor.execute("SELECT COUNT(*) FROM macro_indicators")
