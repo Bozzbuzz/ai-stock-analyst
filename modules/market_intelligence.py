@@ -1,10 +1,15 @@
 import pandas as pd
 import yfinance as yf
+import requests
 from datetime import datetime, date, timedelta
 import logging
+import time
 from modules.market_regime import calculate_market_regime
 
 logger = logging.getLogger("scanner.modules.market_intelligence")
+
+# Track last successful fetch time for data freshness metadata
+_LAST_FETCH_TIME = None
 
 # All 12 IDX Sectors & Representative Stocks
 SECTOR_MAP_12 = {
@@ -267,22 +272,83 @@ MACRO_ASSET_SPECS = [
 ]
 
 
-def fetch_macro_assets_data(macro_df=None) -> list:
+def _fetch_macro_assets_with_retry(tickers_to_fetch, max_retries=3) -> tuple:
     """
-    Fetches real-time market data for macro assets (FX, commodities, global indices) via yfinance.
+    Fetches macro assets data with exponential backoff retry logic.
+    Returns (macro_df, fetch_timestamp) or (None, None) if all retries exhausted.
+
+    Retry strategy:
+    - Attempt 1: 1s timeout
+    - Attempt 2: 2s timeout
+    - Attempt 3: 4s timeout
+    """
+    timeouts = [1, 2, 4]
+
+    for attempt in range(1, max_retries + 1):
+        timeout = timeouts[attempt - 1]
+        try:
+            logger.debug(f"Fetch attempt {attempt}/{max_retries} for macro assets (timeout={timeout}s)")
+            start_time = time.time()
+
+            macro_df = yf.download(
+                tickers_to_fetch,
+                period="5d",
+                group_by="ticker",
+                auto_adjust=True,
+                progress=False,
+                timeout=timeout
+            )
+
+            elapsed = time.time() - start_time
+            if not macro_df.empty:
+                logger.info(f"Macro assets fetch succeeded on attempt {attempt} (elapsed={elapsed:.2f}s)")
+                return macro_df, datetime.now()
+            else:
+                logger.warning(f"Attempt {attempt}: macro_df is empty")
+
+        except requests.exceptions.Timeout:
+            logger.warning(f"Attempt {attempt}: Timeout after {timeout}s fetching macro assets")
+        except Exception as e:
+            logger.warning(f"Attempt {attempt}: Failed to fetch macro assets: {type(e).__name__}: {e}")
+
+    logger.info("All retry attempts exhausted, falling back to static baseline data")
+    return None, None
+
+
+def fetch_macro_assets_data(macro_df=None, fetch_timestamp=None) -> list:
+    """
+    Fetches real-time market data for macro assets (FX, commodities, global indices) via yfinance
+    with retry logic and exponential backoff.
+
     For assets without free public live feeds (COAL, NICKEL, CPO) or when offline/fetch fails,
     transparently falls back with is_live=False, is_static_placeholder=True, and clear source labels.
+
+    Adds data freshness metadata to each asset:
+    - is_live: Whether data is from live source
+    - is_static_placeholder: True if fallback/OTC placeholder
+    - data_age_seconds: Seconds since successful fetch (None for static)
+    - fetch_success: Whether the fetch operation succeeded
+    - source: Human-readable data source description
     """
+    global _LAST_FETCH_TIME
+
     tickers_to_fetch = [s["ticker"] for s in MACRO_ASSET_SPECS if s.get("ticker")]
 
     if macro_df is None:
-        try:
-            macro_df = yf.download(tickers_to_fetch, period="5d", group_by="ticker", auto_adjust=True, progress=False)
-        except Exception as e:
-            logger.warning(f"Failed to download live macro assets data: {e}")
-            macro_df = None
+        macro_df, fetch_timestamp = _fetch_macro_assets_with_retry(tickers_to_fetch)
+
+    # Update global fetch time tracker
+    if fetch_timestamp is not None:
+        _LAST_FETCH_TIME = fetch_timestamp
 
     results = []
+    current_time = datetime.now()
+
+    # Calculate data age in seconds
+    data_age_seconds = None
+    if fetch_timestamp is not None:
+        data_age_seconds = int((current_time - fetch_timestamp).total_seconds())
+
     for spec in MACRO_ASSET_SPECS:
         symbol = spec["symbol"]
         name = spec["name"]
@@ -300,6 +366,8 @@ def fetch_macro_assets_data(macro_df=None) -> list:
                 "affected": affected,
                 "is_live": False,
                 "is_static_placeholder": True,
+                "data_age_seconds": None,
+                "fetch_success": False,
                 "source": "Acuan Pasar / Estimasi"
             })
             continue
@@ -347,6 +415,8 @@ def fetch_macro_assets_data(macro_df=None) -> list:
                         "affected": affected,
                         "is_live": True,
                         "is_static_placeholder": False,
+                        "data_age_seconds": data_age_seconds,
+                        "fetch_success": True,
                         "source": "Yahoo Finance (Live)"
                     })
                     extracted = True
@@ -363,8 +433,12 @@ def fetch_macro_assets_data(macro_df=None) -> list:
                 "affected": affected,
                 "is_live": False,
                 "is_static_placeholder": True,
+                "data_age_seconds": None,
+                "fetch_success": False,
                 "source": "Data Acuan (Offline)"
             })
+
+    return results
 
     return results
 

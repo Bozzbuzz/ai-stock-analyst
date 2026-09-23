@@ -979,6 +979,18 @@ def api_v10_add_transaction():
     tax = float(data.get('tax', 0.0))
     notes = data.get('notes', '')
 
+    # Input validation: Ensure positive amounts for cash flow transactions
+    if tx_type in ["DEPOSIT", "WITHDRAWAL", "DIVIDEND", "INTEREST", "COUPON"]:
+        if amount <= 0:
+            return jsonify({"error": f"Jumlah transaksi harus positif. Diterima: {amount}"}), 400
+
+    # Input validation: Ensure positive quantities for trading transactions
+    if tx_type in ["BUY", "SELL", "SPLIT", "BONUS"]:
+        if qty < 0:
+            return jsonify({"error": f"Jumlah saham tidak boleh negatif. Diterima: {qty}"}), 400
+        if qty == 0 and tx_type in ["BUY", "SELL"]:
+            return jsonify({"error": f"Jumlah saham untuk {tx_type} harus lebih dari 0"}), 400
+
     raw_tx_date = data.get('transaction_date')
     transaction_date = None
     if raw_tx_date is not None and str(raw_tx_date).strip():

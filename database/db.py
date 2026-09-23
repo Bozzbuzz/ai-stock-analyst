@@ -53,6 +53,13 @@ def init_portfolio_db(db_path=None):
         except sqlite3.OperationalError:
             pass
 
+        # W-V29: Audit log table creation (idempotent via CREATE TABLE IF NOT EXISTS in schema.sql)
+        # Table is created in schema.sql, this just verifies it exists
+        try:
+            cursor.execute("SELECT COUNT(*) FROM audit_log")
+        except sqlite3.OperationalError:
+            logger.warning("audit_log table does not exist; ensure schema.sql is up to date")
+
         # Seed macro_indicators table if empty
         try:
             cursor.execute("SELECT COUNT(*) FROM macro_indicators")
