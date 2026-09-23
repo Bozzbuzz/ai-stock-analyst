@@ -8,16 +8,29 @@
 > `git pull origin main` sebagai reflex pertama tiap buka project ini, sama seperti membuka file ini
 > sendiri — jangan tunggu diingatkan PM.
 
-## Task Aktif
+## Task Aktif — Phase A: Performance Analytics & Benchmarking (W-V31-W-V34)
 
-**Baru dibuka & selesai (2026-09-19):**
-| Task | Prioritas | Status |
-|---|---|---|
-| **W-V28** — Market Intelligence: Fetch Resilience & Timeout Handling | SEDANG | `✅ APPROVED` |
-| **W-V29** — Transaction Audit Log: Immutable History & Change Tracking | SEDANG | `✅ APPROVED` |
-| **W-V30** — IDOR Security: Boundary Audit & Multi-User Isolation | SEDANG-TINGGI | `✅ APPROVED` |
+**Status**: PHASE APPROVED (2026-09-23) — Assigned to Team IDEA for immediate kickoff  
+**Timeline**: 8-10 weeks, 200-300 hours, 2-3 developers  
+**Strategic Value**: Portfolio performance tracking + risk-adjusted metrics (Sharpe, Sortino, Information Ratio) + peer comparison
 
-*Urutan eksekusi recommended: W-V28 → W-V29 → W-V30 ✅ SELESAI (2026-09-19, PM verification complete)*
+| Task | Prioritas | Status | ETA |
+|---|---|---|---|
+| **W-V31** — Benchmark Data Foundation (IDX, BES, Gold, S&P500, etc.) | TINGGI | `🔄 SIAP DIKERJAKAN` | Week 1-2 |
+| **W-V32** — Performance Analysis Engine (Sharpe/Sortino/Attribution) | TINGGI | `⏳ PENDING W-V31` | Week 3-5 |
+| **W-V33** — Performance Dashboard & Charts (12-month comparison) | SEDANG | `⏳ PENDING W-V32` | Week 6-7 |
+| **W-V34** — Peer Comparison & Insights (Optional) | RENDAH | `⏳ PENDING W-V33` | Week 8-10 |
+
+*Urutan eksekusi WAJIB: W-V31 → W-V32 → W-V33 → (optional) W-V34*
+
+**Prior Phase Complete (2026-09-19-23)**:
+| Task | Status |
+|---|---|
+| **W-V28** — Market Intelligence: Fetch Resilience & Timeout Handling | `✅ APPROVED` |
+| **W-V29** — Transaction Audit Log: Immutable History & Change Tracking | `✅ APPROVED` |
+| **W-V30** — IDOR Security: Boundary Audit & Multi-User Isolation | `✅ APPROVED` |
+| **W-V27** — Legacy Portfolio API Cleanup (8 endpoints, 5 write endpoints) | `✅ APPROVED` |
+| **W-V26** — Market Intelligence: Dynamic Data & Alert Accuracy | `✅ APPROVED` |
 
 ## Task Selesai / Menunggu Verifikasi
 
