@@ -1,8 +1,12 @@
 venv/
+.venv/
 __pycache__/
 *.pyc
 .env
 cache/
 logs/
-data/users.db.venv/
+data/users.db
 requirements-compatible.txt
+*.db
+*.log
+.DS_Store
