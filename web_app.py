@@ -1572,7 +1572,7 @@ def analyze():
             })
 
         # Process news and sentiment
-        raw_news = stock.news or []
+        raw_news = stock.news if stock and hasattr(stock, 'news') else []
         yfinance_news = []
         for item in raw_news:
             if not isinstance(item, dict):
