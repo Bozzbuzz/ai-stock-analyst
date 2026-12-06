@@ -8,15 +8,36 @@
 > `git pull origin main` sebagai reflex pertama tiap buka project ini, sama seperti membuka file ini
 > sendiri — jangan tunggu diingatkan PM.
 
+## Task Aktif — TIER 1 CRITICAL: Reliability Hardening (W-V35-W-V37)
+
+**Status**: ASSIGNED TO TEAM IDEA (2026-12-06) — Based on PM Comprehensive Audit  
+**Timeline**: 3 weeks, ~120 hours, can run parallel  
+**Strategic Value**: Transform from "screening tool" to "trusted trading system" (reliability 2/10 → 7/10)
+
+| Task | Prioritas | Status | ETA | Brief |
+|---|---|---|---|---|
+| **W-V35** — Dashboard vs Endpoint Scoring Parity | 🔴 KRITIS | `🔄 ASSIGNED` | Week 1-2 | [Brief](pm/2026-12-05-wv35-dashboard-scoring-parity-brief.md) |
+| **W-V36** — Data Completeness as Hard Gate | 🔴 KRITIS | `🔄 ASSIGNED` | Week 1-2 | [Brief](pm/2026-12-05-wv36-data-completeness-gate-brief.md) |
+| **W-V37** — Disable Narasi for Negative EPS | 🔴 KRITIS | `🔄 ASSIGNED` | Week 1 | [Brief](pm/2026-12-05-wv37-disable-narasi-negative-eps-brief.md) |
+
+*Urutan eksekusi: Can run in parallel (all 3 independent fixes)*
+
+**PM Audit Finding**: 9 critical issues found. W-V35-37 fix TIER 1 CRITICAL issues:
+- W-V35: Dashboard and endpoint produce different scores (scoring inconsistency)
+- W-V36: Stocks with minimal data can get STRONG_BUY (data quality gate needed)
+- W-V37: Loss-making stocks get ACCUMULATE label (contradictory recommendations)
+
+---
+
 ## Task Aktif — Phase A: Performance Analytics & Benchmarking (W-V31-W-V34)
 
-**Status**: PHASE APPROVED (2026-09-23) — Assigned to Team IDEA for immediate kickoff  
+**Status**: PHASE APPROVED (2026-09-23) — W-V31 awaiting PM verification  
 **Timeline**: 8-10 weeks, 200-300 hours, 2-3 developers  
 **Strategic Value**: Portfolio performance tracking + risk-adjusted metrics (Sharpe, Sortino, Information Ratio) + peer comparison
 
 | Task | Prioritas | Status | ETA |
 |---|---|---|---|
-| **W-V31** — Benchmark Data Foundation (IDX, BES, Gold, S&P500, etc.) | TINGGI | `🔄 SIAP DIKERJAKAN` | Week 1-2 |
+| **W-V31** — Benchmark Data Foundation (IDX, BES, Gold, S&P500, etc.) | TINGGI | `⏳ MENUNGGU VERIFIKASI PM` | Week 1-2 |
 | **W-V32** — Performance Analysis Engine (Sharpe/Sortino/Attribution) | TINGGI | `⏳ PENDING W-V31` | Week 3-5 |
 | **W-V33** — Performance Dashboard & Charts (12-month comparison) | SEDANG | `⏳ PENDING W-V32` | Week 6-7 |
 | **W-V34** — Peer Comparison & Insights (Optional) | RENDAH | `⏳ PENDING W-V33` | Week 8-10 |
