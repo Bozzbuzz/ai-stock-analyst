@@ -1547,7 +1547,9 @@ def analyze():
             market_regime=market["market_regime"],
             daily_turnover_avg=daily_turnover_avg,
             daily_volume_avg=daily_volume_avg,
-            market_score=market.get("market_score")
+            market_score=market.get("market_score"),
+            data_completeness=data_completeness,
+            eps=info.get("trailingEps")
         )
 
         # Prepare chart data (120 trading days)
