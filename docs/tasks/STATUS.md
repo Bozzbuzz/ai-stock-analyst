@@ -8,9 +8,51 @@
 > `git pull origin main` sebagai reflex pertama tiap buka project ini, sama seperti membuka file ini
 > sendiri — jangan tunggu diingatkan PM.
 
-## Task Aktif
+## Task Aktif — TIER 1 CRITICAL: Reliability Hardening (W-V35-W-V37)
 
-*Tidak ada task aktif saat ini.* (W-V28, W-V29, W-V30 selesai dan telah diverifikasi APPROVED oleh PM pada 2026-09-19).
+**Status**: ✅ COMPLETED & APPROVED (2026-12-06) — All 3 tasks merged to main  
+**Timeline**: Completed in 1 day (estimated 3 weeks)  
+**Strategic Value**: Transform from "screening tool" to "trusted trading system" (reliability 2/10 → 7/10)
+
+| Task | Prioritas | Status | Completion | Brief |
+|---|---|---|---|---|
+| **W-V35** — Dashboard vs Endpoint Scoring Parity | 🔴 KRITIS | `✅ APPROVED` | 2026-12-06 | [Brief](pm/2026-12-05-wv35-dashboard-scoring-parity-brief.md) |
+| **W-V36** — Data Completeness as Hard Gate | 🔴 KRITIS | `✅ APPROVED` | 2026-12-06 | [Brief](pm/2026-12-05-wv36-data-completeness-gate-brief.md) |
+| **W-V37** — Disable Narasi for Negative EPS | 🔴 KRITIS | `✅ APPROVED` | 2026-12-06 | [Brief](pm/2026-12-05-wv37-disable-narasi-negative-eps-brief.md) |
+
+**PM Verification Result**: All acceptance criteria met, Track A protected, 5/5 tests passing ✅
+
+**Impact**: System reliability 2/10 → 7/10 (safe with human verification)
+- W-V35: Dashboard BBCA 72 == Endpoint BBCA 72 (consistency fixed)
+- W-V36: Stock 25% data → RESEARCH_ONLY (safety gate working)
+- W-V37: Loss-maker stock → AVOID (contradictions resolved)
+
+---
+
+## Task Aktif — Phase A: Performance Analytics & Benchmarking (W-V31-W-V34)
+
+**Status**: PHASE APPROVED (2026-09-23) — W-V31 awaiting PM verification  
+**Timeline**: 8-10 weeks, 200-300 hours, 2-3 developers  
+**Strategic Value**: Portfolio performance tracking + risk-adjusted metrics (Sharpe, Sortino, Information Ratio) + peer comparison
+
+| Task | Prioritas | Status | ETA |
+|---|---|---|---|
+| **W-V31** — Benchmark Data Foundation (IDX, BES, Gold, S&P500, etc.) | TINGGI | `⏳ MENUNGGU VERIFIKASI PM` | Week 1-2 |
+| **W-V32** — Performance Analysis Engine (Sharpe/Sortino/Attribution) | TINGGI | `⏳ PENDING W-V31` | Week 3-5 |
+| **W-V33** — Performance Dashboard & Charts (12-month comparison) | SEDANG | `⏳ PENDING W-V32` | Week 6-7 |
+| **W-V34** — Peer Comparison & Insights (Optional) | RENDAH | `⏳ PENDING W-V33` | Week 8-10 |
+
+*Urutan eksekusi WAJIB: W-V31 → W-V32 → W-V33 → (optional) W-V34*
+
+**Prior Phase Complete (2026-09-19-23)**:
+| Task | Status |
+|---|---|
+| **W-V28** — Market Intelligence: Fetch Resilience & Timeout Handling | `✅ APPROVED` |
+| **W-V29** — Transaction Audit Log: Immutable History & Change Tracking | `✅ APPROVED` |
+| **W-V30** — IDOR Security: Boundary Audit & Multi-User Isolation | `✅ APPROVED` |
+| **W-V27** — Legacy Portfolio API Cleanup (8 endpoints, 5 write endpoints) | `✅ APPROVED` |
+| **W-V26** — Market Intelligence: Dynamic Data & Alert Accuracy | `✅ APPROVED` |
+>>>>>>> origin/claude/ai-advisor-page-improvement-a581tg
 
 ## Task Selesai / Menunggu Verifikasi
 

@@ -41,6 +41,16 @@ def generate_explanation(ticker, company_name, recommendation, technical=None, r
     # Normalize fundamental
     roe = getattr(fundamental, 'roe', None) if hasattr(fundamental, 'roe') else (fundamental.get('roe', None) if isinstance(fundamental, dict) else None)
     per = getattr(fundamental, 'per', None) if hasattr(fundamental, 'per') else (fundamental.get('per', None) if isinstance(fundamental, dict) else None)
+    eps = getattr(fundamental, 'eps', None) if hasattr(fundamental, 'eps') else (fundamental.get('eps', fundamental.get('trailingEps', None)) if isinstance(fundamental, dict) else None)
+
+    # W-V37: Disable valuation/accumulate narasi for negative EPS (loss-making companies)
+    if eps is not None and eps < 0:
+        return {
+            "summary": f"{comp} ({ticker}) saat ini mencatatkan EPS negatif ({eps:.2f}). Perusahaan belum profitable, sehingga valuasi wajar dan narasi akumulasi dinonaktifkan. Rekomendasi: AVOID — tunggu hingga perusahaan kembali mencetak laba.",
+            "scalping": "Tidak disarankan untuk posisi agresif karena fundamental sedang rugi.",
+            "swing": "AVOID. Tunggu konfirmasi perbaikan kinerja laba sebelum masuk.",
+            "value_investing": "Tidak dapat divaluasi (rugi). Tunggu hingga perusahaan kembali profitable sebelum mempertimbangkan akumulasi.",
+        }
 
     # Normalize market
     market_regime = getattr(market, 'market_regime', 'NETRAL') if hasattr(market, 'market_regime') else (market.get('market_regime', 'NETRAL') if isinstance(market, dict) else 'NETRAL')

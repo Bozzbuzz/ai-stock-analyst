@@ -6,11 +6,21 @@ def generate_recommendation(
     market_regime,
     daily_turnover_avg=None,
     daily_volume_avg=None,
-    market_score=None
+    market_score=None,
+    data_completeness=None,
+    eps=None
 ):
     # =====================================
     # PROTECTION LAYER (MUTLAK)
     # =====================================
+    # W-V37: Block all recommendations for negative EPS (loss-making companies)
+    if eps is not None and eps < 0:
+        return "AVOID"
+
+    # W-V36: Hard gate for minimal data completeness (<50%)
+    if data_completeness is not None and data_completeness < 0.50:
+        return "RESEARCH_ONLY"
+
     if rr_ratio < 1:
         return "AVOID"
 
@@ -85,5 +95,10 @@ def generate_recommendation(
 
     if is_low_liquidity and rec in ("STRONG BUY", "BUY", "ACCUMULATE"):
         rec = "HOLD"
+
+    # W-V36: Cap recommendations for partial data completeness (50% - 75%)
+    if data_completeness is not None and data_completeness < 0.75:
+        if rec in ("STRONG BUY", "BUY"):
+            rec = "HOLD"
 
     return rec
