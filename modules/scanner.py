@@ -67,12 +67,15 @@ def analyze_ticker_lite(ticker_input):
         risk = calculate_risk(technical.price, support_1, resistance_1)
         
         score = calculate_final_score(
-            fundamental.value_score,
-            technical.technical_score,
-            risk.risk_score,
-            market.get("market_score", 50.0),
-            fundamental.max_score,
-            fair_value.valuation_bonus
+            value_score=fundamental.value_score,
+            technical_score=technical.technical_score,
+            risk_score=risk.risk_score,
+            market_score=market.get("market_score", 50.0),
+            growth_score=getattr(fundamental, "growth_score", 0.0),
+            sentiment_score=50.0,
+            max_score_used=fundamental.max_score,
+            data_completeness=getattr(fundamental, "data_completeness", None),
+            valuation_bonus=fair_value.valuation_bonus
         )
         
         final_score_with_bonus = score.final_score
@@ -82,7 +85,9 @@ def analyze_ticker_lite(ticker_input):
             technical.technical_score,
             risk.rr_ratio,
             technical.trend,
-            market["market_regime"]
+            market["market_regime"],
+            data_completeness=getattr(fundamental, "data_completeness", None),
+            eps=info.get("trailingEps")
         )
         
         return {
