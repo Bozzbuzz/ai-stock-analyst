@@ -1581,7 +1581,20 @@ def analyze():
             })
 
         # Process news and sentiment
-        raw_news = stock.news if stock and hasattr(stock, 'news') else []
+        # W-V38 Fix: Safely fetch news with proper error handling
+        raw_news = []
+        news_status = 'available'
+
+        if stock:
+            try:
+                # Try to fetch news from yfinance
+                raw_news = stock.news if hasattr(stock, 'news') else []
+            except Exception as news_err:
+                # If news fetch fails (Yahoo Finance down, rate limit, etc.), continue without news
+                logger.warning(f"Failed to fetch news for {ticker}: {str(news_err)}, continuing with price analysis")
+                raw_news = []
+                news_status = 'unavailable'  # Flag to indicate news couldn't be retrieved
+
         yfinance_news = []
         for item in raw_news:
             if not isinstance(item, dict):
@@ -1823,7 +1836,8 @@ def analyze():
                 "negative_pct": neg_pct,
                 "neutral_pct": neu_pct,
                 "total_news": total_news,
-                "sentiment_label": sentiment_label
+                "sentiment_label": sentiment_label,
+                "news_status": news_status  # W-V38 Fix: Indicate news availability
             },
             "historical_trend": historical_trend,
             "ai_explanation": ai_exp
