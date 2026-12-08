@@ -1399,36 +1399,8 @@ def analyze():
                 return jsonify(cached_data)
 
     try:
-
-        def generate_mock_data(ticker_symbol, days=252):
-            """Generate realistic mock data for demonstration"""
-            import numpy as np
-            dates = pd.date_range(end=datetime.datetime.now(), periods=days, freq='D')
-
-            # Base price for different tickers
-            base_prices = {
-                'ADRO.JK': 3500, 'BBCA.JK': 32000, 'BBRI.JK': 4500,
-                'BMRI.JK': 7500, 'TLKM.JK': 4200, 'UNVR.JK': 2400,
-                'INDF.JK': 8500, 'ASII.JK': 9500, 'JSMR.JK': 1750
-            }
-
-            base_price = base_prices.get(ticker_symbol, 10000)
-
-            # Generate realistic price movements
-            returns = np.random.normal(0.0005, 0.02, days)
-            prices = base_price * np.exp(np.cumsum(returns))
-
-            df = pd.DataFrame({
-                'Open': prices * np.random.uniform(0.98, 1.02, days),
-                'High': prices * np.random.uniform(1.00, 1.05, days),
-                'Low': prices * np.random.uniform(0.95, 1.00, days),
-                'Close': prices,
-                'Volume': np.random.randint(1000000, 50000000, days),
-                'Adj Close': prices
-            }, index=dates)
-
-            return df
-
+        # Never substitute synthetic prices: a trading signal must come from real market data.
+        price_error = None
         try:
             stock = yf.Ticker(ticker)
 
@@ -1451,16 +1423,20 @@ def analyze():
                     progress=False
                 )
         except Exception as download_err:
-            # Fallback: generate mock data untuk tujuan demo/testing
-            logger.warning(f"Failed to download real data for {ticker}, using mock data: {str(download_err)}")
-            df = generate_mock_data(ticker)
-            stock = None  # No real stock object available
+            logger.warning(f"Failed to download price data for {ticker}: {download_err}")
+            df = pd.DataFrame()
+            price_error = str(download_err)
 
-        # Ensure df has required columns
-        if df.empty:
-            # Last resort: generate mock data
-            logger.warning(f"DataFrame empty for {ticker}, generating mock data")
-            df = generate_mock_data(ticker)
+        if df is None or df.empty:
+            return jsonify({
+                "success": False,
+                "error": "Data harga dari Yahoo Finance sedang tidak tersedia. Analisis tidak dibuat agar tidak menghasilkan sinyal dari data palsu. Coba lagi beberapa saat.",
+                "ticker": ticker_input,
+                "data_source": {
+                    "price_status": "unavailable",
+                    "price_error": price_error or "empty_response",
+                },
+            }), 503
 
         if isinstance(df.columns, pd.MultiIndex):
             df.columns = df.columns.get_level_values(0)
@@ -1477,35 +1453,17 @@ def analyze():
                     df[col] = df.get('Close', 10000)
 
         # Get fundamental data
+        # Missing fundamentals stay missing so the W-V36 completeness gate can block the call.
         info = {}
+        fundamental_status = "available"
         try:
             from providers import YahooProvider
             provider = YahooProvider(cache=analysis_cache)
-            info = provider.get_fundamental_data(ticker)
+            info = provider.get_fundamental_data(ticker) or {}
         except Exception as info_err:
-            logger.warning(f"Could not fetch fundamental data for {ticker}, using defaults: {str(info_err)}")
-            # Use mock/default fundamental data
-            info = {
-                'sector': 'Unknown',
-                'industry': 'Unknown',
-                'marketCap': 1000000000,
-                'trailingPE': 15,
-                'forwardPE': 12,
-                'priceToBook': 2.0,
-                'dividendYield': 0.03,
-                'beta': 1.0,
-                'fiftyTwoWeekHigh': df['Close'].max(),
-                'fiftyTwoWeekLow': df['Close'].min(),
-                'currentPrice': df['Close'].iloc[-1],
-                'bookValue': 5000000000,
-                'totalAssets': 10000000000,
-                'totalLiab': 5000000000,
-                'totalEquity': 5000000000,
-                'operatingCashflow': 500000000,
-                'freeCashflow': 300000000,
-                'totalRevenue': 2000000000,
-                'netIncome': 200000000,
-            }
+            logger.warning(f"Could not fetch fundamental data for {ticker}: {info_err}")
+            info = {}
+            fundamental_status = "unavailable"
 
         # Run analytical modules
         fundamental = calculate_fundamental(info)
@@ -1581,7 +1539,16 @@ def analyze():
             })
 
         # Process news and sentiment
-        raw_news = stock.news if stock and hasattr(stock, 'news') else []
+        # yfinance's .news property raises YFDataException when Yahoo News is down; hasattr() does not guard it.
+        news_status = "available"
+        news_error = None
+        try:
+            raw_news = stock.news or []
+        except Exception as news_err:
+            logger.warning(f"Yahoo news unavailable for {ticker}: {news_err}")
+            raw_news = []
+            news_status = "unavailable"
+            news_error = str(news_err)
         yfinance_news = []
         for item in raw_news:
             if not isinstance(item, dict):
@@ -1751,6 +1718,14 @@ def analyze():
             "industry": info.get("industry", "N/A"),
             "currency": info.get("currency", "IDR"),
             "data_quality_warning": info.get("data_quality_warning"),
+            "data_source": {
+                "price_source": "yahoo_finance",
+                "price_status": "available",
+                "price_as_of": df.index[-1].strftime("%Y-%m-%d"),
+                "fundamental_status": fundamental_status,
+                "news_status": news_status,
+                "news_error": news_error,
+            },
             "fundamental": {
                 "per": fundamental.per,
                 "pbv": fundamental.pbv,
